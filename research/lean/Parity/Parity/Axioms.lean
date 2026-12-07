@@ -1,0 +1,37 @@
+import Parity.Statement
+import Parity.Spectrum
+import Parity.Hypotheses
+import Parity.Reductions
+import Parity.FIConditions
+import Parity.HalfPlane
+
+/-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
+
+#print axioms Parity.twinPrimeConjecture_iff_forall_exists
+#print axioms Parity.twinCount_mono
+#print axioms Parity.twinPrimeConjecture_iff_countUnbounded
+#print axioms Parity.jointCount_one_one
+#print axioms Parity.jointGen_one_one
+#print axioms Parity.jointGen_neg_one
+#print axioms Parity.selberg_weight_mul_pow
+#print axioms Parity.selbergGen_eq
+#print axioms Parity.selberg_weight_prime
+#print axioms Parity.selberg_weight_nonneg
+#print axioms Parity.gen_coeff_one
+#print axioms Parity.selberg_coeff_one
+#print axioms Parity.gen_neg_eq_conj_of_re_eq_zero
+#print axioms Parity.norm_gen_neg_of_re_eq_zero
+#print axioms Parity.norm_selbergGen_sub_of_re_eq_zero
+#print axioms Parity.gap2_weight_mul_pow
+#print axioms Parity.gap2_weight_twin
+#print axioms Parity.jointGen_neg_eq_conj
+#print axioms Parity.norm_jointGen_neg_of_re_eq_zero
+#print axioms Parity.jointCount_two_zero
+#print axioms Parity.jointCount_zero_two
+#print axioms Parity.boundary_coeff_two
+#print axioms Parity.gen_conj
+#print axioms Parity.norm_gen_neg_conj
+#print axioms Parity.fiWeight_prime
+#print axioms Parity.selberg_ambiguity_negligible
+#print axioms Parity.selberg_ambiguity_dominant
+#print axioms Parity.twinPrimeConjecture_of_twinAsymp

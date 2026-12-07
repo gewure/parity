@@ -1,0 +1,30 @@
+# Outside assessments
+
+Every reading of this work by anyone who was not in the session, archived verbatim, with the revision it
+read.
+
+**Filename:** `YYYY-MM-DD-<what-was-read>-<short-hash>.{pdf,txt,md}` — the hash is the commit the reader
+actually had. Without it, "it was reviewed" decays into folklore within a week.
+
+**What goes in here:** hostile assessments from other vendors' models, adversarial readings by fresh agent
+instances, referee reports, and any substantive comment from a human reader (with their permission). The
+report is archived **unedited**, including the parts that turned out to be wrong.
+
+**What happens to a report** (see `../../prompts/02-adversarial-reading.md` and `03-outside-review.md`):
+
+1. Every finding is re-derived independently before it is applied.
+2. Accepted findings become `ERRATA.md` items the same day, and `KNOWLEDGE.md` §3 rules where they could
+   recur.
+3. Rejected findings are recorded in `ERRATA.md` too, with the reason for rejection.
+4. `KNOWLEDGE.md` §0c gets the summary: who read what, at which revision, what was found, what it changed.
+
+**The index below is maintained by hand.**
+
+Every row states the reader's provenance (R38): human or model, fresh or with context, told the expected
+verdict or not.
+
+| date | what was read | revision | reader (provenance) | findings | stood |
+|---|---|---|---|---|---|
+
+| 2026-12-07 | the Lean library's statements (6 files) against STATUS's informal statements; Selberg–Delange vs Cellarosi; FI (R), (B) vs FI98 p. 1043 (image) | unversioned (no git) | model (Claude sub-agent), fresh: no session context, told not to read proofs, not told the expected verdicts | 2 NOT THE SAME (FI (B), FI (R)), 4 wording notes | all accepted, ERRATA B1–B4 |
+| 2026-12-07 | standalone extract of ROADMAP §2.2–§2.4, §2.7 (P1 and S2) | unversioned (no git) | model (Claude sub-agent), fresh: no session context, extract only, not told the expected verdict | 1 fatal (S2 false for \|zw\| ≥ 2), 1 fatal-as-printed (multiplicative errors), 3 gaps, expository, novelty | all accepted, ERRATA B5–B11 |

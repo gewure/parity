@@ -1,0 +1,113 @@
+# Errata
+
+Project-wide, dated, append-only. **Nothing is ever deleted or shortened**: this file records what was
+wrong, not what is currently true.
+
+- **Part A**: findings against the sources and inputs (ulamnd, lnd4, leancoop, Astra's reflection,
+  cited papers). Findings against another author's repository are communicated to that author and fixed
+  there, under that repository's rules (AGENTS rule 17).
+- **Part B**: corrections to our own documents, Lean statements and status pages.
+
+Errors in claim conditions, scripts and drafts that never left the session are recorded in
+`KNOWLEDGE.md` §3 only.
+
+## Rules
+
+1. **Same day.** An erratum to a headline statement of one of our documents, or to a Lean statement that a
+   document quotes, is applied the same day, or the document is marked *do not circulate*.
+2. **Each item contains:** the date, the document and location; the text that was wrong, quoted; why it is
+   wrong; the replacement; how it was found and by whom (provenance, R38); whether the fix is applied.
+3. **Rejected findings go in too**, with the reason.
+4. **If it could recur, it is also a rule** in `KNOWLEDGE.md` §3.
+5. **If it changes a label** on the status board, change the label in the same commit.
+
+## Format
+
+> **B{{n}}.** ({{date}}; {{document, location}}) "{{the wrong text}}" {{Why it is wrong.}} **Replacement:**
+> {{…}} **Found by:** {{who, how}}. **Applied:** {{yes, commit / Open: …}}
+
+## Part A: against the sources and inputs
+
+> **A1.** (7 Dec 2026; Astra's reflection, §4, `inputs/2026-12-07-opening.md`) "The coefficient of z¹w¹
+> counts twin primes (apart from the usual issue of prime powers and the choice of counting
+> convention)." With Ω counted with multiplicity, Ω(n) = 1 if and only if n is prime; a prime power p^k
+> with k ≥ 2 has Ω = k. So the coefficient is exactly the twin count, with no correction. The caveat
+> belongs to ω (where Ω-free counting of p^k gives ω = 1) or to von Mangoldt weights. **Replacement:**
+> "The coefficient of z¹w¹ is exactly #{n ≤ N : n, n + 2 both prime}." **Found by:** Claude, setup
+> session; proved in Lean (`jointCount_one_one`). **Applied:** not applicable (an input is archived
+> unedited); the roadmap uses the corrected statement.
+
+> **A2.** (7 Dec 2026; Astra's reflection, §3) "And importantly, it preserves more information about the
+> prime factor count." Taken alone, this suggests the phase family contains information beyond the
+> distribution of Ω. It does not: the family is equivalent to the count table (claim T2). Astra's own next
+> paragraph says so ("We have changed the representation, not yet overcome the obstruction"), so this is
+> an imprecision rather than an error. **Found by:** Claude, setup session. **Applied:** not applicable;
+> ROADMAP §1 records it as "misleading".
+
+## Part B: our documents
+
+*Errors in the roadmap draft before it left the session: KNOWLEDGE F2.*
+
+> **B1.** (7 Dec 2026; `lean/Parity/Parity/FIConditions.lean`, `hyp_FI_B_shiftedPrimes` and `fiBilinear`; also
+> ROADMAP §2.14) "(B): |Σ_m Σ_{N<n≤2N} γ(n,C)μ(mn)a_{mn}| ≤ A(x)(log x)^{−2^{22}}". FI's (B) is
+> Σ_m |Σ_{N<n≤2N, mn≤x} γ(n,C)μ(mn)a_{mn}|: the absolute value is inside the sum over m. The transcribed
+> form is strictly weaker and cannot feed FI's theorem. Also Δ, δ are functions of x with Δ, δ ≥ 2 and
+> K > 0 was unguarded (δ ≤ 0 made the hypothesis vacuous). **Replacement:** as now in the file.
+> **Found by:** fresh model reader, Lean statement check (prompts/08), from an image of FI98 p. 1043; the
+> first transcription (round A7) came from extracted PDF text, which drops the bars. **Applied:** yes, same
+> day, build clean.
+
+> **B2.** (7 Dec 2026; `hyp_FI_R_shiftedPrimes`; `lean/STATUS.md`; ROADMAP §2.14) "(R) ... for t ≤ x" was
+> formalised at t = x only; and "(R) + (B) + FI's theorem ⟹ twin primes" is wrong in form: FI's basic theorem
+> assumes the sequence is supported on squarefree numbers, which the shifted primes are not (9 = 7 + 2); for
+> such sequences FI's §9, Theorem 2, needs (R3) (cubefree moduli up to D·L², L = (log x)^{2^{24}}) and (9.1),
+> (9.2). **Replacement:** (R) for all t ≤ x; new `hyp_FI_R3_shiftedPrimes`; statements of the target now say
+> "(R3) + (B) + (9.1), (9.2) + FI Theorem 2". **Found by:** same reader. **Applied:** yes, same day.
+
+> **B3.** (7 Dec 2026; `fiWeight_prime` docstring, `lean/STATUS.md`, ROADMAP §2.15 table) "twins contribute
+> nothing to (B)". Only twins with p + 2 > 2N; those with p + 2 ∈ (N, 2N] contribute γ(p+2, C)μ(p+2) each,
+> a negligible total. **Found by:** same reader. **Applied:** yes.
+
+> **B4.** (7 Dec 2026; `hyp_jointSelbergDelange` docstring, `lean/STATUS.md`, ROADMAP §2.4) "it is therefore at
+> least as strong as `hyp_twinAsymp`". Only together with ∂z∂w F(0,0) > 0, which the hypothesis does not
+> force. **Found by:** same reader. **Applied:** yes (docstring and STATUS).
+
+> **B5.** (7 Dec 2026; ROADMAP §2.2, §2.4 displays) Selberg–Delange and the joint law written with a multiplicative
+> error "(1 + O(1/log x))". False where the main term vanishes (z = −1; (−1, −1); the curve z + w = zw for odd h):
+> it would force Σλ(n)λ(n+h) = 0 exactly. The Lean statements use an additive error; the text now does too.
+> **Found by:** adversarial reading (fresh model reader, prompts/02), `reviews/2026-12-07-P1-S2-adversarial-unversioned.md`.
+> **Applied:** yes.
+
+> **B6.** (7 Dec 2026; ROADMAP §0 item 3–5, §2.3 "What P1 says") "whatever the representation … beginning exactly at the
+> imaginary axis"; the visible region of sieve information presented as the right half-plane. True for the λ-pair
+> only; under the stated weak criterion other fakes (1 + Re η^{Ω}, Re η < 0) are ambiguous near the axis for
+> Re z > 0; under the standard (log x)^{−A} criterion those fail but the space of fakes is a function space and the
+> exact visible region is open. **Replacement:** §2.3 correction paragraph. **Found by:** same reader (its G1); the
+> distinction between the weak and the standard criterion is ours. **Applied:** yes (§2.3); §0 wording adjusted.
+
+> **B7.** (7 Dec 2026; ROADMAP §2.3 "What is classical", route H) Bombieri's ambiguity as a free c; "nothing else is
+> ambiguous" in the z-plane. c = 1 − δ ∈ [−1, 1]; Bombieri's statement covers functions of a bounded number of
+> prime factors, z^{Ω} is outside that class. **Found by:** same reader (G2). **Applied:** yes.
+
+> **B8.** (7 Dec 2026; ROADMAP §2.2, §2.4) "holomorphic for Re s > 1/2, |z| < 2" (false for |z| ≥ √2: the p = 2 factor
+> has a pole where 2^s = z); "the factor is 1 + O(|zw|/p²)" (it is 1 − κ/p² + O(p^{−3}), non-zero at the origin).
+> **Found by:** same reader. **Applied:** yes.
+
+> **B9.** (7 Dec 2026; ROADMAP §2.7, the S2 formula, and the recaps of the second and third blocks) The formula
+> M(H) = H/2 + a(log H)^κ + b(log H)^{κ−1} + … was stated without a domain, inheriting |z|, |w| < 2. It is false for
+> |zw| ≥ 2: the p = 2 factor of D(s) has poles at Re s = log₂|zw| − 1 > 0, giving M − H/2 ≍ H^{log₂|zw|−1}; E(0)
+> has poles at zw = 2, 3. Confirmed here numerically ((1.8, 1.8): exponent 0.70 vs 0.696; (1.5, 1.5): wrong sign of
+> a). **Replacement:** "for |zw| < 2", with the residue terms named for larger |zw|. **Found by:** same reader (its F1;
+> none of our seven test points had |zw| ≥ 2). **Applied:** yes (ROADMAP, T7 statement).
+
+> **B10.** (7 Dec 2026; claim T3 and its CONCLUSIONS entry) The sign pattern at θ > 90° offered as support; it is the
+> reciprocal of θ < 90° by an identity (now Lean `norm_gen_neg_conj`). No error scale was quoted. **Applied:** note
+> added to T3. **Found by:** same reader.
+
+> **B11.** (7 Dec 2026; ROADMAP §2.7 novelty line) "no source found with a (log H)^κ secondary term for non-integer κ".
+> David–Devin–Nam–Schlitt (arXiv:2105.05048, Thm 1.2) have κ = ½ for sums of two squares, same method.
+> **Found by:** same reader. **Applied:** yes.
+
+*Not applied, recorded:* the reader's minor note that the origin constant −0.7078 vs −0.70753 shows an unbudgeted
+truncation: correct; the residual 2.7·10⁻⁴ is the remaining tail of A at P = 10⁶ times H/2 (F5) and of the Cesàro
+weights at H = 10⁵; it is DATA and is not quoted as agreement.

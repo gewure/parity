@@ -1,0 +1,347 @@
+"""Exact and numerical machinery for the prime-factor spectrum Ω(n), Ω(n+h).
+
+Standard library only. Everything a number in a document depends on lives here and has a unit test
+in `research/tests/test_lib.py`.
+
+Conventions (match `research/lean/Parity/Parity/Spectrum.lean`):
+  Ω(n)   number of prime factors with multiplicity; Ω(1) = 0.
+  λ(n)   (-1)^Ω(n).
+  gen(z) = Σ_{1≤n≤N} z^Ω(n);   jointGen(z, w; h) = Σ_{1≤n≤N} z^Ω(n) w^Ω(n+h).
+"""
+
+from __future__ import annotations
+
+import cmath
+import math
+from fractions import Fraction
+
+
+# ---------------------------------------------------------------- Ω by sieve, and by trial division
+
+def omega_table(M: int) -> list[int]:
+    """Ω(n) for 0 ≤ n ≤ M (entry 0 is 0 by convention), via a smallest-prime-factor sieve."""
+    spf = list(range(M + 1))
+    r = int(M ** 0.5)
+    for p in range(2, r + 1):
+        if spf[p] == p:
+            for m in range(p * p, M + 1, p):
+                if spf[m] == m:
+                    spf[m] = p
+    om = [0] * (M + 1)
+    for n in range(2, M + 1):
+        om[n] = om[n // spf[n]] + 1
+    return om
+
+
+def omega_trial(n: int) -> int:
+    """Ω(n) by trial division. Independent of `omega_table`; used by the harness claim T0."""
+    if n < 1:
+        raise ValueError("n >= 1")
+    k, d = 0, 2
+    while d * d <= n:
+        while n % d == 0:
+            n //= d
+            k += 1
+        d += 1
+    return k + (1 if n > 1 else 0)
+
+
+def primes_upto(P: int) -> list[int]:
+    if P < 2:
+        return []
+    s = bytearray([1]) * (P + 1)
+    s[0] = s[1] = 0
+    for p in range(2, int(P ** 0.5) + 1):
+        if s[p]:
+            s[p * p::p] = bytearray(len(range(p * p, P + 1, p)))
+    return [i for i in range(P + 1) if s[i]]
+
+
+def is_prime(n: int) -> bool:
+    """Deterministic Miller–Rabin for n < 3.3·10^24."""
+    if n < 2:
+        return False
+    small = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+    for p in small:
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in small:
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+# ---------------------------------------------------------------- spectra (count tables)
+
+def joint_table(N: int, h: int = 2, om: list[int] | None = None) -> dict[tuple[int, int], int]:
+    """T[(a, b)] = #{1 ≤ n ≤ N : Ω(n) = a, Ω(n+h) = b}."""
+    om = om if om is not None else omega_table(N + h)
+    T: dict[tuple[int, int], int] = {}
+    for n in range(1, N + 1):
+        key = (om[n], om[n + h])
+        T[key] = T.get(key, 0) + 1
+    return T
+
+
+def single_table(N: int, om: list[int] | None = None) -> dict[int, int]:
+    """T[a] = #{1 ≤ n ≤ N : Ω(n) = a}."""
+    om = om if om is not None else omega_table(N)
+    T: dict[int, int] = {}
+    for n in range(1, N + 1):
+        T[om[n]] = T.get(om[n], 0) + 1
+    return T
+
+
+def eval_single(T: dict[int, int], z: complex) -> complex:
+    return sum(c * z ** a for a, c in T.items())
+
+
+def eval_joint(T: dict[tuple[int, int], int], z: complex, w: complex) -> complex:
+    return sum(c * z ** a * w ** b for (a, b), c in T.items())
+
+
+# ---------------------------------------------------------------- complex Gamma (Lanczos, g = 7)
+
+_LANCZOS = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+            -176.61502916214059, 12.507343278686905, -0.13857109526572012,
+            9.9843695780195716e-6, 1.5056327351493116e-7]
+
+
+def cgamma(z: complex) -> complex:
+    """Γ(z) for complex z (Lanczos, about 15 digits; reflection for Re z < 1/2).
+    Raises at the poles 0, -1, -2, …; use `rgamma` for 1/Γ, which is entire."""
+    z = complex(z)
+    if z.real < 0.5:
+        return math.pi / (cmath.sin(math.pi * z) * cgamma(1 - z))
+    z -= 1
+    x = _LANCZOS[0]
+    for i in range(1, 9):
+        x += _LANCZOS[i] / (z + i)
+    t = z + 7.5
+    return math.sqrt(2 * math.pi) * t ** (z + 0.5) * cmath.exp(-t) * x
+
+
+def rgamma(z: complex) -> complex:
+    """1/Γ(z), entire; exactly 0 at z = 0, -1, -2, …"""
+    z = complex(z)
+    if z.imag == 0 and z.real <= 0 and z.real == int(z.real):
+        return 0j
+    return 1 / cgamma(z)
+
+
+# ---------------------------------------------------------------- Selberg–Delange constant
+
+def sd_euler(z: complex, primes: list[int]) -> tuple[complex, float]:
+    """∏_{p ∈ primes} (1 - 1/p)^z (1 - z/p)^{-1}, and a bound for the log of the omitted tail.
+
+    log of the factor = z log(1-1/p) - log(1-z/p) = Σ_{k≥2} (z^k - z)/(k p^k), so for |z| ≤ r < 2
+    and p > P ≥ 3 its modulus is at most (r + r²)/(p(p - r)) ≤ (r + r²)/((p-1)(p-2)) and the tail
+    over p > P is at most (r + r²)/(P - 2)."""
+    s = 0j
+    for p in primes:
+        s += z * math.log1p(-1 / p) - cmath.log(1 - z / p)
+    r = abs(z)
+    P = primes[-1]
+    return cmath.exp(s), (r + r * r) / (P - 2)
+
+
+def sd_const(z: complex, primes: list[int]) -> complex:
+    """The Selberg–Delange constant H(z)/Γ(z) for Σ z^Ω(n), truncated at primes[-1]."""
+    return sd_euler(z, primes)[0] * rgamma(z)
+
+
+# ---------------------------------------------------------------- local factors of the pair
+
+def vp(n: int, p: int) -> int:
+    if n == 0:
+        raise ValueError("v_p(0)")
+    k = 0
+    while n % p == 0:
+        n //= p
+        k += 1
+    return k
+
+
+def local_single(z: complex, p: int) -> complex:
+    """E_p(z) = mean of z^{v_p(n)} = (1 - 1/p)/(1 - z/p)."""
+    return (1 - 1 / p) / (1 - z / p)
+
+
+def local_pair_closed(z: complex, w: complex, p: int, h: int) -> complex:
+    """E_p(z, w; h) = mean over n of z^{v_p(n)} w^{v_p(n+h)}, closed form (route 2).
+
+    With q = 1/p and k = v_p(h):
+      (1-q) [ Σ_{a<k} (qzw)^a + (qzw)^k ((p-2)/(p-1) + (1-q)/(p-1) · w/(1 - w/p))
+              + w^k (qz)^{k+1}/(1 - qz) ].
+    Derivation in `research/ROADMAP.md` §3.2."""
+    q = 1 / p
+    k = vp(h, p)
+    s = sum((q * z * w) ** a for a in range(k))
+    s += (q * z * w) ** k * ((p - 2) / (p - 1) + (1 - q) / (p - 1) * w / (1 - w / p))
+    s += w ** k * (q * z) ** (k + 1) / (1 - q * z)
+    return (1 - q) * s
+
+
+def local_pair_enum(z: complex, w: complex, p: int, h: int, K: int) -> tuple[complex, float]:
+    """E_p(z, w; h) by enumerating n mod p^K (route 1), with valuations capped at K.
+
+    Error budget, for |z|, |w| ≤ 1: the capped valuations differ from the true ones only on the
+    residue classes n ≡ 0 or n ≡ -h (mod p^K), of total density ≤ 2 p^{-K}; there the weight changes
+    by at most 2. So |error| ≤ 4 p^{-K}."""
+    if abs(z) > 1 or abs(w) > 1:
+        raise ValueError("the error budget is derived for |z|, |w| <= 1 only")
+    m = p ** K
+    tot = 0j
+    for n in range(m):
+        a = K if n == 0 else min(vp(n, p), K)
+        nh = (n + h) % m
+        b = K if nh == 0 else min(vp(nh, p), K)
+        tot += z ** a * w ** b
+    return tot / m, 4 * p ** (-K)
+
+
+def spectral_singular_series(z: complex, w: complex, h: int, primes: list[int]) -> complex:
+    """𝔖(z, w; h) = ∏_p E_p(z, w; h) / (E_p(z) E_p(w)), truncated at primes[-1].
+    For p ∤ h the factor is 1 + O(|z w|/p²), so the product converges absolutely for fixed z, w."""
+    s = 0j
+    for p in primes:
+        f = local_pair_closed(z, w, p, h) / (local_single(z, p) * local_single(w, p))
+        if f == 0:
+            return 0j          # e.g. (0, 0; h) for odd h: one of n, n+h is always even
+        s += cmath.log(f)
+    return cmath.exp(s)
+
+
+def twin_constant_closed(h: int, primes: list[int]) -> float:
+    """Hardy–Littlewood singular series for (n, n+h), h even, from the classical closed form
+    2 ∏_{p>2} (1 - 1/(p-1)²) ∏_{p | h, p > 2} (p-1)/(p-2) (route 2 for 𝔖(0, 0; h))."""
+    if h % 2:
+        return 0.0
+    s = 0.0
+    for p in primes:
+        if p == 2:
+            continue
+        s += math.log1p(-1 / (p - 1) ** 2)
+        if h % p == 0:
+            s += math.log((p - 1) / (p - 2))
+    return 2 * math.exp(s)
+
+
+def exact_local_pair(p: int, h: int, a: int, b: int, K: int) -> Fraction:
+    """Density of {n : v_p(n) = a, v_p(n+h) = b}, exactly, by counting n mod p^K (K > max(a, b))."""
+    if K <= max(a, b):
+        raise ValueError("K must exceed a and b")
+    m = p ** K
+    c = 0
+    for n in range(m):
+        va = K if n == 0 else vp(n, p)
+        nh = (n + h) % m
+        vb = K if nh == 0 else vp(nh, p)
+        c += (va == a and vb == b)
+    return Fraction(c, m)
+
+
+# ---------------------------------------------------------------- averages over the shift h
+
+def spf_table(H: int) -> list[int]:
+    spf = list(range(H + 1))
+    for p in range(2, int(H ** 0.5) + 1):
+        if spf[p] == p:
+            for m in range(p * p, H + 1, p):
+                if spf[m] == m:
+                    spf[m] = p
+    return spf
+
+
+def local_ratio(z: complex, w: complex, p: int, k: int) -> complex:
+    """f_p(k) = E_p(z, w; h)/(E_p(z)E_p(w)) for v_p(h) = k (k = 0: p ∤ h)."""
+    return local_pair_closed(z, w, p, p ** k) / (local_single(z, p) * local_single(w, p))
+
+
+def ratio_tail(z: complex, w: complex, P: int) -> complex:
+    """Analytic completion of Σ_{p > P} log f_p(0) (RULES R23).
+
+    For p ∤ h, f_p(0) = 1 + c₂/p² + O(1/p³) with c₂ = c₂(z, w), read off exactly from the closed form at
+    two large primes by Richardson extrapolation; Σ_{p > P} 1/p² = 1/(P log P) (1 + O(1/log P)) by the
+    prime number theorem. The omitted part is O(1/(P log² P)) relative, far below what the
+    claims resolve. Without this term the Cesàro mean of 𝔖 over h ≤ H is biased by about
+    (H/2)·c₂/(P log P), which is visible at H = P = 10⁶ (KNOWLEDGE F5)."""
+    q1, q2 = 10 ** 6 + 3, 2 * 10 ** 6 + 3          # primes
+    e1 = (local_ratio(z, w, q1, 0) - 1) * q1 * q1
+    e2 = (local_ratio(z, w, q2, 0) - 1) * q2 * q2
+    c2 = 2 * e2 - e1                                 # removes the O(1/p) correction to p²(f_p - 1)
+    return c2 / (P * math.log(P))
+
+
+def spectral_ss_range(z: complex, w: complex, H: int, primes: list[int]) -> list[complex]:
+    """[𝔖(z, w; h) for h = 1..H] (index 0 unused), with the product over p ∤ h truncated at primes[-1].
+
+    𝔖(h) = A · f_2(v_2(h)) · ∏_{p | h, p > 2} f_p(v_p(h))/f_p(0),   A = ∏_{p > 2} f_p(0).
+    (p = 2 is kept separate because f_2(0) can vanish, e.g. at z = w = 0.)"""
+    A = cmath.exp(sum(cmath.log(local_ratio(z, w, p, 0)) for p in primes if p > 2)
+                  + ratio_tail(z, w, primes[-1]))
+    spf = spf_table(H)
+    cache: dict[tuple[int, int], complex] = {}
+    out = [0j] * (H + 1)
+    for h in range(1, H + 1):
+        m, v = h, 0
+        while m % 2 == 0:
+            m //= 2
+            v += 1
+        val = A * local_ratio(z, w, 2, v)
+        while m > 1:
+            p, k = spf[m], 0
+            while m % p == 0:
+                m //= p
+                k += 1
+            if (p, k) not in cache:
+                cache[(p, k)] = local_ratio(z, w, p, k) / local_ratio(z, w, p, 0)
+            val *= cache[(p, k)]
+        out[h] = val
+    return out
+
+
+def shift_average_constant(z: complex, w: complex, primes: list[int]) -> tuple[complex, complex]:
+    """(κ, E(0)) of the conjectured second-order term of Σ_{h≤H}(1 - h/H) 𝔖(z, w; h):
+    κ = (1-z)(1-w),  E(0) = ∏_p (1-1/p)^{κ-1} (1-z/p)(1-w/p)/(1-zw/p).
+    The factor is 1 + O(1/p²), so the product converges absolutely. Derivation: ROADMAP §2.7."""
+    kap = (1 - z) * (1 - w)
+    s = 0j
+    for p in primes:
+        s += (kap - 1) * math.log1p(-1 / p) + cmath.log((1 - z / p) * (1 - w / p) / (1 - z * w / p))
+    return kap, cmath.exp(s)
+
+
+def shift_average_b(z: complex, w: complex, primes: list[int], kmax: int = 60) -> tuple[complex, complex, complex]:
+    """(a, b, E'(0)/E(0)) of the predicted expansion
+        Σ_{h≤H}(1 - h/H) 𝔖(z, w; h) = H/2 + a (log H)^κ + b (log H)^{κ-1} + O((log H)^{κ-2}),
+    a = Φ(0)/Γ(κ+1), b = Φ'(0)/Γ(κ), Φ(s) = ζ(s) (s ζ(s+1))^κ E(s)/(s+1), so
+    b = -(E(0)/(2Γ(κ))) [log 2π + κγ - 1 + E'(0)/E(0)]   (ROADMAP §2.7).
+    E'(0)/E(0) = Σ_p log p [ κ/(p-1) - Σ_{k≥0} (f_∞ - f_k)/f_∞ ],  f_k = f_p(k), f_∞ = lim f_p(k);
+    each term is O(log p / p²). 1/Γ(κ) is taken as 0 at κ = 0, -1, … (rgamma)."""
+    kap, E0 = shift_average_constant(z, w, primes)
+    dlog = 0j
+    for p in primes:
+        finf = (1 - z / p) * (1 - w / p) / ((1 - 1 / p) * (1 - z * w / p))
+        s = 0j
+        for k in range(kmax):
+            d = finf - local_ratio(z, w, p, k)
+            s += d
+            if k > 0 and abs(d) < 1e-18:
+                break
+        dlog += math.log(p) * (kap / (p - 1) - s / finf)
+    euler_gamma = 0.5772156649015329
+    a = -E0 * rgamma(1 + kap) / 2
+    b = -E0 * rgamma(kap) / 2 * (math.log(2 * math.pi) + kap * euler_gamma - 1 + dlog)
+    return a, b, dlog

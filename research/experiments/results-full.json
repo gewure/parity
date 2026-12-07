@@ -1,0 +1,947 @@
+{
+  "generated": "2026-12-07T12:59:22+00:00",
+  "mode": "full",
+  "revision": "unversioned",
+  "seed": 20261207,
+  "python": "3.14.7",
+  "platform": "Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "results": [
+    {
+      "verdict": "SUPPORTED",
+      "summary": "n <= 200000: 0 Omega mismatches, 0 prime mismatches",
+      "numbers": {
+        "M": 200000,
+        "first_bad": [],
+        "first_badp": []
+      },
+      "notes": "",
+      "key": "T0",
+      "statement": "[harness] The suite can refute: the sieve for Omega(n) and trial division agree on every n in a range, and Omega(n) = 1 exactly for the primes there (Miller-Rabin).",
+      "refuted_if": "omega_table and omega_trial differ for any n in the range, or Omega(n) = 1 differs from is_prime(n) for any n (exact).",
+      "declared_runtime": "seconds",
+      "seconds": 0.851
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "N = 2000000: cell (1,1) = 14871, direct twin count 14871; table is DATA",
+      "numbers": {
+        "N": 2000000,
+        "cell_11": 14871,
+        "twins_direct": 14871,
+        "table_a1-5_b1-5": {
+          "Omega(n)=1": {
+            "1": 14871,
+            "2": 39925,
+            "3": 45321,
+            "4": 29150,
+            "5": 13039
+          },
+          "Omega(n)=2": {
+            "1": 39914,
+            "2": 98585,
+            "3": 102228,
+            "4": 70672,
+            "5": 42918
+          },
+          "Omega(n)=3": {
+            "1": 44947,
+            "2": 102588,
+            "3": 106506,
+            "4": 86618,
+            "5": 64165
+          },
+          "Omega(n)=4": {
+            "1": 29467,
+            "2": 70660,
+            "3": 86090,
+            "4": 80737,
+            "5": 59966
+          },
+          "Omega(n)=5": {
+            "1": 13068,
+            "2": 42713,
+            "3": 64575,
+            "4": 60035,
+            "5": 38415
+          }
+        },
+        "max_Omega": 20
+      },
+      "notes": "The table is a finite count. It is the object of the opening idea; it is not evidence for anything about infinitely many n.",
+      "key": "T1",
+      "statement": "[number, DATA] The joint prime-factor spectrum of (n, n+2): the table #{n <= N : Omega(n) = a, Omega(n+2) = b} for small a, b. Cell (1,1) is the twin count (Lean: jointCount_one_one), cross-checked here by direct primality tests.",
+      "refuted_if": "cell (1,1) differs from #{n <= N : n, n+2 prime} counted by Miller-Rabin (exact). The rest of the table is DATA.",
+      "declared_runtime": "seconds",
+      "seconds": 0.945
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "N = 30000, K = 15: 0 cells wrong; max deviation 3.21e-11 (budget 6.8e-09)",
+      "numbers": {
+        "N": 30000,
+        "K": 15,
+        "cells_wrong": 0,
+        "max_deviation": 3.212173756583469e-11,
+        "budget": 6.750000000000001e-09
+      },
+      "notes": "This is Fourier inversion on a finite polynomial and cannot fail unless the code is wrong. It is registered to make one point exactly: the phase family carries the same information as the table, no more. Changing the representation does not add information.",
+      "key": "T2",
+      "statement": "[explore] The phase family is lossless and nothing more: the joint spectrum table is recovered exactly from the transform G_N(z, w) sampled at K x K roots of unity (K > max Omega), with G_N evaluated directly from n, not from the table.",
+      "refuted_if": "after rounding, any cell of the reconstructed table differs from the directly counted table. Budget: floating error <= N * K^2 * 1e-15, which is < 0.5 for the sizes used, so rounding is exact.",
+      "declared_runtime": "seconds; full about 20 s",
+      "seconds": 0.433
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "N = 2000000: |gen(-i)| - |gen(i)| = 0.0e+00; sign pattern wrong at no angle; ratio at 60/120 deg = 0.11116/8.99612 (SD 0.10535/9.49209)",
+      "numbers": {
+        "N": 2000000,
+        "rows_by_degree": {
+          "0": {
+            "ratio": 0.00062,
+            "SD_prediction": 0.0,
+            "|gen(z)|/N": 1.0
+          },
+          "20": {
+            "ratio": 0.00579,
+            "SD_prediction": 0.00413,
+            "|gen(z)|/N": 0.827476
+          },
+          "45": {
+            "ratio": 0.03734,
+            "SD_prediction": 0.03254,
+            "|gen(z)|/N": 0.44617
+          },
+          "60": {
+            "ratio": 0.11116,
+            "SD_prediction": 0.10535,
+            "|gen(z)|/N": 0.278224
+          },
+          "75": {
+            "ratio": 0.3326,
+            "SD_prediction": 0.32839,
+            "|gen(z)|/N": 0.16675
+          },
+          "85": {
+            "ratio": 0.69271,
+            "SD_prediction": 0.69078,
+            "|gen(z)|/N": 0.116713
+          },
+          "90": {
+            "ratio": 1.0,
+            "SD_prediction": 1.0,
+            "|gen(z)|/N": 0.097261
+          },
+          "95": {
+            "ratio": 1.4436,
+            "SD_prediction": 1.44765,
+            "|gen(z)|/N": 0.080849
+          },
+          "105": {
+            "ratio": 3.00664,
+            "SD_prediction": 3.04515,
+            "|gen(z)|/N": 0.055461
+          },
+          "120": {
+            "ratio": 8.99612,
+            "SD_prediction": 9.49209,
+            "|gen(z)|/N": 0.030927
+          },
+          "135": {
+            "ratio": 26.78442,
+            "SD_prediction": 30.73144,
+            "|gen(z)|/N": 0.016658
+          },
+          "160": {
+            "ratio": 172.84183,
+            "SD_prediction": 242.31756,
+            "|gen(z)|/N": 0.004787
+          },
+          "180": {
+            "ratio": 1620.74554,
+            "SD_prediction": "inf",
+            "|gen(z)|/N": 0.000617
+          }
+        }
+      },
+      "notes": "gen(-z) is exactly the difference between the transform of Selberg's weights 1 + lambda(n) and the true transform (Lean: selbergGen_eq). A sieve cannot tell those two sequences apart. So the ratio measures how much of the signal at phase theta is invisible to sieve information. At 180 deg the leading term vanishes (1/Gamma(-1) = 0) and the prediction is infinite; the data show Sum lambda(n) small, as they must.",
+      "key": "T3",
+      "statement": "[explore + number] The parity half-plane (one variable). On |z| = 1, z = e^{i theta}: (a) |gen(-z)| = |gen(z)| exactly at theta = pi/2 (Lean: norm_gen_neg_of_re_eq_zero); (b) the Selberg ambiguity ratio |gen(-z)|/|gen(z)| is < 1 for |theta| < pi/2 and > 1 for |theta| > pi/2 at the sampled angles; (c) the ratio is compared with the Selberg-Delange leading-term prediction (log x)^{-2 cos theta} |sd(-z)/sd(z)| as DATA.",
+      "refuted_if": "(a) fails beyond floating error N * 1e-12; or (b) the sign of log(ratio) is wrong at any sampled angle outside 80..100 degrees. (b) is an asymptotic statement checked at one x; the window 80..100 degrees is excluded in advance because the asymptotic separation there is less than the O(1/log x) relative corrections of Selberg-Delange. (c) gets no verdict.",
+      "declared_runtime": "seconds",
+      "seconds": 0.951
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "(a) worst |closed-enum|/budget = 0.321; (b) 0 fails; (c) S(0,0;2) = 1.320323721180 vs closed form 1.320323721180 (P = 1000000); (d) 0 fails",
+      "numbers": {
+        "a_fails": [],
+        "a_worst_over_budget": 0.3205897343611884,
+        "b_fails": [],
+        "c": {
+          "2": {
+            "S(0,0;h)": 1.3203237211803298,
+            "HL closed form": 1.320323721179679
+          },
+          "4": {
+            "S(0,0;h)": 1.3203237211803298,
+            "HL closed form": 1.320323721179679
+          },
+          "6": {
+            "S(0,0;h)": 2.640647442360679,
+            "HL closed form": 2.640647442359358
+          },
+          "30": {
+            "S(0,0;h)": 3.5208632564658844,
+            "HL closed form": 3.520863256479136
+          }
+        },
+        "c_odd_h_nonzero": [],
+        "d_fails": [],
+        "P": 1000000
+      },
+      "notes": "(c) shows the truncated products agree, not the infinite ones: both are truncated at the same P and their common tail is bounded by sum_{p>P} 1/(p-1)^2 < 1/(P-2) in log. That tail bound is what must accompany S(0,0;2) if it is quoted.",
+      "key": "T4",
+      "statement": "[number] The spectral singular series S(z, w; h) = prod_p E_p(z,w;h)/(E_p(z)E_p(w)): (a) the closed-form local factor E_p(z, w; h) agrees with enumeration mod p^K within its budget, for |z|, |w| <= 1; (b) the exact densities at (a, b) = (0, 0) are rational and match the closed form at z = w = 0; (c) S(0, 0; h) equals the Hardy-Littlewood singular series computed from its classical closed form (independent route), for h = 2, 4, 6, 30, and S(0, 0; h) = 0 for odd h; (d) S(z, 1; h) = S(1, w; h) = 1.",
+      "refuted_if": "(a) |closed - enum| > 4 p^{-K} for any tested (p, h, z, w); (b) any mismatch beyond 1e-12; (c) the two routes for S(0,0;h) differ by more than the sum of their truncation bounds (both truncated at the same P; per-factor agreement is exact, so the bound used is 1e-9 relative); (d) |S - 1| > 1e-9.",
+      "declared_runtime": "seconds",
+      "seconds": 2.973
+    },
+    {
+      "verdict": "DATA",
+      "summary": "N = 2000000: ratio data/conjecture ranges over [0.9191, 1.0881]; (1,1) calibration 1.0",
+      "numbers": {
+        "N": 2000000,
+        "ratio_by_point": {
+          "z=0.25,w=0.25": 1.0881,
+          "z=0.25,w=0.5": 1.0611,
+          "z=0.25,w=1.0": 1.039,
+          "z=0.25,w=1.5": 0.9841,
+          "z=0.5,w=0.25": 1.0607,
+          "z=0.5,w=0.5": 1.0361,
+          "z=0.5,w=1.0": 1.017,
+          "z=0.5,w=1.5": 0.9473,
+          "z=1.0,w=0.25": 1.039,
+          "z=1.0,w=0.5": 1.017,
+          "z=1.0,w=1.0": 1.0,
+          "z=1.0,w=1.5": 0.9337,
+          "z=1.5,w=0.25": 0.983,
+          "z=1.5,w=0.5": 0.9466,
+          "z=1.5,w=1.0": 0.9337,
+          "z=1.5,w=1.5": 0.9191
+        }
+      },
+      "notes": "The smaller z and w, the more the sum is dominated by n with few prime factors, and the closer the law comes to the Hardy-Littlewood twin asymptotic, which sits at the origin. Agreement at a finite N is not evidence for the law at the origin (R1).",
+      "key": "T5",
+      "statement": "[explore, DATA] The joint Selberg-Delange law (hyp_jointSelbergDelange) with the conjectured constant F(z,w) = sd(z) sd(w) S(z,w;2): ratios of jointGen_N(z,w) to N (log N)^{z+w-2} F(z,w) at real z, w in {0.25, 0.5, 1, 1.5}.",
+      "refuted_if": "No verdict: the conjectured law has relative corrections of order 1/log N (about 7% at N = 2e6) with unknown constants, so no tolerance can be derived. Reported as DATA (leancoop F2). The z = 1 or w = 1 rows are Selberg-Delange itself (S = 1), a calibration of the size of the lower-order terms.",
+      "declared_runtime": "seconds",
+      "seconds": 0.729
+    },
+    {
+      "verdict": "DATA",
+      "summary": "N = 2000000: |C|/N at (180,180) = 0.00047 (binary Chowla sum / N), at (90,90) = 0.036926",
+      "numbers": {
+        "N": 2000000,
+        "grid": {
+          "(0,0)": {
+            "|C|/N": 1.0,
+            "|law|": 1.0
+          },
+          "(0,45)": {
+            "|C|/N": 0.446171,
+            "|law|": 0.454988
+          },
+          "(0,90)": {
+            "|C|/N": 0.097263,
+            "|law|": 0.107194
+          },
+          "(0,135)": {
+            "|C|/N": 0.016658,
+            "|law|": 0.014805
+          },
+          "(0,180)": {
+            "|C|/N": 0.000617,
+            "|law|": 0.0
+          },
+          "(45,0)": {
+            "|C|/N": 0.44617,
+            "|law|": 0.454988
+          },
+          "(45,45)": {
+            "|C|/N": 0.102168,
+            "|law|": 0.1043
+          },
+          "(45,90)": {
+            "|C|/N": 0.055239,
+            "|law|": 0.070469
+          },
+          "(45,135)": {
+            "|C|/N": 0.019947,
+            "|law|": 0.016838
+          },
+          "(45,180)": {
+            "|C|/N": 0.000433,
+            "|law|": 0.0
+          },
+          "(90,0)": {
+            "|C|/N": 0.097261,
+            "|law|": 0.107194
+          },
+          "(90,45)": {
+            "|C|/N": 0.054987,
+            "|law|": 0.070469
+          },
+          "(90,90)": {
+            "|C|/N": 0.036926,
+            "|law|": 0.041019
+          },
+          "(90,135)": {
+            "|C|/N": 0.008659,
+            "|law|": 0.00592
+          },
+          "(90,180)": {
+            "|C|/N": 0.001052,
+            "|law|": 0.0
+          },
+          "(135,0)": {
+            "|C|/N": 0.016658,
+            "|law|": 0.014805
+          },
+          "(135,45)": {
+            "|C|/N": 0.019007,
+            "|law|": 0.016838
+          },
+          "(135,90)": {
+            "|C|/N": 0.00754,
+            "|law|": 0.00592
+          },
+          "(135,135)": {
+            "|C|/N": 0.00148,
+            "|law|": 0.000561
+          },
+          "(135,180)": {
+            "|C|/N": 0.000984,
+            "|law|": 0.0
+          },
+          "(180,0)": {
+            "|C|/N": 0.000617,
+            "|law|": 0.0
+          },
+          "(180,45)": {
+            "|C|/N": 0.001388,
+            "|law|": 0.0
+          },
+          "(180,90)": {
+            "|C|/N": 0.00102,
+            "|law|": 0.0
+          },
+          "(180,135)": {
+            "|C|/N": 0.001381,
+            "|law|": 0.0
+          },
+          "(180,180)": {
+            "|C|/N": 0.00047,
+            "|law|": 0.0
+          }
+        },
+        "log_averaged_|C|/logN": {
+          "(180,180)": 0.093528,
+          "(90,90)": 0.007088,
+          "(180,0)": 2.5e-05,
+          "(135,135)": 0.052756
+        }
+      },
+      "notes": "(180,180) is sum lambda(n) lambda(n+2) / N: binary Chowla, open; the logarithmic average of it is o(log N) by Tao (2016) as recalled, NOT yet read here (LITERATURE.md). Small numbers at N = 2e6 say nothing about the limit.",
+      "key": "T6",
+      "statement": "[explore, DATA] The phase torus: |C_N(theta, phi)|/N for C_N = jointGen_N(e^{i theta}, e^{i phi}), on a grid, against the modulus (log N)^{cos theta + cos phi - 2} |F| of the conjectured law. Also the logarithmically averaged version sum_n z^Omega(n) w^Omega(n+2) / n.",
+      "refuted_if": "No verdict (DATA): see T5 for why no tolerance exists. Recorded for the qualitative picture: where on the torus the correlation is large and where it cancels.",
+      "declared_runtime": "seconds",
+      "seconds": 2.587
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "(i) b(0,0) = -0.707546366 vs published -0.707546366; (ii) DATA, H = 1000000: spread of the remainder / spread with 1.2 b is at most 0.18 over the 7 points",
+      "numbers": {
+        "H": 1000000,
+        "rows": {
+          "z=0,w=0": {
+            "kappa": 1,
+            "a": -0.5,
+            "b": -0.70755,
+            "R*L^(2-k)": [
+              0.0181,
+              0.0085,
+              0.0001,
+              -0.0003,
+              -0.0022
+            ],
+            "spread": 0.0203,
+            "with_1.2b": [
+              0.9957,
+              1.3118,
+              1.6293,
+              1.7843,
+              1.9528
+            ],
+            "spread_1.2b": 0.9572,
+            "(D-aL^k)/L^(k-1) -> b": [
+              -0.7049,
+              -0.7066,
+              -0.7075,
+              -0.7076,
+              -0.7077
+            ]
+          },
+          "z=0.5,w=0.5": {
+            "kappa": 0.25,
+            "a": -0.62279,
+            "b": -0.10529,
+            "R*L^(2-k)": [
+              0.0934,
+              0.0991,
+              0.1043,
+              0.1051,
+              0.1035
+            ],
+            "spread": 0.0118,
+            "with_1.2b": [
+              0.2388,
+              0.2931,
+              0.3467,
+              0.3707,
+              0.3944
+            ],
+            "spread_1.2b": 0.1556,
+            "(D-aL^k)/L^(k-1) -> b": [
+              -0.0918,
+              -0.0945,
+              -0.0962,
+              -0.0969,
+              -0.0978
+            ]
+          },
+          "z=0,w=0.5": {
+            "kappa": 0.5,
+            "a": -0.61891,
+            "b": -0.27721,
+            "R*L^(2-k)": [
+              0.0633,
+              0.07,
+              0.0789,
+              0.0816,
+              0.0814
+            ],
+            "spread": 0.0183,
+            "with_1.2b": [
+              0.4463,
+              0.5806,
+              0.7172,
+              0.7808,
+              0.8474
+            ],
+            "spread_1.2b": 0.4011,
+            "(D-aL^k)/L^(k-1) -> b": [
+              -0.268,
+              -0.2696,
+              -0.2704,
+              -0.2707,
+              -0.2713
+            ]
+          },
+          "z=0.3,w=-0.4": {
+            "kappa": 0.98,
+            "a": -0.48175,
+            "b": -0.70873,
+            "R*L^(2-k)": [
+              0.0198,
+              0.0092,
+              0.0017,
+              0.0015,
+              -0.0004
+            ],
+            "spread": 0.0202,
+            "with_1.2b": [
+              0.9989,
+              1.3147,
+              1.6336,
+              1.7891,
+              1.9579
+            ],
+            "spread_1.2b": 0.9589,
+            "(D-aL^k)/L^(k-1) -> b": [
+              -0.7059,
+              -0.7077,
+              -0.7086,
+              -0.7086,
+              -0.7088
+            ]
+          },
+          "z=-0.8,w=0.4": {
+            "kappa": 1.08,
+            "a": -0.40889,
+            "b": -0.80495,
+            "R*L^(2-k)": [
+              0.0175,
+              -0.0008,
+              -0.0104,
+              -0.0107,
+              -0.0129
+            ],
+            "spread": 0.0304,
+            "with_1.2b": [
+              1.1295,
+              1.482,
+              1.8431,
+              2.0196,
+              2.2112
+            ],
+            "spread_1.2b": 1.0817,
+            "(D-aL^k)/L^(k-1) -> b": [
+              -0.8024,
+              -0.805,
+              -0.8058,
+              -0.8058,
+              -0.8059
+            ]
+          },
+          "z=-0.5,w=-0.5": {
+            "kappa": 2.25,
+            "a": -0.12136,
+            "b": -0.89083,
+            "R*L^(2-k)": [
+              -0.6004,
+              -0.5883,
+              -0.6016,
+              -0.6019,
+              -0.6014
+            ],
+            "spread": 0.0136,
+            "with_1.2b": [
+              0.6303,
+              1.0527,
+              1.4496,
+              1.6451,
+              1.8601
+            ],
+            "spread_1.2b": 1.2298,
+            "(D-aL^k)/L^(k-1) -> b": [
+              -0.9778,
+              -0.9547,
+              -0.9431,
+              -0.9386,
+              -0.9344
+            ]
+          },
+          "z=1.5,w=0.2": {
+            "kappa": -0.4,
+            "a": -0.20462,
+            "b": 0.17844,
+            "R*L^(2-k)": [
+              -0.0787,
+              -0.1126,
+              -0.1106,
+              -0.1067,
+              -0.0702
+            ],
+            "spread": 0.0424,
+            "with_1.2b": [
+              -0.3252,
+              -0.4413,
+              -0.5215,
+              -0.5568,
+              -0.5632
+            ],
+            "spread_1.2b": 0.238,
+            "(D-aL^k)/L^(k-1) -> b": [
+              0.167,
+              0.1662,
+              0.1688,
+              0.17,
+              0.1734
+            ]
+          }
+        },
+        "b00": -0.7075463656543287,
+        "published": -0.707546365655439
+      },
+      "notes": "(i) is an exact identity checked to 1e-9 (each Euler factor of E has zero log-derivative at 0 when z = w = 0); it checks the derivation of b, not the numerics. (ii) is DATA. At kappa = -0.4 the remainder is ~1e-4, at the floor of the truncation bias. Singular series, not primes.",
+      "key": "T7",
+      "statement": "[explore, DATA] Route S2 / route A main term, with TWO predicted coefficients imposed and none fitted. M(H) = sum_{h<=H} (1-h/H) S(z,w;h) = H/2 + a (log H)^k + b (log H)^(k-1) + O((log H)^(k-2)), k = (1-z)(1-w), a = -E(0)/(2 Gamma(1+k)), b = -(E(0)/(2 Gamma(k))) [log 2pi + k gamma - 1 + E'(0)/E(0)] (ROADMAP 2.7). Observable: R(H) (log H)^(2-k) with R = M - H/2 - a L^k - b L^(k-1), at H = 1e3..1e6; it should level off. Null comparison: the same with b replaced by 1.2 b. Also: b at (0,0) equals the published constant (1 - gamma - log 2pi)/2.",
+      "refuted_if": "(i) b(0,0) differs from (1 - gamma - log 2 pi)/2 by more than 1e-9 (exact identity, E'(0) = 0 there): REFUTED. (ii) The flatness comparison has no derived budget and is DATA: per point, the spread of R L^(2-k) over the H range against the spread with 1.2 b (KNOWLEDGE F6: never a bare ratio).",
+      "declared_runtime": "seconds; full about 1 minute",
+      "seconds": 33.59
+    },
+    {
+      "verdict": "DATA",
+      "summary": "N = 2000000: Cauchy-Schwarz violations 0; exponents measured vs predicted: z=0.2,w=0.2: 0.523/0.64; z=0.5,w=0.5: 0.205/0.25; z=0+0.5j,w=-0-0.5j: 1.073/1.25; z=-0.416+0.909j,w=-0.416-0.909j: 2.54/2.832; z=-0.5,w=-0.5: 2.214/2.25; z=0.9,w=0.9: 0.01/0.01",
+      "numbers": {
+        "N": 2000000,
+        "rows": {
+          "z=0.2,w=0.2": {
+            "measured_exponent": 0.523,
+            "predicted_exponent": 0.64
+          },
+          "z=0.5,w=0.5": {
+            "measured_exponent": 0.205,
+            "predicted_exponent": 0.25
+          },
+          "z=0+0.5j,w=-0-0.5j": {
+            "measured_exponent": 1.073,
+            "predicted_exponent": 1.25
+          },
+          "z=-0.416+0.909j,w=-0.416-0.909j": {
+            "measured_exponent": 2.54,
+            "predicted_exponent": 2.832
+          },
+          "z=-0.5,w=-0.5": {
+            "measured_exponent": 2.214,
+            "predicted_exponent": 2.25
+          },
+          "z=0.9,w=0.9": {
+            "measured_exponent": 0.01,
+            "predicted_exponent": 0.01
+          }
+        }
+      },
+      "notes": "This is the TRIVIAL minor-arc treatment (no saving on minor arcs). Real circle-method arguments save on minor arcs; the exponent says how much they must save, as a function of (z, w).",
+      "key": "T8",
+      "statement": "[explore, DATA] Route 3, the circle-method obstruction in the z-plane. Cauchy-Schwarz with Parseval bounds |G_x(z,w;2)| by sqrt(sum |z|^(2 Omega(n)) * sum |w|^(2 Omega(n))) (exact inequality). With Selberg-Delange sizes this bound exceeds the conjectured main term by (log x)^((|z-1|^2 + |w-1|^2)/2). Reported: the measured log(bound/|G|) / log log x against that exponent.",
+      "refuted_if": "The inequality itself is exact (checked: bound >= |G| everywhere; a violation would be a code error). The exponent comparison is DATA: log log x = 2.67 at x = 2e6, constants are of the same order.",
+      "declared_runtime": "seconds",
+      "seconds": 0.636
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "N = 2000000: (a) [z^2]G(z,-z) = -14871, twins 14871; (b) ok; (c) wrong signs: 0 of 42; on the hyperplane ratios 0.9265..1.0794",
+      "numbers": {
+        "N": 2000000,
+        "grid": {
+          "(0,0)": {
+            "Re z+Re w": 2.0,
+            "ratio": 0.00047
+          },
+          "(0,30)": {
+            "Re z+Re w": 1.866,
+            "ratio": 0.001679
+          },
+          "(0,60)": {
+            "Re z+Re w": 1.5,
+            "ratio": 0.004566
+          },
+          "(0,90)": {
+            "Re z+Re w": 1.0,
+            "ratio": 0.01049
+          },
+          "(0,120)": {
+            "Re z+Re w": 0.5,
+            "ratio": 0.04188
+          },
+          "(0,150)": {
+            "Re z+Re w": 0.134,
+            "ratio": 0.1519
+          },
+          "(0,180)": {
+            "Re z+Re w": 0.0,
+            "ratio": 1.0
+          },
+          "(30,0)": {
+            "Re z+Re w": 1.866,
+            "ratio": 0.001145
+          },
+          "(30,30)": {
+            "Re z+Re w": 1.732,
+            "ratio": 0.002534
+          },
+          "(30,60)": {
+            "Re z+Re w": 1.366,
+            "ratio": 0.008271
+          },
+          "(30,90)": {
+            "Re z+Re w": 0.866,
+            "ratio": 0.06955
+          },
+          "(30,120)": {
+            "Re z+Re w": 0.366,
+            "ratio": 0.2853
+          },
+          "(30,150)": {
+            "Re z+Re w": 0.0,
+            "ratio": 0.9265
+          },
+          "(30,180)": {
+            "Re z+Re w": -0.134,
+            "ratio": 25.33
+          },
+          "(60,0)": {
+            "Re z+Re w": 1.5,
+            "ratio": 0.003541
+          },
+          "(60,30)": {
+            "Re z+Re w": 1.366,
+            "ratio": 0.01653
+          },
+          "(60,60)": {
+            "Re z+Re w": 1.0,
+            "ratio": 0.08149
+          },
+          "(60,90)": {
+            "Re z+Re w": 0.5,
+            "ratio": 0.2544
+          },
+          "(60,120)": {
+            "Re z+Re w": 0.0,
+            "ratio": 0.9814
+          },
+          "(60,150)": {
+            "Re z+Re w": -0.366,
+            "ratio": 3.042
+          },
+          "(60,180)": {
+            "Re z+Re w": -0.5,
+            "ratio": 264.4
+          },
+          "(90,0)": {
+            "Re z+Re w": 1.0,
+            "ratio": 0.01082
+          },
+          "(90,30)": {
+            "Re z+Re w": 0.866,
+            "ratio": 0.1054
+          },
+          "(90,60)": {
+            "Re z+Re w": 0.5,
+            "ratio": 0.2634
+          },
+          "(90,90)": {
+            "Re z+Re w": 0.0,
+            "ratio": 1.0
+          },
+          "(90,120)": {
+            "Re z+Re w": -0.5,
+            "ratio": 3.796
+          },
+          "(90,150)": {
+            "Re z+Re w": -0.866,
+            "ratio": 9.491
+          },
+          "(90,180)": {
+            "Re z+Re w": -1.0,
+            "ratio": 92.44
+          },
+          "(120,0)": {
+            "Re z+Re w": 0.5,
+            "ratio": 0.003782
+          },
+          "(120,30)": {
+            "Re z+Re w": 0.366,
+            "ratio": 0.3287
+          },
+          "(120,60)": {
+            "Re z+Re w": 0.0,
+            "ratio": 1.019
+          },
+          "(120,90)": {
+            "Re z+Re w": -0.5,
+            "ratio": 3.931
+          },
+          "(120,120)": {
+            "Re z+Re w": -1.0,
+            "ratio": 12.27
+          },
+          "(120,150)": {
+            "Re z+Re w": -1.366,
+            "ratio": 60.49
+          },
+          "(120,180)": {
+            "Re z+Re w": -1.5,
+            "ratio": 282.4
+          },
+          "(150,0)": {
+            "Re z+Re w": 0.134,
+            "ratio": 0.03948
+          },
+          "(150,30)": {
+            "Re z+Re w": 0.0,
+            "ratio": 1.079
+          },
+          "(150,60)": {
+            "Re z+Re w": -0.366,
+            "ratio": 3.505
+          },
+          "(150,90)": {
+            "Re z+Re w": -0.866,
+            "ratio": 14.38
+          },
+          "(150,120)": {
+            "Re z+Re w": -1.366,
+            "ratio": 120.9
+          },
+          "(150,150)": {
+            "Re z+Re w": -1.732,
+            "ratio": 394.7
+          },
+          "(150,180)": {
+            "Re z+Re w": -1.866,
+            "ratio": 873.5
+          },
+          "(180,0)": {
+            "Re z+Re w": 0.0,
+            "ratio": 1.0
+          },
+          "(180,30)": {
+            "Re z+Re w": -0.134,
+            "ratio": 6.585
+          },
+          "(180,60)": {
+            "Re z+Re w": -0.5,
+            "ratio": 23.88
+          },
+          "(180,90)": {
+            "Re z+Re w": -1.0,
+            "ratio": 95.37
+          },
+          "(180,120)": {
+            "Re z+Re w": -1.5,
+            "ratio": 219.0
+          },
+          "(180,150)": {
+            "Re z+Re w": -1.866,
+            "ratio": 595.5
+          },
+          "(180,180)": {
+            "Re z+Re w": -2.0,
+            "ratio": 2128.0
+          }
+        },
+        "on_hyperplane": {
+          "(0,180)": 1.0,
+          "(30,150)": 0.9265,
+          "(60,120)": 0.9814,
+          "(90,90)": 1.0,
+          "(120,60)": 1.0189,
+          "(150,30)": 1.0794,
+          "(180,0)": 1.0
+        },
+        "wrong": []
+      },
+      "notes": "(c) is a finite-x check of a statement that is asymptotic AND conditional on the joint law; it is not evidence for the law. What it shows is that at accessible x the half-space picture is already the visible structure.",
+      "key": "T9",
+      "statement": "[explore + DATA] The gap-2 obstruction in the z-plane (ROADMAP 2.9). (a) [z^2] G_N(z, -z) = -#{twins <= N} exactly; (b) on the purely imaginary 2-plane |G(-z,-w)| = |G(z,w)| (Lean norm_jointGen_neg_of_re_eq_zero); (c) on the unit torus, the sign of log|G(-z,-w)/G(z,w)| is the sign of -(Re z + Re w) at every grid point off the hyperplane Re z + Re w = 0.",
+      "refuted_if": "(a) any mismatch (exact integer); (b) beyond floating error N * 1e-12; (c) a wrong sign at any grid point with |Re z + Re w| >= 0.1 (a finite-x check of a conditional asymptotic statement; the margin 0.1 is set in advance because (log x)^(0.2) = 1.2 at x = 2e6 is the smallest separation trusted). Values on the hyperplane are DATA.",
+      "declared_runtime": "seconds",
+      "seconds": 0.522
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "N = 2000000: [w^1] = 14871 = twins 14871; ratio at 0/90/180 deg: 0.003915/1.0/255.5; wrong signs none",
+      "numbers": {
+        "N": 2000000,
+        "ratio_by_degree": {
+          "0": 0.003915,
+          "30": 0.008679,
+          "60": 0.1108,
+          "75": 0.3384,
+          "90": 1.0,
+          "105": 2.955,
+          "120": 9.024,
+          "150": 115.2,
+          "180": 255.5
+        }
+      },
+      "notes": "Classical in substance (Chen's theorem works on exactly this sequence); recorded because it makes the minimal parity-breaking information a one-variable statement about {p+2}.",
+      "key": "T10",
+      "statement": "[explore + DATA] The slice reduction (ROADMAP 2.10, N2): f(w) = sum_{p<=x} w^Omega(p+2) has [w^1] f = twin count exactly, and Selberg's weight on the shifted primes, 1 + lambda(p+2), adds f(-w). So the twin problem is one-variable parity for the sequence {p+2}: |f(-w)/f(w)| should be < 1 for Re w > 0, = 1 at Re w = 0 (real coefficients, exact), > 1 for Re w < 0.",
+      "refuted_if": "[w^1] f differs from the twin count (exact); |f(-i)| != |f(i)| beyond N*1e-12 (exact); a wrong sign of log|f(-w)/f(w)| at sampled angles outside 80..100 degrees (finite-x check of an asymptotic statement; window set in advance as in T3).",
+      "declared_runtime": "seconds",
+      "seconds": 0.394
+    },
+    {
+      "verdict": "DATA",
+      "summary": "r=0.1: 0.9641 vs 0.966; r=0.25: 0.907 vs 0.9172; r=0.5: 0.8257 vs 0.8413; r=0.75: 0.7609 vs 0.7717; r=1.0: 0.7121 vs 0.7078",
+      "numbers": {
+        "N": [
+          200000,
+          2000000
+        ],
+        "rows": {
+          "r=0.1": {
+            "signal/mass at N1": 0.61585,
+            "at N2": 0.59372,
+            "measured factor": 0.9641,
+            "predicted (logN2/logN1)^(-2r)": 0.966
+          },
+          "r=0.25": {
+            "signal/mass at N1": 0.3144,
+            "at N2": 0.28515,
+            "measured factor": 0.907,
+            "predicted (logN2/logN1)^(-2r)": 0.9172
+          },
+          "r=0.5": {
+            "signal/mass at N1": 0.1082,
+            "at N2": 0.08935,
+            "measured factor": 0.8257,
+            "predicted (logN2/logN1)^(-2r)": 0.8413
+          },
+          "r=0.75": {
+            "signal/mass at N1": 0.03669,
+            "at N2": 0.02791,
+            "measured factor": 0.7609,
+            "predicted (logN2/logN1)^(-2r)": 0.7717
+          },
+          "r=1.0": {
+            "signal/mass at N1": 0.01246,
+            "at N2": 0.00887,
+            "measured factor": 0.7121,
+            "predicted (logN2/logN1)^(-2r)": 0.7078
+          }
+        }
+      },
+      "notes": "The exchange rate between precision and radius. On the line w = -z every point is as hard as the twin problem in absolute terms (x (log x)^-2); the radius only moves where the mass sits.",
+      "key": "T11",
+      "statement": "[explore + DATA] The radius trade-off on the boundary line w = -z (ROADMAP 2.10, N1). The signal G(z,-z) has twin size x (log x)^(-2) for every |z| = r, while the trivial bound (mass) is sum r^(Omega(n)+Omega(n+2)) ~ x (log x)^(2r-2). So signal/mass should scale like (log x)^(-2r). Test of the scaling (not of constants): the ratio of signal/mass between N1 = 2e5 and N2 = 2e6, against (log N2/log N1)^(-2r).",
+      "refuted_if": "No verdict: constants unknown, log N changes by 19% only. DATA: measured and predicted scaling factors per r. A measured factor on the wrong side of 1 at r >= 0.5 would be a reason to recheck.",
+      "declared_runtime": "seconds",
+      "seconds": 0.577
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "N = 2000000: S/P at 0/45/90/135 deg = [1.0804, 0.0]/[1.0625, -0.0241]/[1.033, -0.1398]/[1.0602, -0.2064]; twin count from arcs right/band/left = 1.42/-0.38/-0.03; |S(-1)|/(pi/log x) = 0.057; (c) exact",
+      "numbers": {
+        "N": 2000000,
+        "S_over_P": {
+          "0": [
+            1.0804,
+            0.0
+          ],
+          "45": [
+            1.0625,
+            -0.0241
+          ],
+          "90": [
+            1.033,
+            -0.1398
+          ],
+          "135": [
+            1.0602,
+            -0.2064
+          ]
+        },
+        "arc_shares": {
+          "right": 1.4151,
+          "band": -0.3846,
+          "left": -0.0305
+        },
+        "S(-1)": -583,
+        "pi": 148933,
+        "twins": 14871
+      },
+      "notes": "(c) makes the point of ROADMAP 2.11: within Bombieri's family of fakes, one o(pi(x)) fact at w = -1 pins c and hence the twin count. Whether that family is the only ambiguity is Bombieri's theorem UNDER EH; unconditionally it is not.",
+      "key": "T12",
+      "statement": "[explore, DATA] The shifted-prime slice law and where the twin count lives. (a) S(w) = sum_{p<=x} w^Omega(p+2) against P(w) = x (log x)^(w-2) c(w) S(0,w;2), the [z^1]-coefficient of the joint law, at angles 0..135 deg; (b) the twin count = (1/2pi) integral S(e^{i phi}) e^{-i phi} d phi split into arcs |phi| < 60, 60..120, > 120 deg; (c) Bombieri's one-parameter family of fakes 1 + c lambda(p+2): check exactly that its twin count is (1 - c) * twins and its value at w = -1 is S(-1) + c pi(x).",
+      "refuted_if": "(c) is exact algebra on the data (mismatch beyond 1e-6 relative = code error -> REFUTED). (a), (b) are DATA: the law has O(1/log x) corrections and no budget.",
+      "declared_runtime": "seconds",
+      "seconds": 0.424
+    }
+  ]
+}

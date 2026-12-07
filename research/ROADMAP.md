@@ -1,0 +1,1041 @@
+# Roadmap: the parity barrier, seen through the prime-factor spectrum
+
+*First version, 7 Dec 2026, written by Claude (claude-opus-5-5) in a session directed by Reichardt, from
+the opening request and Astra's reflection (`inputs/2026-12-07-opening.md`), the record of ulamnd, lnd4
+and leancoop, and the claim suite and Lean project of this repository. Nobody outside the session has
+read it. Everything here is a route, not a result, except where a statement is marked as a Lean theorem
+or a claim of the suite.*
+
+*Notation. Ω(n) is the number of prime factors of n counted with multiplicity, λ(n) = (−1)^{Ω(n)}. For
+complex z, w:*
+
+  *gen_x(z) = Σ_{n≤x} z^{Ω(n)},   G_x(z, w; h) = Σ_{n≤x} z^{Ω(n)} w^{Ω(n+h)},   h = 2 unless said otherwise.*
+
+*On the unit circle z = e^{iθ} these are Astra's phase sums: G_x(e^{iθ}, e^{iφ}) = C_x(θ, φ). "Type-I
+information" or "sieve information" means the counts #{n ≤ x : d | n} (and, for pairs, d | n, e | n + h)
+with their errors, to some level D.*
+
+---
+
+## 0. The answer of the first session, in eight sentences
+
+1. **Dropping ±1 does not help by itself, and this can now be said exactly.** The phase family
+   e^{iθΩ(n)} and the joint spectrum carry the same information as the table of counts
+   #{Ω(n) = a, Ω(n+2) = b}, no more and no less (claim T2; Lean `jointCount_one_one`).
+2. **But the idea is not naive, because in one variable it is a known way of breaking parity.** The
+   Selberg–Delange method studies exactly gen_x(z) for complex z, and extracting its z¹ coefficient by a
+   contour integral *is* a proof of the prime number theorem. Astra's reflection misses this. The
+   mechanism is the Euler product: Σ z^{Ω(n)} n^{−s} = ζ(s)^z × (holomorphic), and ζ has no zeros near
+   s = 1. That is analytic information, not sieve information.
+3. **Selberg's ambiguity has an exact location in the z-plane: the imaginary axis** (for the λ-pair; the full
+   sieve-blind region is larger and not known, ERRATA B6). Selberg's weights
+   1 + λ(n) cannot be told apart from the weight 1 by a sieve, and their transform is
+   gen_x(z) + gen_x(−z) (Lean `selbergGen_eq`). Relative to the signal the extra term gen_x(−z) is
+   ≪ (log x)^{−2 Re z}: negligible on the right half-plane, dominant on the left half-plane, and
+   *exactly* the same size on the imaginary axis for every x (Lean `norm_selbergGen_sub_of_re_eq_zero`;
+   data: claim T3).
+4. **On Astra's phase circle this splits the phases in two.** For |θ| < π/2, Selberg's model and the
+   truth agree to leading order. For |θ| > π/2 they disagree at leading order. θ = π/2 (Astra's
+   "four cyclic states" i^{Ω(n)}) is the exact boundary, and θ = π (the Liouville function) is the point
+   deepest inside the parity-blind region.
+5. **Any contour around z = 0 must cross that axis**, so coefficient extraction (the step that turns the
+   generating function into a count of primes) always needs information from the region where
+   sieve-indistinguishable sequences differ. That is the parity barrier, restated as geometry. It is a
+   reformulation, not a new obstruction. Its content is classical: Selberg's example plus Bombieri's
+   asymptotic sieve, which says that sieve data fix everything except one even/odd parameter (round A1).
+   Only the z-plane packaging was not found in the sources A1 opened, and that is no novelty claim.
+6. **For twin primes the one-variable mechanism is missing.** The function n ↦ z^{Ω(n)} w^{Ω(n+2)} has no
+   Euler product. The natural conjecture, a joint Selberg–Delange law with a "spectral singular series"
+   𝔖(z, w; h), contains the Hardy–Littlewood twin asymptotic at the origin and a quantitative binary
+   Chowla conjecture at (−1, −1). So it is stronger than the goal (`hyp_jointSelbergDelange`).
+7. **So the honest research question is not "how do we avoid ±1"**, but: what input other than an Euler
+   product can control G_x(z, w) on the left half-plane? The known kinds of input are bilinear (Type II)
+   sums, averages over the shift h, and the entropy-decrement method for logarithmic averages. Each has
+   a known limit (§2.5).
+8. **What the programme can produce honestly:** a formal (Lean) statement of the parity barrier in the
+   z-plane; the spectral singular series 𝔖(z, w; h) and its average over h, which is where the ulamnd
+   machinery applies; a precise account of which regions of the (z, w) domain are proved, which are
+   conjectured, and which are blocked by parity. None of this is a step towards the twin prime
+   conjecture that we may advertise as such (do-not-claim list).
+
+---
+
+## 1. Astra's reflection, checked
+
+Claim by claim. "Correct" means checked here, by a Lean theorem, a claim of the suite, or a standard
+fact whose source is listed in `LITERATURE.md` with its reading status.
+
+| § | Astra's claim | verdict | how checked |
+|---|---|---|---|
+| 1 | Sieves cannot distinguish even from odd Ω; this is the obstruction | correct, standard | Selberg's example; Lean `selberg_coeff_one`, `selberg_weight_nonneg` |
+| 1 | "a sieve … cannot generally establish that it has exactly two rather than one" | correct in substance | Chen-type results give P₂, not primes |
+| 2 | QM does not mean properties are undecided until observed; superposition ≠ probability | correct, and a needed correction to the opening request | — |
+| 3 | e^{iθΩ(n)} is a continuous family of multiplicative functions; θ = π gives λ | correct (completely multiplicative, g(p) = e^{iθ}) | — |
+| 3 | "it preserves more information about the prime factor count" | **misleading.** The whole family carries exactly the information of the distribution of Ω; it preserves more than λ alone, but nothing that was not in the counts | T2 |
+| 3 | "the full circle of phases can recover the distribution of Ω … doesn't make it easier" | correct; this is the key caveat | T2 |
+| 4 | coefficient of z¹w¹ counts twin primes "apart from the usual issue of prime powers" | **the caveat is wrong.** Ω(n) = 1 if and only if n is prime; no prime power has Ω = 1. The caveat applies to ω or to Λ-weights, not to Ω | Lean `jointCount_one_one`; ERRATA A1 |
+| 4 | the parity barrier hasn't disappeared by embedding in a larger space | correct, and now located: §2.3 | T3, Lean |
+| 4 | "perhaps the larger space offers analytic structure that a direct parity-based approach fails to exploit" | **correct, and it is the known Selberg–Delange method** in one variable (§2.2); missing in two (§2.4) | — |
+| 5A | Tao's log-averaged Chowla work overcomes parity-type obstructions in certain correlation problems | correct as recalled; to be read (A2) | `LITERATURE.md` |
+| 5B | Murty–Vatwani (2017): a conjecture on Möbius over shifted primes + EH resolves the parity barrier for a fixed even gap | consistent with Huang–Li's description (read); the paper itself could not be opened (A1). Do not cite its hypotheses yet | `LITERATURE.md` |
+| 5C | Tao's abstract parity barrier: the obstruction is not caused by the choice of Liouville function | correct in substance; it is Proposition 47 of Tao's 254A Notes 4 (blog, 2015), labelled "(Informal)" by Tao, not a theorem (A1) | `LITERATURE.md` |
+| 6 | Q1: nontrivial bounds for C_N(θ, φ) on a substantial region? | **partly known**: for the logarithmic average, Tao's two-point theorem gives o(log x) off the axes, *if* e^{iθΩ} satisfies his non-pretentiousness hypothesis (plausible for θ ∉ 2πℤ; not found in print, A2). The size needed is far smaller (§2.5) | A2 |
+| 6 | Q2: spectral structure changing towards (π, π)? | **yes, and it changes at the imaginary axis, not near (π, π)** | §2.3, T3, T6 |
+| 6 | Q3: analytic continuation / contour integration to recover the (1, 1) coefficient? | **not from sieve-accessible data**: two sequences with the same Type-I data have transforms that agree on the right half-plane and differ in their z¹ coefficient by π(x) | §2.3; route C below is "not a route" |
+| 6 | Q4: combine correlations with distribution in arithmetic progressions | that is Type-I information, the very kind that cannot do it alone (§2.3); it must be combined with a non-sieve input | — |
+| 6 | "requires substantially more than … the unit circle"; danger of re-encoding the barrier | correct; §2.3 says how much more and where | — |
+| 7 | the polynomial version G_{f,N} connects to ulamnd; keep the programmes separate | agreed; the bridge is the spectral singular series (§2.4, route S) | — |
+| 8 | the strict criterion: an estimate genuinely stronger than conventional sieve weights | adopted as the programme's crank check (AGENTS) | — |
+
+**What the reflection misses**, and what this roadmap adds: (i) the one-variable success (Selberg–Delange)
+and the reason for it; (ii) the exact location of the barrier in the z-plane; (iii) the spectral singular
+series as the conjectural main term in two variables; (iv) a quantitative statement of how far the known
+correlation theorems are from what coefficient extraction needs.
+
+---
+
+## 2. The mathematics
+
+### 2.1 The dictionary (exact, finite, Lean-checked)
+
+| object | definition | what it is | Lean |
+|---|---|---|---|
+| joint spectrum | T(a, b) = #{n ≤ x : Ω(n) = a, Ω(n+2) = b} | a finite table; a ≤ log₂ x | `jointCount` |
+| twin count | T(1, 1) | exactly the twin pairs up to x | `jointCount_one_one` |
+| generating function | G_x(z, w) = Σ_{a,b} T(a, b) z^a w^b | a polynomial of degree ≤ log₂(x+2) in each variable | `jointGen` |
+| phase correlation | C_x(θ, φ) = G_x(e^{iθ}, e^{iφ}) | its values on the torus | — |
+| trivial phase | G_x(1, 1) = x | — | `jointGen_one_one` |
+| binary Chowla | G_x(−1, −1) = Σ λ(n)λ(n+2) | — | `jointGen_neg_one` |
+| coefficient extraction | T(a, b) = (1/K²) Σ_{j,k} G_x(ζ^j, ζ^k) ζ^{−ja−kb}, ζ = e^{2πi/K}, K > max Ω | the table from K² phases, exactly | T2 |
+
+So the phase picture, the spectrum and the counts are three spellings of one finite object. Any
+statement about one is a statement about the others, with the same difficulty. What changes is which
+*approximations* are natural, and that is where the content is.
+
+### 2.2 One variable: the generating function does break parity, and why
+
+The Selberg–Delange theorem (Selberg 1954, read by a model as quoted in Cellarosi, arXiv:1304.6610;
+the general form is Tenenbaum's Theorem II.5.2, known here only second-hand; A1):
+for every R < 2, uniformly for |z| ≤ R,
+
+  gen_x(z) = x (log x)^{z−1} · H(z)/Γ(z) + O(x (log x)^{Re z − 2}),   H(z) = ∏_p (1 − 1/p)^z (1 − z/p)^{−1}.
+
+(Additive error: a multiplicative (1 + O(1/log x)) would be false where 1/Γ(z) = 0, e.g. at z = −1; ERRATA B5.)
+
+(R < 2 because the factor at p = 2 has a pole at z = 2.) Stated in Lean as the *known theorem*
+`hyp_selbergDelange`, with leading term only and absolute error O(x (log x)^{Re z − 2}).
+
+Three consequences, each of which is a parity statement:
+
+- **Coefficient z¹: the prime number theorem.** 1/Γ(z) = z + O(z²) near 0, so the Cauchy integral of
+  gen_x(z)/z² around a small circle gives #{n ≤ x : Ω(n) = 1} ~ x/log x. The Sathe–Selberg formula for
+  #{Ω(n) = k} comes out the same way.
+- **The point z = −1: Σ λ(n) = o(x).** The main term vanishes because 1/Γ(−1) = 0.
+- **Where it comes from.** Σ_n z^{Ω(n)} n^{−s} = ∏_p (1 − z p^{−s})^{−1} = ζ(s)^z · (holomorphic for
+  Re s > max(1/2, log₂|z|), |z| < 2; the factor at p = 2 has a pole where 2^s = z, ERRATA B8), and ζ(s)^z continues to a region left of s = 1 because ζ has no zeros near the
+  line Re s = 1. That is the information a sieve does not have: the method knows the generating function
+  *as an analytic function of s* through the Euler product, not through divisor counts.
+
+So the opening idea, "replace the binary λ by a richer object and extract primes from it", is in one
+variable a classical and successful method. The question for twin primes is which part of that success
+survives the shift n ↦ n + 2.
+
+### 2.3 The parity half-plane (exact in part, asymptotic in part)
+
+Selberg's example. The weights a_n = 1 and b_n = 1 + λ(n) ∈ {0, 2} have the same Type-I data: for every
+d, Σ_{n≤x, d|n} b_n − Σ_{n≤x, d|n} a_n = λ(d) Σ_{m≤x/d} λ(m), which is o(x/d) uniformly for d ≤ x^{1−ε}
+by the prime number theorem with error term. So no argument that uses only these counts can tell the two
+sequences apart. Yet b_n vanishes on every prime (Lean `selberg_weight_prime`).
+
+**In the z-plane.** Since (1 + λ(n)) z^{Ω(n)} = z^{Ω(n)} + (−z)^{Ω(n)},
+
+  gen^B_x(z) = gen_x(z) + gen_x(−z)          (Lean `selbergGen_eq`, exact for every x).
+
+The whole parity ambiguity is the reflection z ↦ −z. Now compare sizes.
+
+**Proposition P1** (status, 7 Dec tenth block: (a), (d) Lean theorems; (b), (c) Lean theorems under
+`hyp_selbergDelange` and explicit bounds on the constant, `HalfPlane.lean`; statements checked faithful by a
+fresh reader, and the proof re-derived by an adversarial reader, 7 Dec).
+(a) *Exact, every x:* if Re z = 0 then |gen_x(−z)| = |gen_x(z)|, hence |gen^B_x(z) − gen_x(z)| = |gen_x(z)|.
+(Lean `norm_selbergGen_sub_of_re_eq_zero`: proved.)
+(b) *Asymptotic:* for every compact K ⊂ {Re z > 0, |z| < 2}, gen^B_x(z)/gen_x(z) → 1 uniformly on K.
+(c) *Asymptotic:* for every compact K ⊂ {Re z < 0, |z| < 2}, |gen_x(z)| / |gen_x(−z)| → 0 uniformly on K;
+so gen^B_x(z) = gen_x(−z)(1 + o(1)) there, and the sieve-indistinguishable model is dominated by the
+reflected term.
+(d) *Exact:* the z¹ coefficient of gen_x is π(x); that of gen^B_x is 0. (Lean `gen_coeff_one`,
+`selberg_coeff_one`.)
+
+*Proof sketch of (b), (c).* Selberg–Delange gives gen_x(u) = x (log x)^{u−1} c(u) + O(x (log x)^{Re u − 2})
+uniformly for |u| ≤ R, with c(u) = H(u)/Γ(u). H(u) ≠ 0 for |u| < 2 (a convergent product of non-zero
+factors) and 1/Γ(u) ≠ 0 for Re u > 0. (b): for z ∈ K, |c(z)| is bounded below, so |gen_x(z)| ≫
+x (log x)^{Re z − 1}, while |gen_x(−z)| ≪ x (log x)^{−Re z − 1}; the quotient is ≪ (log x)^{−2 Re z}
+≤ (log x)^{−2 min_K Re z} → 0. (c): apply the same two bounds with the roles of z and −z exchanged
+(Re(−z) > 0 on K). No lower bound on |c(z)| is needed in (c), so the zero of 1/Γ at z = −1 does no harm.
+∎ (Proved on paper in the setup session; a debt under AGENTS rule 1 until read or formalised.)
+
+**What P1 says.** A method whose only input is Type-I information cannot distinguish a from b, so it
+cannot determine gen_x(z) to leading order at any point with Re z ≤ 0. Every closed contour that winds
+around z = 0 passes through Re z ≤ 0, so coefficient extraction always meets this ambiguity. (The
+impossibility of extracting primes from Type-I data alone already follows from P1(d); what P1(a)–(c) add
+is *where* the λ-ambiguity sits.)
+
+**Correction after the adversarial reading of 7 Dec (ERRATA B6).** The first version said "whatever the
+representation … beginning exactly at the imaginary axis", suggesting that sieves see exactly the right
+half-plane. That holds for the λ-pair only. Under the weak Type-I criterion stated above (o(x/d) to level
+x^{1−ε}) other nonnegative fakes qualify, e.g. 1 + Re(η^{Ω(n)}) with |η| = 1, Re η < 0, whose ambiguity term
+gen(ηz) dominates near the imaginary axis even for small Re z > 0 (z = e^{i85°}, η = e^{i162°}). Under the
+*standard* criterion (savings (log x)^{−A} for every A, as in Ford's R(ν) and FI's (R)) these fail:
+Σ_{m≤y} η^{Ω(m)} saves only (log y)^{Re η − 1}, while λ saves arbitrarily because 1/Γ(−1) = 0. So λ is
+special, but the full space of fakes under the standard criterion is a function space (Ford–Maynard Thm 6.4,
+§2.14), and their transforms may enlarge the blind region further. **The exact sieve-visible region is
+open**; P1 proves only that it excludes the closed left half-plane.
+
+On the unit circle z = e^{iθ}, Re z = cos θ: away from the zeros of 1/Γ at z = 0, −1 (and of 1/Γ(−z) at
+z = 1), the ambiguity has relative size of order (log x)^{−2 cos θ}. Near those points only the upper
+bound survives (A1, statement 2): at θ = 0 the ambiguity is Σλ(n)/x, far smaller than (log x)^{−2}.
+
+  | θ | 0 | 45° | 60° | 90° | 120° | 135° | 180° |
+  |---|---|---|---|---|---|---|---|
+  | relative size of the parity ambiguity | o((log x)^{−A}) (1/Γ(−1) = 0) | (log x)^{−1.41} | (log x)^{−1} | 1, exactly | (log x)^{+1} | (log x)^{+1.41} | the signal itself vanishes to leading order |
+
+Claim T3 measures the ratio at x = 2·10⁶ (full run): 0.111 at 60° and 9.00 at 120°, against the
+Selberg–Delange leading-term predictions 0.105 and 9.49; exactly 1 at 90°; the sign pattern (below 1
+for |θ| < 90°, above 1 for |θ| > 90°) holds at every sampled angle (`experiments/REPORT-full.md`).
+
+**What P1 does not say.** (o) That the visible region is the right half-plane (see the correction above).
+(i) P1's size comparisons use Selberg–Delange, which rests on the zero-free
+region of ζ: PNT-strength input, not sieve information (A1, statement 3). P1 is a statement about one
+explicit pair of sequences: a method that sees only their Type-I data treats them as the same, and P1
+shows how differently their transforms behave. (ii) It does not say that Type-I information *does*
+determine gen_x(z) on the right half-plane for a general sequence. For a sequence known only through
+Type-I data there is no Selberg–Delange asymptotic at all.
+
+**What is classical here** (round A1, `literature-rounds/2026-12-07/A1-parity-barrier.md`). Selberg's
+example in the form used above is in Heath-Brown's *Lectures on sieves* §4 and in Ford (2005): the two
+sequences agree on congruence sums to level x^{1−ε}, not level 1 (read by a model). Bombieri's asymptotic
+sieve, in Tao's 2016 notes (read by a model): under Elliott–Halberstam the sieve data determine
+Σ a_n f(n) up to one unknown δ_x ∈ [0, 2] that multiplies the odd-Ω part (2 − δ_x the even part). In the
+z-plane that is "gen(z) + c·gen(−z) with c unknown", i.e. exactly the ambiguity of P1, with the extra
+information that under EH *nothing else* is ambiguous. So the converse half (route H) is, under EH,
+essentially Bombieri's theorem in another variable; what remains is to check the translation. Caveats from
+the adversarial reading (ERRATA B7): the unknown is c = 1 − δ ∈ [−1, 1], not free; and Bombieri's statement
+(Tao's 254A Notes 4, 2015, Remark 51, informal) covers functions of a bounded number of prime factors, which
+z^{Ω} is not, so "nothing else is ambiguous" in the z-plane is not established. A1 found
+the half-plane formulation itself in none of the sources it opened (list in the report); that is a
+model search and supports no novelty claim.
+
+**Analytic continuation is not a way round.** Both gen_x and gen^B_x are polynomials, entire in z. They
+agree asymptotically on every compact subset of the right half-plane and differ by π(x) in their z¹
+coefficient. So no continuation argument from approximate right-half-plane data can reach the
+coefficient; it needs exact data or an additional input. This answers Astra's question 3 in the
+negative for sieve-type inputs.
+
+### 2.4 Two variables: the joint law and the spectral singular series
+
+**The local factors.** For a prime p and h ≠ 0, let E_p(z, w; h) be the mean over n of
+z^{v_p(n)} w^{v_p(n+h)}, and E_p(z) = (1 − 1/p)/(1 − z/p) the mean of z^{v_p(n)}. With q = 1/p and
+k = v_p(h), counting the cases v_p(n) < k, = k, > k:
+
+  E_p(z, w; h) = (1 − q) [ Σ_{a<k} (qzw)^a + (qzw)^k ( (p−2)/(p−1) + (1−q)/(p−1) · w/(1 − w/p) )
+                           + w^k (qz)^{k+1}/(1 − qz) ].
+
+(Derivation: for a = k ≥ 0 write n = p^k u, h = p^k v with p ∤ u, v; then v_p(u + v) = j ≥ 1 with
+probability (1 − q)/(p^{j−1}(p − 1)) and = 0 with probability (p − 2)/(p − 1).) Checked against
+enumeration mod p^K within its error budget (claim T4(a)); `lib/spectrum.py:local_pair_closed`.
+
+**The spectral singular series.** 𝔖(z, w; h) = ∏_p E_p(z, w; h)/(E_p(z) E_p(w)). For p ∤ h the factor is
+1 − κ/p² + O(p^{−3}), κ = (1 − z)(1 − w) (not 1 + O(|zw|/p²), which wrongly vanishes at the origin; ERRATA B8),
+so the product converges absolutely for |z|, |w| < 2. Its values:
+
+- 𝔖(z, 1; h) = 𝔖(1, w; h) = 1 (setting w = 1 forgets n + h); T4(d).
+- 𝔖(0, 0; h) is the Hardy–Littlewood singular series of the pair (n, n + h): 2C₂ ∏_{p|h, p>2}(p−1)/(p−2)
+  for even h, 0 for odd h. T4(c) checks this against the classical closed form for h = 2, 4, 6, 30
+  (two routes, identical truncation; quote only with the tail bound 1/(P − 2) in log).
+- In general it interpolates, as a function of (z, w), between "no correlation" (on the lines z = 1,
+  w = 1) and the prime-pair constant (at the origin).
+
+**The joint Selberg–Delange law** (open; `hyp_jointSelbergDelange` in Lean with F left free):
+
+  G_x(z, w; h) = x (log x)^{z+w−2} · [H(z)/Γ(z)] [H(w)/Γ(w)] · 𝔖(z, w; h) + O(x (log x)^{Re z + Re w − 3}),
+  uniformly for |z|, |w| ≤ R < 2 (additive error, as in the Lean statement; ERRATA B5).
+
+The form of the constant is what an independence-plus-local-correction model predicts; it is a
+conjecture of ours *as written*: round A2 found no paper that treats Σ z^{Ω(n)} w^{Ω(n+h)} as a
+two-variable Selberg–Delange problem or obtains the twin singular series from such a law (the closest
+is Mangerel's bivariate Kubilius model, for ω on squarefree n). That is a model search, not a novelty
+check (AGENTS rule 12). Consequences, if true:
+- at the origin (Cauchy's formula in both variables, 1/Γ(z)Γ(w) = zw + …): the Hardy–Littlewood
+  asymptotic #{n ≤ x : n, n+h prime} ~ 𝔖(0, 0; h) x/(log x)². So the law is at least as strong as the
+  twin prime conjecture (Lean target R2: `hyp_jointSelbergDelange → hyp_twinAsymp`, with the constant).
+- at (−1, −1): the main term vanishes (1/Γ(−1) = 0 in both variables), so the stated error term gives
+  Σ λ(n)λ(n+h) = O(x (log x)^{−5}), a quantitative binary Chowla conjecture. (The exponent is an artefact
+  of how the error term is written; the law could be stated with any error o(main term) on the right
+  half-plane, but as written in Lean it says −5. The best proved rate is for the *logarithmic* average
+  only, O((log x)^{1−c}) relative to the trivial log x (Pilatte, arXiv:2310.19357, as reported by A2).)
+- on the lines w = 1 or z = 1: Selberg–Delange itself (proved).
+
+Claim T5 (DATA, no verdict possible): at x = 2·10⁶ the ratio of G_x to the conjectured main term lies in
+[0.92, 1.09] for z, w ∈ {0.25, 0.5, 1, 1.5}, against [0.90, 1.11] at x = 2·10⁵. Consistent with
+O(1/log x) corrections; not evidence for the law at the origin (R1).
+
+**Why the one-variable mechanism fails.** The Dirichlet series Σ_n z^{Ω(n)} w^{Ω(n+h)} n^{−s} has no
+Euler product, because n ↦ z^{Ω(n)} w^{Ω(n+h)} is not multiplicative. There is no ζ(s)^z to continue.
+The local factors E_p still exist (they are the "Euler product" of the singular series 𝔖), but they
+describe the main term, not the error; all the difficulty is in showing that the error is small.
+
+**The parity half-plane for pairs** (conditional). With b_n = 1 + λ(n) as weight on n alone,
+Σ b_n z^{Ω(n)} w^{Ω(n+h)} = G_x(z, w) + G_x(−z, w). The Type-I data of pairs (counts with d | n, e | n + h)
+agree for a and b by the prime number theorem for λ in progressions (Bombieri–Vinogradov for λ
+gives level x^{1/2−ε} on average; to be read). Under the joint law the ambiguity has relative size
+(log x)^{−2 Re z}. Symmetrically in w. So the region where a sieve could in principle see G_x(z, w) to
+leading order is contained in the quadrant {Re z > 0, Re w > 0}, and coefficient extraction at (0, 0)
+must leave it in both variables.
+
+### 2.5 How far the known non-sieve inputs are from what extraction needs
+
+For the coefficient at (1, 1) by a contour |z| = |w| = r: the target is of size x/(log x)², and on the
+contour the main term has modulus about x (log x)^{2r cos θ − 2} times bounded factors. The error on the
+contour must be o(x/(log x)²) *uniformly, including the arcs with cos θ < 0*. (For r → 0 this becomes
+the requirement that the error be smaller than the main term by (log x)^{−2r}·o(1) everywhere; for
+r ≈ 1 it is a relative error o((log x)^{−2}) on the left arcs, where the main term itself is smallest.)
+
+What is known that is not sieve information (round A2, `literature-rounds/2026-12-07/A2-correlations.md`;
+statuses there):
+- **Logarithmic averages, entropy decrement** (Tao 2016, read by a model in full text): Σ_{n≤x} g₁(n)g₂(n+h)/n
+  = o(log x) for bounded multiplicative g₁ satisfying a uniform non-pretentiousness condition. That
+  g = e^{iθΩ} satisfies it for every θ ∉ 2πℤ is our inference and A2's, **not found in print**. Rates for
+  λ: Helfgott–Radziwiłł O(log x/√(log log x)); Pilatte (arXiv:2310.19357) O((log x)^{1−c}). The needed
+  saving is (log x)^{−2} relative to the trivial bound on the whole contour, in natural density.
+- **Independence of (Ω(n), Ω(n+1)) under log-averaging** (Charamaras–Richter, arXiv:2412.17583, via
+  summariser): a(Ω(n)) and b(Ω(n+1)) are asymptotically independent for bounded a, b. The bulk of the joint
+  distribution, shift 1, logarithmic density.
+- **Local laws** (Tao–Teräväinen, arXiv:2512.01739, via summariser): P(Ω(n) = Ω(n+1)) ~ 1/(2√(π log log x))
+  for almost all x. A Gaussian-scale statement; it does not reach the edge Ω = 1.
+- **Nearest to the origin** (Goldston–Graham–Pintz–Yıldırım, memory/abstract): Ω(n) = Ω(n+2) = B
+  infinitely often for some fixed B ≥ 5, with no counts. Nothing reaches x(log x)^{z+w−2}F(z, w) for any
+  (z, w) ≠ (1, 1) (A2's conclusion).
+- **Averages over the shift h** (Matomäki–Radziwiłł–Tao): Chowla/Elliott for almost all h ≤ H. This is
+  the twin-prime analogue of what the h-average did for n² + h in lnd4 (arXiv:2610.41356): it supplies
+  bilinear information that a single h lacks. It is also where the ulamnd machinery lives (averages of
+  singular series over h).
+- **Bilinear (Type II) sums**: the classical parity-breaking input (Friedlander–Iwaniec, Heath-Brown).
+  For n(n+2) nothing of the needed strength is known.
+
+The "first genuinely unproved estimate" Astra asked for is therefore: *an asymptotic for G_x(z, w; 2) at
+a single point with Re z < 0 and w ≠ 1 (or symmetrically), with relative error o(1).* Under the joint law
+with z = −r this is a Chowla-type cancellation weighted by w^{Ω(n+2)}. It is believed and unproved;
+A2 found no asymptotic for G_x(z, w; h) at any (z, w) ≠ (1, 1), not even for real positive z, w (only upper
+bounds of the right order, Nair–Tenenbaum type, whose function class needs adjusting for z^Ω). So, more
+sharply: the first unproved estimate already occurs on the right half-plane. The joint law is open
+everywhere except on the lines z = 1 and w = 1; P1 says that on the left half-plane it cannot be proved by
+sieve methods, and route H asks whether on the right half-plane it can.
+
+### 2.6 The quantum analogy, made exact where it can be
+
+*Checked against round A3 (`literature-rounds/2026-12-07/A3-physics-analogies.md`; no source there reached
+"read (model)": Spector's full text did not load, so his formulas are known here from his abstract and
+from the standard derivation only).*
+
+- **The dictionary (exact, elementary).** The integers with their factorisations are the Fock space of a
+  free bosonic gas whose one-particle states are the primes (the "primon gas" or "Riemann gas"; Julia
+  1990, Spector 1990). Ω(n) is the **particle-number operator**, z^{Ω} is a **fugacity** weight, ζ(s) is
+  the partition function at inverse temperature s. Fugacity −1 gives Σ λ(n) n^{−s} = ζ(2s)/ζ(s), so
+  λ = (−1)^N is the **parity operator**; in the fermionic gas μ(n) plays the role of (−1)^F and 1/ζ is a
+  Witten-index-type sum (Spector's abstract confirms this reading; do not quote his exact formula until it
+  is read). In this dictionary the opening idea is precise: "do not measure the parity (−1)^N; keep the
+  full fugacity dependence z^N." The dictionary is standard; it is not ours.
+- **Where the analogy is exact.** Coefficient extraction [z¹] is the **projection from the grand-canonical
+  to the canonical ensemble** (fixed particle number): a Fourier integral over an imaginary chemical
+  potential z = e^{iθ}. In lattice physics that projection is where the **sign problem** appears.
+- **Where it breaks, and why that matters.** The sign problem is *computational*: the integrand oscillates
+  and Monte Carlo needs exponentially many samples (Troyer–Wiese 2005). The parity barrier is not a cost:
+  it is *missing information*. Over all integers there is no barrier at all, since the Euler product and
+  the analytic continuation of ζ give Σ λ(n) = o(x) (§2.2). The barrier appears only for methods whose
+  input is Type-I data, and P1 shows it is then an indistinguishability (two sequences, one set of data),
+  not a hard integral. So "the parity barrier is a sign problem" is **misleading** and is on the
+  do-not-claim list; "both are obstructions to projecting a generating function onto a fixed number
+  sector" is accurate and is all we say. Round A3 found nobody who has written the analogy down.
+- **What the analogy does not provide: additive structure.** n ↦ n + 2 is not an operator that respects
+  the particle picture; it mixes all sectors. Twin primes are a question about how the multiplicative
+  Fock space sits inside the additive line, and no free-gas model sees that. A3 found no use of the
+  primon gas or of Bost–Connes for any additive pattern.
+- **Quantum computing.** A3 found nothing that connects it to sieves or parity: one claimed quantum
+  algorithm for μ was withdrawn by its author; the "prime state" proposals contain no theorems about
+  primes. The rigorous nearby work is classical complexity (μ and λ uncorrelated with AC⁰ circuits,
+  Green 2012), where the quantum analogue is unstudied.
+- **"Undecided until observed".** In the arithmetic every n has a definite Ω(n); there is no
+  superposition. What is "undecided" is the *information available to a method*: two sequences a sieve
+  cannot distinguish are, to that method, one state. That is the honest form of the intuition, and P1 is
+  its exact statement.
+- **Calibration** (A3 §5). The best-known physics programme in number theory, Hilbert–Pólya /
+  Berry–Keating, has produced accurate predictions (GUE statistics) and no unconditional theorem about
+  primes. Expect the same of analogies here unless one supplies an estimate on the left half-plane.
+
+### 2.7 Averages over the shift: the spectral singular series in the variable h
+
+*Added 7 Dec 2026, second session block (after Reichardt restated the goal; KNOWLEDGE F4). Derivation
+sketch by Claude, numerically scouted (claim T7); not read by anyone else.*
+
+Route 1 below averages over the shift h, because that is where parity is already broken (Matomäki–
+Radziwiłł–Tao; round A4). The main term of any averaged joint law is the Cesàro mean of 𝔖(z, w; h) over
+h, so that comes first.
+
+**Local facts** (from the closed form of §2.4; write f_p(k) = E_p(z, w; h)/(E_p(z)E_p(w)) for v_p(h) = k):
+- Averaging over h makes n and n + h independent at p: Σ_k P(v_p(h) = k) f_p(k) = 1. Hence the mean value
+  of 𝔖(z, w; h) over h is 1 (Gallagher's theorem at (0, 0)).
+- f_p(1) = 1 + (1 − z)(1 − w)/p + O(1/p²), and every f_p(k), k ≥ 1, has the same first-order term.
+- f_p(∞) := lim_k f_p(k) = (1 − z/p)(1 − w/p)/((1 − 1/p)(1 − zw/p)) (h divisible by a high power of p:
+  then v_p(n + h) = v_p(n)).
+
+**The Dirichlet series in h.** With κ = (1 − z)(1 − w),
+
+  D(s) = Σ_h 𝔖(z, w; h) h^{−s} = ζ(s) ζ(s + 1)^κ E(s),
+
+where E(s) has an Euler product that converges absolutely near s = 0 (after the factor (1 − p^{−s}) of
+ζ(s) and (1 − p^{−1−s})^κ of ζ(s+1)^κ are taken out, the remaining terms are O(p^{−2+2|Re s|})), and
+
+  E(0) = ∏_p (1 − 1/p)^{κ−1} (1 − z/p)(1 − w/p)/(1 − zw/p).
+
+**The second-order term.** M(H) = Σ_{h≤H}(1 − h/H) 𝔖(z, w; h) = (1/2πi)∫ D(s) H^s ds/(s(s + 1)). The pole
+at s = 1 gives H/2. At s = 0, ζ(0) = −½ and ζ(s+1)^κ ~ s^{−κ}, and the Hankel integral gives
+
+  **M(H) = H/2 − E(0)/(2Γ(1 + κ)) · (log H)^κ + O((log H)^{κ−1}),   κ = (1 − z)(1 − w),   for |zw| < 2.**
+
+**Domain (ERRATA B9; found by the adversarial reading).** For |zw| > p the local factor f_p(k) grows like
+(zw/p)^k (gaps h divisible by a high power of p weight pairs by (zw)^{v_p(h)}); the p = 2 Euler factor of
+D(s) then has poles at s = log₂(zw/2) + 2πim/log 2, which give M(H) − H/2 ≍ H^{log₂|zw| − 1}, and E(0) has
+poles at zw = 2 and zw = 3. Checked here: at (1.8, 1.8) M − H/2 = −76, −371, −1855, −9313 for H = 10³…10⁶
+(growth exponent 0.70 per decade against log₂ 3.24 − 1 = 0.696); at (1.5, 1.5) the predicted a has the
+wrong sign; at (1.3, 1.3) (|zw| = 1.69) the formula holds. So the formula is a statement for |zw| < 2;
+beyond, the 2-adic (and from |zw| = 3 the 3-adic) residue terms must be added. The reading confirmed the
+full expansion (a, b, E(0), E′(0)/E(0), the error term) for |zw| < 2.
+
+It is the Selberg–Delange method again, now in the shift variable h. Checks: at (z, w) = (0, 0), κ = 1 and
+E(0) = 1, giving −½ log H, the classical second-order term of the Cesàro mean of the twin singular series
+(confirmed by round A4: Σ_{k≤x}(x−k)𝔖(k) = ½x² − ½x log x + ½(1 − γ − log 2π)x + E(x), Goldston 1990,
+Friedlander–Goldston 1995, Montgomery–Soundararajan 2004; seen by A4 partly second-hand). On the lines z = 1 or w = 1,
+κ = 0 and 𝔖 ≡ 1, and the formula gives M(H) = H/2 − ½, which is exact up to O(1/H).
+
+**Status.** Derivation sketch, unproved: the continuation of E(s) to the left of 0 and the
+Selberg–Delange contour in h need writing out (standard, since 𝔖 is an explicit multiplicative function
+of h up to the p = 2 factor; the zero-free region needed is that of ζ near Re s = 1, through ζ(s+1)).
+**Numerics (T7, full, after the tail fix F5; read with F6):** for seven points (z, w), H up to 10⁶, a
+3-term fit of M(H) − H/2 with free coefficients. What the data can and cannot say:
+- the exponent κ is *resolved* (residual at least ×2.7 worse with κ ± 0.1) only at κ = 0.25 and κ = 0.5;
+  there the fitted leading coefficient is within 0.1% of the prediction and stable to 0.3–0.6% across
+  H-windows. That is the one sharp numerical test of §2.7;
+- at κ ≈ 1 (including the known case at the origin) the fit cannot exclude κ + 0.1; at κ = 2.25 and
+  κ = −0.4 it cannot resolve the exponent at all (window spread 5% and 9%), so the near-agreement of the
+  coefficient there is not evidence;
+- the size of the tested term is small: M(H) − H/2 runs from 0.07 (κ = −0.4) to 70 (κ = 2.25), while M
+  itself is ~H/2. At the origin, where the formula is classical, the next term is also checked: M(H) − H/2 + ½ log H =
+−0.7078 at H = 10⁵ against the published constant ½(1 − γ − log 2π) = −0.70755. (Before the fix, the
+first version of this paragraph reported 1.5–2.5% agreement and an ill-conditioned κ < 0; both were
+artefacts of an uncompleted tail, F5.)
+
+**Novelty** (round A4 and the adversarial reading, model searches, not a novelty check): a non-integer
+secondary term of this kind is **known**: David–Devin–Nam–Schlitt (arXiv:2105.05048, Thm 1.2, opened by the
+reader) prove a √(log H) term (κ = ½) for averaged singular series attached to sums of two squares, by the
+same method. Not found: the two-variable family 𝔖(z, w; h), its κ = (1−z)(1−w), the constant E(0). Closest: Conrey–Keating (moments of ζ and
+divisor correlations), same Perron-in-h method for integer-k divisor singular series. A4's suggested
+cross-check: §2.7 is the off-diagonal part of the short-interval variance of z^{Ω}, predicting a variance
+∝ (log X)^κ − (log H)^κ, which should match Gorodetsky–Rodgers' conjecture for d_z (derived there from
+function fields); not yet checked.
+
+**The second coefficient, derived (7 Dec, third block).** Expanding the Hankel integral one step further,
+with Φ(s) = ζ(s)(sζ(s+1))^κ E(s)/(s+1), ζ′(0)/ζ(0) = log 2π and sζ(s+1) = 1 + γs + …:
+
+  M(H) = H/2 + a (log H)^κ + b (log H)^{κ−1} + O((log H)^{κ−2}),
+  a = −E(0)/(2Γ(1+κ)),   b = −(E(0)/(2Γ(κ))) [log 2π + κγ − 1 + E′(0)/E(0)],
+  E′(0)/E(0) = Σ_p log p [κ/(p − 1) − Σ_{k≥0}(f_p(∞) − f_p(k))/f_p(∞)]   (terms O(log p/p²)).
+
+At the origin every Euler factor of E has log-derivative 0 at s = 0 (checked by hand: the factor is
+[(p² − 2p) + p·p^{−s}](1 − p^{−1−s})/(p − 1)², and its log-derivative at 0 is −log p/(p−1) + log p/(p−1)),
+so b = ½(1 − γ − log 2π): **exactly the published constant**. That checks the derivation, not the
+numerics. **Test with both coefficients imposed** (T7, full, nothing fitted): the remainder
+(M − H/2 − a L^κ − b L^{κ−1})·L^{2−κ}, L = log H, levels off over H = 10³…10⁶ at all seven points, e.g.
+−0.600, −0.588, −0.602, −0.602, −0.601 at κ = 2.25 (untestable by the earlier fit), while the same with b
+replaced by 1.2b drifts by a factor 5–30 more (spread ratio ≤ 0.18). At κ = −0.4 the remainder is
+~10⁻⁴, at the floor of the truncation error: consistent, weak.
+
+**What it is, and is not.** A statement about singular series: the main-term structure of the h-averaged
+joint law. It is exactly the kind of theorem ulamnd and [P] proved for polynomials, and it is probably
+provable in weeks. It does not break parity. Its role in route 1 is to make the *main term* of every
+averaged statement exact, so that the error terms (where parity lives) can be measured against it.
+
+### 2.8 The circle method in the z-plane: a second obstruction, of a different shape
+
+*Same block; derivation by Claude; claim T8.*
+
+G_x(z, w; h) = ∫₀¹ S_z(α) S_w(−α) e(−hα) dα with S_z(α) = Σ_{n≤x} z^{Ω(n)} e(nα) (summation ranges
+adjusted). The major arcs produce the main term with 𝔖(z, w; h) (that is where singular series come
+from). If the minor arcs are bounded trivially, by Cauchy–Schwarz and Parseval, the bound is
+√(Σ|z|^{2Ω(n)} Σ|w|^{2Ω(n)}) ≈ x (log x)^{(|z|² + |w|²)/2 − 1}, while the main term has size
+x (log x)^{Re z + Re w − 2}. The loss is
+
+  **(log x)^{(|z − 1|² + |w − 1|²)/2}.**
+
+- At the origin it is (log x)^1: the classical "binary problems lose one logarithm" (twin primes,
+  Goldbach), here as a formula.
+- It vanishes only at (1, 1). It is a *disc-shaped* obstruction around z = w = 1, unlike the sieve's
+  half-plane.
+- On a contour |z| = |w| = r around the origin, the mean over θ of |re^{iθ} − 1|² is 1 + r², so the
+  loss exponent, averaged over the contour, is 1 + r² ≥ 1 *whatever the radius* (pointwise it ranges from
+  (1 − r)² to (1 + r)²). No choice of contour removes the classical loss; a route must save on the minor
+  arcs, most of all on the left arcs, where the exponent is largest.
+- T8 (full, x = 2·10⁶): the measured exponent log(bound/|G|)/log log x tracks the predicted one, e.g. 2.21
+  against 2.25 at (−0.5, −0.5) and 0.205 against 0.25 at (0.5, 0.5) (DATA; log log x = 2.67).
+
+**The two obstructions together.** The sieve sees only the right half-plane, with no loss there; the
+trivial circle method sees everything with a loss that grows away from (1, 1). A parity-breaking argument
+must, on some contour around the origin, both reach the left half-plane (beyond the sieve) and save the
+minor-arc loss there (beyond Cauchy–Schwarz). In the z-plane both requirements are explicit functions of
+(z, w), which is what makes them comparable with any proposed input.
+
+### 2.9 The gap-2 obstruction in the z-plane (finding 6, carefully)
+
+*7 Dec, third block. Exact parts in Lean (`gap2_weight_mul_pow`, `gap2_weight_twin`,
+`jointGen_neg_eq_conj`); data T9; the rest conditional or conjectural, labelled.*
+
+**Three ambiguity weights for the pair (n, n+2)**, each nonnegative, each killing twin pairs:
+
+| weight | transform | blind region under the joint law (§2.4) | what tells it apart from 1 |
+|---|---|---|---|
+| 1 + λ(n) | G(z, w) + G(−z, w) | Re z ≤ 0 | one-variable analytic information about n: PNT / Bombieri–Vinogradov for the primes among n (the model has none). Proved |
+| 1 + λ(n+2) | G(z, w) + G(z, −w) | Re w ≤ 0 | the same for n + 2. Proved |
+| 1 − λ(n)λ(n+2) | G(z, w) − G(−z, −w) (Lean) | **Re z + Re w ≤ 0** | nothing known at a fixed shift. Same Type-I data as 1 if λ(n)λ(n+2) is equidistributed in progressions (a Chowla-type hypothesis); Polymath8b: it blocks gap 2 for sieve methods even with GEH and BV (A4) |
+
+So the information Maynard–Tao use (sieve data plus one-variable analytic data for each component)
+removes the first two ambiguities and leaves the third. Under the joint law, |G(−z,−w)/G(z,w)| ≍
+(log x)^{−2(Re z + Re w)} away from the zeros of the constants, so that information can at best see the
+**half-space {Re z + Re w > 0}** (conjecture, the two-variable analogue of route H), and is blind on
+{Re z + Re w ≤ 0}.
+
+**Data (T9, x = 2·10⁶, unit torus, 7 × 7 grid).** The sign of log|G(−z,−w)/G(z,w)| agrees with the sign of
+−(Re z + Re w) at all 42 grid points off the hyperplane; the ratio spans 4.7·10⁻⁴ (at (1,1)) to 2.1·10³ (at
+(−1,−1)). On Re z + Re w = 0 it is 0.93–1.08. Exactly 1 on the purely imaginary 2-plane, for every N (Lean
+`norm_jointGen_neg_of_re_eq_zero`); on the rest of the hyperplane ≈ 1 by the symmetry 𝔖(a, b; h) =
+𝔖(b, a; h) of the main terms, not exactly (the shift direction differs).
+
+**The observation: gap 2 sits exactly on the boundary.** The twin count is a coefficient along a single
+complex line: G(z, −z) = Σ λ(n+2) z^{Ω(n)+Ω(n+2)}, and [z²] G(z, −z) = −#{twins ≤ N} exactly (a + b = 2 forces (a, b) = (1, 1), since Ω(n) = 0 only for
+n = 1 and Ω(3) = 1; T9).
+The line w = −z lies **entirely in the hyperplane Re z + Re w = 0**. Any other line w = tz, and any torus,
+enters the blind half-space. So:
+- extracting the twin count never *requires* the blind region, which is unlike primes in one variable,
+  where every contour around 0 enters Re z < 0;
+- but on the boundary the ambiguity is as large as the signal: G(z, −z) − G(−z, z) = Σ (λ(n+2) − λ(n))
+  z^{Ω(n)+Ω(n+2)}, to which twin pairs contribute exactly 0.
+
+The one-variable analogue is exact and instructive: on the imaginary axis, Selberg's transform
+gen(iy) + gen(−iy) = 2 Re gen(iy) is real, and the odd-Ω information (primes) lives entirely in
+Im gen(iy). On the boundary the ambiguity does not swamp the signal; it **erases one real component of
+it**. For gap 2 the analogous statement on the line w = −z is: the weight 1 − λλ erases the part of
+G(z, −z) that is odd under (z, w) ↦ (−z, −w), and twin pairs live in that part.
+
+**What this gives route A, precisely.** To break gap-2 parity one needs, on (or arbitrarily near) the
+line w = −z near the origin, the component of G that is odd under the joint reflection, with error
+o(x (log x)^{−2}): equivalently Σ_n λ(n+2) z^{Ω(n)+Ω(n+2)} − Σ_n λ(n) z^{Ω(n)+Ω(n+2)} to that precision.
+That is a one-complex-variable family of *twisted* binary correlations, not the full two-variable law.
+Whether the h-average (route A) controls this odd component on the line, and with what saving σ(H), is
+the precise question; the twin coefficient needs σ > 2.
+
+**What this is not.** No new information has been produced; the boundary observation is a statement
+about where the missing information must act, sharper than "somewhere in the left half". It is
+conditional on the joint law for its asymptotic parts. Novelty: not checked.
+
+### 2.10 Where could the extra information come from? A filtered catalogue
+
+*7 Dec, fourth block, on Reichardt's instruction to orient on the goal: find a new source of information
+that breaks parity. Each idea is put through one filter, written in the language of §2.9: **does it give
+the component of G(z, −z) that is odd under (z, w) ↦ (−z, −w), near the origin, to absolute precision
+o(x (log x)^{−2}), and how does that information reach the fixed shift h = 2?** Literature round A5
+(running at the time of writing) checks N2–N4.*
+
+**N1. The exchange rate (a figure of merit for any method).** On the line w = −z the signal is
+x (log x)^{−2}·|c(z)c(−z)𝔖| for *every* radius r = |z|, because z + w = 0 there; the trivial bound is the
+mass Σ r^{Ω(n)+Ω(n+2)} ≈ x (log x)^{2r−2}. So a method must beat the trivial bound by
+(log x)^{−2r}·o(1). T11 confirms the scaling (measured 0.712 vs predicted 0.708 at r = 1, 0.826 vs 0.841 at
+r = 0.5, between N = 2·10⁵ and 2·10⁶). Consequences:
+- At r = 1 (the unit torus, where entropy-decrement methods live) the need is (log x)^{−2}; the best
+  known log-averaged rate for λ is (log x)^{−c} with c tiny (Pilatte; A2).
+- As r → 0 the needed *relative* saving tends to a constant, but the mass concentrates on n with
+  boundedly many prime factors: at r ≈ 1/log log x the sum is dominated by near-twin almost-primes, and
+  "beat the trivial bound by a constant factor" is the twin problem again.
+- So the radius moves the requirement between *high precision on the bulk* and *low precision on the
+  edge*, at an exchange rate (log x)^{−2r} that is now measured. **A method is parity-breaking for gap 2
+  iff its achievable relative saving δ_method(r) beats (log x)^{−2r} at some r.** Sieve methods have
+  δ = 1 (they bound the mass, not the sign). Entropy methods have δ(1) = (log x)^{−c}. Nothing is known
+  for 0 < r < 1 (A2). Computing δ(r) for a proposed method is the one-line test it must pass.
+
+**N2. The slice reduction.** Σ_{p≤x} w^{Ω(p+2)} has w¹-coefficient exactly the twin count (T10), and the
+fake weight on the shifted primes is 1 + λ(p+2), i.e. w ↦ −w. So gap-2 parity is one-variable parity for
+the sequence A = {p + 2}, whose Type-I data are known to level x^{1/2} (Bombieri–Vinogradov). This is
+classical (Chen works on exactly A). What it buys: the minimal missing information is a **Type II
+estimate for A**, i.e. a bilinear sum *in the sequence variable*: Σ_{m~M, n~N} α_m β_n 1[mn − 2 is prime]
+with arbitrary α, β, for MN ≈ x and M, N in a range around x^{1/2}. (The first version of this paragraph
+said "bilinear equidistribution of primes in the residue class −2 modulo mn"; that is bilinear in the
+*modulus*, i.e. level-of-distribution information, which does not break parity: F7.) Bilinear-in-modulus
+results exist up to x^{11/21} with arbitrary coefficients (Maynard I) and further with factorable ones;
+Friedlander–Granville's limitations need large residues and do not bite at −2 (A5).
+
+**N2′. The 2026 claims on this very slice (A5; unrefereed; audit before any use).** Lü–Wang–Wu
+(arXiv:2610.20242) claim Σ_{p≤x} μ(p+2) = o(π(x)), with a Type II section of 46 pages for exactly this
+sequence; Lichtman (arXiv:2611.28392) claims Σ_p μ(p+2) ≪ π(x)(log x)^{−1/2+ε} and binary Chowla with
+saving (log x)^{−1+ε}; an OpenAI release (Sep 2026) claims more; several credit ChatGPT. lnd4 put the
+OpenAI release on its do-not-use list, and so do we (KNOWLEDGE §0b). **Measured with N1's figure of
+merit, the slice version:** on |w| = r, Σ_p w^{Ω(p+2)} has mass ≈ x (log x)^{r−2} and the twin
+coefficient needs absolute error o(x (log x)^{−2}), i.e. relative saving (log x)^{−r}·o(1); at r = 1, a
+saving (log x)^{−1−ε} against π(x), **uniformly in the angle, with known main terms**. Lichtman's claim, if
+correct, is saving (log x)^{−1/2+ε} at the single angle w = −1 (and for μ, not λ), where the main term
+vanishes. So: half of the exponent, at one point, and the main terms for other angles are not known on
+any open set (A5 Q1: no Selberg–Delange for shifted primes on any open set of w). That is the most
+concrete measure of the distance to gap-2 parity this programme has: **an exponent ½ → 1, a point → a
+circle, and main terms that nobody has.**
+
+**N3. A thin structured family of shifts as the "second variable".** Friedlander–Iwaniec broke parity
+for x² + y⁴ because a second, *thin* variable y brought bilinear structure. For pairs, the second
+variable is the shift: h = 2y², 2y⁴, …, a family much thinner than the intervals of route A
+(MRT need |family| ≥ x^{8/33}). The figure of merit: the smaller the family, the closer to h = 2.
+n(n + 2y²) = (n + y²)² − y⁴ is a norm from the *split* algebra ℚ × ℚ, where the factorisation is trivial
+(a·b with b − a = 2y²); whether that triviality helps (the bilinear structure is free) or hurts (no
+arithmetic in the second variable) is the first question. A5 Q2 checks the literature.
+
+**N4. The collapse mechanism has transmission |zw|.** The only exact relation between different shifts
+that respects Ω is dilation: restricting to p | n, Σ_{p|n} z^{Ω(n)} w^{Ω(n+2p)} = zw·G_{x/p}(z, w; 2),
+because Ω(pm) = Ω(m) + 1. This is the engine of Tao's two-point log-Chowla theorem (it carries
+information from a family of shifts {2p} to the fixed shift 2). Its transmission factor is zw: lossless on
+the unit torus (|zw| = 1; for λ, λ(p)λ(p) = 1), and **r² → 0 at the twin corner**. This explains, in one
+formula, why the entropy-decrement method reaches binary Chowla (on the torus) and not twin primes (at
+the origin). Corollary for the search: a collapse at the twin corner needs a relation between shifts
+that **is not multiplicative** and still respects the factorisation statistics. (Novelty: not checked; it
+is close to the known remark that the method needs λ(pn) = −λ(n), A4.)
+
+**N5. Characteristic p has exactly such a relation.** Over F_q[T], Sawin–Shusterman break parity using
+f ↦ f + g^p: the derivative does not change, and μ(f + g^p) is controlled by a quadratic character of a
+discriminant (Pellet's formula: μ(f) = (−1)^{deg f} χ(disc f)). That is a non-multiplicative,
+factorisation-respecting transfer, the object N4 asks for. **The integer question it poses:** is there any
+approximate integer analogue: a quantity D(n), varying controllably under n ↦ n + 2, with λ(n) (or μ(n))
+equal to a character of D(n) times something structured? Over ℤ there is no Pellet formula known; this
+is a reformulation of the gap, not a step across it. ★, but it is the most precise statement of what
+"new information" would have to look like that this programme has produced.
+
+**N6. Dead: finer gradings by splitting type.** Grading Ω by splitting in ℤ[i] (Ω = Ω₁ + Ω₃, primes ≡ 1,
+3 mod 4) looked like extra room: a twin pair is always one split and one inert prime. But for odd n,
+(−1)^{Ω_{ℤ[i]}(n)} = (−1)^{2Ω₁(n)+Ω₃(n)} = χ₄(n): the Gaussian Liouville function is a Dirichlet character,
+and the remaining parity (−1)^{Ω₁} is the same problem for primes ≡ 1 mod 4. The same happens in any
+abelian field: splitting-type gradings separate a known character from the same parity problem.
+Recorded as a dead end (KNOWLEDGE §4) so that it is not proposed again.
+
+**N7. Dead, already recorded:** quantum measurement, the sign-problem analogy (§2.6); a new
+representation without new input (F1).
+
+**What the catalogue says, in one paragraph.** The extra information has a definite shape: it must
+control the joint-odd component on the line w = −z near the origin, at twin-size absolute precision
+(N1); it is equivalent to a Type II estimate for the shifted primes (N2); and if it comes from averaging
+over shifts it must be carried to h = 2 by a relation that is not a dilation, since dilations lose r²
+(N4). Characteristic p has such a relation (N5); the integers, as far as we know, do not. The live
+directions are N3 (a thin structured family, as the second variable) and the figure-of-merit question
+N1 for any method that is not a sieve; and, since A5, **N2′: an adversarial audit of the 2026 claims on
+the shifted-prime slice**, because if Lü–Wang–Wu's Type II estimate is right, it is the ingredient N2
+names, and the remaining distance is quantitative (exponent, uniformity in w, main terms).
+
+A5 on N3: Lyall–Rice (arXiv:1103.5030) give prime pairs with difference in f(ℕ) for any polynomial f by
+the circle method, family as small as N^{1/k} but with shifts up to N; nothing for squares h = y² ≤ x^{1−δ};
+no Friedlander–Iwaniec-type bilinear argument for prime pairs found. A5 on N1 at r < 1: relative-error
+short-interval results exist (Matomäki–Radziwiłł II, Mangerel), but no relative-error *two-point*
+correlation for z^{Ω} with 0 < |z| < 1; Walsh (arXiv:2610.40439, unrefereed) claims relative-error
+asymptotics for d_k(n)d_l(n+h), i.e. positive integer z only.
+
+### 2.11 The slice under the asymptotic sieve: one number instead of a circle
+
+*7 Dec, fifth block. Data T12; Bombieri's theorem as read by a model in Tao's 2016 notes (A1); Murty–Vatwani
+not read (A1); the 2026 claims under audit (A6, running).*
+
+**The slice law holds at accessible x.** S(w) = Σ_{p≤x} w^{Ω(p+2)} against P(w) = x (log x)^{w−2} c(w)
+𝔖(0, w; 2), the z¹-coefficient of the joint law: S/P = 1.08, 1.06, 1.03 − 0.14i, 1.06 − 0.21i at 0°, 45°,
+90°, 135° (x = 2·10⁶), the excess being the usual O(1/log x). At w = −1, |S| = 0.057·π(x)/log x.
+
+**Where the twin count lives on the circle.** Of the twin count (1/2π)∫S(e^{iφ})e^{−iφ}dφ, the arc
+|φ| < 60° gives +141%, the band 60°–120° gives −38%, the arc |φ| > 120° gives −3%. The left arc, which
+is where "Chowla over primes" lives, contributes almost nothing *directly*.
+
+**And yet one number on the left decides, given the asymptotic sieve.** Under Elliott–Halberstam,
+Bombieri's asymptotic sieve fixes every sum Σ a_n f(n) except for one unknown δ_x on the odd-Ω part
+(A1). On the slice the fakes are the one-parameter family 1 + c·λ(p+2) (Selberg's example is c = 1), whose
+twin count is (1 − c)·(true count) and whose value at w = −1 is S(−1) + c·π(x) (T12(c), exact). So a
+single statement Σ_{p≤x} λ(p+2) = o(π(x)) forces c = o(1) *within that family*. **Correction (F8):** the
+first version continued "Under EH the parity-breaking input needed is one number with o(1) precision". That
+is only the idealised family. Bombieri's theorem determines sums Σ a_n F(…) for suitably smooth functions F
+of the normalised prime-factor configuration; λ is not such a function without extra work (its tail on
+numbers with many small prime factors), and Murty–Vatwani's hypothesis is equidistribution of μ over
+shifted primes **in arithmetic progressions**, a family of statements, not one number. What survives: under
+EH the ambiguity is one-dimensional, and it is pinned by a Murty–Vatwani-type statement; the
+uniform-circle requirement of §2.10 N2′ is the no-EH regime.
+
+**Murty–Vatwani, read (model, A7, from an archived copy of the PDF).** Their hypothesis (1.4): Λ(n)μ(n+h) is
+equidistributed in progressions *relative to its own mean*, to level x^{1−θ}; together with EH for Λ at level
+x^θ this gives Σ_{n≤x} Λ(n)Λ(n+h) ~ 𝔖(h)·(x − Σ_{n≤x} Λ(n)μ(n+h)), and their Theorem 1.1(b) obtains twin primes
+using only the *trivial* bound on the remaining number. So the decisive input is equidistribution in
+progressions, not the size of the plain sum: the 2026 plain-sum claims (§2.12) are not what this route needs. That is the mechanism of Murty–Vatwani (EH plus
+equidistribution of μ over shifted primes, in progressions, as described by Huang–Li; their exact
+hypotheses not read). It also corrects the reading of N2′: Lichtman's exponent ½ is irrelevant under EH;
+what matters is whether the *form* of the 2026 statements (μ vs λ, plain sum vs sieve-weighted or in
+progressions, the level at which they hold) is the form the asymptotic sieve consumes.
+
+**The two regimes, side by side.**
+
+| what you assume about Type I | ambiguity left on the slice | parity input needed |
+|---|---|---|
+| level x^{1/2} (Bombieri–Vinogradov, proved) | not a one-parameter family (Bombieri's theorem needs level 1); its size at level θ < 1 is a question we can pose (route D below) | unknown; at worst the uniform circle statement of N2′ |
+| level x^{1−ε} (EH, conjecture) | one parameter c (Bombieri) | a Murty–Vatwani-type statement: μ (or λ) over shifted primes equidistributed in progressions, o(1); a plain sum suffices only in the idealised family (F8) |
+
+**Crank check.** If the 2026 claims were exactly Murty–Vatwani's hypothesis, "EH implies twin primes" would
+be a theorem; the authors would say so, and the field would know. The audit's first question is therefore
+what they say about it (A6, item 5). Until then nothing here may be read as "conditional twin primes".
+
+**A new question this poses (route D).** How large is the space of sieve-indistinguishable sequences at
+level θ, as a function of θ? At θ = 1 it is one parameter (Bombieri). At θ = 1/2 it contains at least the
+one-parameter family; in the z-plane each extra dimension is a further "odd" direction the parity input has
+to pin. If the dimension stays finite below θ = 1, finitely many o(1) facts would suffice unconditionally.
+Whether this is known (Friedlander–Iwaniec, *Opera de Cribro* ch. 16 on the asymptotic sieve with level
+< 1) is the first thing to read; we have not.
+
+### 2.12 The audit of the 2026 claims, and the edge–bulk dichotomy
+
+*7 Dec, sixth block. Report A6 (`literature-rounds/2026-12-07/A6-audit-2026-claims.md`), a model reading
+of the PDFs with page references; nothing here is read by a person.*
+
+**What is claimed and proved.**
+- Lü–Wang–Wu (arXiv:2610.20242, v1 and v2, 75 pp.): Theorem 1, Σ_{p≤x} μ(p+2) = o(π(x)) (p. 3): μ only,
+  plain sum, no rate, natural density. The real estimate is a weighted bound (eq. 5.33, p. 70) whose
+  weight is removed at the cost of the rate. The core minor-arc argument (§4, pp. 15–61) is adapted from an
+  OpenAI preprint that is not on arXiv and was not accessible; "we omit the details" at pp. 16, 22, 46;
+  ChatGPT credited for Appendix A and checking (pp. 74–75).
+- Lichtman (arXiv:2611.28392, v1, 36 pp.): Theorem 1.1, binary Chowla for μ with saving (log X)^{−1+ε}, is
+  proved. **Theorems 1.2–1.3, the shifted-prime statements, are stated but not proved in the paper** (§7
+  completes only 1.1; no shifted-prime sum appears in the body). ChatGPT-6 drafted the "routine
+  adaptations" (p. 3).
+- Neither is in Murty–Vatwani's form (progressions); neither computes a main term for any g of nonzero
+  mean; neither mentions twin primes or parity.
+
+**Status here:** P1's Theorem 1 is a *claim in a preprint with an inaccessible dependency*; P2's
+shifted-prime theorems are *stated without proof*. Route C26's "one number under EH" path is closed for
+now: the claimed statement is not in the needed form, EH is unproved, and the claim itself is unverified.
+
+**What the audit teaches: the edge–bulk dichotomy.** Both methods detect cancellation in μ(p+2) by finding
+prime factors of p+2 in prescribed medium intervals (Type II sum μ(m)β_n μ(mn+2), then Cauchy–Schwarz and
+a divisibility-graph/operator argument). Integers p+2 with too few prime factors in those intervals form an
+exceptional set that is bounded trivially, of density at least (log x)^{−1+o(1)} (for P2's parameters
+(log x)^{−1/2}, which is where its ½ comes from). **Every twin prime lies in the exceptional set**: p+2 prime
+has no medium factors. In the language of §2.10 N1: these are *bulk* methods; their saving δ(r) is good at
+r = 1, where the mass is on integers with ≈ log log x prime factors, and degrades to nothing as r → 0,
+where the mass moves onto the exceptional set. Sieves are the opposite: *edge* methods (they reach
+integers with few prime factors) without sign. So:
+
+| method | reaches the edge (few prime factors) | sees the sign (λ, μ) |
+|---|---|---|
+| sieves | yes | no (parity) |
+| entropy decrement; divisibility-graph / operator methods (Tao, Helfgott–Radziwiłł, Pilatte, 2026 claims) | no (exceptional set) | yes |
+| Selberg–Delange (one variable) | yes | yes, through the Euler product |
+| Friedlander–Iwaniec, Heath-Brown (x² + y⁴, x³ + 2y³) | yes | yes, through bilinear structure from a second variable in a number ring |
+| for the pair (n, n+2) | — | nothing known that is both |
+
+**The programme's target, stated as sharply as we can now:** an *edge method that sees the sign* for the
+sequence {p + 2} (or for n(n+2)). The two known kinds of such method need an Euler product (absent for
+pairs) or a second variable with ring structure (absent for a fixed shift; route N3 tries to supply one).
+Any proposal must say which kind it is, or name a third kind.
+
+### 2.13 N3 examined: why a second variable "with ring structure" does not transfer to pairs
+
+*7 Dec, seventh block. Reasoning by Claude, not from a source; the literature check is round A7 (running);
+labelled heuristic until a person has read it.*
+
+**The split analogue of Friedlander–Iwaniec.** FI count x + iy² ∈ ℤ[i] that are *prime elements* (norm
+x² + y⁴ prime). For gaps 2y² the analogue is the element (x − y², x + y²) of the split algebra ℤ × ℤ, norm
+x² − y⁴, with both coordinates prime. But the prime elements of ℤ × ℤ are (p, ±1) and (±1, p); an element
+with both coordinates prime is a product (p, 1)(1, q) of **two** prime elements. In no ring can a prime pair
+be one prime element: a norm pq is never the norm of a prime (that is p or p²). So **a twin pair is an
+even-Ω object in every ring encoding**, while FI-type Type II machinery detects odd ones (primes).
+
+The same fact in the language of §2.9: the gap-2 fake weight is 1 − λ(n)λ(n+2) = 1 − λ(n(n+2)), i.e.
+*Selberg's fake for the single sequence n(n+2)*, and twin pairs are its Ω = 2 elements (λ = +1, killed).
+
+**Even targets need level beyond the length.** Bombieri's asymptotic sieve does reach Ω = 2 without parity
+loss (sums with Λ₂ = μ * log² are determined, A1/A7). Σ_n Λ₂(n(n+2)) counts twin pairs with weight
+2 log n log(n+2). But it needs Type-I level N^{1−ε} relative to the *size* N ≈ x² of the elements, i.e.
+moduli up to x^{2−ε}, while the sequence has only x elements: counts with d > x are 0 or 1 and carry no
+distribution information. With a family of gaps (n, n + h), h ∈ ℋ, the sequence has x·|ℋ| elements of size
+≈ x², so the level can be at most ≈ x·|ℋ|, and Λ₂-counting needs |ℋ| ≈ x^{1−ε}: no thinness at all.
+
+**Verdict on N3.** A thin family of gaps supplies a second variable, but not a ring in which the pair becomes
+an odd (prime-like) object, and the even-Ω route through Λ₂ needs a family of size x^{1−ε}. Rating lowered
+to ★ (as a route to gap-2 parity). What would be needed instead: an encoding in which the twin condition is
+*one* prime condition on a sparse sequence with a second structured variable, e.g. "q = x² + y⁴ prime and
+q − 2 prime", which is strictly harder than both FI and twins. Recorded so that it is not re-proposed.
+
+**Literature (A7).** Consistent with the above: Xiao (arXiv:2111.04136, Prop. 5.2, citing
+Balog–Blomer–Dartyge–Tenenbaum) excludes square discriminants from the large sieve for roots of quadratic
+congruences that drives the thin-variable Type I step; x² − y⁴ is the square-discriminant case. Irreducibility
+is a standing hypothesis in Heath-Brown, Heath-Brown–Moroz and Maynard (incomplete norm forms). No source
+explains a split-torus obstruction; FI's angular Fourier series becomes a Fourier integral there, a change of
+tool rather than a known obstruction. **Existence is known for thin square gaps**: infinitely many prime
+pairs (x, x + 2y²) with y ≤ x^ε (Tao–Ziegler 2008, polynomial patterns; abstract only), and an asymptotic
+with y ≈ x^{1/2} (Tao–Ziegler 2016, Thm 1.4). Open: an asymptotic for y ≤ x^δ. Like Maynard–Tao, existence
+with a small family of gaps does not touch a fixed gap.
+
+**What survives, stated narrowly.** The parity of the *target* depends on the encoding: on the slice
+{p + 2} the target Ω(p + 2) = 1 is odd; in the product sequence n(n + 2), and in any ring encoding of the
+pair, it is even (Ω = 2). A second variable used *as ring structure* therefore does not help pairs. A
+second variable used *as an average* is a different mechanism and is not affected: Matomäki–Radziwiłł–Tao
+break parity on average over gaps h ≤ x^{8/33+ε} (A4) because the h-average **decouples** the pair into two
+one-prime problems (odd targets, each handled by the bilinear structure of Λ itself) and absorbs the
+correlation in an L²-average. Route A lives there. (The first version of this paragraph claimed that "the
+encoding with a second variable (the family of gaps) makes the target even" in general; that contradicts
+MRT and was corrected before it left the session: KNOWLEDGE F9.)
+
+### 2.14 Route D answered, and the target in Friedlander–Iwaniec form
+
+*7 Dec, eighth block. Round A7 (Ford–Maynard arXiv:2407.14368 read by a model with page references;
+Friedlander–Iwaniec arXiv:math/9811186; Ford 2004; Tao's notes). Naming: Ford–Maynard's Type-I level is γ.*
+
+**Route D, answered negatively (as far as the literature goes).** Below level 1 the parity ambiguity is not
+finite-dimensional. Ford–Maynard Thm 6.4 (pp. 28–29): a weight can be prescribed freely on all factorisation
+patterns with parts below 1 − γ, and the rest, including the weight on primes, is then forced; that is a
+function space, not a parameter (our reading; FM conjecture, p. 28, that this class gives the optimal
+bounds). Ford 2004 Thm 2: the single global condition Σ a_n μ(n) = o(x) leaves the Λ_k sums undetermined at
+every level below 1. FM Thm 2.1: for every γ < 1, a short enough Type II range still admits sequences with
+no primes. So **no finite set of sign facts is known to replace EH**; route D is closed.
+
+**The target, in the standard form.** Friedlander–Iwaniec's asymptotic sieve gives primes in a sequence
+(a_n) from two conditions (A7):
+- (R) Type I: remainders summed over d ≤ D with x^{2/3} < D < x;
+- (B) Type II: Σ_m |Σ_{N<n≤2N, mn≤x} γ(n, C) μ(mn) a_{mn}| ≤ A(x)(log x)^{−2^{22}} (absolute value inside
+  the m-sum: ERRATA B1), for N in the window Δ^{−1}√D < N < δ^{−1}√x, 1 ≤ C ≤ x/D.
+They state that (R) alone fails even at D = x^{1−ε}, and that narrowing (B) to N > √D would not break parity.
+**For a_n = 1[n = p + 2]** (not supported on squarefree numbers, so FI's §9 version applies: ERRATA B2), the
+twin prime conjecture follows from (R3) (cubefree moduli up to D·L², L = (log x)^{2^{24}}), (B), FI's side
+conditions (9.1), (9.2) and FI's Theorem 2:
+- (R) is primes in progressions to level above x^{2/3}, beyond Bombieri–Vinogradov's x^{1/2}, in the form FI
+  need (to be checked: absolute values or well-factorable weights);
+- (B) is a bilinear sum over factorisations p + 2 = mn with Möbius on one factor, N near √x: exactly the
+  "edge method with sign" of §2.12. The 2026 papers' Type II sums (μ(m)β_n μ(mn+2), m rough, §2.12) are of
+  this shape in some range; whether in FI's window, and for which coefficients, is a precise question.
+
+This is the most precise statement of the goal the programme can make: **(B) for the shifted primes, in
+FI's window, plus (R) beyond level 2/3**. Every route in §3 is now a proposal for one of these two
+conditions, and should say which.
+
+### 2.15 The 2026 weighted estimates against Friedlander–Iwaniec's window
+
+*7 Dec, ninth block. From A6 (P1 pp. 3–17, 70) and A7 (FI pp. 1041–1045), both model readings. Lean:
+`Parity/FIConditions.lean` (FI's (B) and (R) for the shifted primes as `hyp_*`; FI's theorem deliberately
+not stated, its side conditions are untranscribed).*
+
+Written out for a_k = 1[k − 2 prime], FI's (B) is Σ_p μ(p+2)·W_FI(p+2) with
+W_FI(k) = Σ_{n | k, N < n ≤ 2N} γ(n, C): **μ(p+2) twisted by a divisor weight**. Lü–Wang–Wu's real estimate
+(eq. 5.33) is of the same shape, Σ_p (log p) μ(p+2) W(p+2) = O(x(log x)^{−A}) for every A, with
+W(k) = ∏_{i≤K} ω_i(k) ρ^{ω_i(k)−1}/V_i counting k's prime factors in K prescribed intervals.
+
+| | FI (B) for p + 2 | Lü–Wang–Wu (5.33) |
+|---|---|---|
+| scale of the factor carrying the structure | N ≈ x^{1/2} (between √D/Δ and √x/δ) | primes of size exp((log x)^{0.2}) (log Y ≍ (log x)^{≤0.2}) |
+| saving | (log x)^{−2²²} | (log x)^{−A}, any A |
+| twin primes contribute | 0 if p + 2 > 2N (Lean `fiWeight_prime`); ≈ −1 each if p + 2 ∈ (N, 2N] (ERRATA B3) | 0 (no small factors) |
+
+The saving would be enough; the window is not. FI remark that (B) restricted to N > √D would not break
+parity; Lü–Wang–Wu sit far below even that. Their counting step, the determinant equation
+bmn − ars = 2(a − b) (P1 eq. 4.12), uses that a, b ~ Y are tiny next to m, n; in FI's window all four
+variables are comparable and the problem becomes FI's own Type II difficulty. **Distance, as one number:**
+the 2026 mechanism reaches auxiliary factors of size Y = exp((log x)^{0.2}); (B) needs Y ≈ x^{1/2}.
+Whether their mechanism degrades gracefully as Y grows (say to exp((log x)^{c}), c → 1, or to x^ε) is a
+precise question a specialist could answer from §4 of P1; we cannot.
+
+---
+
+## 3. The routes
+
+Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.
+**TP** is the rating as a step towards the twin prime conjecture itself, on the same scale. Effort is for
+the author working with agents; confidence in brackets.
+
+### Route C26 — audit the 2026 claims on the shifted-prime slice   done (first pass, §2.12) · TP: ★ (not in the needed form; P2's shifted-prime theorem unproved)
+
+**What.** Read Lü–Wang–Wu (arXiv:2610.20242) and Lichtman (arXiv:2611.28392) adversarially
+(`prompts/02`, `prompts/09` on their main theorems as hypotheses), state each theorem in the language of
+§2.9–§2.10 (which slice, which point or region of w, absolute or relative error, which saving), and
+compute the gap to the twin coefficient with the figure of merit of N1/N2′.
+**Why first.** If their Type II estimate for {p + 2} is correct, it is exactly the ingredient that every
+other route lacks; the question becomes quantitative. If it is wrong, it is better to know before
+anything is built on it.
+**Rules.** Unrefereed, AI-assisted, weeks old: nothing here cites them as established (KNOWLEDGE §0b).
+A model reading is not a verification; the statement of their theorem goes into Lean as a `hyp_*`
+(status: open, claimed in a preprint) so that reductions can be checked without believing it.
+**First step.** State `hyp_mu_shifted_primes_saving (σ)` in Lean: |Σ_{p≤x} μ(p+2)| ≤ C π(x)(log x)^{−σ}; then
+the reduction question: what family of such statements (in w, uniform on a circle, with main terms)
+implies `hyp_twinAsymp`, and how far is σ = ½ from it.
+**Effort.** Reading and the statements: 1–2 weeks [medium]. Verification of a 46-page Type II argument:
+not possible for us; that is a specialist's job and is said so.
+
+### Route D — the dimension of the parity ambiguity at level θ   closed (§2.14: infinite-dimensional below level 1, Ford–Maynard, Ford 2004)
+
+**Question.** For a sequence with the Type-I data of the shifted primes to level x^θ, which weightings are
+indistinguishable, and how many independent "odd" directions do they span in the z-plane? Bombieri: one at
+θ = 1. If finitely many at some θ < 1 reachable unconditionally, then finitely many o(1) statements of the
+2026 kind would replace EH.
+**First step.** Read *Opera de Cribro* ch. 16 and Bombieri's asymptotic sieve with this question; we have
+read neither in the original. Then construct, at θ = 1/2, a second independent fake beyond 1 + cλ(p+2), or
+show there is none in a natural class, numerically scouted on the slice.
+**Effort.** Reading 1 week [high]; the construction unknown.
+
+### Route A — average over the shift, then collapse (the goal route)   ★★★★ · TP: ★★
+
+**Idea** (Reichardt's "undecided until observed", in the form that has mathematical content): keep the gap
+h undetermined, by averaging over h ≤ H, for as long as possible, because on average over h parity *is*
+broken (bilinear structure in (n, h)); then "collapse" to h = 2. The averaging is where the
+non-sieve input comes from; the collapse is where the barrier now sits.
+
+**Statements.**
+(A1) *The averaged joint law* (open as a statement in (z, w); at the origin with Λ-weights it is a
+     theorem for H ≥ x^{8/33+ε}, Matomäki–Radziwiłł–Tao I, Thm 1.3(i), still the record for pairs in 2026
+     per A4; much smaller H only for weaker problems: almost primes (log x)^{19+ε}, divisor correlations
+     with o(·) error): Σ_{h≤H}(1 − h/H) G_x(z, w; h) = x (log x)^{z+w−2} c(z)c(w) M_H(z, w)
+     (1 + o(1)), uniformly for |z|, |w| ≤ r, with M_H from §2.7, for H ≥ H₀(x).
+(A2) *The variance form*: Σ_{h≤H} |G_x(z, w; h) − main(h)|² ≤ δ(x, H) · H · |main|², which gives the law
+     for all but δ-proportion of h.
+(A3) *The collapse*: a single h. From (A2) alone this needs δ < 1/H, i.e. no average at all. A4 found no
+     method that passes from almost all h to a fixed h for Λ; Matomäki–Radziwiłł–Tao call a gain beyond
+     1/log x "well beyond" their methods; Polymath8b shows gap 6 is optimal for sieve methods under GEH,
+     with the weight 1 − λ(n)λ(n+2) blocking gap 2. In the z-plane: that weight is the two-variable
+     Selberg example, (1 − λ(n)λ(n+2)) z^Ω w^{Ω'} ↔ G(z, w) − G(−z, −w).
+**The question that decides the route.** How small can H₀(x) be in (A1)/(A2), and is the joint law
+(all (z, w) near the origin, including the left half-plane) as accessible as the Λ-weighted one? The
+smaller H₀, the closer to h = 2; H₀ bounded would be the twin prime conjecture for some bounded set of
+gaps *with asymptotics*, which is beyond Maynard–Tao (they get existence, not asymptotics).
+**What is ours.** The main term (§2.7, T7), the z-plane bookkeeping of both obstructions (§2.3, §2.8),
+and the singular-series machinery of ulamnd/[P].
+**Where the parity input comes from** (crank check): the average over h, i.e. bilinear sums in (n, h).
+This is a genuine non-sieve input; the route is honest about needing it, and about the collapse.
+**First steps.** (1) Round A4: done (H₀ = x^{8/33+ε} at the origin; nothing for complex
+parameters; no collapse mechanism known). (2) Prove §2.7 (route S2; weeks). (3) Check §2.7 against the
+short-interval variance of z^{Ω} and against Gorodetsky–Rodgers (a prediction, so a real test). (4) Only
+then scout (A2) numerically, with the expected size of the lower-order terms derived first (R6).
+(5) The question with the highest stakes: in the z-plane, the gap-2 blocking weight 1 − λ(n)λ(n+2) is
+the reflection (z, w) ↦ (−z, −w); work out its half-plane picture (it is a *joint* reflection, so its
+blind region is not a product of half-planes) and ask whether the h-average of route A sees through it.
+**Effort.** Steps 1–3: 2–4 weeks [medium]. Beyond: unknown.
+**If it fails halfway.** A theorem on the h-average of 𝔖(z, w; h) (S2), and a numerical map of the
+variance in the z-plane.
+
+### Route P — the parity half-plane, formally   ★★★★★ · TP: ★ (the map, not the road)
+
+**Statement.** P1 (a)–(d) in Lean, with Selberg–Delange as the named known theorem `hyp_selbergDelange`,
+plus the Type-I indistinguishability of the weights 1 and 1 + λ(n) with PNT-in-progressions as a named
+hypothesis. Then the two-variable version, conditional on `hyp_jointSelbergDelange`.
+**Why.** It turns the crank check into a theorem: any route that claims primes from right-half-plane
+information is refuted by P1. It is lnd4's route C ("the parity barrier as a formal theorem") in its
+cleanest form, and it can be finished. As far as round A7 of lnd4 found, nothing like it is in Lean.
+**Done so far.** (a) and (d), and the exact identity, are Lean theorems (7 Dec).
+**First step.** (b): from `hyp_selbergDelange`, the ratio bound on a compact subset of the right
+half-plane. Needs: H(z) ≠ 0 for |z| < 2 (an Euler product of non-vanishing factors, convergent),
+1/Γ(z) ≠ 0 for Re z > 0 (Mathlib: `Complex.Gamma_ne_zero`), and continuity on compacts.
+**Effort.** (b), (c): 1–2 weeks [medium]. The Type-I statement: days, given a PNT-in-progressions
+hypothesis. A proof of Selberg–Delange itself in Lean: not planned (months; it needs a Hankel contour).
+**If it fails halfway.** The exact identities and the statement of Selberg–Delange in Lean, reusable.
+
+### Route S — the spectral singular series   ★★★★★ · TP: ★ (raised 7 Dec: S2 has a precise predicted answer, §2.7)
+
+**Statement.** For 𝔖(z, w; h): (S1) the closed form for all h, its domain of absolute convergence,
+holomorphy in (z, w), the special values of §2.4, in Lean for the exact parts; (S2) its average over the
+shift, Σ_{h≤H} (1 − h/H) 𝔖(z, w; h), as H → ∞, with second-order term, as a function of (z, w). At (0, 0)
+this is the Gallagher / Montgomery–Soundararajan average of the twin singular series, which is known; the
+two-variable family is, as far as we know, not (A2 checks).
+**Why it is ours.** It is exactly what the ulamnd/leancoop machinery does: averages over h of
+multiplicative singular-series-type functions, to constant-term precision. For (z, w) ≠ (0, 0) the local
+factors are rational functions of z, w with poles at z, w = p; the averaging over h has the same shape
+as for S(h).
+**What it is not.** A statement about singular series. It is the conjectural *main term* of a law that
+contains the twin prime conjecture; proving things about it proves nothing about primes.
+**First step.** S1 numerically done (T4). Next: a literature check for 𝔖(z, w; h) (A2), then the
+Cesàro mean at a few real (z, w) numerically and its expected shape.
+**Effort.** S1: days [high]. S2: 1–3 weeks [medium].
+
+### Route H — Bombieri's asymptotic sieve in the z-plane   ★★★ · TP: ★
+
+**Question.** Under Elliott–Halberstam (or a stated level), does Bombieri's asymptotic sieve give, for
+a sequence with the Type-I data of the integers, gen_x(z) = (true value) + c·gen_x(−z) + (error), with one
+unknown c, and hence determine gen_x(z) to leading order on compacts of the right half-plane? Round A1
+(7 Dec) found that Bombieri's theorem, as presented by Tao (2016) and Ford, says exactly that f is
+determined when it weights even and odd Ω equally, with a single unknown parameter on the odd part. So
+this route is now a translation, and probably classical; it is kept because, if the translation holds,
+P1 becomes a two-sided statement ("sieve data see exactly the right half-plane, given EH"), which is the
+cleanest form of the programme's main exhibit.
+**First step.** Read Tao's 2016 notes on the Bombieri asymptotic sieve and Friedlander–Iwaniec, *Opera de
+Cribro* ch. 16 (not yet opened), and write the translation with every hypothesis. Do not claim novelty.
+**Effort.** 1 week [high]. Stop after the reading, whichever way it comes out.
+
+### Route J — what is known of the joint law   ★★★ · TP: ★
+
+Joint Erdős–Kac for (Ω(n), Ω(n+h)) (the bulk, z, w near 1), upper bounds for nonnegative shifted
+convolutions (Nair–Tenenbaum), any asymptotics for real positive z, w. Literature (A2) first; then a
+map of the (z, w) domain marked proved / conjectured / parity-blocked, as one figure with sources. Effort:
+a week after A2 [medium].
+
+### Route T — the torus off the axes   ★★ · TP: ★★
+
+Is Tao's two-point log-averaged theorem applicable to g = e^{iθΩ} for all θ ∉ 2πℤ, and with what rate?
+If yes, C_x^{log}(θ, φ) = o(log x) for θ ∉ 2πℤ, a theorem on almost all of Astra's torus. §2.5 says why
+this is far from extraction (o(1) versus (log x)^{−2}, logarithmic versus natural density). Literature
+only (A2); no new mathematics planned. It is the one route with two stars for the twin prime conjecture
+because it is the one place where a non-sieve input already controls the left half-plane, weakly.
+
+### Route U — the polynomial version   ★★ · TP: ★
+
+Astra's G_{f,N}(z, w) = Σ z^{Ω(f(n))} w^{Ω(f(n+h))}. The spectral singular series generalises with
+E_p built from the roots of f mod p^k, and at the origin gives ulamnd's S_f(h). Parked until route S is
+done for f(t) = t; it is lnd4's territory and inherits lnd4's finding that parity is the wall.
+
+### Not routes ☆
+
+- ☆ **Analytic continuation from the right half-plane** to extract the (1, 1) coefficient. Refuted for
+  sieve-type inputs by P1(b)+(d): the two models agree there and differ in the coefficient.
+- ☆ **A new representation without a new input.** T2: the phase family is the table. Any proof of the
+  twin prime conjecture through G_x must contain, somewhere, an estimate on Re z ≤ 0 that is not Type-I.
+  A route that cannot say where that estimate comes from does not produce primes (AGENTS, crank check).
+- ☆ **Quantum computation or quantum measurement as a mechanism.** No mathematical mechanism follows from
+  the analogy (§2.6). The analogy is kept as a dictionary.
+- ☆ **"The parity barrier is a sign problem"** (or NP-hard, or a computational barrier). It is an
+  information barrier for a class of methods (§2.6).
+- ☆ **Numerical evidence** for the joint law, for Chowla, or for twin primes. T5, T6 are DATA.
+
+---
+
+## 4. Recommended order
+
+1. **Round A1–A4 readings**: A1–A3 done (7 Dec); A4 (averages over h; novelty of §2.7) running.
+1b. **Route A** with **route S2** as its first theorem (Reichardt's goal is to break the barrier; route A
+   is the one route whose non-sieve input is already known to exist, on average).
+2. **An adversarial reading of §2.3 and §2.4** by a fresh instance (`prompts/02`) and by another vendor's
+   model (`prompts/03`). P1 is the one mathematical claim of this roadmap; it was written and checked in
+   the same session.
+3. **Statement checks** (`prompts/08`) for the 15 Lean theorems and the four hypotheses, in particular
+   the definitional traps recorded in `Hypotheses.lean` (tprod, 1/Γ at poles, cpow).
+4. **Route P (b), (c)** in Lean.
+5. **Route S1 → S2**, after the literature check.
+6. Decide on H and J after the readings. T and U stay parked.
+
+Stop conditions, written now: route P is finished when (a)–(d) and the Type-I statement are Lean
+theorems under named known theorems; route S is abandoned if 𝔖(z, w; h) and its h-average are in the
+literature; route H is closed after one reading of Bombieri's asymptotic sieve whichever way it comes out.
+The programme as a whole is reviewed by the author at a date set in `PROJECT-BRIEF.md` §6.
+
+## 5. What we may say, if it all works
+
+"We formalise the parity barrier in the language of the generating function Σ z^{Ω(n)}: Selberg's
+sieve-indistinguishable weights differ from the constant weight by the reflection z ↦ −z, which is
+negligible on the right half-plane and dominant on the left, with the imaginary axis as exact boundary;
+so coefficient extraction, which needs a contour around the origin, cannot be done with sieve
+information. We define the spectral singular series 𝔖(z, w; h), the conjectured main term of the joint
+distribution of (Ω(n), Ω(n+h)), which interpolates between independence and the Hardy–Littlewood
+constant, and compute its average over h." Not one clause of that is about infinitely many twin primes,
+and no clause may be read as progress on them.

@@ -1,0 +1,123 @@
+# Lean — status
+
+*Dated entries at the bottom, append-only. The tables are kept current.*
+
+Project `research/lean/Parity`. Lean `v4.35.0-rc3`, Mathlib `v4.35.0-rc3` (same packages as ulamnd).
+
+Status values: PROVED (no `sorry`, standard axioms) / PROVED UNDER `hyp_*` (named) / IN PROGRESS / TODO.
+The last column stays "pending" until a reader other than the formaliser has done the check
+(`prompts/08-lean-statement-check.md`).
+
+## Theorems
+
+| informal statement | Lean name | file | status | statement checked |
+|---|---|---|---|---|
+| The conjecture ⟺ beyond every N there is a twin pair | `twinPrimeConjecture_iff_forall_exists` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| The twin count is monotone in N | `twinCount_mono` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| The conjecture ⟺ the twin count is unbounded | `twinPrimeConjecture_iff_countUnbounded` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| The (1,1) cell of the joint Ω-spectrum of (n, n+2) is exactly the twin count | `jointCount_one_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| G_N(1, 1) = N | `jointGen_one_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| G_N(−1, −1) = Σ λ(n)λ(n+2) | `jointGen_neg_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| (1 + λ(n)) z^Ω(n) = z^Ω(n) + (−z)^Ω(n) for n ≠ 0, any commutative ring | `selberg_weight_mul_pow` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Σ (1 + λ(n)) z^Ω(n) = gen(z) + gen(−z): Selberg's ambiguity is the reflection z ↦ −z | `selbergGen_eq` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| 1 + λ(p) = 0 for p prime | `selberg_weight_prime` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| 1 + λ(n) ≥ 0 | `selberg_weight_nonneg` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| #{n ≤ N : Ω(n) = 1} = #{primes ≤ N} (the z¹ coefficient of gen is π(N)) | `gen_coeff_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Σ_{n ≤ N, Ω(n) = 1} (1 + λ(n)) = 0 (the z¹ coefficient of Selberg's transform is 0) | `selberg_coeff_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Re z = 0 ⟹ gen_N(−z) = conj gen_N(z) | `gen_neg_eq_conj_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Re z = 0 ⟹ ‖gen_N(−z)‖ = ‖gen_N(z)‖ (P1(a)) | `norm_gen_neg_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Re z = 0 ⟹ ‖selbergGen_N(z) − gen_N(z)‖ = ‖gen_N(z)‖ | `norm_selbergGen_sub_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| for n ≠ 0: (1 − λ(n)λ(n+2)) z^Ω(n) w^Ω(n+2) = z^Ω w^Ω' − (−z)^Ω (−w)^Ω': the gap-2 weight is the joint reflection | `gap2_weight_mul_pow` | `Spectrum.lean` | PROVED | faithful; STATUS row lacked n ≠ 0 (fixed) |
+| 1 − λ(p)λ(p+2) = 0 for twin pairs | `gap2_weight_twin` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Re z = Re w = 0 ⟹ G_N(−z, −w) = conj G_N(z, w) | `jointGen_neg_eq_conj` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Re z = Re w = 0 ⟹ ‖G_N(−z, −w)‖ = ‖G_N(z, w)‖ | `norm_jointGen_neg_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| the (2,0) and (0,2) cells of the joint spectrum are empty | `jointCount_two_zero`, `jointCount_zero_two` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| [z²] G_N(z, −z) = −(twin count) (boundary-line identity, §2.9) | `boundary_coeff_two` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| a prime q > 2N has FI weight 0 (twins with p+2 > 2N contribute nothing to (B); those with p+2 ∈ (N,2N] contribute ≈ −1 each) | `fiWeight_prime` | `FIConditions.lean` | PROVED | faithful; gloss corrected; hypothesis 1 ≤ N unnecessary |
+| **P1(b)**: under Selberg–Delange, with ‖c(z)‖ ≥ c > 0 and ‖c(−z)‖ ≤ C on K ⊂ {Re z ≥ σ₀ > 0, ‖z‖ ≤ R < 2}: ∀ε ∃x₀ ∀x ≥ x₀ ∀z ∈ K, ‖gen x (−z)‖ ≤ ε‖gen x z‖ | `selberg_ambiguity_negligible` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds on `sdConst` | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| **P1(c)**: the same on {Re z ≤ −σ₀}, roles exchanged | `selberg_ambiguity_dominant` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+
+Ranges: "n ≤ N" means 1 ≤ n ≤ N (`Finset.Icc 1 N`) throughout. Ω(0) = 0 and λ(0) = 0 in Mathlib; n = 0
+never occurs in the sums.
+
+## Named hypotheses (`hyp_*`)
+
+| name | stands for | status | position relative to `TwinPrimeConjecture` | attack (prompt 09 / claim) |
+|---|---|---|---|---|
+| `hyp_twinCountUnbounded` | the twin count is unbounded | open | equivalent (proved) | it is the goal |
+| `hyp_twinAsymp` | twinCount(x)·(log x)²/x → C > 0, C unspecified | open; Hardy–Littlewood (1923), constant left free | stronger (proved: R1) | none yet |
+| `hyp_selbergDelange` | Σ_{n≤x} z^Ω(n) = x (log x)^{z−1} sdConst z + O(x (log x)^{Re z − 2}), uniformly for ‖z‖ ≤ R < 2 | **known theorem** (Selberg 1954, Delange; Tenenbaum Part II ch. 5–6) — **source not yet read here**; until it is, the row is "as recalled" | independent of the goal (it is about all n) | T3 compares its leading term with data (DATA); statement check pending, with the source open |
+| `hyp_jointSelbergDelange` | the joint law for (n, n+2) with a free main-term function F | open, ours as a formulation | stronger *together with* ∂z∂w F(0,0) > 0 (not forced by the hypothesis; true for the conjectured F, = 𝔖(0,0;2)); target R2 | T5 (DATA); prompt 09 pending |
+
+| `hyp_FI_B_shiftedPrimes D Δ δ K` | FI's (B) for a_k = 1[k−2 prime]: Σ_m \|Σ_n γ(n,C)μ(mn)a_mn\| ≤ A(x)(log x)^{−K}, Δ, δ functions of x ≥ 2, K > 0 (corrected 7 Dec, ERRATA B1) | open | half of FI's sufficient condition | statement re-checked against the rendered p. 1043 by the statement check; none in FI's window known (§2.15) |
+| `hyp_FI_R_shiftedPrimes D K` | FI's basic (R), all t ≤ x, squarefree moduli (corrected, ERRATA B2) | open, EH-type | **not sufficient here**: the sequence is not squarefree-supported | — |
+| `hyp_FI_R3_shiftedPrimes D K` | FI §9 (R3): cubefree moduli up to D·L², L = (log x)^{2²⁴}, all t ≤ x (as reported by the statement check; not read with the source open by a second reader) | open, EH-type | with (B), FI's (9.1), (9.2) and FI's Theorem 2 (none stated here) ⟹ twin primes | none |
+
+**Definitional traps to check** (recorded in `Hypotheses.lean`): `tprod` is 1 on non-multipliable
+families; `Complex.Gamma` is 0 at 0, −1, −2, … so `(Gamma z)⁻¹` agrees with 1/Γ; `cpow` with a positive
+real base; the error term is stated with `Real.rpow`. `hyp_jointSelbergDelange` lets F depend on nothing
+but (z, w) and does not fix it; a reader should check that this does not make the hypothesis weaker than
+intended (F is determined by the asymptotic wherever the main term dominates the error).
+
+## Targets (ordered; see `research/ROADMAP.md` §3)
+
+| id | target | builds on | difficulty |
+|---|---|---|---|
+| P1b | `hyp_selbergDelange` ⟹ gen(−z)/gen(z) → 0 uniformly on compacts of {Re z > 0, ‖z‖ < 2} | H(z) ≠ 0, `Complex.Gamma_ne_zero`, compactness | medium |
+| P1c | the same with z, −z exchanged on {Re z < 0} | P1b | medium |
+| P1T | the weights 1 and 1 + λ have the same Type-I data to level x^{1−ε}, under a named PNT-for-λ hypothesis | `liouville_apply_mul` | easy–medium |
+| S1 | 𝔖(z, w; h): local factor closed form, convergence for ‖z‖, ‖w‖ < 2, special values | ulamnd's summability lemma | medium |
+| S2 | Σ_{h≤H}(1 − h/H) 𝔖(z, w; h) = H/2 − E(0)(log H)^κ/(2Γ(1+κ)) + O((log H)^{κ−1}): state first; proof needs a Selberg–Delange contour (not in Mathlib) — state the exact parts (local averages = 1, f_p(1), f_p(∞)) | S1 | exact parts easy–medium; asymptotic hard |
+| R2 | `hyp_jointSelbergDelange` with F = sd·sd·𝔖 ⟹ `hyp_twinAsymp` with C = 𝔖(0,0;2) | Cauchy's integral formula in two variables | hard |
+| L1 | `TwinPrimeConjecture` equals formal-conjectures' statement | their definitions | easy |
+
+## 2026-12-07 — project created
+
+Lake project on ulamnd's toolchain (packages symlinked). First build clean: 16 theorems, standard axioms
+only (the axioms printout lists 15; `twinCount_mono` is a helper and is not printed). Four hypotheses
+defined. No statement check has been done: every "pending" above is a real debt. Order of work in this
+session was Lean before scout for the exact identities (they were cheap to prove); the claim suite
+does not duplicate them, by AGENTS rule 5.
+
+## 2026-12-07 (third block) — the gap-2 weight
+
+Four theorems added (`gap2_weight_mul_pow`, `gap2_weight_twin`, `jointGen_neg_eq_conj`,
+`norm_jointGen_neg_of_re_eq_zero`); 20 theorems now printed in `Axioms.lean`, all on the standard axioms.
+The build took over ten minutes for this file; which tactic is slow was not investigated (debt: find it
+before the file grows).
+
+## 2026-12-07 (ninth block) — formalisation ledger
+
+Proved here: 24 theorems (all exact/finite or a reduction). **Not formalised, with reason** (AGENTS rule 1
+debts):
+
+| statement | where | status | why not yet / plan |
+|---|---|---|---|
+| P1(b), P1(c) | ROADMAP §2.3 | **formalised 7 Dec (tenth block)** under `hyp_selbergDelange` and explicit bounds on `sdConst` | remaining debt: the bounds themselves (next row) |
+| bounds on `sdConst` on compacts of {Re z > 0, ‖z‖ < 2}: lower bound at z, upper at −z | `HalfPlane.lean` arguments | true, unproved here | needs: multipliability of the Euler product for ‖z‖ < 2, non-vanishing of its factors, continuity, and `1/Γ(z) ≠ 0` for Re z > 0 (`Complex.Gamma` facts in Mathlib); a few days to two weeks |
+| closed form of the local factor E_p(z, w; h) | §2.4 | derived; checked by T4 | finite exact computation; days (geometric series over valuations) |
+| exact parts of S2: Σ_k P(v_p(h)=k) f_p(k) = 1; f_p(1), f_p(∞); E′(0) = 0 at the origin | §2.7 | derived; checked numerically | days each |
+| S2 asymptotic (the (log H)^κ term with a, b) | §2.7 | conjecture, numerically supported | needs a Selberg–Delange contour in h; not in Mathlib; months; not planned before a paper proof exists |
+| the joint law, its consequences at the origin (R2) | §2.4 | open hypothesis | R2 needs Cauchy's formula in two variables; medium–hard |
+| FI's theorem as `hyp_*` | §2.14 | known theorem | only after its side conditions are read with the source open (a partial statement could be false) |
+| the half-space picture for the gap-2 weight | §2.9 | conditional on the joint law | the exact parts are proved; the asymptotic part follows P1(b) once that is done |
+
+## 2026-12-07 (tenth block) — P1 formal
+
+`HalfPlane.lean`: P1(b) `selberg_ambiguity_negligible` and P1(c) `selberg_ambiguity_dominant`, built on the
+standard axioms, under `hyp_selbergDelange` and explicit hypotheses bounding `sdConst` on the set K. With
+the exact parts (a), (d) proved earlier, all four parts of P1 are now Lean statements. 26 theorems printed.
+Statement check (prompts/08) and adversarial reading (prompts/02) launched with fresh readers.
+
+## 2026-12-07 (eleventh block) — first statement check
+
+A fresh model reader (no session context, told not to read proofs) checked every statement, with
+Selberg–Delange compared against Cellarosi's quotation of Selberg and FI's (R), (B) against an image of
+FI98 p. 1043. Verdicts: two NOT THE SAME (`hyp_FI_B_shiftedPrimes`: absolute value outside instead of inside
+the m-sum, and missing guards on Δ, δ, K; `hyp_FI_R_shiftedPrimes`: only t = x, and FI's basic theorem
+assumes squarefree support, which the shifted primes lack, so (R3) + Theorem 2 are the relevant form).
+Both fixed the same day (ERRATA B1, B2); `hyp_FI_R3_shiftedPrimes` added. Everything else faithful,
+with the notes recorded in the table. P1(b), P1(c) are non-vacuous (K = {1}, resp. {−1}, satisfy the
+bounds, using Mathlib's sdConst(−1) = 0). Not checked by the reader: Selberg 1954, Delange, Tenenbaum
+themselves; FI's side conditions in detail.
