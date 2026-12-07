@@ -345,3 +345,76 @@ def shift_average_b(z: complex, w: complex, primes: list[int], kmax: int = 60) -
     a = -E0 * rgamma(1 + kap) / 2
     b = -E0 * rgamma(kap) / 2 * (math.log(2 * math.pi) + kap * euler_gamma - 1 + dlog)
     return a, b, dlog
+
+
+# ---------------------------------------------------------------- the complete h-average (ROADMAP §2.7, B9)
+
+_B2K = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510, 43867 / 798, -174611 / 330]
+
+
+def zeta_em(s: complex) -> complex:
+    """ζ(s) by Euler–Maclaurin (s ≠ 1), N chosen ≥ |Im s| + 60; accurate to ~1e-12 for |s| up to a few hundred.
+    Tested against ζ(2) = π²/6, ζ(4) = π⁴/90, ζ(0) = -1/2, ζ(-1) = -1/12."""
+    s = complex(s)
+    N = max(60, int(abs(s.imag)) + 60)
+    t = sum(n ** (-s) for n in range(1, N)) + N ** (1 - s) / (s - 1) + N ** (-s) / 2
+    poch = s
+    for k in range(1, 11):
+        t += _B2K[k - 1] / math.factorial(2 * k) * poch * N ** (-s - 2 * k + 1)
+        poch *= (s + 2 * k - 1) * (s + 2 * k)
+    return t
+
+
+def local_alphas(z: complex, w: complex, p: int) -> tuple[complex, complex]:
+    """f_p(k) = α₀ + α₁ (zw/p)^k for every k ≥ 0 (exact, from the closed form of E_p)."""
+    q = 1 / p
+    beta = (p - 2) / (p - 1) + (1 - q) / (p - 1) * w / (1 - w / p)
+    den = local_single(z, p) * local_single(w, p)
+    a0 = (1 - q) / (1 - q * z * w) / den
+    a1 = (1 - q) * (beta - 1 / (1 - q * z * w) + q * z / (1 - q * z)) / den
+    return a0, a1
+
+
+def shift_average_coefficients(z: complex, w: complex, primes: list[int], riesz: int = 1) -> tuple[complex, complex]:
+    """(a, b) of the (log H)^κ and (log H)^{κ-1} terms of Σ_{h≤H} (1 - h/H)^r 𝔖(z, w; h), r = riesz ∈ {1, 2},
+    with E(0) and E'(0)/E(0) from the closed forms (analytic continuation; valid for all |z|, |w| < 2 except
+    zw ∈ {2, 3}). Kernel K(s) = r!/((s+1)…(s+r)), K'(0)/K(0) = -1 (r = 1), -3/2 (r = 2)."""
+    kap = (1 - z) * (1 - w)
+    lE = 0j
+    dl = 0j
+    for p in primes:
+        a0, a1 = local_alphas(z, w, p)
+        lE += cmath.log(a0 * (1 - 1 / p) ** kap)
+        dl += math.log(p) * (kap / (p - 1) + a1 / (a0 * (1 - z * w / p)))
+    E0 = cmath.exp(lE)
+    kprime = {1: -1.0, 2: -1.5}[riesz]
+    a = -E0 * rgamma(1 + kap) / 2
+    b = -E0 * rgamma(kap) / 2 * (math.log(2 * math.pi) + kap * 0.5772156649015329 + kprime + dl)
+    return a, b
+
+
+def shift_average_poles(z: complex, w: complex, H: float, primes: list[int], M: int = 10,
+                        riesz: int = 1) -> complex:
+    """The p-adic terms of Σ_{h≤H}(1 - h/H)^r 𝔖(z, w; h): for each prime p < |zw|, the poles of
+    F_p(s) = α₀/(1 - p^{-s}) + α₁/(1 - (zw/p) p^{-s}) at s_m = log_p(zw) - 1 + 2πi m/log p, |m| ≤ M, with residue
+    α₁/log p times D without its p-factor, D^{(p)}(s) = ζ(s)(1 - p^{-s}) ζ(s+1)^κ (1 - p^{-1-s})^κ E^{(p)}(s)."""
+    kap = (1 - z) * (1 - w)
+    kern = (lambda s: 1 / (s * (s + 1))) if riesz == 1 else (lambda s: 2 / (s * (s + 1) * (s + 2)))
+    tot = 0j
+    for p in (2, 3):
+        if abs(z * w) <= p:
+            continue
+        a0, a1 = local_alphas(z, w, p)
+        for m in range(-M, M + 1):
+            s = cmath.log(z * w) / math.log(p) - 1 + 2j * math.pi * m / math.log(p)
+            le = 0j
+            for q_ in primes:
+                if q_ == p:
+                    continue
+                b0, b1 = local_alphas(z, w, q_)
+                le += cmath.log((b0 + b1 * (1 - q_ ** (-s)) / (1 - z * w / q_ * q_ ** (-s)))
+                                * (1 - q_ ** (-1 - s)) ** kap)
+            Dp = (zeta_em(s) * (1 - p ** (-s)) * cmath.exp(kap * cmath.log(zeta_em(s + 1)))
+                  * (1 - p ** (-1 - s)) ** kap * cmath.exp(le))
+            tot += a1 / math.log(p) * Dp * H ** s * kern(s)
+    return tot

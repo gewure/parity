@@ -78,3 +78,10 @@ test (small positive κ) and is otherwise only consistent with the data.
 - **T12** (shifted-prime slice): S/P = 1.08, 1.06, 1.03 − 0.14i, 1.06 − 0.21i at 0/45/90/135° (x = 2·10⁶;
   1.10…1.23 at 2·10⁵): the slice law derived from the joint law fits with the usual O(1/log x) excess.
   Twin count by arcs: +1.42 / −0.38 / −0.03 (right / band / left). Bombieri-family algebra exact. DATA except (c).
+
+## 7 Dec 2026 (thirteenth block) — T13
+
+- **T13** (complete h-average, DATA): with weights (1 − h/H)², the formula with p-adic pole terms (p = 2, 3 < |zw|)
+  and the (log H)^κ, (log H)^{κ−1} terms leaves remainders 0.08 (of −6844) at (1.8, 1.8), −0.043 (of −14.0) at
+  (1.5, 1.5), −0.009 (of −10.6) at (1.2, 1.9), 0.0007 (of −1.2) at (0.5, 0.5), H = 10⁶; pole series truncated at
+  |m| ≤ 5 and 15 (difference ≤ 0.07). Nothing fitted.

@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-07T14:23:22+00:00",
+  "generated": "2026-12-07T14:30:05+00:00",
   "mode": "fast",
-  "revision": "a1223cf+dirty",
+  "revision": "aa72623+dirty",
   "seed": 20261207,
   "python": "3.14.7",
   "platform": "Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43",
@@ -19,7 +19,7 @@
       "statement": "[harness] The suite can refute: the sieve for Omega(n) and trial division agree on every n in a range, and Omega(n) = 1 exactly for the primes there (Miller-Rabin).",
       "refuted_if": "omega_table and omega_trial differ for any n in the range, or Omega(n) = 1 differs from is_prime(n) for any n (exact).",
       "declared_runtime": "seconds",
-      "seconds": 0.044
+      "seconds": 0.043
     },
     {
       "verdict": "SUPPORTED",
@@ -72,7 +72,7 @@
       "statement": "[number, DATA] The joint prime-factor spectrum of (n, n+2): the table #{n <= N : Omega(n) = a, Omega(n+2) = b} for small a, b. Cell (1,1) is the twin count (Lean: jointCount_one_one), cross-checked here by direct primality tests.",
       "refuted_if": "cell (1,1) differs from #{n <= N : n, n+2 prime} counted by Miller-Rabin (exact). The rest of the table is DATA.",
       "declared_runtime": "seconds",
-      "seconds": 0.042
+      "seconds": 0.049
     },
     {
       "verdict": "SUPPORTED",
@@ -89,7 +89,7 @@
       "statement": "[explore] The phase family is lossless and nothing more: the joint spectrum table is recovered exactly from the transform G_N(z, w) sampled at K x K roots of unity (K > max Omega), with G_N evaluated directly from n, not from the table.",
       "refuted_if": "after rounding, any cell of the reconstructed table differs from the directly counted table. Budget: floating error <= N * K^2 * 1e-15, which is < 0.5 for the sizes used, so rounding is exact.",
       "declared_runtime": "seconds; full about 20 s",
-      "seconds": 0.04
+      "seconds": 0.043
     },
     {
       "verdict": "SUPPORTED",
@@ -169,7 +169,7 @@
       "statement": "[explore + number] The parity half-plane (one variable). On |z| = 1, z = e^{i theta}: (a) |gen(-z)| = |gen(z)| exactly at theta = pi/2 (Lean: norm_gen_neg_of_re_eq_zero); (b) the Selberg ambiguity ratio |gen(-z)|/|gen(z)| is < 1 for |theta| < pi/2 and > 1 for |theta| > pi/2 at the sampled angles; (c) the ratio is compared with the Selberg-Delange leading-term prediction (log x)^{-2 cos theta} |sd(-z)/sd(z)| as DATA.",
       "refuted_if": "(a) fails beyond floating error N * 1e-12; or (b) the sign of log(ratio) is wrong at any sampled angle outside 80..100 degrees. (b) is an asymptotic statement checked at one x; the window 80..100 degrees is excluded in advance because the asymptotic separation there is less than the O(1/log x) relative corrections of Selberg-Delange. (c) gets no verdict.",
       "declared_runtime": "seconds",
-      "seconds": 0.088
+      "seconds": 0.093
     },
     {
       "verdict": "SUPPORTED",
@@ -205,7 +205,7 @@
       "statement": "[number] The spectral singular series S(z, w; h) = prod_p E_p(z,w;h)/(E_p(z)E_p(w)): (a) the closed-form local factor E_p(z, w; h) agrees with enumeration mod p^K within its budget, for |z|, |w| <= 1; (b) the exact densities at (a, b) = (0, 0) are rational and match the closed form at z = w = 0; (c) S(0, 0; h) equals the Hardy-Littlewood singular series computed from its classical closed form (independent route), for h = 2, 4, 6, 30, and S(0, 0; h) = 0 for odd h; (d) S(z, 1; h) = S(1, w; h) = 1.",
       "refuted_if": "(a) |closed - enum| > 4 p^{-K} for any tested (p, h, z, w); (b) any mismatch beyond 1e-12; (c) the two routes for S(0,0;h) differ by more than the sum of their truncation bounds (both truncated at the same P; per-factor agreement is exact, so the bound used is 1e-9 relative); (d) |S - 1| > 1e-9.",
       "declared_runtime": "seconds",
-      "seconds": 0.368
+      "seconds": 0.385
     },
     {
       "verdict": "DATA",
@@ -236,7 +236,7 @@
       "statement": "[explore, DATA] The joint Selberg-Delange law (hyp_jointSelbergDelange) with the conjectured constant F(z,w) = sd(z) sd(w) S(z,w;2): ratios of jointGen_N(z,w) to N (log N)^{z+w-2} F(z,w) at real z, w in {0.25, 0.5, 1, 1.5}.",
       "refuted_if": "No verdict: the conjectured law has relative corrections of order 1/log N (about 7% at N = 2e6) with unknown constants, so no tolerance can be derived. Reported as DATA (leancoop F2). The z = 1 or w = 1 rows are Selberg-Delange itself (S = 1), a calibration of the size of the lower-order terms.",
       "declared_runtime": "seconds",
-      "seconds": 0.27
+      "seconds": 0.288
     },
     {
       "verdict": "DATA",
@@ -357,7 +357,7 @@
       "statement": "[explore, DATA] The phase torus: |C_N(theta, phi)|/N for C_N = jointGen_N(e^{i theta}, e^{i phi}), on a grid, against the modulus (log N)^{cos theta + cos phi - 2} |F| of the conjectured law. Also the logarithmically averaged version sum_n z^Omega(n) w^Omega(n+2) / n.",
       "refuted_if": "No verdict (DATA): see T5 for why no tolerance exists. Recorded for the qualitative picture: where on the torus the correlation is large and where it cancels.",
       "declared_runtime": "seconds",
-      "seconds": 0.707
+      "seconds": 0.739
     },
     {
       "verdict": "SUPPORTED",
@@ -528,7 +528,7 @@
       "statement": "[explore, DATA] Route S2 / route A main term (domain |zw| < 2: ERRATA B9), with TWO predicted coefficients imposed and none fitted. M(H) = sum_{h<=H} (1-h/H) S(z,w;h) = H/2 + a (log H)^k + b (log H)^(k-1) + O((log H)^(k-2)), k = (1-z)(1-w), a = -E(0)/(2 Gamma(1+k)), b = -(E(0)/(2 Gamma(k))) [log 2pi + k gamma - 1 + E'(0)/E(0)] (ROADMAP 2.7). Observable: R(H) (log H)^(2-k) with R = M - H/2 - a L^k - b L^(k-1), at H = 1e3..1e6; it should level off. Null comparison: the same with b replaced by 1.2 b. Also: b at (0,0) equals the published constant (1 - gamma - log 2pi)/2.",
       "refuted_if": "(i) b(0,0) differs from (1 - gamma - log 2 pi)/2 by more than 1e-9 (exact identity, E'(0) = 0 there): REFUTED. (ii) The flatness comparison has no derived budget and is DATA: per point, the spread of R L^(2-k) over the H range against the spread with 1.2 b (KNOWLEDGE F6: never a bare ratio).",
       "declared_runtime": "seconds; full about 1 minute",
-      "seconds": 11.371
+      "seconds": 11.335
     },
     {
       "verdict": "DATA",
@@ -567,7 +567,7 @@
       "statement": "[explore, DATA] Route 3, the circle-method obstruction in the z-plane. Cauchy-Schwarz with Parseval bounds |G_x(z,w;2)| by sqrt(sum |z|^(2 Omega(n)) * sum |w|^(2 Omega(n))) (exact inequality). With Selberg-Delange sizes this bound exceeds the conjectured main term by (log x)^((|z-1|^2 + |w-1|^2)/2). Reported: the measured log(bound/|G|) / log log x against that exponent.",
       "refuted_if": "The inequality itself is exact (checked: bound >= |G| everywhere; a violation would be a code error). The exponent comparison is DATA: log log x = 2.67 at x = 2e6, constants are of the same order.",
       "declared_runtime": "seconds",
-      "seconds": 0.053
+      "seconds": 0.055
     },
     {
       "verdict": "SUPPORTED",
@@ -788,7 +788,7 @@
       "statement": "[explore + DATA] The gap-2 obstruction in the z-plane (ROADMAP 2.9). (a) [z^2] G_N(z, -z) = -#{twins <= N} exactly; (b) on the purely imaginary 2-plane |G(-z,-w)| = |G(z,w)| (Lean norm_jointGen_neg_of_re_eq_zero); (c) on the unit torus, the sign of log|G(-z,-w)/G(z,w)| is the sign of -(Re z + Re w) at every grid point off the hyperplane Re z + Re w = 0.",
       "refuted_if": "(a) any mismatch (exact integer); (b) beyond floating error N * 1e-12; (c) a wrong sign at any grid point with |Re z + Re w| >= 0.1 (a finite-x check of a conditional asymptotic statement; the margin 0.1 is set in advance because (log x)^(0.2) = 1.2 at x = 2e6 is the smallest separation trusted). Values on the hyperplane are DATA.",
       "declared_runtime": "seconds",
-      "seconds": 0.047
+      "seconds": 0.046
     },
     {
       "verdict": "SUPPORTED",
@@ -899,7 +899,98 @@
       "statement": "[explore, DATA] The shifted-prime slice law and where the twin count lives. (a) S(w) = sum_{p<=x} w^Omega(p+2) against P(w) = x (log x)^(w-2) c(w) S(0,w;2), the [z^1]-coefficient of the joint law, at angles 0..135 deg; (b) the twin count = (1/2pi) integral S(e^{i phi}) e^{-i phi} d phi split into arcs |phi| < 60, 60..120, > 120 deg; (c) Bombieri's one-parameter family of fakes 1 + c lambda(p+2): check exactly that its twin count is (1 - c) * twins and its value at w = -1 is S(-1) + c pi(x).",
       "refuted_if": "(c) is exact algebra on the data (mismatch beyond 1e-6 relative = code error -> REFUTED). (a), (b) are DATA: the law has O(1/log x) corrections and no budget.",
       "declared_runtime": "seconds",
-      "seconds": 0.098
+      "seconds": 0.096
+    },
+    {
+      "verdict": "DATA",
+      "summary": "H = 100000: largest |remainder| / |R2 - H/3| at the top H = 6.1e-03 over the 4 points",
+      "numbers": {
+        "H": 100000,
+        "rows": {
+          "z=1.8,w=1.8": {
+            "zw": 3.24,
+            "kappa": 0.64,
+            "R2-H/3": {
+              "1000": -55.55,
+              "10000": -277.353,
+              "100000": -1375.286
+            },
+            "remainder_M5": {
+              "1000": 0.1188,
+              "10000": 0.0988,
+              "100000": 0.0546
+            },
+            "remainder_M15": {
+              "1000": 0.1157,
+              "10000": 0.0905,
+              "100000": 0.0757
+            }
+          },
+          "z=1.5,w=1.5": {
+            "zw": 2.25,
+            "kappa": 0.25,
+            "R2-H/3": {
+              "1000": -3.43,
+              "10000": -5.672,
+              "100000": -8.999
+            },
+            "remainder_M5": {
+              "1000": -0.1081,
+              "10000": -0.0738,
+              "100000": -0.0552
+            },
+            "remainder_M15": {
+              "1000": -0.1083,
+              "10000": -0.074,
+              "100000": -0.055
+            }
+          },
+          "z=1.2,w=1.9": {
+            "zw": 2.28,
+            "kappa": 0.18,
+            "R2-H/3": {
+              "1000": -2.594,
+              "10000": -4.22,
+              "100000": -6.709
+            },
+            "remainder_M5": {
+              "1000": -0.0191,
+              "10000": -0.0129,
+              "100000": -0.0108
+            },
+            "remainder_M15": {
+              "1000": -0.0193,
+              "10000": -0.0131,
+              "100000": -0.0107
+            }
+          },
+          "z=0.5,w=0.5": {
+            "zw": 0.25,
+            "kappa": 0.25,
+            "R2-H/3": {
+              "1000": -1.013,
+              "10000": -1.088,
+              "100000": -1.151
+            },
+            "remainder_M5": {
+              "1000": 0.0034,
+              "10000": 0.002,
+              "100000": 0.0009
+            },
+            "remainder_M15": {
+              "1000": 0.0034,
+              "10000": 0.002,
+              "100000": 0.0009
+            }
+          }
+        }
+      },
+      "notes": "Singular series, not primes. The p-adic pole terms exist only for |zw| > p; for |zw| < 2 the formula reduces to the (log H)^kappa expansion of T7.",
+      "key": "T13",
+      "statement": "[explore, DATA] The COMPLETE h-average of the spectral singular series on |z|, |w| < 2 (ROADMAP 2.7, after ERRATA B9): with Riesz weights (1 - h/H)^2, R2(H) = sum_{h<=H} (1-h/H)^2 S(z,w;h) = H/3 + [p-adic pole terms for p = 2, 3 < |zw|] + a (log H)^k + b (log H)^(k-1) + O((log H)^(k-2)), nothing fitted. Points: (1.8,1.8) (zw = 3.24, 2- and 3-adic poles), (1.5,1.5) and (1.2,1.9) (2-adic), (0.5,0.5) (none).",
+      "refuted_if": "No verdict (DATA): the remainder has no derived budget; the pole series is truncated at |m| <= M and its truncation is shown by comparing M = 5 and M = 15. Recorded: remainder and its size relative to R2 - H/3.",
+      "declared_runtime": "seconds; full about a minute",
+      "seconds": 8.357
     }
   ]
 }

@@ -100,6 +100,9 @@ Errors in claim conditions, scripts and drafts that never left the session are r
 > a). **Replacement:** "for |zw| < 2", with the residue terms named for larger |zw|. **Found by:** same reader (its F1;
 > none of our seven test points had |zw| ≥ 2). **Applied:** yes (ROADMAP, T7 statement).
 
+> *Follow-up to B9 (same day):* the complete formula for |zw| ≥ 2, with the p-adic pole terms, is in ROADMAP
+> §2.7 and claim T13; B9's restriction "for |zw| < 2" stands for the (log H)^κ expansion alone.
+
 > **B10.** (7 Dec 2026; claim T3 and its CONCLUSIONS entry) The sign pattern at θ > 90° offered as support; it is the
 > reciprocal of θ < 90° by an identity (now Lean `norm_gen_neg_conj`). No error scale was quoted. **Applied:** note
 > added to T3. **Found by:** same reader.

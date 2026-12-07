@@ -410,6 +410,23 @@ wrong sign; at (1.3, 1.3) (|zw| = 1.69) the formula holds. So the formula is a s
 beyond, the 2-adic (and from |zw| = 3 the 3-adic) residue terms must be added. The reading confirmed the
 full expansion (a, b, E(0), E′(0)/E(0), the error term) for |zw| < 2.
 
+**The complete formula on |z|, |w| < 2 (7 Dec, thirteenth block, after B9).** The closed form gives, exactly for
+every k ≥ 0, f_p(k) = α₀ + α₁·(zw/p)^k (`lib/spectrum.py: local_alphas`, unit-tested), so the p-part of D is
+F_p(s) = α₀/(1 − p^{−s}) + α₁/(1 − (zw/p)p^{−s}). Hence, for Riesz weights of order r ∈ {1, 2},
+
+  Σ_{h≤H}(1 − h/H)^r 𝔖(z, w; h) = H/(r+1) + Σ_{p < |zw|} Σ_m (α₁/log p) D^{(p)}(s_m) K_r(s_m) H^{s_m}
+                                   + a (log H)^κ + b_r (log H)^{κ−1} + O((log H)^{κ−2}),
+
+with s_m = log_p(zw) − 1 + 2πim/log p (p ∈ {2, 3} since |zw| < 4), D^{(p)}(s) = ζ(s)(1 − p^{−s}) ζ(s+1)^κ
+(1 − p^{−1−s})^κ E^{(p)}(s), K_1(s) = 1/(s(s+1)), K_2(s) = 2/(s(s+1)(s+2)); a as before, b_r with
+K_r′(0)/K_r(0) = −1, −3/2 in place of "−1"; E(0) and E′(0)/E(0) by analytic continuation of the closed forms
+(the earlier code summed a series that diverges for |zw| > 2). Poles with Re s_m < 0 (|zw| < p) contribute
+H^{Re s_m} → 0 and are dropped; zw ∈ {2, 3} (double poles) is excluded. **Numerics (T13, r = 2, nothing
+fitted, H ≤ 10⁶):** remainder/signal ≤ 3·10⁻³ at (1.8, 1.8) (zw = 3.24, 2- and 3-adic terms; remainder
+0.01–0.08 against −6844), (1.5, 1.5), (1.2, 1.9), (0.5, 0.5), shrinking in H as the next term should. With
+r = 1 the pole series converges too slowly (terms ~ m^{−1.5}) for a clean numerical test. Status: derived,
+numerically supported, unproved; the derivation of the pole terms has not been read by anyone else.
+
 It is the Selberg–Delange method again, now in the shift variable h. Checks: at (z, w) = (0, 0), κ = 1 and
 E(0) = 1, giving −½ log H, the classical second-order term of the Cesàro mean of the twin singular series
 (confirmed by round A4: Σ_{k≤x}(x−k)𝔖(k) = ½x² − ½x log x + ½(1 − γ − log 2π)x + E(x), Goldston 1990,

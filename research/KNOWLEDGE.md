@@ -228,6 +228,11 @@ from another conversation, not an assessment of this repository.
   - **Git.** At Reichardt's request the repository was put under git; first commit a1223cf (state at the end of
     7 Dec). The two reviews renamed `…-pre-a1223cf.md` (they read the working state before that commit). From
     now on: a commit after every block.
+  - **Thirteenth block.** S2 completed on the whole domain |z|, |w| < 2: f_p(k) = α₀ + α₁(zw/p)^k exactly, so the
+    p-factor of D(s) has explicit poles for |zw| > p, giving oscillating terms H^{s_m}; with these and the
+    analytically continued a, b the remainder is ≤ 3·10⁻³ of the signal at four points including zw = 3.24
+    (T13, Riesz weights). The fatal finding B9 is thereby turned into the complete formula (derived, not read
+    by anyone else).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

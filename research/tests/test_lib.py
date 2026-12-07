@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from lib.check import agree, in_units_of_error  # noqa: E402
-from lib.spectrum import (cgamma, eval_joint, eval_single, exact_local_pair, is_prime,  # noqa: E402
+from lib.spectrum import (zeta_em, local_alphas, cgamma, eval_joint, eval_single, exact_local_pair, is_prime,  # noqa: E402
                           joint_table, local_pair_closed, local_single, omega_table, omega_trial,
                           primes_upto, rgamma, sd_const, single_table, spectral_singular_series,
                           twin_constant_closed)
@@ -85,6 +85,22 @@ class TestLocal(unittest.TestCase):
     def test_sd_const_at_one(self):
         pr = primes_upto(1000)
         self.assertAlmostEqual(abs(sd_const(1, pr) - 1), 0, places=12)
+
+
+class TestCompleteS2(unittest.TestCase):
+    def test_zeta_exact_values(self):
+        self.assertAlmostEqual(abs(zeta_em(2) - math.pi ** 2 / 6), 0, places=12)
+        self.assertAlmostEqual(abs(zeta_em(4) - math.pi ** 4 / 90), 0, places=12)
+        self.assertAlmostEqual(abs(zeta_em(0) + 0.5), 0, places=12)
+        self.assertAlmostEqual(abs(zeta_em(-1) + 1 / 12), 0, places=12)
+
+    def test_alphas_reproduce_local_factor(self):
+        for z, w in [(0.7, -0.4), (1.8, 1.8), (0.3j, 1.1)]:
+            for p in (2, 3, 7):
+                a0, a1 = local_alphas(z, w, p)
+                for k in range(5):
+                    f = local_pair_closed(z, w, p, p ** k) / (local_single(z, p) * local_single(w, p))
+                    self.assertAlmostEqual(abs(f - (a0 + a1 * (z * w / p) ** k)), 0, places=11)
 
 
 class TestCheck(unittest.TestCase):
