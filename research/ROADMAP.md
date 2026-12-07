@@ -1026,6 +1026,44 @@ twin primes would follow from FI's Theorem 2; they do not, and the first useful 
 ranges are covered. I2 and I6 are recorded as the two genuinely different directions (automorphy in a complex rank;
 a Stickelberger-type encoding), both without a known starting object.
 
+### 2.19 Route Q mapped: the core is the problem itself
+
+*7 Dec, seventeenth block. Round A10 (`literature-rounds/2026-12-07/A10-route-Q.md`; ~15 PDFs read by a model, with
+pages; Opera de Cribro, Iwaniec 1972/1980, BFI, Deshouillers–Iwaniec 1982 not opened).*
+
+**Corrections to §2.18 I1 (ERRATA B14).** Because of the absolute value in (B), the variable m carries c_m μ(m) with
+c_m arbitrary, so m is never smooth; the ranges are n ∈ (x^{1/3}, x^{1/2}), m ∈ (x^{1/2}, x^{2/3}); and the
+Type II × Type II pieces are **not** "of Kloosterman type": every Kloosterman/spectral input in the literature
+(Deshouillers–Iwaniec Thm 12, Drappeau, Lichtman, Pascadi's large sieve) needs two smooth variables, and these
+pieces have none (A10's inference from the shape of those theorems).
+
+**The coverage table** (A10's bookkeeping; Vaughan's identity from memory there):
+
+| piece of (B) for p + 2 | status |
+|---|---|
+| p-side Type I, modulus a ≤ x^{1/2−ε} | covered (Bombieri–Vinogradov for convolutions) |
+| piece (i): (c·μ) * μ′ in the class −2, moduli a > x^{1/2} | open (Fouvry–Radziwiłł reach 17/33 with absolute values but save only (log x)^{1−ε}; Maynard / Grimmelt–Teräväinen need triply well-factorable moduli) |
+| Type III pieces | open |
+| Type II × Type II, a ∈ [θ_I/2, 1 − θ_I/2] for Type-I level x^{θ_I} | **open, and the window never closes for θ_I < 1: the parity-carrying part** |
+| (R3) at level > 2/3 with absolute values | open (EH would give it; GRH would not; record with factorable weights 5/8, Pascadi arXiv:2505.00653) |
+
+FI (p. 1046): "we have no idea how to prove … (B)". Tao (2014 post, per A10): such correlations are at least as
+difficult as twin primes. **So route Q does not reduce the problem; it re-identifies its core**: the correlation of
+two arbitrary bilinear forms over the split quadric ab − mn = −2, in the window around x^{1/2}. Route Q is closed as
+a reduction; its table stays as the map of the wall.
+
+**A reformulation of the core, recorded (I9).** Solutions of ab − mn = −2 are the integer matrices
+[[a, m], [n, b]] of determinant −2, i.e. three SL₂(ℤ)-cosets: the core is a sum over a Hecke correspondence (T₂)
+of a product function α(a)β(b)γ(m)δ(n) of the four entries. Spectral theory needs that function to be smooth on
+SL₂(ℝ); arithmetic coefficients are not. Likely classical; no route from it is visible. Recorded, not rated.
+
+**I6 examined once more.** Pellet's formula works in F_q[T] because the Frobenius acts as a *permutation of the roots*
+of f, and μ(f) is the sign of that permutation. For an integer n there is no Galois-type object whose "Frobenius sign"
+is λ(n): the prime factors of n carry no permutation action. Quadratic reciprocity gives λ(n) = (p/n) only when p is a
+non-residue modulo every prime factor of n, i.e. on sets defined by the factorisation already. **The precise missing
+object for I6: a family of Galois-type structures X_n, defined without factoring n, with sign(Frob | X_n) = λ(n).**
+None is known; recorded as the sharpest form of N5/I6.
+
 ---
 
 ## 3. The routes
@@ -1075,7 +1113,7 @@ zero-density input by GRH and see where the next bottleneck is.
 **Effort.** Reading 1 week [high]; a derivation, if the gap is real, weeks to months [low]. A specialist is the right
 reader here.
 
-### Route Q — (B) for p + 2 through the split quadric ab − mn = −2   ★★★ · TP: ★★
+### Route Q — (B) for p + 2 through the split quadric ab − mn = −2   closed as a reduction (§2.19: the open core is the problem itself; the table stays as the map)
 
 From §2.18 I1. First step: the decomposition with exact ranges, and a literature round asking, piece by piece, which
 known theorem (Bombieri–Friedlander–Iwaniec, Maynard's large-moduli papers, Deshouillers–Iwaniec, Drappeau) covers which

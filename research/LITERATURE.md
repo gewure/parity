@@ -66,6 +66,10 @@ leans on. **No source has been read by a person.**
 | Wo | Wolke (twin version under GRH, H ≥ L^{27}) | attributed by KPP p. 276 | **unlocated** | A9 |
 | KLM26 | Kandhil–Languasco–Moree (2026) | GRH + pair correlation for Dirichlet L-zeros ⟹ Montgomery's conjecture for primes in APs ⟹ EH | **abstract only** | A9 |
 | MRT-fn4 | MRT I, footnote 4 | their averaging arguments fail for H below ≈ log X even under GRH/GLH/EH (the h = 0 term dominates) | per A9 | A9 |
+| Pas25 | Pascadi, arXiv:2505.00653 | primes in APs to level 5/8 − ε with factorable weights (supersedes Lichtman's 66/107) | per A10's report | A10 |
+| FR | Fouvry–Radziwiłł | μ in APs to 17/33 with absolute values, saving (log x)^{1−ε} | per A10 | A10 |
+| GT | Grimmelt–Teräväinen, Thm 1.3 | level 3/5 for μ with triply well-factorable weights | per A10 | A10 |
+| FI98-p1046 | Friedlander–Iwaniec 1998, p. 1046 | "we have no idea how to prove … (B)" | per A10 (read) | A10 |
 
 "per A·'s report" means: the report gives a status for it; check the report before using the entry.
 

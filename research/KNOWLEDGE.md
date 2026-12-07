@@ -100,6 +100,8 @@ as breaking the barrier, F4; route A is now the goal route):
   the OpenAI release, Walsh arXiv:2610.40439, Hu–Lü–Wang–Wu arXiv:2611.12756) as established; they are
   unrefereed and several are AI-assisted. They may be stated as `hyp_*` with status "claimed in a preprint".
 - No "bilinear in the modulus" as parity-breaking (F7).
+- No "route Q reduces twin primes to (B)" or "the Type II × Type II pieces are treatable by Kuznetsov" (A10, B14); no
+  "66/107 is the record" (Pascadi 5/8).
 - No "finitely many sign facts suffice below level 1" (route D closed, §2.14).
 - No "EH implies twin primes" via the 2026 claims, and no "one number suffices under EH" outside the
   idealised family (F8).
@@ -268,6 +270,12 @@ from another conversation, not an assessment of this repository.
     new route Q; recorded as genuinely different but without a starting object: I2 (complex-rank shifted
     convolutions), I6 (a Stickelberger-type encoding); dead with reasons: I3 (tilted entropy), I4 (bulk middle),
     I5 (dilated gap families).
+  - **Seventeenth block.** A10 returned: route Q's machinery is standard (dispersion, BFI/Maynard/Pascadi); the open core
+    is Type II × Type II over ab − mn = −2 with no smooth variable, a window [θ_I/2, 1 − θ_I/2] that never closes below
+    level 1, "at least as difficult as twin primes" (Tao); plus (R3) needs EH with absolute values. Route Q closed as a
+    reduction (§2.19), its table kept as the map of the wall; ERRATA B14. I9 (Hecke T₂ form of the core) recorded; I6
+    sharpened: the missing object is a Galois-type structure X_n, defined without factoring n, with
+    sign(Frob | X_n) = λ(n).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

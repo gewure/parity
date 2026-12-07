@@ -127,3 +127,10 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > terms (≈ 7·10⁻⁵ of the signal); the ratio holds at H = 10⁶ only (3·10⁻² at H = 10³); T13 does not test the m ≠ 0
 > terms; at (1.8, 1.8) b dominates a and T13 cannot tell b from 1.2b. **Replacement:** paper-S2 §5 wording. **Found by:**
 > same reader (G3–G5). **Applied:** yes.
+
+> **B14.** (7 Dec 2026; ROADMAP §2.18 I1 and route Q) "with weights factorable for coprime m, n … μ(m) …", "all variables
+> ≈ x^{1/4}…x^{1/2}", "quadrilinear Kloosterman-type forms … handles such forms when enough variables are smooth". With the
+> absolute value inside the m-sum (B1), m carries an arbitrary coefficient times μ(m); the ranges are n ∈ (x^{1/3}, x^{1/2}),
+> m ∈ (x^{1/2}, x^{2/3}); and the Type II × Type II pieces have no smooth variable, so no Kloosterman/spectral input applies.
+> **Replacement:** ROADMAP §2.19. **Found by:** literature round A10 (model). **Applied:** yes. (§2.18 is kept as written,
+> with this erratum pointing to the correction.)
