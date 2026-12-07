@@ -36,6 +36,8 @@ The last column stays "pending" until a reader other than the formaliser has don
 | a prime q > 2N has FI weight 0 (twins with p+2 > 2N contribute nothing to (B); those with p+2 ∈ (N,2N] contribute ≈ −1 each) | `fiWeight_prime` | `FIConditions.lean` | PROVED | faithful; gloss corrected; hypothesis 1 ≤ N unnecessary |
 | **P1(b)**: under Selberg–Delange, with ‖c(z)‖ ≥ c > 0 and ‖c(−z)‖ ≤ C on K ⊂ {Re z ≥ σ₀ > 0, ‖z‖ ≤ R < 2}: ∀ε ∃x₀ ∀x ≥ x₀ ∀z ∈ K, ‖gen x (−z)‖ ≤ ε‖gen x z‖ | `selberg_ambiguity_negligible` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds on `sdConst` | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 | **P1(c)**: the same on {Re z ≤ −σ₀}, roles exchanged | `selberg_ambiguity_dominant` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| on compact K with Re z ≥ σ₀ > 0: ‖1/Γ(z)‖ ≥ g > 0 and ‖1/Γ(−z)‖ ≤ G | `invGamma_bounds` | `HalfPlane.lean` | PROVED | pending |
+| P1(b) for compact K with only the Euler product H(z) as hypothesis (lower bound at z, upper at −z) | `selberg_ambiguity_negligible_of_eulerH` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + bounds on `eulerH` | pending |
 | Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 
 Ranges: "n ≤ N" means 1 ≤ n ≤ N (`Finset.Icc 1 N`) throughout. Ω(0) = 0 and λ(0) = 0 in Mathlib; n = 0
@@ -95,7 +97,7 @@ debts):
 | statement | where | status | why not yet / plan |
 |---|---|---|---|
 | P1(b), P1(c) | ROADMAP §2.3 | **formalised 7 Dec (tenth block)** under `hyp_selbergDelange` and explicit bounds on `sdConst` | remaining debt: the bounds themselves (next row) |
-| bounds on `sdConst` on compacts of {Re z > 0, ‖z‖ < 2}: lower bound at z, upper at −z | `HalfPlane.lean` arguments | true, unproved here | needs: multipliability of the Euler product for ‖z‖ < 2, non-vanishing of its factors, continuity, and `1/Γ(z) ≠ 0` for Re z > 0 (`Complex.Gamma` facts in Mathlib); a few days to two weeks |
+| bounds on `sdConst` on compacts of {Re z > 0, ‖z‖ < 2} | `HalfPlane.lean` | **Γ half proved** (`invGamma_bounds`, 7 Dec); **Euler-product half open** | remaining: ‖H(z)‖ ≥ h₀ on K and ‖H(−z)‖ ≤ C on K; route: `cexp_tsum_eq_tprod` (H = exp Σ_p log factor_p), \|log factor_p(z)\| ≤ c(R)/p² for p ≥ 3 uniformly on ‖z‖ ≤ R < 2, the p = 2 factor separately; days |
 | closed form of the local factor E_p(z, w; h) | §2.4 | derived; checked by T4 | finite exact computation; days (geometric series over valuations) |
 | exact parts of S2: Σ_k P(v_p(h)=k) f_p(k) = 1; f_p(1), f_p(∞); E′(0) = 0 at the origin | §2.7 | derived; checked numerically | days each |
 | S2 asymptotic (the (log H)^κ term with a, b) | §2.7 | conjecture, numerically supported | needs a Selberg–Delange contour in h; not in Mathlib; months; not planned before a paper proof exists |

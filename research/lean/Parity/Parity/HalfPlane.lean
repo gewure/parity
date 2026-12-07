@@ -132,6 +132,49 @@ theorem selberg_ambiguity_negligible (hSD : hyp_selbergDelange)
         calc x * P * (c / 2) ≤ x * P * (c - |C₁| / L) := by gcongr; linarith
           _ ≤ ‖gen x z‖ := hlowG
 
+/-- The Euler product in `sdConst`: `H(z) = ∏' p, (1 - 1/p)^z (1 - z/p)⁻¹`. -/
+noncomputable def eulerH (z : ℂ) : ℂ :=
+  ∏' p : Nat.Primes, (1 - ((p : ℕ) : ℂ)⁻¹) ^ z * (1 - z / ((p : ℕ) : ℂ))⁻¹
+
+lemma sdConst_eq (z : ℂ) : sdConst z = eulerH z * (Complex.Gamma z)⁻¹ := rfl
+
+/-- **The Γ half of P1's bounds, proved.** On a compact set with `Re z ≥ σ₀ > 0`, `1/Γ(z)` is bounded away
+from `0` and `1/Γ(-z)` is bounded. (Compactness, continuity of the entire function `1/Γ`, and `Γ(z) ≠ 0`
+for `Re z > 0`.) -/
+lemma invGamma_bounds {K : Set ℂ} (hKc : IsCompact K) {σ₀ : ℝ} (hσ₀ : 0 < σ₀)
+    (hK : ∀ z ∈ K, σ₀ ≤ z.re) :
+    (∃ g > 0, ∀ z ∈ K, g ≤ ‖(Complex.Gamma z)⁻¹‖) ∧ (∃ G, ∀ z ∈ K, ‖(Complex.Gamma (-z))⁻¹‖ ≤ G) := by
+  have hcont : Continuous fun s : ℂ => (Complex.Gamma s)⁻¹ :=
+    Complex.differentiable_one_div_Gamma.continuous
+  constructor
+  · rcases K.eq_empty_or_nonempty with rfl | hne
+    · exact ⟨1, one_pos, fun z hz => absurd hz (Set.notMem_empty z)⟩
+    obtain ⟨z₀, hz₀, hmin⟩ := hKc.exists_isMinOn hne (hcont.norm.continuousOn)
+    refine ⟨‖(Complex.Gamma z₀)⁻¹‖, ?_, fun z hz => hmin hz⟩
+    have hre : 0 < z₀.re := lt_of_lt_of_le hσ₀ (hK z₀ hz₀)
+    simpa using Complex.Gamma_ne_zero_of_re_pos hre
+  · obtain ⟨G, hG⟩ := hKc.exists_bound_of_continuousOn
+      ((hcont.comp continuous_neg).continuousOn)
+    exact ⟨G, fun z hz => hG z hz⟩
+
+/-- **P1(b) with only the Euler product left as hypothesis.** For compact `K` with `Re z ≥ σ₀ > 0`,
+`‖z‖ ≤ R < 2`, a lower bound for `‖eulerH z‖` and an upper bound for `‖eulerH (-z)‖` on `K` suffice; the
+Γ-part is `invGamma_bounds`. -/
+theorem selberg_ambiguity_negligible_of_eulerH (hSD : hyp_selbergDelange)
+    {K : Set ℂ} (hKc : IsCompact K) {σ₀ R h₀ C : ℝ} (hσ₀ : 0 < σ₀) (hR : R < 2) (hh₀ : 0 < h₀)
+    (hK : ∀ z ∈ K, σ₀ ≤ z.re ∧ ‖z‖ ≤ R)
+    (hlow : ∀ z ∈ K, h₀ ≤ ‖eulerH z‖) (hup : ∀ z ∈ K, ‖eulerH (-z)‖ ≤ C) :
+    ∀ ε > 0, ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x → ∀ z ∈ K, ‖gen x (-z)‖ ≤ ε * ‖gen x z‖ := by
+  obtain ⟨⟨g, hg, hgK⟩, ⟨G, hGK⟩⟩ := invGamma_bounds hKc hσ₀ (fun z hz => (hK z hz).1)
+  refine selberg_ambiguity_negligible hSD (c := h₀ * g) (C := C * G) hσ₀ hR (by positivity) hK ?_ ?_
+  · intro z hz
+    rw [sdConst_eq, norm_mul]
+    exact mul_le_mul (hlow z hz) (hgK z hz) hg.le (le_trans hh₀.le (hlow z hz))
+  · intro z hz
+    rw [sdConst_eq, norm_mul]
+    have hC : 0 ≤ C := le_trans (norm_nonneg _) (hup z hz)
+    exact mul_le_mul (hup z hz) (hGK z hz) (norm_nonneg _) hC
+
 /-- **P1(c).** On the left half-plane the roles exchange: if `Re z ≤ -σ₀ < 0` on `K` (with the
 constant bounded below at `-z` and above at `z`), then `gen x z` is eventually negligible against
 `gen x (-z)`, so Selberg's transform `gen x z + gen x (-z)` is dominated by the reflected term.

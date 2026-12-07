@@ -34,4 +34,6 @@ import Parity.HalfPlane
 #print axioms Parity.fiWeight_prime
 #print axioms Parity.selberg_ambiguity_negligible
 #print axioms Parity.selberg_ambiguity_dominant
+#print axioms Parity.invGamma_bounds
+#print axioms Parity.selberg_ambiguity_negligible_of_eulerH
 #print axioms Parity.twinPrimeConjecture_of_twinAsymp
