@@ -57,11 +57,26 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
 
 1. **Dirichlet series.** D(s) = Σ_h 𝔖(z, w; h) h^{−s} = ∏_p F_p(s), F_p(s) = Σ_k f_p(k)p^{−ks}
    = α₀/(1 − p^{−s}) + α₁/(1 − (zw/p)p^{−s}), absolutely convergent for Re s > 1.
-2. **Factorisation.** D(s) = ζ(s) ζ(s+1)^κ E(s). Each factor of E is 1 + O(p^{−2+2|Re s|}) for p large (the
-   p^{−1−s} terms cancel between α₁(1 − p^{−s}) and (1 − p^{−1−s})^κ because α₀ + α₁ = 1 + O(p^{−2})), so E is
-   holomorphic and bounded in Re s ≥ −1/2 + ε, except for the poles of the p-factors at p^{s+1} = zw, i.e. on
-   Re s = log_p|zw| − 1, which lie in Re s > 0 exactly for p < |zw| (only p = 2, 3 can occur).
-   *To be written out:* the uniform bound for E with its dependence on z, w.
+2. **Factorisation (written out, 7 Dec).** D(s) = ζ(s) ζ(s+1)^κ E(s) with E(s) = ∏_p e_p(s),
+   e_p(s) = F_p(s)(1 − p^{−s})(1 − p^{−1−s})^κ.
+
+   **Lemma 2.** Fix R < 2 and ε > 0. For |z|, |w| ≤ R and Re s ≥ −1/2 + ε, every factor with p > p₀(R, ε) satisfies
+   e_p(s) = 1 + O_{R,ε}(p^{−2+2 max(0, −Re s)} + p^{−1−ε}·p^{−1}), uniformly; hence ∏_{p>p₀} e_p converges absolutely and
+   uniformly there, and E is meromorphic in Re s > −1/2 with poles only from the finitely many factors p ≤ p₀, at
+   p^{1+s} = zw.
+
+   *Proof.* Put X = p^{−s}, c = zw/p, σ = Re s, so |X| = p^{−σ} and |cX| ≤ 4p^{−1/2−ε} < 1/2 for p > p₀. With
+   α₁ = −κ(p² − zw)/((p−1)²(p − zw)) = −(κ/p)(1 + O(1/p)) and f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}):
+   F_p(s)(1 − X) = α₀ + α₁(1 − X)/(1 − cX) = f_p(0) − α₁(1 − c)X/(1 − cX)
+                = 1 + (κ/p) X (1 + O(1/p)) (1 − c)/(1 − cX) + O(p^{−2}).
+   And (1 − X/p)^κ = 1 − κX/p + O(|X|²/p²) (binomial series, |X/p| ≤ p^{−1/2−ε}). Multiplying, the terms ±κX/p cancel,
+   and since (1 − c)/(1 − cX) − 1 = c(X − 1)/(1 − cX) = O((1 + |X|)/p),
+   e_p(s) = 1 + O(|X|/p² + |X|²/p² + 1/p²), which is the claim (|X|² ≤ p^{2 max(0,−σ)}). ∎
+
+   Consequently E is holomorphic and bounded on Re s ≥ −1/2 + ε away from the poles of the small-prime factors, which lie
+   on Re s = log_p|zw| − 1; these are in Re s ≥ 0 exactly when p ≤ |zw| (only p = 2, 3, since |zw| < 4), and
+   the zero of e_p, if any, is excluded by α₀ ≠ 0 (α₀ = (1 − 1/p)/((1 − zw/p)E_p(z)E_p(w)) ≠ 0).
+
 3. **Mellin.** M_r(H) := Σ_{h≤H}(1 − h/H)^r 𝔖(h) = (1/2πi)∫_{(c)} D(s) K_r(s) H^s ds, c > 1; absolutely convergent
    since K_r(s) ≪ |s|^{−1−r}.
 4. **Contour.** Move the line to the left: the simple pole at s = 1 (residue of ζ: ζ(2)^κ E(1) K_r(1) H; the mean
@@ -71,8 +86,15 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
    Re s = −c/log(|Im s| + 2), with a Hankel loop around s = 0 cut along (−c/log 2, 0], exactly as in the
    Selberg–Delange method (Tenenbaum, Part II ch. 5, the source not yet read here: its hypotheses must be checked
    against Φ_r, which has polynomial growth |ζ(s)| ≪ |t|^{1/2+ε} near Re s = 0, compensated by K_r).
-   *To be written out:* the growth estimates on the contour (ζ(s) near Re s = 0, ζ(s+1)^κ and log ζ(s+1) in the
-   zero-free region, E(s)), and the absolute convergence of the m-series.
+   **Growth on the contour (sketch, 7 Dec).** On Re s ∈ [−c/log(|t|+2), 2]: |ζ(s)| ≪ |t|^{1/2+ε} (convexity);
+   |log ζ(s+1)| ≪ log log(|t|+3) in the zero-free region (standard; Tenenbaum, Part II ch. 3, to be read), so
+   |ζ(s+1)^κ| ≪ (log |t|)^{C|κ|}, for the branch continued from Re s > 0 (not the principal branch of the power: the
+   second reading, G6); E(s) bounded (Lemma 2) away from the vertical lines of poles; K_r(s) ≪ |t|^{−1−r}. So the
+   integrand is ≪ |t|^{−1/2−r+ε}(log |t|)^{C|κ|}, integrable for r ≥ 1. The contour crosses the vertical lines of poles
+   s_{p,m}; it is closed by horizontal segments at heights midway between consecutive poles, where
+   |1 − (zw/p)p^{−s}| is bounded below, so their contribution vanishes as the height grows. The residue series
+   Σ_m converges absolutely: |ζ(s_{p,m})| ≪ |m|^{(1−σ₀)/2+ε} with σ₀ = Re s_{p,m} ∈ [0, 1), against K_r ≪ |m|^{−1−r}.
+   *Still to be written:* the explicit horizontal-segment bound, and the Hankel-loop remainder.
 5. **The Hankel loop** gives Σ_j Φ_r^{(j)}(0)/j! · (1/2πi)∫_ℋ s^{j−κ−1} H^s ds = Σ_j Φ_r^{(j)}(0)/(j! Γ(κ+1−j)) (log H)^{κ−j}
    (Hankel's formula), the remaining contour contributes O(exp(−c√log H)) after optimising the cut, as in
    Selberg–Delange.

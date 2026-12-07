@@ -15,3 +15,10 @@
 ## 2026-12-07 — created
 
 Draft with statement and proof outline. Not for circulation.
+
+## 2026-12-07 (sixteenth block)
+
+Step 2 written out (Lemma 2 with proof: the p^{−1−s} terms cancel, e_p = 1 + O(p^{−2+2max(0,−σ)})). Step 4 growth
+estimates sketched (convexity for ζ near Re s = 0, log ζ(s+1) in the zero-free region, kernel decay, residue series
+convergence, horizontal segments between pole lines). Second review applied (B12, B13). Remaining: horizontal-segment
+bound, Hankel remainder, reading Tenenbaum's hypotheses, a third reading.
