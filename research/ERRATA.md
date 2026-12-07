@@ -134,3 +134,18 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > m ∈ (x^{1/2}, x^{2/3}); and the Type II × Type II pieces have no smooth variable, so no Kloosterman/spectral input applies.
 > **Replacement:** ROADMAP §2.19. **Found by:** literature round A10 (model). **Applied:** yes. (§2.18 is kept as written,
 > with this erratum pointing to the correction.)
+
+> **B15.** (8 Dec 2026; paper-S2 §4 step 5′) Tail bounds of the truncated contour were wrong (a growing H^{σ_max}T^{−1/2−r}
+> term; H^{−c/log T}T^C small only if c > C). **Replacement:** absolute integrability on the full contour, no truncation.
+> **Found by:** third adversarial reading (`reviews/2026-12-08-paper-S2-adversarial-8c2ed4b.md`, G-1). **Applied:** yes.
+
+> **B16.** (8 Dec 2026; paper-S2 §5 and ROADMAP §2.16) "under RH the remainder after the full log expansion improves to
+> O(H^{−1/2+ε})". The full expansion diverges; the meaningful statement keeps the s = 0 part as an exact Hankel integral.
+> **Found by:** same (G-2). **Applied:** yes (paper; ROADMAP §2.16 annotated).
+
+> **B17.** (8 Dec 2026; paper-S2 §4 steps 2, 4) A fixed cut (−c/log 2, 0] (poles of E can sit on it; the cut must depend
+> on (z, w)); "only p = 2, 3" for relevant poles (poles of factors with p ≤ 13 can lie in (−1/2, 0) and govern
+> uniformity); E bounded on the contour (it grows like log|t| when |zw| = p). **Found by:** same (G-3–G-5). **Applied:** yes.
+
+> **B18.** (8 Dec 2026; paper-S2 Lemma 2 consequence) "the zero of e_p, if any, is excluded by α₀ ≠ 0". e_p does vanish
+> (near p^{−s} ≈ p/(z + w − 1)); α₀ ≠ 0 gives only E(0) ≠ 0. **Found by:** same. **Applied:** yes.

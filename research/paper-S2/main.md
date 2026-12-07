@@ -1,6 +1,11 @@
 # Averages of a two-parameter singular series over the shift
 
-*Working draft, 7 Dec 2026. Written by Claude (claude-opus-5-5) in a session directed by J. Reichardt.
+*Working draft, 7–8 Dec 2026.**Third adversarial reading (8 Dec, `../reviews/2026-12-08-paper-S2-adversarial-8c2ed4b.md`):
+nothing fatal; the expansion agrees with an independent brute force to H = 10⁶ at nine point/weight pairs; Lemma 2
+confirmed; but the textbook Selberg–Delange theorem does NOT apply as is (branch point one unit inside the
+half-plane of absolute convergence, pole at 1, poles of E in [0, 1)); the contour argument must be proved by hand
+with the method's tools. Gaps G-1 to G-5 recorded below (ERRATA B15–B18).**
+ Written by Claude (claude-opus-5-5) in a session directed by J. Reichardt.
 **Status: proof OUTLINE, not a proof.** The derivation of §3–§4 has been read once adversarially in an earlier
 form (`../reviews/2026-12-07-P1-S2-adversarial-pre-a1223cf.md`; it found the domain error that §4 repairs); the
 pole terms are under a second reading (`../reviews/2026-12-07-S2-complete-adversarial-269466e.md`, pending).
@@ -78,7 +83,11 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
 
    Consequently E is holomorphic and bounded on Re s ≥ −1/2 + ε away from the poles of the small-prime factors, which lie
    on Re s = log_p|zw| − 1; these are in Re s ≥ 0 exactly when p ≤ |zw| (only p = 2, 3, since |zw| < 4), and
-   the zero of e_p, if any, is excluded by α₀ ≠ 0 (α₀ = (1 − 1/p)/((1 − zw/p)E_p(z)E_p(w)) ≠ 0).
+   e_p itself can vanish (near p^{−s} ≈ p/(z + w − 1)); α₀ ≠ 0 gives only E(0) ≠ 0 (the first version said zeros of
+   e_p are excluded: false, ERRATA B18). Zeros of E are harmless for the contour (E is a factor, not a divisor).
+   Poles of the factors with p ≤ 13 can lie in −1/2 < Re s < 0 (third reading, G-5): they are not crossed by the
+   contour of step 4 but they bound the uniformity of the O-term (the remainder at (1.3, 1.3) decays like H^{−0.24}).
+   When |zw| = p, E is unbounded on the line of poles, growing like log|t| (G-4); harmless, stated.
 
 3. **Mellin.** M_r(H) := Σ_{h≤H}(1 − h/H)^r 𝔖(h) = (1/2πi)∫_{(c)} D(s) K_r(s) H^s ds, c > 1; absolutely convergent
    since K_r(s) ≪ |s|^{−1−r}.
@@ -104,12 +113,16 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
    density, and one can choose T_j → ∞ among them with T_{j+1} − T_j bounded. On the horizontal segment at height T_j
    the integrand is ≪ δ^{−2} T_j^{1/2+ε−1−r} (log T_j)^{C|κ|} → 0, so these segments vanish in the limit and the poles
    between them are picked up one by one.
-5′. **Hankel remainder (8 Dec, as in Selberg–Delange).** Truncate the vertical integrals at height T = exp(√log H) and
-   take the left contour Re s = −c/log T near s = 0 (inside the zero-free region of ζ(s+1)). The part beyond height T
-   is ≪ T^{−1/2−r+ε}(log T)^{C} H^{σ_max}·(residue bookkeeping) and the part on the left contour is
-   ≪ H^{−c/log T} T^{C} = exp(−c√log H + C√log H·…) ; choosing c, T as in Tenenbaum's proof gives
-   O(exp(−c′√log H)), which is o((log H)^{Re κ−J−1}) for every J. *To be checked against Tenenbaum's statement
-   (not read here) and written with explicit constants.*
+5′. **Remainder (corrected after the third reading, ERRATA B15).** The first version truncated at height T and
+   claimed O(exp(−c′√log H)); its tail bounds were wrong (an H^{σ_max}T^{−1/2−r} term grows when σ_max > 0, and
+   H^{−c/log T}T^C is small only if c > C). Correct route: the integrand is absolutely integrable on the whole contour
+   (step 4 growth bound with r ≥ 1), so no truncation is needed; the contour near s = 0 is a Hankel loop around a cut
+   whose length depends on (z, w) so that no pole of E lies on it (G-3: with a fixed cut (−c/log 2, 0] a real pole
+   s_{p,0} can sit on the cut); the far part follows the zero-free region Re s = −c/log(|t| + 2). The remainder is
+   then o((log H)^{Re κ − J − 1}) for each J, with constants depending on (z, w). *By hand:* Selberg–Delange's
+   theorem does not apply as is (third reading); what must be written out: the contour shift through the pole lines,
+   absolute integrability, the (z, w)-dependent cut, Cauchy bounds on a (z, w)-dependent radius for the Hankel
+   remainder, and the tail.
 5. **The Hankel loop** gives Σ_j Φ_r^{(j)}(0)/j! · (1/2πi)∫_ℋ s^{j−κ−1} H^s ds = Σ_j Φ_r^{(j)}(0)/(j! Γ(κ+1−j)) (log H)^{κ−j}
    (Hankel's formula), the remaining contour contributes O(exp(−c√log H)) after optimising the cut, as in
    Selberg–Delange.
@@ -128,13 +141,19 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
   mostly the m = 0 pole term**: at (1.8, 1.8) it is 99.99% of the signal and the log terms are ~7·10⁻⁵ of it; the
   remainder/signal ratio is ≤ 3·10⁻³ at H = 10⁶ only (3·10⁻² at H = 10³); the m ≠ 0 terms are below the remainder in
   T13 and were confirmed only by the reader's test at (√2, −√2) (κ = −1, a = b = 0), where they reproduce an
-  oscillation of ±0.10 to 10⁻³ (ERRATA B13).
+  oscillation of ±0.10 to 10⁻³ (ERRATA B13). **Third reading:** an accurate computation (more log terms, finer pole
+  sums) leaves remainders ≈ 10⁻⁵ of the signal, so T13's 3·10⁻³ is dominated by terms our computation omits (not an
+  error of the formula, but T13 as written is not an accurate test); the m ≠ 0 terms are detectable (+2.36 at
+  H = 10⁵, r = 2, (1.8, 1.8)); at (√2, −√2) the third reader measures an amplitude ≈ ±0.28 at r = 1 (the second
+  reported ±0.34 at r = 1, ±0.10 at r = 2): a discrepancy between readers, unresolved.
 - Two adversarial readings: the first found the domain error (B9), the second the missing poles at |zw| = p (B12),
   the reporting overstatement (B13), and confirmed a, b_r (to 6 digits against Cauchy-integral Taylor coefficients),
   E(0), E′(0), the residues and H/(r+1).
-- **Under RH** (assumption, ROADMAP §2.16): the zeros of ζ(s+1) lie on Re s = −1/2, the contour can be taken to
-  Re s = −1/2 + ε, and the remainder after the full log expansion improves from exp(−c√log H) to O_ε(H^{−1/2+ε}),
-  modulo the poles of E with −1/2 < Re s < 0, which then become explicit secondary terms.
+- **Under RH** (assumption, ROADMAP §2.16; corrected after the third reading, ERRATA B16): the "full log expansion" is a
+  divergent asymptotic series (Φ_r has a finite radius at 0; 1/Γ(κ+1−j) grows like (j−1)!), so "the remainder after the
+  full expansion is O(H^{−1/2+ε})" is not meaningful. What RH gives: the s = 0 contribution can be kept as an exact
+  Hankel integral, the contour moved to Re s = −1/2 + ε, and M_r(H) = H/(r+1) + P_r(H) + (Hankel integral) +
+  (explicit terms from poles of E in −1/2 < Re s < 0) + O_ε(H^{−1/2+ε}).
 
 ## 6. Literature (as far as checked; not a novelty claim)
 

@@ -27,3 +27,9 @@ bound, Hankel remainder, reading Tenenbaum's hypotheses, a third reading.
 
 Lean: `localRatio_eq`, `local_mean_one` (§3's algebra). Proof outline: horizontal-segment argument and Hankel remainder
 sketched (step 4, 5′). Remaining: explicit constants, Tenenbaum's hypotheses read, a third adversarial reading.
+
+## 2026-12-08 (third reading)
+
+Nothing fatal; expansion confirmed against an independent brute force at nine point/weight pairs; Lemma 2 confirmed.
+Selberg–Delange's theorem does not apply as is: the contour argument is to be proved by hand (list in §4 step 5′).
+ERRATA B15–B18 applied. T13 noted as an inaccurate test (omitted terms dominate its remainder).

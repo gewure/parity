@@ -427,7 +427,8 @@ fitted, H ≤ 10⁶):** remainder/signal ≤ 3·10⁻³ at (1.8, 1.8) (zw = 3.24
 r = 1 the pole series converges too slowly (terms ~ m^{−1.5}) for a clean numerical test. Status: derived,
 numerically supported, unproved. **Second adversarial reading (269466e):** the pole sum must include p = |zw| when
 zw ≠ p (poles on Re s = 0; ERRATA B12); α₁ = −κ(p² − zw)/((p − 1)²(p − zw)); the quoted 3·10⁻³ tests mostly the m = 0
-pole term (B13); the O-term is not uniform near |zw| = 2, 3. Working draft with proof outline: `paper-S2/`.
+pole term (B13); the O-term is not uniform near |zw| = 2, 3. Working draft with proof outline: `paper-S2/`. Third reading (8 Dec): nothing fatal; the textbook
+Selberg–Delange theorem does not apply as is, so the contour argument must be proved by hand (ERRATA B15–B18).
 
 It is the Selberg–Delange method again, now in the shift variable h. Checks: at (z, w) = (0, 0), κ = 1 and
 E(0) = 1, giving −½ log H, the classical second-order term of the Cesàro mean of the twin singular series
@@ -885,8 +886,9 @@ has not checked it.*
   not known under GRH either; the conditional routes to bounded gaps run through Elliott–Halberstam, not RH. In the
   language of §2.12 RH strengthens the one-variable edge-and-sign method (the Euler product) that already works, and
   adds nothing for pairs.
-- It **sharpens S2**: the zeros of ζ(s+1) move to Re s = −1/2, so the contour goes to Re s = −1/2 + ε and the remainder
-  after the full log expansion becomes O_ε(H^{−1/2+ε}) (plus explicit terms from poles of E in −1/2 < Re s < 0).
+- It **sharpens S2**, in the corrected form of ERRATA B16: the s = 0 contribution can be kept as an exact Hankel
+  integral and the rest moved to Re s = −1/2 + ε, giving O_ε(H^{−1/2+ε}) after the pole terms and that integral (the
+  first version spoke of "the full log expansion", which diverges).
 - It **names the next missing information.** Under RH, Montgomery's pair correlation F(α) of the zeros is known for
   |α| < 1; Goldston–Montgomery: F(α) for α ≥ 1 is equivalent to the variance of primes in short intervals, i.e. to
   prime-pair statistics *averaged over the gap* (route A). So, with RH granted, the next information a proof needs has
