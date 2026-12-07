@@ -112,7 +112,9 @@ as breaking the barrier, F4; route A is now the goal route):
   in the setup session, unread"); (a) and (d) alone may be called Lean theorems.
 - No use of Astra's reflection as an authority; it is an input (R38).
 - No result stated as unconditional if it uses `hyp_RH`; RH is an assumption here at the author's direction, its proof
-  not verified by this repository.
+  not verified by this repository. No "RH is refereed / peer-reviewed" (machine-checked and Lean-FRO-certified, per
+  A8; no paper); no "ERH" or GRH beyond Dirichlet L-functions from it; no twin-prime consequence of RH or GRH.
+- No "first formalised parity barrier" as a claim: A8 found none, which is a model search.
 - No "the twin prime conjecture is unprovable / independent"; what is proved is impossibility for Type-I-invariant
   procedures (`Barrier.lean`), the twin version conditional on binary Chowla in progressions.
 - No number copied from ulamnd, lnd4, leancoop, an input or a sub-agent report into a document.
@@ -246,6 +248,11 @@ from another conversation, not an assessment of this repository.
     for λ) and `parity_barrier_twins` / `twin_detector_refutes` (the same for twins, under binary Chowla in
     progressions). Second adversarial reading of the complete S2: B12 (poles on Re s = 0 when |zw| = p), B13, F14;
     α₁ = −κ(p² − zw)/((p−1)²(p − zw)). Round A8 (RH claim, RH consequences, barrier literature) running.
+  - A8 returned: RH and GRH for Dirichlet L-functions machine-checked (Alpöge with Claude; Sernau et al.),
+    certified by the Lean FRO for Mathlib's statement, no paper, not refereed; nothing proved under RH/GRH for a fixed
+    h or for almost all h ≤ H, H < x^{8/33}; MRT remark that GRH would "do much better" and defer it. New route A′
+    (averaged Hardy–Littlewood under GRH, small H), round A9 launched. No other formalised parity barrier found;
+    `Barrier.lean` appears to be the first.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

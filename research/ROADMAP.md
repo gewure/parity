@@ -874,8 +874,11 @@ precise question a specialist could answer from §4 of P1; we cannot.
 
 *7 Dec, fourteenth block, on Reichardt's instruction: "assume that Alpöge's RH proof is correct … If we dont have
 any ideas that could help yet, we need to find them. Or … prove that it cannot be proven." RH enters as the named
-assumption `hyp_RH := RiemannHypothesis` (Mathlib's statement); this repository has not verified the claimed proof
-(round A8 checks what exists).*
+assumption `hyp_RH := RiemannHypothesis` (Mathlib's statement). **Status (round A8, model reading):** a
+machine-checked Lean proof of RH and of GRH for Dirichlet L-functions (Alpöge with Claude, 20 Nov 2026; shorter
+version by Sernau et al., Lean 4.35.0), certified by the Lean FRO / Mathlib Initiative for Mathlib's statement;
+no paper, not refereed or read through by a mathematician; not ERH or GRH for other L-functions. This repository
+has not checked it.*
 
 **What RH does and does not do here.**
 - It does **not** break parity: it is information about Λ(n) alone (one variable, through ζ's zeros). Twin primes are
@@ -889,6 +892,13 @@ assumption `hyp_RH := RiemannHypothesis` (Mathlib's statement); this repository 
   prime-pair statistics *averaged over the gap* (route A). So, with RH granted, the next information a proof needs has
   a name in the language of zeros: their pair correlation beyond |α| = 1. That is still about averages over h; the
   single gap h = 2 needs more (A8 checks what is known).
+
+**What A8 found on RH and prime pairs.** Goldston–Montgomery (under RH): pair correlation F(α) ~ 1 on ranges
+α ≥ 1 ⟺ the second moment of primes in short intervals. Montgomery–Soundararajan: implications run from prime
+tuples to zero statistics; the converse reaches variances averaged over h, never an individual h. Nothing is proved
+under RH or GRH for a fixed h or for almost all h ≤ H with H < x^{8/33}; MRT remark that GRH would "do much better"
+and defer it, and A8 found no follow-up. **That is the most concrete lead under the author's assumption: route A′**
+(averaged Hardy–Littlewood under GRH with small H; round A9 running).
 
 **"It cannot be proven": three readings.**
 1. *Independence from ZFC or PA*: the twin prime conjecture is a Π₂ statement; no technique is known for proving such a
@@ -948,6 +958,18 @@ indistinguishable, and how many independent "odd" directions do they span in the
 read neither in the original. Then construct, at θ = 1/2, a second independent fake beyond 1 + cλ(p+2), or
 show there is none in a natural class, numerically scouted on the slice.
 **Effort.** Reading 1 week [high]; the construction unknown.
+
+### Route A′ — averaged Hardy–Littlewood under GRH, small H   ★★★★ · TP: ★★ (closer to h = 2 than any unconditional route)
+
+**Question.** Assuming GRH for Dirichlet L-functions (machine-checked per A8, an assumption here), for how small an
+H(x) does Σ_{n≤x} Λ(n)Λ(n+h) = 𝔖(h)x + o(x) hold for all but o(H) even h ≤ H? Unconditional record x^{8/33+ε} (MRT);
+MRT say GRH would do much better and defer it. Every step of H towards (log x)^C is the route-A measure of progress
+towards a fixed gap; the collapse to h = 2 remains (§2.9: needs an exceptional set of size < 1).
+**First step.** Round A9 (what is known under GRH, and where the unconditional argument loses: zero-density
+estimates, minor-arc mean values in short intervals). Then, if nothing is known, the derivation: replace MRT's
+zero-density input by GRH and see where the next bottleneck is.
+**Effort.** Reading 1 week [high]; a derivation, if the gap is real, weeks to months [low]. A specialist is the right
+reader here.
 
 ### Route B — barrier theorems in Lean ("it cannot be proven by …")   ★★★★ · TP: ★ (the map, sharpened)
 

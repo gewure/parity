@@ -168,9 +168,12 @@ theorem twin_detector_refutes {θ : ℝ} (h : hyp_chowla_typeI θ)
     ¬ TwinPrimeConjecture := fun hT => parity_barrier_twins h hT hP
 
 /-- The Riemann Hypothesis, as stated in Mathlib. ASSUMPTION at the author's direction (7 Dec 2026:
-"assume that Alpöge's RH proof is correct"); not verified here (`research/LITERATURE.md`, round A8). Nothing
-above uses it: the barrier theorems hold with or without RH, because RH is information about one variable
-and does not change the Type-I equivalence of the fake weights. -/
+"assume that Alpöge's RH proof is correct"). Status per round A8 (model reading): a machine-checked Lean proof
+(Alpöge, 20 Nov 2026, with Claude; a shorter version github.com/lsernau/grh-lean, Lean 4.35.0) of Mathlib's
+`RiemannHypothesis` and of GRH for Dirichlet L-functions, certified by a Lean FRO / Mathlib Initiative statement;
+no paper, not refereed or read through by a mathematician. Not checked by this repository; it could be
+discharged by importing that proof. Nothing above uses it: the barrier theorems hold with or without RH, because
+RH is information about one variable and does not change the Type-I equivalence of the fake weights. -/
 def hyp_RH : Prop := RiemannHypothesis
 
 end Parity

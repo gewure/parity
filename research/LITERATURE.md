@@ -57,6 +57,11 @@ leans on. **No source has been read by a person.**
 | Wal26 | Walsh, arXiv:2610.40439 (2026) | claims relative-error asymptotics for d_k(n)d_l(n+h) | introduction read (model, A5); unrefereed | A5 |
 | LR | Lyall–Rice, arXiv:1103.5030 | prime pairs with difference in f(ℕ), circle method, relative error log log N/log N | per A5's report | A5 |
 | May1 | Maynard, *Primes in arithmetic progressions to large moduli I* | bilinear-in-modulus bound to x^{11/21}, fixed residue | per A5 (two exponents reconstructed from garbled text; check the PDF) | A5 |
+| Alp26 | Alpöge, alpo.ge/remark.pdf (20 Nov 2026), with a Lean 4 archive; Sernau et al., github.com/lsernau/grh-lean (25 Nov 2026) | machine-checked proofs of Mathlib's `RiemannHypothesis` and of GRH for Dirichlet L-functions; Lean FRO / Mathlib Initiative certification of statement and proof (RH) | note read (model, A8); certification statement read (model); **no paper; not refereed; not read through by a mathematician** | A8 |
+| GM87 | Goldston–Montgomery 1987 (via Goldston, arXiv:math/0412313 §9) | under RH: F(α) ~ 1 for α ≥ 1 on ranges ⟺ second moment of primes in short intervals | read (model) via survey | A8 |
+| MS | Montgomery–Soundararajan, *Primes in short intervals* (2004) | from k-tuple conjectures with uniform square-root error to moments; not the converse for individual h | read (model, A8) | A4, A8 |
+| BFH | Berarducci–Fornasiero–Hamkins, arXiv:2110.08640 | a sentence ZF-provably equivalent to the twin prime conjecture and independent of PA; the authors call reading it as independence of TPC "cheating" | per A8's report | A8 |
+| Gr12 | Green 2012 | μ uncorrelated with AC⁰ | per A3/A8 | A3, A8 |
 
 "per A·'s report" means: the report gives a status for it; check the report before using the entry.
 
