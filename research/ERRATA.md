@@ -114,3 +114,16 @@ Errors in claim conditions, scripts and drafts that never left the session are r
 *Not applied, recorded:* the reader's minor note that the origin constant −0.7078 vs −0.70753 shows an unbudgeted
 truncation: correct; the residual 2.7·10⁻⁴ is the remaining tail of A at P = 10⁶ times H/2 (F5) and of the Cesàro
 weights at H = 10⁵; it is DATA and is not quoted as agreement.
+
+> **B12.** (7 Dec 2026; ROADMAP §2.7 complete formula, `lib/spectrum.py:shift_average_poles`, claim T13 text; commit
+> 269466e) "Σ_{p < |zw|}": the pole terms were included only for p < |zw|. For |zw| = p with zw ≠ p the poles
+> s_m = log_p(zw) − 1 + 2πim/log p lie on Re s = 0 away from 0 and contribute O(1) oscillating terms. Example:
+> (√2, −√2), κ = −1, a = b = 0: the formula claimed O((log H)^{−3}), the sums oscillate by ±0.10 (r = 2) and the
+> residues on Re s = 0 reproduce it to 10⁻³. **Replacement:** Σ_{p ≤ |zw|, zw ≠ p}. **Found by:** second adversarial
+> reading (`reviews/2026-12-07-S2-complete-adversarial-269466e.md`, its F1). **Applied:** yes (library, draft, ROADMAP).
+
+> **B13.** (7 Dec 2026; ROADMAP §2.7, CONCLUSIONS T13, the conversation recap) "remainder ≤ 3·10⁻³ of the signal at
+> four points": at (1.8, 1.8) the signal is 99.99% the m = 0 pole term, so the ratio tests that term, not the log
+> terms (≈ 7·10⁻⁵ of the signal); the ratio holds at H = 10⁶ only (3·10⁻² at H = 10³); T13 does not test the m ≠ 0
+> terms; at (1.8, 1.8) b dominates a and T13 cannot tell b from 1.2b. **Replacement:** paper-S2 §5 wording. **Found by:**
+> same reader (G3–G5). **Applied:** yes.

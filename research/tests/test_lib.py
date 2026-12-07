@@ -94,6 +94,14 @@ class TestCompleteS2(unittest.TestCase):
         self.assertAlmostEqual(abs(zeta_em(0) + 0.5), 0, places=12)
         self.assertAlmostEqual(abs(zeta_em(-1) + 1 / 12), 0, places=12)
 
+    def test_alpha1_closed_form(self):
+        # alpha_1 = -kappa (p^2 - zw) / ((p-1)^2 (p - zw))  (adversarial reading of 269466e; checked to 1e-15)
+        for z, w in [(0.7, -0.4), (1.8, 1.8), (0.3j, 1.1), (1.41, -1.41)]:
+            k = (1 - z) * (1 - w)
+            for p in (2, 3, 5, 11):
+                a1 = local_alphas(z, w, p)[1]
+                self.assertAlmostEqual(abs(a1 + k * (p * p - z * w) / ((p - 1) ** 2 * (p - z * w))), 0, places=12)
+
     def test_alphas_reproduce_local_factor(self):
         for z, w in [(0.7, -0.4), (1.8, 1.8), (0.3j, 1.1)]:
             for p in (2, 3, 7):

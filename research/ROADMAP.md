@@ -414,7 +414,7 @@ full expansion (a, b, E(0), E′(0)/E(0), the error term) for |zw| < 2.
 every k ≥ 0, f_p(k) = α₀ + α₁·(zw/p)^k (`lib/spectrum.py: local_alphas`, unit-tested), so the p-part of D is
 F_p(s) = α₀/(1 − p^{−s}) + α₁/(1 − (zw/p)p^{−s}). Hence, for Riesz weights of order r ∈ {1, 2},
 
-  Σ_{h≤H}(1 − h/H)^r 𝔖(z, w; h) = H/(r+1) + Σ_{p < |zw|} Σ_m (α₁/log p) D^{(p)}(s_m) K_r(s_m) H^{s_m}
+  Σ_{h≤H}(1 − h/H)^r 𝔖(z, w; h) = H/(r+1) + Σ_{p ≤ |zw|, zw ≠ p} Σ_m (α₁/log p) D^{(p)}(s_m) K_r(s_m) H^{s_m}
                                    + a (log H)^κ + b_r (log H)^{κ−1} + O((log H)^{κ−2}),
 
 with s_m = log_p(zw) − 1 + 2πim/log p (p ∈ {2, 3} since |zw| < 4), D^{(p)}(s) = ζ(s)(1 − p^{−s}) ζ(s+1)^κ
@@ -425,7 +425,9 @@ H^{Re s_m} → 0 and are dropped; zw ∈ {2, 3} (double poles) is excluded. **Nu
 fitted, H ≤ 10⁶):** remainder/signal ≤ 3·10⁻³ at (1.8, 1.8) (zw = 3.24, 2- and 3-adic terms; remainder
 0.01–0.08 against −6844), (1.5, 1.5), (1.2, 1.9), (0.5, 0.5), shrinking in H as the next term should. With
 r = 1 the pole series converges too slowly (terms ~ m^{−1.5}) for a clean numerical test. Status: derived,
-numerically supported, unproved; the derivation of the pole terms has not been read by anyone else.
+numerically supported, unproved. **Second adversarial reading (269466e):** the pole sum must include p = |zw| when
+zw ≠ p (poles on Re s = 0; ERRATA B12); α₁ = −κ(p² − zw)/((p − 1)²(p − zw)); the quoted 3·10⁻³ tests mostly the m = 0
+pole term (B13); the O-term is not uniform near |zw| = 2, 3. Working draft with proof outline: `paper-S2/`.
 
 It is the Selberg–Delange method again, now in the shift variable h. Checks: at (z, w) = (0, 0), κ = 1 and
 E(0) = 1, giving −½ log H, the classical second-order term of the Cesàro mean of the twin singular series
@@ -868,6 +870,48 @@ the 2026 mechanism reaches auxiliary factors of size Y = exp((log x)^{0.2}); (B)
 Whether their mechanism degrades gracefully as Y grows (say to exp((log x)^{c}), c → 1, or to x^ε) is a
 precise question a specialist could answer from §4 of P1; we cannot.
 
+### 2.16 Under RH, and "it cannot be proven": barrier theorems in Lean
+
+*7 Dec, fourteenth block, on Reichardt's instruction: "assume that Alpöge's RH proof is correct … If we dont have
+any ideas that could help yet, we need to find them. Or … prove that it cannot be proven." RH enters as the named
+assumption `hyp_RH := RiemannHypothesis` (Mathlib's statement); this repository has not verified the claimed proof
+(round A8 checks what exists).*
+
+**What RH does and does not do here.**
+- It does **not** break parity: it is information about Λ(n) alone (one variable, through ζ's zeros). Twin primes are
+  not known under GRH either; the conditional routes to bounded gaps run through Elliott–Halberstam, not RH. In the
+  language of §2.12 RH strengthens the one-variable edge-and-sign method (the Euler product) that already works, and
+  adds nothing for pairs.
+- It **sharpens S2**: the zeros of ζ(s+1) move to Re s = −1/2, so the contour goes to Re s = −1/2 + ε and the remainder
+  after the full log expansion becomes O_ε(H^{−1/2+ε}) (plus explicit terms from poles of E in −1/2 < Re s < 0).
+- It **names the next missing information.** Under RH, Montgomery's pair correlation F(α) of the zeros is known for
+  |α| < 1; Goldston–Montgomery: F(α) for α ≥ 1 is equivalent to the variance of primes in short intervals, i.e. to
+  prime-pair statistics *averaged over the gap* (route A). So, with RH granted, the next information a proof needs has
+  a name in the language of zeros: their pair correlation beyond |α| = 1. That is still about averages over h; the
+  single gap h = 2 needs more (A8 checks what is known).
+
+**"It cannot be proven": three readings.**
+1. *Independence from ZFC or PA*: the twin prime conjecture is a Π₂ statement; no technique is known for proving such a
+   natural statement independent, it is believed harder than proving it, and independence would not decide its truth.
+   Not pursued.
+2. *Impossibility for a class of methods*: this is the parity barrier, and it is now a Lean theorem (`Barrier.lean`):
+   - `parity_barrier_primes`: no property of weight sequences that is invariant under Type-I equivalence (congruence
+     sums to level x^θ agreeing up to x(log x)^{−A} for every A) decides whether a nonnegative sequence puts unbounded
+     weight on primes. Input: `hyp_liouville_typeI` (PNT for λ, a known theorem, not formalised).
+   - `parity_barrier_twins`: under `hyp_chowla_typeI` (binary Chowla for λ(n)λ(n+2) in progressions with arbitrary
+     log saving, OPEN), if the twin prime conjecture is true then no pair-Type-I-invariant property detects twin mass;
+     `twin_detector_refutes` reads it the other way.
+   These are statements about *procedures*: they say exactly which information any proof must contain beyond Type I.
+   They do not cover bilinear (Type II) information, averages over shifts, or Euler products, which is where every
+   known parity-breaking method lives (§2.12).
+3. *Complexity barriers* ("natural proofs" for number theory): none known; Green's result that μ is uncorrelated with
+   AC⁰ circuits is about computation, not proofs. A8 checks the literature.
+
+**The useful next barrier theorem** (route B below): extend the procedure class to Type I + Type II in a range, i.e.
+formalise Ford–Maynard's Theorem 2.1 for the shifted primes: for every level < 1 a short enough Type II range still
+admits a sequence with no primes. That would make the remaining target (FI's window (B)) a theorem of the form "with
+less than this, it cannot be proven".
+
 ---
 
 ## 3. The routes
@@ -904,6 +948,13 @@ indistinguishable, and how many independent "odd" directions do they span in the
 read neither in the original. Then construct, at θ = 1/2, a second independent fake beyond 1 + cλ(p+2), or
 show there is none in a natural class, numerically scouted on the slice.
 **Effort.** Reading 1 week [high]; the construction unknown.
+
+### Route B — barrier theorems in Lean ("it cannot be proven by …")   ★★★★ · TP: ★ (the map, sharpened)
+
+Done: the Type-I barrier for primes (unconditional modulo the PNT for λ) and for twins (under binary Chowla in
+progressions), `Barrier.lean`. Next: Ford–Maynard Thm 2.1 for the shifted primes (Type I + short Type II still
+admits a prime-free sequence), which needs their construction read with the source open; then the pair version.
+Effort: the statement days [high]; the construction weeks [low].
 
 ### Route A — average over the shift, then collapse (the goal route)   ★★★★ · TP: ★★
 

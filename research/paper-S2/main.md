@@ -29,11 +29,19 @@ where
   −3/2 (r = 2) (§4, step 6);
 - E(s) = ∏_p [α₀(p) + α₁(p)(1 − p^{−s})/(1 − (zw/p)p^{−s})] (1 − p^{−1−s})^κ, E(0) = ∏_p α₀(p)(1 − 1/p)^κ;
 - α₀(p), α₁(p) are defined by f_p(k) := E_p(z, w; p^k u)/(E_p(z)E_p(w)) = α₀(p) + α₁(p)(zw/p)^k (all k ≥ 0, p ∤ u);
-- P_r(H) = Σ_{p ∈ {2,3}, |zw| > p} Σ_{m ∈ ℤ} (α₁(p)/log p) D^{(p)}(s_{p,m}) K_r(s_{p,m}) H^{s_{p,m}},
-  s_{p,m} = log_p(zw) − 1 + 2πi m/log p, D^{(p)}(s) = ζ(s)(1 − p^{−s}) ζ(s+1)^κ (1 − p^{−1−s})^κ E^{(p)}(s), E^{(p)} the
+  explicitly α₁(p) = −κ(p² − zw)/((p − 1)²(p − zw)) (found by the second adversarial reader; checked to 10⁻¹⁵), so all pole
+  terms vanish on κ = 0;
+- P_r(H) = Σ_{p ∈ {2,3}, |zw| ≥ p} Σ_{m ∈ ℤ} (α₁(p)/log p) D^{(p)}(s_{p,m}) K_r(s_{p,m}) H^{s_{p,m}},
+  s_{p,m} = log_p(zw) − 1 + 2πi m/log p, the sum over p ∈ {2, 3} with p ≤ |zw| (poles on Re s = 0 count when
+  |zw| = p, zw ≠ p: ERRATA B12), D^{(p)}(s) = ζ(s)(1 − p^{−s}) ζ(s+1)^κ (1 − p^{−1−s})^κ E^{(p)}(s), E^{(p)} the
   product without the p-factor (principal branch of log zw; the series in m converges absolutely, terms ≪ |m|^{−1−r+(1−σ)/2+ε}).
 
-For |zw| < 2, P_r = 0 and the statement is a log-power expansion. A remainder O(exp(−c√(log H))) from the
+For |zw| < 2, P_r = 0 and the statement is a log-power expansion. **Uniformity (second reading, G1, G2):** the O-term is not uniform
+near |zw| = 2, 3: a pole just left of Re s = 0 (e.g. s = −0.243 at (1.3, 1.3)) exceeds (log H)^{κ−2} at all accessible
+H, and a pole just right of 0 (s = 0.07 at (1.8, 1.8)) makes the log expansion diverge from its fourth term on
+(an asymptotic series with a small radius). The branch of ζ(s+1)^κ is the continuous one along the contour, not
+the principal one; the contour crosses infinitely many vertical poles and the residue series must be shown to
+converge; both are steps of the proof (§7). A remainder O(exp(−c√(log H))) from the
 zero-free region is absorbed in the O-term for every J.
 
 ## 3. The local factor (exact)
@@ -78,9 +86,18 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
   + ½(1 − γ − log 2π) + …, the known result (Goldston 1990; Friedlander–Goldston 1995; Montgomery–Soundararajan
   2004; as reported, `../LITERATURE.md`).
 - Numerics (`../experiments/`, T7, T13; nothing fitted): for |zw| < 2, two imposed coefficients leave a remainder that
-  levels off as (log H)^{κ−2} predicts at seven points (κ from −0.4 to 2.25); for |zw| > 2 with the p-adic terms the
-  remainder is ≤ 3·10⁻³ of the signal at H = 10⁶ (Riesz weights).
-- One adversarial reading of the earlier version: expansion confirmed for |zw| < 2; domain error found and repaired.
+  levels off as (log H)^{κ−2} predicts at seven points (κ from −0.4 to 2.25); at (0.5, 0.5) the next two terms match the
+  remainder to ~10⁻⁴ (second reading). For |zw| > 2 the p-adic terms are confirmed, but **what that test measures is
+  mostly the m = 0 pole term**: at (1.8, 1.8) it is 99.99% of the signal and the log terms are ~7·10⁻⁵ of it; the
+  remainder/signal ratio is ≤ 3·10⁻³ at H = 10⁶ only (3·10⁻² at H = 10³); the m ≠ 0 terms are below the remainder in
+  T13 and were confirmed only by the reader's test at (√2, −√2) (κ = −1, a = b = 0), where they reproduce an
+  oscillation of ±0.10 to 10⁻³ (ERRATA B13).
+- Two adversarial readings: the first found the domain error (B9), the second the missing poles at |zw| = p (B12),
+  the reporting overstatement (B13), and confirmed a, b_r (to 6 digits against Cauchy-integral Taylor coefficients),
+  E(0), E′(0), the residues and H/(r+1).
+- **Under RH** (assumption, ROADMAP §2.16): the zeros of ζ(s+1) lie on Re s = −1/2, the contour can be taken to
+  Re s = −1/2 + ε, and the remainder after the full log expansion improves from exp(−c√log H) to O_ε(H^{−1/2+ε}),
+  modulo the poles of E with −1/2 < Re s < 0, which then become explicit secondary terms.
 
 ## 6. Literature (as far as checked; not a novelty claim)
 

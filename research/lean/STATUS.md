@@ -38,6 +38,9 @@ The last column stays "pending" until a reader other than the formaliser has don
 | **P1(c)**: the same on {Re z ≤ −σ₀}, roles exchanged | `selberg_ambiguity_dominant` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 | on compact K with Re z ≥ σ₀ > 0: ‖1/Γ(z)‖ ≥ g > 0 and ‖1/Γ(−z)‖ ≤ G | `invGamma_bounds` | `HalfPlane.lean` | PROVED | pending |
 | P1(b) for compact K with only the Euler product H(z) as hypothesis (lower bound at z, upper at −z) | `selberg_ambiguity_negligible_of_eulerH` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + bounds on `eulerH` | pending |
+| **Barrier, primes**: no Type-I-invariant property decides unbounded prime mass of nonnegative sequences | `parity_barrier_primes` | `Barrier.lean` | PROVED UNDER `hyp_liouville_typeI` (known theorem) | pending |
+| **Barrier, twins**: under binary Chowla in progressions, if twins exist no pair-Type-I-invariant property detects twin mass | `parity_barrier_twins`, `twin_detector_refutes` | `Barrier.lean` | PROVED UNDER `hyp_chowla_typeI` (open) | pending |
+| twin mass of the constant weight is unbounded ⟺ the twin prime conjecture | `detectsTwins_one_iff` | `Barrier.lean` | PROVED | pending |
 | Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 
 Ranges: "n ≤ N" means 1 ≤ n ≤ N (`Finset.Icc 1 N`) throughout. Ω(0) = 0 and λ(0) = 0 in Mathlib; n = 0
@@ -55,6 +58,10 @@ never occurs in the sums.
 | `hyp_FI_B_shiftedPrimes D Δ δ K` | FI's (B) for a_k = 1[k−2 prime]: Σ_m \|Σ_n γ(n,C)μ(mn)a_mn\| ≤ A(x)(log x)^{−K}, Δ, δ functions of x ≥ 2, K > 0 (corrected 7 Dec, ERRATA B1) | open | half of FI's sufficient condition | statement re-checked against the rendered p. 1043 by the statement check; none in FI's window known (§2.15) |
 | `hyp_FI_R_shiftedPrimes D K` | FI's basic (R), all t ≤ x, squarefree moduli (corrected, ERRATA B2) | open, EH-type | **not sufficient here**: the sequence is not squarefree-supported | — |
 | `hyp_FI_R3_shiftedPrimes D K` | FI §9 (R3): cubefree moduli up to D·L², L = (log x)^{2²⁴}, all t ≤ x (as reported by the statement check; not read with the source open by a second reader) | open, EH-type | with (B), FI's (9.1), (9.2) and FI's Theorem 2 (none stated here) ⟹ twin primes | none |
+
+| `hyp_liouville_typeI θ` | weights 1 and 1 + λ have Type-I-equivalent data to level x^θ, any log saving | known theorem (PNT for λ with classical error, θ < 1); not formalised | independent of the goal | — |
+| `hyp_chowla_typeI θ` | weights 1 and 1 − λ(n)λ(n+2) have pair-Type-I-equivalent data | OPEN (binary Chowla in progressions with arbitrary log saving) | independent; its role is to make the twin barrier unconditional on the method side | — |
+| `hyp_RH` | Mathlib's `RiemannHypothesis` | ASSUMPTION at the author's direction (claimed proof by Alpöge, not verified here) | not used by any theorem yet | — |
 
 **Definitional traps to check** (recorded in `Hypotheses.lean`): `tprod` is 1 on non-multipliable
 families; `Complex.Gamma` is 0 at 0, −1, −2, … so `(Gamma z)⁻¹` agrees with 1/Γ; `cpow` with a positive

@@ -4,6 +4,7 @@ import Parity.Hypotheses
 import Parity.Reductions
 import Parity.FIConditions
 import Parity.HalfPlane
+import Parity.Barrier
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -36,4 +37,8 @@ import Parity.HalfPlane
 #print axioms Parity.selberg_ambiguity_dominant
 #print axioms Parity.invGamma_bounds
 #print axioms Parity.selberg_ambiguity_negligible_of_eulerH
+#print axioms Parity.parity_barrier_primes
+#print axioms Parity.parity_barrier_twins
+#print axioms Parity.twin_detector_refutes
+#print axioms Parity.detectsTwins_one_iff
 #print axioms Parity.twinPrimeConjecture_of_twinAsymp

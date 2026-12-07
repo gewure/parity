@@ -395,14 +395,16 @@ def shift_average_coefficients(z: complex, w: complex, primes: list[int], riesz:
 
 def shift_average_poles(z: complex, w: complex, H: float, primes: list[int], M: int = 10,
                         riesz: int = 1) -> complex:
-    """The p-adic terms of Σ_{h≤H}(1 - h/H)^r 𝔖(z, w; h): for each prime p < |zw|, the poles of
+    """The p-adic terms of Σ_{h≤H}(1 - h/H)^r 𝔖(z, w; h): for each prime p ≤ |zw| with zw ≠ p, the poles of
     F_p(s) = α₀/(1 - p^{-s}) + α₁/(1 - (zw/p) p^{-s}) at s_m = log_p(zw) - 1 + 2πi m/log p, |m| ≤ M, with residue
     α₁/log p times D without its p-factor, D^{(p)}(s) = ζ(s)(1 - p^{-s}) ζ(s+1)^κ (1 - p^{-1-s})^κ E^{(p)}(s)."""
     kap = (1 - z) * (1 - w)
     kern = (lambda s: 1 / (s * (s + 1))) if riesz == 1 else (lambda s: 2 / (s * (s + 1) * (s + 2)))
     tot = 0j
     for p in (2, 3):
-        if abs(z * w) <= p:
+        # poles with Re s_m >= 0: |zw| >= p; zw = p itself (double pole at s = 0) is excluded by hypothesis.
+        # (First version used |zw| > p and missed the poles on Re s = 0 when |zw| = p, zw != p: ERRATA B12.)
+        if abs(z * w) < p or abs(z * w - p) < 1e-12:
             continue
         a0, a1 = local_alphas(z, w, p)
         for m in range(-M, M + 1):
