@@ -50,7 +50,10 @@ With q = 1/p and k = v_p(h): E_p(z, w; h) = (1 − q)[Σ_{a<k}(qzw)^a + (qzw)^k 
 β_p(w) = (p − 2)/(p − 1) + (1 − q) w/((p − 1)(1 − w/p)). Summing the geometric series gives
 f_p(k) = α₀ + α₁ (zw/p)^k with α₀ = (1 − q)/((1 − qzw) E_p(z)E_p(w)) and
 α₁ = (1 − q)(β_p(w) − 1/(1 − qzw) + qz/(1 − qz))/(E_p(z)E_p(w)). Checked: closed form against enumeration
-mod p^K within an explicit budget (claim T4), the α-decomposition (unit test). Expansions: α₀ = 1 + κ/p + O(p^{−2}),
+mod p^K within an explicit budget (claim T4), the α-decomposition (unit test). **Lean (8 Dec):** the decomposition
+f_p(k) = α₀ + α₁(zwq)^k with α₁ = −κq(1 − q²zw)/((1 − q)²(1 − qzw)) (`localRatio_eq`) and the local mean value
+α₀ + α₁(1 − q)/(1 − zwq²) = 1 (`local_mean_one`), as identities of rational functions over ℂ, q = 1/p
+(`research/lean/Parity/Parity/LocalFactor.lean`; that EPair is the density is not formalised). Expansions: α₀ = 1 + κ/p + O(p^{−2}),
 f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
 
 ## 4. Proof outline
@@ -94,7 +97,19 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
    s_{p,m}; it is closed by horizontal segments at heights midway between consecutive poles, where
    |1 − (zw/p)p^{−s}| is bounded below, so their contribution vanishes as the height grows. The residue series
    Σ_m converges absolutely: |ζ(s_{p,m})| ≪ |m|^{(1−σ₀)/2+ε} with σ₀ = Re s_{p,m} ∈ [0, 1), against K_r ≪ |m|^{−1−r}.
-   *Still to be written:* the explicit horizontal-segment bound, and the Hankel-loop remainder.
+   **Horizontal segments (8 Dec).** For p ∈ {2, 3} with |zw| ≥ p the factor 1/(1 − c_p p^{−s}), c_p = zw/p, has its poles
+   on Re s = σ_p := log_p|zw| − 1 at heights spaced 2π/log p. For δ > 0 the set of t for which
+   |1 − c_p p^{−σ−it}| < δ for some σ ∈ [σ_p − 1/2, σ_p + 1/2] is, in each period, an interval of length O_{zw}(δ)
+   around the pole height; so for δ small the heights t where both small-prime factors exceed δ have positive
+   density, and one can choose T_j → ∞ among them with T_{j+1} − T_j bounded. On the horizontal segment at height T_j
+   the integrand is ≪ δ^{−2} T_j^{1/2+ε−1−r} (log T_j)^{C|κ|} → 0, so these segments vanish in the limit and the poles
+   between them are picked up one by one.
+5′. **Hankel remainder (8 Dec, as in Selberg–Delange).** Truncate the vertical integrals at height T = exp(√log H) and
+   take the left contour Re s = −c/log T near s = 0 (inside the zero-free region of ζ(s+1)). The part beyond height T
+   is ≪ T^{−1/2−r+ε}(log T)^{C} H^{σ_max}·(residue bookkeeping) and the part on the left contour is
+   ≪ H^{−c/log T} T^{C} = exp(−c√log H + C√log H·…) ; choosing c, T as in Tenenbaum's proof gives
+   O(exp(−c′√log H)), which is o((log H)^{Re κ−J−1}) for every J. *To be checked against Tenenbaum's statement
+   (not read here) and written with explicit constants.*
 5. **The Hankel loop** gives Σ_j Φ_r^{(j)}(0)/j! · (1/2πi)∫_ℋ s^{j−κ−1} H^s ds = Σ_j Φ_r^{(j)}(0)/(j! Γ(κ+1−j)) (log H)^{κ−j}
    (Hankel's formula), the remaining contour contributes O(exp(−c√log H)) after optimising the cut, as in
    Selberg–Delange.

@@ -276,6 +276,10 @@ from another conversation, not an assessment of this repository.
     reduction (§2.19), its table kept as the map of the wall; ERRATA B14. I9 (Hecke T₂ form of the core) recorded; I6
     sharpened: the missing object is a Galois-type structure X_n, defined without factoring n, with
     sign(Frob | X_n) = λ(n).
+  - **Eighteenth block (8 Dec).** Lean: `localRatio_eq`, `local_mean_one` (paper-S2 §3's algebra; 36 theorems). Paper:
+    horizontal-segment argument and Hankel remainder sketched. I6 closed (§2.20): permutation signs without factoring
+    exist (Zolotarev–Frobenius) but any sign from a fixed Galois object is Frobenian and, by Chebotarev, +1 on a positive
+    density of primes; λ is −1 on every prime; char p escapes only because its Galois set is f's own roots.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

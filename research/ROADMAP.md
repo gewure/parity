@@ -1064,6 +1064,30 @@ non-residue modulo every prime factor of n, i.e. on sets defined by the factoris
 object for I6: a family of Galois-type structures X_n, defined without factoring n, with sign(Frob | X_n) = λ(n).**
 None is known; recorded as the sharpest form of N5/I6.
 
+### 2.20 I6 closed: Chebotarev forbids a fixed Galois object with sign λ
+
+*8 Dec. Reasoning by Claude; the facts used are classical (Zolotarev–Frobenius, Chebotarev, Fried's theorem on Schur's
+conjecture), the conclusion is ours as a formulation and not read by anyone else.*
+
+There **are** permutation signs defined without factoring n: by Zolotarev–Frobenius the sign of x ↦ ax on ℤ/nℤ is the
+Jacobi symbol (a/n). For odd n, the sign of any permutation of ℤ/nℤ compatible with the Chinese remainder theorem is
+multiplicative over the prime factors (the sign of σ₁ × σ₂ on X₁ × X₂ is sign(σ₁)^{|X₂|} sign(σ₂)^{|X₁|}). So I6 asks
+for a uniformly defined permutation that is **odd modulo every prime**; its sign on ℤ/nℤ would be (−1)^{ω(n)} = μ(n)
+on odd squarefree n.
+
+- Polynomial maps: a polynomial that permutes ℤ/pℤ for all large p is, by Fried's theorem (Schur's conjecture), a
+  composition of linear maps, Dickson polynomials and powers; only the linear ones permute for *all* p, and their signs
+  are Legendre symbols, which take the value +1 at half the primes.
+- More generally, if the permutation modulo p is the action of Frobenius on a fixed finite Galois set (any construction
+  "defined uniformly" from a fixed algebraic object), its sign is a Frobenian function of p, and by Chebotarev it takes
+  the value +1 on a set of primes of positive density. λ takes the value −1 at **every** prime, so it is not Frobenian.
+- Characteristic p escapes because the Galois set is the polynomial's *own roots*, which vary with f. Over ℤ the
+  analogue of "n's own roots" is n's prime factorisation: the construction becomes circular.
+
+**Verdict: I6 is dead in the form "a fixed Galois object"**; the remaining loophole is an object X_n that varies with
+n in a non-Frobenian way without encoding the factorisation, for which no candidate is known. Recorded so that the
+characteristic-p analogy is not re-proposed without saying how it escapes Chebotarev.
+
 ---
 
 ## 3. The routes

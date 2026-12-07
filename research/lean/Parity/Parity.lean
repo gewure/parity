@@ -5,4 +5,5 @@ import Parity.Reductions
 import Parity.FIConditions
 import Parity.HalfPlane
 import Parity.Barrier
+import Parity.LocalFactor
 import Parity.Axioms

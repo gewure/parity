@@ -41,6 +41,8 @@ The last column stays "pending" until a reader other than the formaliser has don
 | **Barrier, primes**: no Type-I-invariant property decides unbounded prime mass of nonnegative sequences | `parity_barrier_primes` | `Barrier.lean` | PROVED UNDER `hyp_liouville_typeI` (known theorem) | pending |
 | **Barrier, twins**: under binary Chowla in progressions, if twins exist no pair-Type-I-invariant property detects twin mass | `parity_barrier_twins`, `twin_detector_refutes` | `Barrier.lean` | PROVED UNDER `hyp_chowla_typeI` (open) | pending |
 | twin mass of the constant weight is unbounded ⟺ the twin prime conjecture | `detectsTwins_one_iff` | `Barrier.lean` | PROVED | pending |
+| the local factor of 𝔖: f_p(k) = α₀ + α₁(zwq)^k for all k (rational identity over ℂ, q = 1/p) | `localRatio_eq` | `LocalFactor.lean` | PROVED | pending |
+| local mean value α₀ + α₁(1 − q)/(1 − zwq²) = 1 | `local_mean_one` | `LocalFactor.lean` | PROVED | pending |
 | Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 
 Ranges: "n ≤ N" means 1 ≤ n ≤ N (`Finset.Icc 1 N`) throughout. Ω(0) = 0 and λ(0) = 0 in Mathlib; n = 0

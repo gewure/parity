@@ -22,3 +22,8 @@ Step 2 written out (Lemma 2 with proof: the p^{−1−s} terms cancel, e_p = 1 +
 estimates sketched (convexity for ζ near Re s = 0, log ζ(s+1) in the zero-free region, kernel decay, residue series
 convergence, horizontal segments between pole lines). Second review applied (B12, B13). Remaining: horizontal-segment
 bound, Hankel remainder, reading Tenenbaum's hypotheses, a third reading.
+
+## 2026-12-08
+
+Lean: `localRatio_eq`, `local_mean_one` (§3's algebra). Proof outline: horizontal-segment argument and Hankel remainder
+sketched (step 4, 5′). Remaining: explicit constants, Tenenbaum's hypotheses read, a third adversarial reading.
