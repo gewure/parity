@@ -261,6 +261,13 @@ from another conversation, not an assessment of this repository.
     the collapse needs another mechanism. KLM (abstract only): GRH + pair correlation for Dirichlet L-zeros ⟹ EH, so the
     level half of FI's target may reduce to zero statistics; the parity-sensitive half ((B), or MV's (1.4)) does not.
     Synthesis: zero statistics can deliver the level, not the parity.
+  - **Sixteenth block.** Reichardt: continue the paper, and brainstorm new ideas ourselves. Paper: Lemma 2
+    (factorisation; the p^{−1−s} terms cancel; checked numerically at nine (z, w, s)) and contour growth estimates
+    written. Brainstorm (§2.18): eight ideas filtered; live: I1 (FI's (B) through the split quadric ab − mn = −2:
+    a level part, μ-convolutions in one progression beyond ½, and a spectral part, quadrilinear Kloosterman forms),
+    new route Q; recorded as genuinely different but without a starting object: I2 (complex-rank shifted
+    convolutions), I6 (a Stickelberger-type encoding); dead with reasons: I3 (tilted entropy), I4 (bulk middle),
+    I5 (dilated gap families).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

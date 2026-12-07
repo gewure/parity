@@ -957,6 +957,75 @@ level, not the parity.**
 **Do not claim** (A9): "under GRH, almost all h ≤ (log x)^{6+ε}" with KPP as the citation (KPP is Goldbach only);
 an MRT GRH version (announced, not done); Wolke's twin result (unlocated); KLM's implication (abstract only).
 
+### 2.18 New ideas for the goal, generated and filtered (7 Dec, sixteenth block)
+
+*On Reichardt's instruction: "No person has this idea yet … We need to come up with it ourselves." Each idea is put
+through the filters this roadmap has built: (F-a) does it give information on Re z + Re w < 0 near the origin, i.e.
+the component of G(z, −z) odd under (z, w) ↦ (−z, −w) (§2.9)? (F-b) edge or bulk (§2.12)? (F-c) does it supply FI's (B)
+for p + 2 or MV's (1.4) (§2.14, §2.17)? (F-d) does it stop at the averaging floor or lose the transmission r² (§2.17,
+§2.10 N4)? Ideas are ours as formulations; none is claimed new without a literature check, and most are likely
+known in some form to specialists. Verdicts are dated and may be overturned.*
+
+**I1. Decompose (B) through the prime itself: the split quadric ab − mn = −2.** FI's (B) for p + 2 is
+Σ μ(m)·μ(n)γ(n, C)·1[mn = p + 2], with weights factorable for coprime m, n. Decompose 1[p prime] by Heath-Brown's
+identity into pieces α(a)β(b) with ab = p. Then (B) becomes a sum of quadrilinear forms over the **split quadric
+ab − mn = −2**, all variables ≈ x^{1/4}…x^{1/2}:
+- pieces where b is long and smooth reduce to the distribution of the convolution μ * μ′ (μ′ = μ·γ(·, C)) in the single
+  progression −2 mod a, for moduli a up to x^{1/2+}: a *Type I statement about a function on the left half-plane*
+  (μ * μ = d_{−2}, z^{Ω}-type at z = −2), i.e. Bombieri–Vinogradov beyond level ½ for Möbius convolutions at a fixed
+  residue: EH-type for μ, not known, but of the "level" kind that §2.17 says zero statistics might deliver;
+- pieces with two arbitrary long variables on each side are quadrilinear Kloosterman-type forms on the quadric; the
+  spectral theory of SL₂ (Deshouillers–Iwaniec) handles such forms when enough variables are smooth.
+Filters: (F-a) yes, through μ; (F-b) both pieces are about composites with factors near √x, i.e. the right window;
+(F-c) it *is* (B), restructured; (F-d) no averaging. **Verdict: live, ★★★.** It is very likely the standard
+architecture (Chen's switching and Iwaniec's work have this shape); its value for us is that it splits (B) into a
+"level" part, which §2.17 links to zero statistics under GRH, and a "spectral" part. **First step:** write the
+decomposition with exact ranges and say, piece by piece, which known theorem covers which range (BFI, Maynard,
+Deshouillers–Iwaniec, Drappeau). A literature round with exactly that question.
+
+**I2. Interpolate in the rank: shifted convolutions of "rank-z" objects.** At positive integers k, l, the joint law
+for d_k(n) d_l(n + 2) is a shifted convolution of coefficients of Eisenstein series on GL_k × GL_l, which spectral
+theory controls (k = l = 2 classical; all k, l claimed with relative error by Walsh, arXiv:2610.40439, unrefereed). The
+twin corner is "rank 0". Idea: a theory in which the spectral decomposition depends analytically on a complex rank z
+and can be continued to z = 0. Filters: (F-a) at integer points the fake 1 − λλ is believed to satisfy the same
+correlations (they are level-1 Type I information; §2.11, Bombieri leaves one parameter even at level 1), so integer-
+rank data *alone* cannot pin the fake; continuation in the rank from Re z > 0 is exactly what P1 forbids **unless**
+the rank-z structure carries information beyond its values (functional equations in z). (F-d) no averaging.
+**Verdict: speculative, ★.** No object "Eisenstein series of complex rank" is known; recorded because it is the only
+idea here that would use automorphy, not sieving.
+
+**I3. Tilted entropy decrement.** Tao's argument at the edge: under the tilted measure r^{Ω(n)}, typical n has
+≈ r log log x prime factors, so the dilation scales n ↦ n/p available to the entropy argument number ≈ r log log x,
+and each transmits with |zw| = r². At r ≈ 1/log log x (where the twin mass sits, §2.10 N1) there are O(1) scales.
+**Verdict: dead, with the reason quantified.** Recorded so it is not re-proposed.
+
+**I4. Use the bulk middle: k = p + 1.** A twin pair (k − 1, k + 1) has a middle k that is a *bulk* number (even, typically
+many small factors), so entropy/dilation methods work on k. But the fake 1 − λ(k−1)λ(k+1) does not depend on k's
+factorisation, so no information about k can exclude it; and odd-order correlations λ(k−1)λ(k)λ(k+1), which are known
+(Tao–Teräväinen, log-averaged), say nothing about the fake's twin count. **Verdict: dead** (F-a fails).
+
+**I5. Gaps in a structured family, dilated: 2p and the identity Σ_{p|n} z^Ω w^Ω'(·; 2p) = zw G_{x/p}(·; 2).** Averaged
+results over gaps {2p} (GRH, KPP-type) give prime pairs at gap 2p, but the dilation identity links gap 2p to gap 2 only
+through pairs (pm, p(m + 2)), i.e. semiprimes, never primes. **Verdict: dead** (F-a: the link is at [z²w²], not [zw]).
+
+**I6. Stickelberger instead of Pellet.** Characteristic p breaks parity because μ(f) is a character of disc f
+(Pellet). Over ℤ the analogue, Stickelberger's theorem, gives the parity of the number of irreducible factors of a
+*polynomial modulo p* as a Legendre symbol of its discriminant, i.e. parity of polynomials mod primes, not of integers.
+To use it one would encode "p + 2 is prime" as a factorisation statement about a polynomial modulo primes. No such
+encoding is apparent. **Verdict: ★ as a question, recorded:** is there a family of polynomials F_n with
+λ(n) = (disc F_n / ·)-type expressions? (This is §2.10 N5 made concrete.)
+
+**I7. Ring encodings and split forms** (§2.13): dead (even target; square discriminant).
+
+**I8. Zero statistics beyond RH** (§2.16–§2.17): deliver the level, not the parity. Dead for the parity half.
+
+**What survives.** I1 is the one idea with a concrete next step, and it keeps the problem where it belongs: (B) in
+FI's window, split into a level part (μ-convolutions in a progression beyond ½, possibly reachable from zero statistics
+under GRH) and a spectral part (quadrilinear forms on ab − mn = −2). If both parts had known theorems in all ranges,
+twin primes would follow from FI's Theorem 2; they do not, and the first useful product is the exact table of which
+ranges are covered. I2 and I6 are recorded as the two genuinely different directions (automorphy in a complex rank;
+a Stickelberger-type encoding), both without a known starting object.
+
 ---
 
 ## 3. The routes
@@ -1005,6 +1074,13 @@ estimates, minor-arc mean values in short intervals). Then, if nothing is known,
 zero-density input by GRH and see where the next bottleneck is.
 **Effort.** Reading 1 week [high]; a derivation, if the gap is real, weeks to months [low]. A specialist is the right
 reader here.
+
+### Route Q — (B) for p + 2 through the split quadric ab − mn = −2   ★★★ · TP: ★★
+
+From §2.18 I1. First step: the decomposition with exact ranges, and a literature round asking, piece by piece, which
+known theorem (Bombieri–Friedlander–Iwaniec, Maynard's large-moduli papers, Deshouillers–Iwaniec, Drappeau) covers which
+range, and where the gap is. Output: a table "range of (A, B, M, N) → covered by / open". Effort: the table 1–2 weeks
+[medium]; anything beyond it unknown.
 
 ### Route B — barrier theorems in Lean ("it cannot be proven by …")   ★★★★ · TP: ★ (the map, sharpened)
 
