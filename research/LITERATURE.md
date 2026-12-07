@@ -62,6 +62,10 @@ leans on. **No source has been read by a person.**
 | MS | Montgomery–Soundararajan, *Primes in short intervals* (2004) | from k-tuple conjectures with uniform square-root error to moments; not the converse for individual h | read (model, A8) | A4, A8 |
 | BFH | Berarducci–Fornasiero–Hamkins, arXiv:2110.08640 | a sentence ZF-provably equivalent to the twin prime conjecture and independent of PA; the authors call reading it as independence of TPC "cheating" | per A8's report | A8 |
 | Gr12 | Green 2012 | μ uncorrelated with AC⁰ | per A3/A8 | A3, A8 |
+| KPP93 | Kaczorowski–Perelli–Pintz, Monatsh. Math. 116 (1993) 275–282 | under GRH (characters to moduli ≤ H^{1/2}): Goldbach asymptotic for all even 2n ∈ [N, N+H] but O(H^{1/2}(log N)³), H/(log N)⁶ → ∞ | read (model, A9, pp. 275–282) | A9 |
+| Wo | Wolke (twin version under GRH, H ≥ L^{27}) | attributed by KPP p. 276 | **unlocated** | A9 |
+| KLM26 | Kandhil–Languasco–Moree (2026) | GRH + pair correlation for Dirichlet L-zeros ⟹ Montgomery's conjecture for primes in APs ⟹ EH | **abstract only** | A9 |
+| MRT-fn4 | MRT I, footnote 4 | their averaging arguments fail for H below ≈ log X even under GRH/GLH/EH (the h = 0 term dominates) | per A9 | A9 |
 
 "per A·'s report" means: the report gives a status for it; check the report before using the entry.
 

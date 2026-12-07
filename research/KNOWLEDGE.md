@@ -115,6 +115,8 @@ as breaking the barrier, F4; route A is now the goal route):
   not verified by this repository. No "RH is refereed / peer-reviewed" (machine-checked and Lean-FRO-certified, per
   A8; no paper); no "ERH" or GRH beyond Dirichlet L-functions from it; no twin-prime consequence of RH or GRH.
 - No "first formalised parity barrier" as a claim: A8 found none, which is a model search.
+- No "under GRH, almost all h ≤ (log x)^{6+ε}" for prime pairs (KPP is Goldbach only; Wolke's twin version unlocated);
+  no "GRH + pair correlation ⟹ EH" as established (KLM, abstract only).
 - No "the twin prime conjecture is unprovable / independent"; what is proved is impossibility for Type-I-invariant
   procedures (`Barrier.lean`), the twin version conditional on binary Chowla in progressions.
 - No number copied from ulamnd, lnd4, leancoop, an input or a sub-agent report into a document.
@@ -253,6 +255,12 @@ from another conversation, not an assessment of this repository.
     h or for almost all h ≤ H, H < x^{8/33}; MRT remark that GRH would "do much better" and defer it. New route A′
     (averaged Hardy–Littlewood under GRH, small H), round A9 launched. No other formalised parity barrier found;
     `Barrier.lean` appears to be the first.
+  - **Fifteenth block.** A9 returned: under GRH, Goldbach for almost all even numbers in windows (log N)^{6+ε}
+    (Kaczorowski–Perelli–Pintz 1993); prime-pair version attributed to Wolke, unlocated; MRT: averaging arguments
+    cannot go below H ≈ log x even under GRH/GLH/EH. Route A and A′ lowered (§2.17): the averaging route has a floor,
+    the collapse needs another mechanism. KLM (abstract only): GRH + pair correlation for Dirichlet L-zeros ⟹ EH, so the
+    level half of FI's target may reduce to zero statistics; the parity-sensitive half ((B), or MV's (1.4)) does not.
+    Synthesis: zero statistics can deliver the level, not the parity.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

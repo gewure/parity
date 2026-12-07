@@ -922,6 +922,41 @@ formalise Ford–Maynard's Theorem 2.1 for the shifted primes: for every level <
 admits a sequence with no primes. That would make the remaining target (FI's window (B)) a theorem of the form "with
 less than this, it cannot be proven".
 
+### 2.17 Under GRH: the averaging route has a floor, and the level half reduces to zero statistics
+
+*7 Dec, fifteenth block. Round A9 (`literature-rounds/2026-12-07/A9-averaged-HL-under-GRH.md`), model readings.*
+
+**Route A′ is essentially known, and it has a floor.**
+- Under GRH, the Goldbach asymptotic holds for all even 2n in [N, N + H] except O(H^{1/2}(log N)³) of them, as soon as
+  H/(log N)⁶ → ∞ (Kaczorowski–Perelli–Pintz, Monatsh. Math. 116 (1993), read). A prime-pair analogue under GRH for
+  H ≥ (log)^{27} is attributed by them to Wolke; A9 could not locate it. The KPP argument plausibly carries over to
+  Σ Λ(n)Λ(n+h) line by line (A9's inference, not checked).
+- MRT (footnote 4): their arguments cannot work for H below about log x **even under GRH, GLH or EH**, because the
+  h = 0 term dominates.
+- Consequence for route A: shrinking the window cannot reach a fixed gap. At H ≈ (log x)^{6+ε} the known method leaves
+  ≈ H^{1/2} exceptional gaps; the collapse to h = 2 needs fewer than one, and at H ≲ log x no averaging argument of
+  this kind applies at all. **Route A's "average, then shrink" strategy is blocked by a floor; the collapse needs a
+  different mechanism** (consistent with §2.10 N4: dilation is the only known shift-to-shift transfer, and it loses r²).
+
+**The level half of the target may reduce to zero statistics.** Kandhil–Languasco–Moree (2026; **abstract only, not
+verified**): GRH plus a pair-correlation conjecture for zeros of Dirichlet L-functions implies Montgomery's conjecture
+for primes in progressions, hence Elliott–Halberstam. If correct, then with GRH granted (machine-checked, A8),
+FI's (R3) for the shifted primes (level D·L² < x^{1−ε}) would follow from that pair-correlation conjecture. And
+Murty–Vatwani: EH + their (1.4) ⇒ twin primes. So the chain, every link but GRH open or unverified:
+
+  GRH (machine-checked) + PC for Dirichlet L-zeros (open) ⟹ EH (KLM, unverified) ⟹ (R3);
+  EH + Murty–Vatwani (1.4) (open) ⟹ twin primes;  EH-level (R3) + FI (B) (open) + FI Thm 2 ⟹ twin primes.
+
+**Where the parity content sits now.** In both chains the parity-breaking information is in the *last* open
+hypothesis: MV's (1.4) (Λ(n)μ(n+h) equidistributed in progressions relative to its mean) or FI's (B) (Möbius-twisted
+bilinear sums of p + 2 in the window near √x). Neither is a statement about zeros of L-functions of the kind RH, GRH
+or pair correlation supply. So, even granting all of analytic number theory's zero conjectures, the bilinear, parity-
+sensitive input remains. That is the sharpest form of the barrier this programme has: **zero statistics can deliver the
+level, not the parity.**
+
+**Do not claim** (A9): "under GRH, almost all h ≤ (log x)^{6+ε}" with KPP as the citation (KPP is Goldbach only);
+an MRT GRH version (announced, not done); Wolke's twin result (unlocated); KLM's implication (abstract only).
+
 ---
 
 ## 3. The routes
@@ -959,7 +994,7 @@ read neither in the original. Then construct, at θ = 1/2, a second independent 
 show there is none in a natural class, numerically scouted on the slice.
 **Effort.** Reading 1 week [high]; the construction unknown.
 
-### Route A′ — averaged Hardy–Littlewood under GRH, small H   ★★★★ · TP: ★★ (closer to h = 2 than any unconditional route)
+### Route A′ — averaged Hardy–Littlewood under GRH, small H   ★★ (largely known: KPP for Goldbach, (log)^{6+ε}; floor near log x, §2.17) · TP: ★ (cannot reach a fixed gap)
 
 **Question.** Assuming GRH for Dirichlet L-functions (machine-checked per A8, an assumption here), for how small an
 H(x) does Σ_{n≤x} Λ(n)Λ(n+h) = 𝔖(h)x + o(x) hold for all but o(H) even h ≤ H? Unconditional record x^{8/33+ε} (MRT);
@@ -978,7 +1013,7 @@ progressions), `Barrier.lean`. Next: Ford–Maynard Thm 2.1 for the shifted prim
 admits a prime-free sequence), which needs their construction read with the source open; then the pair version.
 Effort: the statement days [high]; the construction weeks [low].
 
-### Route A — average over the shift, then collapse (the goal route)   ★★★★ · TP: ★★
+### Route A — average over the shift, then collapse   ★★★ · TP: ★ (lowered 7 Dec, §2.17: averaging has a floor near log x even under GRH; the collapse needs a non-averaging mechanism)
 
 **Idea** (Reichardt's "undecided until observed", in the form that has mathematical content): keep the gap
 h undetermined, by averaging over h ≤ H, for as long as possible, because on average over h parity *is*
