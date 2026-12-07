@@ -115,13 +115,13 @@ as breaking the barrier, F4; route A is now the goal route):
 
 ## 0c. OUTSIDE ASSESSMENTS (record)
 
-- **7 Dec 2026, Lean statement check** (fresh model reader, `reviews/2026-12-07-lean-statement-check-unversioned.md`):
+- **7 Dec 2026, Lean statement check** (fresh model reader, `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`):
   two Friedlander–Iwaniec hypotheses NOT THE SAME as the source (absolute value placement; squarefree-support
   version), four wording notes; all accepted (ERRATA B1–B4); everything else faithful; P1(b), (c) non-vacuous.
   First outside reading of anything here; it is a model, not a person.
 
 - **7 Dec 2026, adversarial reading of P1 and S2** (fresh model reader, standalone extract,
-  `reviews/2026-12-07-P1-S2-adversarial-unversioned.md`): one fatal error in S2 (false for |zw| ≥ 2, ERRATA B9),
+  `reviews/2026-12-07-P1-S2-adversarial-pre-a1223cf.md`): one fatal error in S2 (false for |zw| ≥ 2, ERRATA B9),
   one fatal-as-printed (multiplicative error terms, B5), three gaps (half-plane overclaim B6, Bombieri
   translation B7, S2 "standard" only for |zw| < 2), expository points (B8, B10), a novelty correction (B11).
   Verified correct by the reader: the reflection identity, P1(a)–(d), the local factor, D(s), E(0), a, b,
@@ -223,6 +223,11 @@ from another conversation, not an assessment of this repository.
   - **Tenth block.** P1(b), P1(c) formalised (`HalfPlane.lean`), under `hyp_selbergDelange` and explicit
     bounds on `sdConst`; P1 now formal in all four parts. Fresh-reader statement check (prompts/08) of the
     Lean library and adversarial reading (prompts/02) of ROADMAP §2.3 and §2.7 launched.
+  - **Eleventh and twelfth blocks.** Statement check (ERRATA B1–B4) and adversarial reading (B5–B11; S2 false for
+    |zw| ≥ 2) processed; F10–F13 recorded (F13: ROADMAP.md truncated by a script, recovered from a snapshot).
+  - **Git.** At Reichardt's request the repository was put under git; first commit a1223cf (state at the end of
+    7 Dec). The two reviews renamed `…-pre-a1223cf.md` (they read the working state before that commit). From
+    now on: a commit after every block.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

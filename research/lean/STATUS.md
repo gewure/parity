@@ -12,31 +12,31 @@ The last column stays "pending" until a reader other than the formaliser has don
 
 | informal statement | Lean name | file | status | statement checked |
 |---|---|---|---|---|
-| The conjecture ⟺ beyond every N there is a twin pair | `twinPrimeConjecture_iff_forall_exists` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| The twin count is monotone in N | `twinCount_mono` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| The conjecture ⟺ the twin count is unbounded | `twinPrimeConjecture_iff_countUnbounded` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| The (1,1) cell of the joint Ω-spectrum of (n, n+2) is exactly the twin count | `jointCount_one_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| G_N(1, 1) = N | `jointGen_one_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| G_N(−1, −1) = Σ λ(n)λ(n+2) | `jointGen_neg_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| (1 + λ(n)) z^Ω(n) = z^Ω(n) + (−z)^Ω(n) for n ≠ 0, any commutative ring | `selberg_weight_mul_pow` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Σ (1 + λ(n)) z^Ω(n) = gen(z) + gen(−z): Selberg's ambiguity is the reflection z ↦ −z | `selbergGen_eq` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| 1 + λ(p) = 0 for p prime | `selberg_weight_prime` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| 1 + λ(n) ≥ 0 | `selberg_weight_nonneg` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| #{n ≤ N : Ω(n) = 1} = #{primes ≤ N} (the z¹ coefficient of gen is π(N)) | `gen_coeff_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Σ_{n ≤ N, Ω(n) = 1} (1 + λ(n)) = 0 (the z¹ coefficient of Selberg's transform is 0) | `selberg_coeff_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Re z = 0 ⟹ gen_N(−z) = conj gen_N(z) | `gen_neg_eq_conj_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Re z = 0 ⟹ ‖gen_N(−z)‖ = ‖gen_N(z)‖ (P1(a)) | `norm_gen_neg_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Re z = 0 ⟹ ‖selbergGen_N(z) − gen_N(z)‖ = ‖gen_N(z)‖ | `norm_selbergGen_sub_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| The conjecture ⟺ beyond every N there is a twin pair | `twinPrimeConjecture_iff_forall_exists` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| The twin count is monotone in N | `twinCount_mono` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| The conjecture ⟺ the twin count is unbounded | `twinPrimeConjecture_iff_countUnbounded` | `Statement.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| The (1,1) cell of the joint Ω-spectrum of (n, n+2) is exactly the twin count | `jointCount_one_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| G_N(1, 1) = N | `jointGen_one_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| G_N(−1, −1) = Σ λ(n)λ(n+2) | `jointGen_neg_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| (1 + λ(n)) z^Ω(n) = z^Ω(n) + (−z)^Ω(n) for n ≠ 0, any commutative ring | `selberg_weight_mul_pow` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Σ (1 + λ(n)) z^Ω(n) = gen(z) + gen(−z): Selberg's ambiguity is the reflection z ↦ −z | `selbergGen_eq` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| 1 + λ(p) = 0 for p prime | `selberg_weight_prime` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| 1 + λ(n) ≥ 0 | `selberg_weight_nonneg` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| #{n ≤ N : Ω(n) = 1} = #{primes ≤ N} (the z¹ coefficient of gen is π(N)) | `gen_coeff_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Σ_{n ≤ N, Ω(n) = 1} (1 + λ(n)) = 0 (the z¹ coefficient of Selberg's transform is 0) | `selberg_coeff_one` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Re z = 0 ⟹ gen_N(−z) = conj gen_N(z) | `gen_neg_eq_conj_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Re z = 0 ⟹ ‖gen_N(−z)‖ = ‖gen_N(z)‖ (P1(a)) | `norm_gen_neg_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Re z = 0 ⟹ ‖selbergGen_N(z) − gen_N(z)‖ = ‖gen_N(z)‖ | `norm_selbergGen_sub_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 | for n ≠ 0: (1 − λ(n)λ(n+2)) z^Ω(n) w^Ω(n+2) = z^Ω w^Ω' − (−z)^Ω (−w)^Ω': the gap-2 weight is the joint reflection | `gap2_weight_mul_pow` | `Spectrum.lean` | PROVED | faithful; STATUS row lacked n ≠ 0 (fixed) |
-| 1 − λ(p)λ(p+2) = 0 for twin pairs | `gap2_weight_twin` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Re z = Re w = 0 ⟹ G_N(−z, −w) = conj G_N(z, w) | `jointGen_neg_eq_conj` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Re z = Re w = 0 ⟹ ‖G_N(−z, −w)‖ = ‖G_N(z, w)‖ | `norm_jointGen_neg_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| the (2,0) and (0,2) cells of the joint spectrum are empty | `jointCount_two_zero`, `jointCount_zero_two` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| [z²] G_N(z, −z) = −(twin count) (boundary-line identity, §2.9) | `boundary_coeff_two` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| 1 − λ(p)λ(p+2) = 0 for twin pairs | `gap2_weight_twin` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Re z = Re w = 0 ⟹ G_N(−z, −w) = conj G_N(z, w) | `jointGen_neg_eq_conj` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Re z = Re w = 0 ⟹ ‖G_N(−z, −w)‖ = ‖G_N(z, w)‖ | `norm_jointGen_neg_of_re_eq_zero` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| the (2,0) and (0,2) cells of the joint spectrum are empty | `jointCount_two_zero`, `jointCount_zero_two` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| [z²] G_N(z, −z) = −(twin count) (boundary-line identity, §2.9) | `boundary_coeff_two` | `Spectrum.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 | a prime q > 2N has FI weight 0 (twins with p+2 > 2N contribute nothing to (B); those with p+2 ∈ (N,2N] contribute ≈ −1 each) | `fiWeight_prime` | `FIConditions.lean` | PROVED | faithful; gloss corrected; hypothesis 1 ≤ N unnecessary |
-| **P1(b)**: under Selberg–Delange, with ‖c(z)‖ ≥ c > 0 and ‖c(−z)‖ ≤ C on K ⊂ {Re z ≥ σ₀ > 0, ‖z‖ ≤ R < 2}: ∀ε ∃x₀ ∀x ≥ x₀ ∀z ∈ K, ‖gen x (−z)‖ ≤ ε‖gen x z‖ | `selberg_ambiguity_negligible` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds on `sdConst` | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| **P1(c)**: the same on {Re z ≤ −σ₀}, roles exchanged | `selberg_ambiguity_dominant` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
-| Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-unversioned.md`) |
+| **P1(b)**: under Selberg–Delange, with ‖c(z)‖ ≥ c > 0 and ‖c(−z)‖ ≤ C on K ⊂ {Re z ≥ σ₀ > 0, ‖z‖ ≤ R < 2}: ∀ε ∃x₀ ∀x ≥ x₀ ∀z ∈ K, ‖gen x (−z)‖ ≤ ε‖gen x z‖ | `selberg_ambiguity_negligible` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds on `sdConst` | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| **P1(c)**: the same on {Re z ≤ −σ₀}, roles exchanged | `selberg_ambiguity_dominant` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
+| Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 
 Ranges: "n ≤ N" means 1 ≤ n ≤ N (`Finset.Icc 1 N`) throughout. Ω(0) = 0 and λ(0) = 0 in Mathlib; n = 0
 never occurs in the sums.

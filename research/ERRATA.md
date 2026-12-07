@@ -75,7 +75,7 @@ Errors in claim conditions, scripts and drafts that never left the session are r
 > **B5.** (7 Dec 2026; ROADMAP §2.2, §2.4 displays) Selberg–Delange and the joint law written with a multiplicative
 > error "(1 + O(1/log x))". False where the main term vanishes (z = −1; (−1, −1); the curve z + w = zw for odd h):
 > it would force Σλ(n)λ(n+h) = 0 exactly. The Lean statements use an additive error; the text now does too.
-> **Found by:** adversarial reading (fresh model reader, prompts/02), `reviews/2026-12-07-P1-S2-adversarial-unversioned.md`.
+> **Found by:** adversarial reading (fresh model reader, prompts/02), `reviews/2026-12-07-P1-S2-adversarial-pre-a1223cf.md`.
 > **Applied:** yes.
 
 > **B6.** (7 Dec 2026; ROADMAP §0 item 3–5, §2.3 "What P1 says") "whatever the representation … beginning exactly at the
