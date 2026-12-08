@@ -1189,6 +1189,34 @@ avatar; (b) without (a) is trivial (a constant D). Both together would be the in
 mechanism. We know no candidate and no proof that none exists beyond Der(ℤ) = 0. ★ (a precise question, no starting
 object). This closes J1 in its original form and leaves J1′ and J2 as the catalogue's two open directions.
 
+### 2.23 J1′: the strict form is impossible (no additive Frobenius); the relaxed form is refuted numerically, and its one trace is Heegner's 163
+
+*8 Dec, on Reichardt's "do both". Reasoning by Claude; claim T14.*
+
+**Strict J1′ is impossible.** "D_{n+2} = D_n for all n" forces D to factor through n mod 2. Characteristic p escapes
+because its derivative is invariant under a whole *subring* (constants and p-th powers), which exists because Frobenius
+x ↦ x^p is additive there. The only ring endomorphism of ℤ is the identity, and x ↦ x^p is not additive (Buium's δ_p
+measures exactly this defect). The Fermat quotient q_p(n) = (n^{p−1} − 1)/p mod p is a homomorphism (ℤ/p²)^× → ℤ/p, but
+e(q_p(n)/p) is just a Dirichlet character mod p², so it adds nothing beyond characters.
+
+**The relaxed form must be scale-like.** "D_{n+2} = D_n for most n" makes D a function of the block ⌊n/B⌋ (top digits).
+Condition (a) then says λ is *locally* character-like: on each block, close to a real character with modulus depending
+on the block. **T14** (N = 2·10⁶, B = 1000, 1998 blocks, real characters of modulus ≤ 200): median block-maximum of
+|Σ λ(n)χ(n)|/B is 0.076 (λ), 0.076 (λ(k² − 1), the twin-parity sequence), 0.075 (random signs); no block exceeds 0.5.
+Both candidates refuted at this scale (pre-registered criterion). Expected (cancellation of twisted sums in short
+intervals, Matomäki–Radziwiłł type; not read here); a finite computation cannot refute J1′ in general.
+
+**The one trace: Heegner's 163.** The largest λ-correlation, 0.274, is on [1000, 2000) with the character (·/163) (then
+0.22, 0.21 on the next blocks). ℚ(√−163) has class number 1, which forces (p/163) = −1 for every prime p < 41 (the reason
+x² + x + 41 is so often prime); so λ(n) = (n/163) on 37-smooth n, and λ looks like this character on blocks where such n
+weigh. This is the integer avatar of Pellet's mechanism ("λ is a real character on the small primes") at finite scale; it
+fades as larger primes enter. A Siegel zero would be the version that does not fade, which is why Siegel zeros imply
+twin primes (Heath-Brown) and why GRH, which excludes them, closes this door.
+
+**Verdict.** J1′ is closed: strict form impossible (no additive Frobenius on ℤ), relaxed form refuted at accessible scale
+and, asymptotically, equivalent to the Siegel-zero scenario. The catalogue's last open direction is J2 (L-function
+families indexed by the shift), without a starting object.
+
 ---
 
 ## 3. The routes

@@ -624,3 +624,59 @@ def t13(full: bool) -> Verdict:
                    "Asymptotic, not convergent: where a pole of E is within ~0.2 of s = 0 the log expansion cannot be "
                    "pushed further and the remainder (~1e-3) is the size of the first omitted terms; an exact Hankel "
                    "integral would be needed. Singular series, not primes.")
+
+
+@claim("T14", "[explore] J1' candidates (ROADMAP 2.23). A shift-invariant structure on Z must be scale-like (block index "
+              "floor(n/B)), so J1' would require lambda to be LOCALLY character-like: on each block of length B, lambda(n) "
+              "close to a real character chi_q(n) with q depending on the block. C1: the block-wise maximal correlation "
+              "max_q |sum_{n in block} lambda(n) chi_q(n)| / B over real characters of modulus q <= 200; C4: the same for the "
+              "twin-parity sequence lambda(k^2 - 1) = lambda(k-1) lambda(k+1). Compared with random +-1 signs.",
+       "Pre-registered: a candidate is REFUTED (as a J1' structure) if the fraction of blocks with max correlation > 0.5 "
+       "is not above that for random signs (with a margin of 3 standard errors of the random fraction); SUPPORTED as a "
+       "structure otherwise. (A Siegel-zero-like lambda would give values near 1 on most blocks.)")
+def t14(full: bool) -> Verdict:
+    import random
+    N = 2 * 10 ** 6 if full else 2 * 10 ** 5
+    B = 1000
+    om = omega_table(N + 2)
+    lam = [0] + [(-1) ** om[n] for n in range(1, N + 2)]
+    rng = random.Random(SEED)
+    qs = [q for q in primes_upto(200) if q > 2]
+    def chis(q):
+        return [0] + [(1 if pow(n % q, (q - 1) // 2, q) == 1 else -1) if n % q else 0 for n in range(1, N + 1)]
+    chi4 = [0] + [0 if n % 2 == 0 else (1 if n % 4 == 1 else -1) for n in range(1, N + 1)]
+    chars = [chis(q) for q in qs] + [chi4]
+    seqs = {
+        "C1 lambda(n)": [0] + [lam[n] for n in range(1, N + 1)],
+        "C4 lambda(k^2-1)": [0, 0] + [lam[k - 1] * lam[k + 1] for k in range(2, N + 1)],
+        "random signs": [0] + [rng.choice((-1, 1)) for _ in range(N)],
+    }
+    out = {}
+    for name, a in seqs.items():
+        frac = 0
+        maxes = []
+        nb = 0
+        for start in range(B, N - B, B):
+            best = 0.0
+            for c in chars:
+                v = abs(sum(a[n] * c[n] for n in range(start, start + B))) / B
+                if v > best:
+                    best = v
+            maxes.append(best)
+            nb += 1
+            frac += best > 0.5
+        maxes.sort()
+        out[name] = {"blocks": nb, "frac_max_corr_gt_0.5": frac / nb,
+                     "median_max_corr": round(maxes[nb // 2], 4), "largest": round(maxes[-1], 4)}
+    rf = out["random signs"]["frac_max_corr_gt_0.5"]
+    se = math.sqrt(max(rf * (1 - rf), 1 / out["random signs"]["blocks"]) / out["random signs"]["blocks"])
+    refuted = [k for k in ("C1 lambda(n)", "C4 lambda(k^2-1)") if out[k]["frac_max_corr_gt_0.5"] <= rf + 3 * se]
+    return Verdict(REFUTED if len(refuted) == 2 else SUPPORTED,
+                   f"N = {N}, B = {B}: median block-max correlation lambda {out['C1 lambda(n)']['median_max_corr']}, "
+                   f"lambda(k^2-1) {out['C4 lambda(k^2-1)']['median_max_corr']}, random {out['random signs']['median_max_corr']}; "
+                   f"largest {out['C1 lambda(n)']['largest']} / {out['C4 lambda(k^2-1)']['largest']} / "
+                   f"{out['random signs']['largest']}; candidates refuted: {refuted}",
+                   {"N": N, "B": B, "moduli": "odd primes <= 200 and 4", "rows": out},
+                   "REFUTED here means: the J1' candidate (lambda locally character-like at block scale) is refuted at "
+                   "this scale; it is the expected outcome (Matomaki-Radziwill-type cancellation of twisted sums in short "
+                   "intervals; such theorems not read here). A finite computation cannot refute J1' in general.")

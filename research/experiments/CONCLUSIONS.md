@@ -95,3 +95,11 @@ test (small positive κ) and is otherwise only consistent with the data.
   oscillation (values 0.10, −0.04, −0.03 at r = 2; 0.095, 0.099, −0.273 at r = 1 for H = 10⁴, 10⁵, 10⁶) to ≈ 10⁻³.
 - **The readers' discrepancy is resolved:** ±0.10 at r = 2 (second reader) and up to ±0.28 at r = 1 (third reader) are
   both what the formula predicts at their sampled H; there is no conflict.
+
+## 8 Dec 2026 — T14 (J1′ candidates)
+
+- **T14** REFUTED (as intended: the claim is the J1′ structure): λ and λ(k² − 1) correlate with real characters of
+  modulus ≤ 200 on 1000-blocks up to 2·10⁶ no more than random signs (median block-maximum 0.076, 0.076, 0.075; none > 0.5).
+  The largest λ value, 0.274 on [1000, 2000) with (·/163), is Heegner's 163: (p/163) = −1 for all p < 41, so λ agrees with
+  that character on 37-smooth numbers; it fades with n (0.27, 0.22, 0.21 on successive blocks).
+

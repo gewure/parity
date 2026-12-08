@@ -311,6 +311,10 @@ from another conversation, not an assessment of this repository.
     shift ((f+2)′ = f′, so μ(f), μ(f+2) are characters modulo the same f′); Der(ℤ) = 0, and the integer candidates
     (arithmetic derivative, Buium's p-derivations) are not shift-invariant. Open: J1′ (a shift-invariant family D_n
     making λ a character) and J2.
+  - J1′ closed (§2.23): strict form impossible (no additive Frobenius on ℤ; Fermat quotients give only characters);
+    relaxed form is "λ locally character-like", refuted at accessible scale (T14), its one trace Heegner's 163
+    ((p/163) = −1 for p < 41), asymptotically the Siegel-zero scenario that GRH excludes. Last open direction: J2.
+    Fifth reading of the repaired paper proof running.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
