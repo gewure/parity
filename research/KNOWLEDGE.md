@@ -593,6 +593,11 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > **RULE:** a sentence of the form "only k kinds of X exist" is a literature claim and needs a catalogue behind it
 > (leancoop F5: "no method does X" is a literature claim). `[transferable]`
 
+> **F20.** ROADMAP §2.32 and the report to Reichardt (8 Dec) said λ(p+2) = +1 infinitely often "should follow from Chen's
+> lower bound against the twin upper bound". It does not: the best lower bound for #{p : Ω(p+2) ≤ 2} (1.104·Π(x), Wu) is
+> smaller than the best twin upper bound (3.3996·Π(x)), and both signs are open (Pintz; GGPY). Found by A21. **RULE:** a
+> claim "X follows from known bounds" needs the two constants side by side before it is written. `[transferable]`
+
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
 budget before the run; no verdict where no budget exists; never `pkill -f` a pattern in the issuing

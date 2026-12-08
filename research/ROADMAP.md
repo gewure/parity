@@ -1618,6 +1618,23 @@ target) applies. Recorded as a precise reduction; no route.
   semiprime infinitely often); to be confirmed (A21).
 - K1: Σ_{p≤x} λ(p+2) = o(π(x)) (claimed for μ in an unrefereed 2026 preprint; open for λ).
 - K2: twin primes.
+**A21 (literature, 8 Dec; `literature-rounds/2026-12-08/A21-weakest-cracks.md`, model reading).** Corrections and facts:
+(i) **both** signs of λ(p+2) are open in refereed work (Pintz arXiv:1004.1065 p. 1; GGPY arXiv:0803.2636 p. 2); K0′ does
+*not* follow from Chen: Wu's lower bound #{p : Ω(p+2) ≤ 2} ≥ 1.104·Π(x) is below the twin upper bound 3.3996·Π(x) (F20).
+(ii) Unconditionally (Pintz): λ(p+d) = −1 infinitely often for some unspecified even |d| ≤ 16, and such d have lower density
+≥ 2/273. (iii) Conditionally (Pintz Thm 7): if primes and λ have level of distribution > 0.729, then some |d| ≤ 2 works
+(d = ±1 allowed): **the collapse wall in miniature, four shifts to one**. (iv) Pintz's EH sentence is a remark on the reach
+of his method, not an impossibility theorem. (v) The Landau analogue is *known*: both signs of λ(n² + 1) occur infinitely
+often (Teräväinen, Amer. J. Math. 2024; Srinivasan, Proc. AMS 2022), by an algebraic route (Pell equations, genus theory: a
+product law on the values), not by sieves. (vi) The ladder forks: twins and Σ_p λ(p+2) = o(π(x)) do not imply each other;
+they share only K0.
+
+**The square-factor trick is circular (our analysis).** K0 holds if p + 2 = a s² with λ(a) = −1 (e.g. a prime) for
+infinitely many primes p, and s ≥ 2 looks like a second free variable. But Σ_{a,s}(1 − λ(a))/2·Λ(a s² − 2) =
+½ΣΛ(as² − 2) − ½Σ_p λ(p+2)·#{s : s² | p+2}: complete multiplicativity makes square factors invisible to λ, so the trick
+only reweights the K1 sum. Likewise the Pell route that gives λ(n²+1) (and trivially λ(k²−1) = λ(D) along k² − Dy² = 1)
+needs primality along exponentially sparse Pell sequences for K0, which is out of reach.
+
 In E1's identity (§2.31), K0 failing would mean λ(n)λ(n+2) correlates strongly and negatively with Selberg sieve weights,
 i.e. a massive failure of Chowla at the edge. K0 is therefore the smallest statement in the empty cell that is still a
 parity statement; it is the proposed first target. Literature round A21 checks what is known on each rung (and on the
