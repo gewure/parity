@@ -204,6 +204,7 @@ shift, and say how it reaches the single shift h = 2.
 | Ax–Kochen transfer from F_q[T] | dead | transfers relate ℚ_p and F_p((t)), not ℤ and F_q[T] | §2.21 |
 | chirality / chiral seeds | dead | seeds ≤ 2(log q)² under GRH; amplification only over smooth numbers | §2.25 M3 |
 | root numbers / Selmer parity | exact bridge, no independent input | known equivalence (Helfgott) | §2.25 M4 |
+| Selmer statistics (moments, Markov chains) for that family | dead | moments of Selmer sizes are parity-blind (Poonen–Rains 2.22(c); fake (x; 1/2)_∞); Markov chains need the prime count mod 2; alternating forms make parity = number of places (Lean) | §2.26, T15 |
 | Thue–Morse analogy (Mauduit–Rivat) | open as an analogy | needs λ Fourier-small at the edge | §2.25 M5 |
 | complex-rank automorphic objects (I2) | no starting object | none known | §2.18 |
 
