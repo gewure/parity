@@ -1531,9 +1531,24 @@ has a precise answer.*
   memory, unverified), not conversely.
 - **Verdict.** Direction 2 produces a precise requirement rather than a route: a carry-controlled transfer from F_b[T] to
   ℤ for *multiplicative* statistics. Additive carries are understood (Mauduit–Rivat, Maynard work through them;
-  Diaconis–Fulman's carries chain, memory); multiplicative carries are the unexplored part. Registered as C-Q3:
+  Diaconis–Fulman's carries chain); multiplicative carries: no literature found by A19. Registered as C-Q3:
   is there any statistic linking λ(n) to the factorisation of f_n beyond Cohn's one-way implication? The numerics say:
   not at the level of correlations.
+- **A19 (literature, 8 Dec; `literature-rounds/2026-12-08/A19-carries-and-factorisation.md`).** No source links carries
+  in multiplication to factorisation; the only multiplicative-carry result found is Diaconis–Fulman §5.2 (a random number
+  times a *fixed* k). Every function-field/ℤ transfer found runs from ℤ to F_q[T] (Porritt says the function field spares
+  him the carries). Cohn / Brillhart–Filaseta–Odlyzko: read (cited). The converse of Cohn fails massively: for b ≥ 35 and
+  leading digit 1 almost all f_n are irreducible (Bary-Soroker–Koukoulopoulos–Kozma), so factorisation over ℤ carries no
+  λ-information; only factorisation mod ℓ (ν_ℓ) could.
+- **The carry identity (Lean `digitPoly_mul_sub_dvd`):** f_m f_n − f_{mn} is divisible by T − b; the quotient is the
+  schoolbook carry polynomial.
+- **Q4-A, a no-go for exact transfer (A19's analysis; elementary).** A function of F ∈ F_ℓ[T] that depends only on F(b)
+  for all F ∈ ℤ[T] is a function of n mod ℓ. So no Möbius/Pellet statistic of *any* polynomial representative of n is an
+  invariant of n, in any digit system: the representative matters, and with it the carries. This rules out exact transfer,
+  not a statistical one. Unit groups also differ: (ℤ/p^k)^× is cyclic, (F_p[T]/(T^k))^× is not (k ≥ 3), so no bijection
+  preserves multiplication (Q4-C).
+- **Open (ours), C-Q3′:** ν_ℓ(mn) is asymptotically independent of ν_ℓ(m)ν_ℓ(n) for random m, n (heuristic; untested). If
+  true, ν carries no multiplicative information about n at all, and the digit route closes.
 
 ---
 

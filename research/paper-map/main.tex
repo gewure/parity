@@ -544,6 +544,53 @@ the average over $h$ inside its key estimate; we checked that the method needs a
 nothing at a single $h$ \here.
 
 %======================================================================
+\section{What would suffice: conditional routes, and the core}\label{sec:routes}
+%======================================================================
+
+Several hypotheses are known to imply the twin prime conjecture (Figure~\ref{fig:routes}). Each is open, and in each the
+parity-breaking content sits in the hypothesis itself --- none of them is a statement about zeros of $\zeta$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=0.55cm and 0.5cm,
+  hyp/.style={draw,rounded corners,fill=soft,align=center,text width=3.6cm,minimum height=0.95cm},
+  goal/.style={draw=wall,very thick,rounded corners,fill=wall!8,align=center,text width=3.0cm,minimum height=1.1cm,font=\small\bfseries},
+  open/.style={-{Stealth[length=5pt]},thick},
+  status/.style={font=\tiny,text=black!60}]
+\node[goal] (T) at (0,0) {infinitely many\\twin primes};
+\node[hyp] (HL) at (-5.2,2.4) {Hardy--Littlewood for $(p,p+2)$, any positive constant};
+\node[hyp] (FI) at (-5.2,0.8) {Friedlander--Iwaniec: level $>x^{2/3}$ \emph{and} bilinear condition (B) for $p+2$};
+\node[hyp] (MV) at (-5.2,-0.8) {Elliott--Halberstam \emph{and} $\Lambda(n)\mu(n+2)$ balanced in progressions (Murty--Vatwani)};
+\node[hyp] (SZ) at (-5.2,-2.4) {a Siegel zero (exceptional character)};
+\node[hyp] (JL) at (5.2,1.6) {joint Selberg--Delange law for $(\Omega(n),\Omega(n+2))$ near the origin};
+\node[hyp] (SEL) at (5.2,-1.2) {Selmer parity balanced over a prime-indexed family of elliptic curves};
+\draw[open] (HL) -- (T); \draw[open] (FI) -- (T); \draw[open] (MV) -- (T); \draw[open] (SZ) -- (T);
+\draw[open] (JL) -- node[above,sloped,status] {implies HL} (T);
+\draw[open,dashed] (SEL) -- node[below,sloped,status] {$\Leftrightarrow$ core name 3} (T);
+\node[status,anchor=north] at (SZ.south) {excluded by GRH (our working assumption)};
+\node[status,anchor=south] at (HL.north) {proved in Lean: HL $\Rightarrow$ twins};
+\node[status,anchor=north] at (JL.south) {our formulation; open};
+\end{tikzpicture}
+\caption{\textbf{Routes that would work.} Every arrow is a theorem (\lit{} or \Lean); every box is open. The dashed
+arrow is the Selmer-group form of the core (a caution: over the \emph{whole} family, Selmer parity is binary Chowla, which
+is believed true and assumed by the barrier; only the prime-indexed version breaks parity).}\label{fig:routes}
+\end{figure}
+
+\paragraph{The core, under three names.} Removing what is classical from these routes leaves one missing idea, which has
+three equivalent faces:
+\begin{enumerate}
+\item \textbf{Bilinear:} Friedlander--Iwaniec's condition (B) for $p+2$ --- correlations over the quadric $ab-mn=-2$ with
+no smooth variable, in the window near $\sqrt x$.
+\item \textbf{Distributional:} $\Lambda(n)\mu(n+2)$ is balanced in arithmetic progressions (Murty--Vatwani), i.e.\
+$\sum_{p}\lambda(p+2)$ cancels, uniformly in progressions.
+\item \textbf{Polynomial:} $\lambda$ along the values of $k^2-1=(k-1)(k+1)$, at the edge; equivalently, Selmer parity over
+a prime-indexed family of elliptic curves (Helfgott; Dokchitser--Dokchitser).
+\end{enumerate}
+In the coordinates of \S\ref{sec:plane}, the missing idea must supply the part of $G(z,-z)$ that is even under the double
+rotation, near $z=0$, with error smaller than $x(\log x)^{-2}$, from information that is neither Type~I, nor one variable
+at a time, nor an average over the shift --- and it must reach the single shift $h=2$.
+
+%======================================================================
 \section{Ideas we tested}\label{sec:tried}
 %======================================================================
 
@@ -597,7 +644,7 @@ the wall.
 \end{enumerate}
 
 %======================================================================
-\section{How this was made, and what it is not}\label{sec:how}
+\section{Disclosure: how this was made, and what it is not}\label{sec:how}
 %======================================================================
 
 This map was produced in a research programme directed by the author with extensive use of an AI system, under a strict

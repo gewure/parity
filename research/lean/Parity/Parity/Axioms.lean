@@ -63,3 +63,4 @@ import Parity.DigitPoly
 #print axioms Parity.digitPoly_eval
 #print axioms Parity.digitPoly_add_two
 #print axioms Parity.derivative_digitPoly_add_two
+#print axioms Parity.digitPoly_mul_sub_dvd

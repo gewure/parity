@@ -55,3 +55,16 @@ theorem derivative_digitPoly_add_two (b n : ℕ) (hb : 1 < b) (hc : n % b + 2 < 
   simp
 
 end Parity
+
+namespace Parity
+open Polynomial
+
+/-- **The carry identity.** `f_m · f_n − f_{mn}` vanishes at `T = b`, so it is divisible by `T − b`: the quotient is the
+carry polynomial of schoolbook multiplication (A19). Multiplication of digit polynomials agrees with multiplication of
+integers exactly up to a multiple of `T − b`. -/
+theorem digitPoly_mul_sub_dvd (b m n : ℕ) :
+    (X - C (b : ℤ)) ∣ digitPoly b m * digitPoly b n - digitPoly b (m * n) := by
+  rw [dvd_iff_isRoot]
+  simp [IsRoot, eval_sub, eval_mul, digitPoly_eval]
+
+end Parity

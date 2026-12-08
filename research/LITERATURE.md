@@ -87,6 +87,9 @@ leans on. **No source has been read by a person.**
 | He04 | Helfgott, arXiv:math/0408141, Thm 6.6, Props 7.15–7.16 | root numbers in families: W(E_t) = g·h·λ(M_E(t)); equivalence with Chowla for M_E | read (model, A14) | A14 |
 | DD10 | Dokchitser–Dokchitser, Annals 2010, Thm 1.4 | p^∞-Selmer parity = root number for all E/ℚ, all p | read (model, A14) | A14 |
 | CCH | Conrad–Conrad–Helfgott, arXiv:math/0408153 | Pellet in F_q[u] gives constant root numbers (bias) | read (model, A14) | A14 |
+| DF09 | Diaconis–Fulman, arXiv:0806.3583 | carries chains; §5.2 random × fixed k | read (model, A19) | A19 |
+| BKK20 | Bary-Soroker–Koukoulopoulos–Kozma, arXiv:2007.14567 | almost all integer polynomials with bounded coefficients are irreducible | read Thm 1 (model, A19) | A19 |
+| Rud15 | Rudnick, "Some problems in analytic number theory for polynomials over a finite field", arXiv:1501.01769 | the F_q[T]/ℤ dictionary; no carries discussed | read (model, A19) | A19 |
 | GMPP26 | Grimmelt–Merikoski–Pandey–Pascadi, arXiv:2610.41356 (Oct 2026; unrefereed; AI statement) | primes n² + h for almost all h ≤ X^{1/2−o(1)}; Type II by Cauchy–Schwarz over m and over (h₁, h₂), Voronoi (via Poisson) and the large sieve, NOT spectral (spectral input, Selberg 3/16, only in Type I₂; A18) | read §1 (A17), §8 in full (A18) (model, A17); not known (rule 11) | A17 |
 | GS24 | Green–Sawhney, arXiv:2410.04189 | Gowers norms as a Type II engine (norm-form setting); their "parity" is 2-adic, not Selberg's | read Thm 1.1, §1.1–1.2 (model, A17) | A17 |
 | HBL15 | Heath-Brown–Li, arXiv:1504.00531 | primes a² + p⁴ | read intro (model, A17) | A17 |

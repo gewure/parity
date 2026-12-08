@@ -363,6 +363,9 @@ from another conversation, not an assessment of this repository.
     has a shift-invariant derivative away from carries (Lean `digitPoly_add_two`), ℤ = "F_b[T] with carries"; digital Möbius
     uncorrelated with λ (numerics); C-Q3 registered. Reichardt asked whether the map should be an exploratory paper: yes;
     `research/paper-map/` started.
+  - **Thirtieth block** (Reichardt: readable paper with many graphics, then keep searching). paper-map first draft (15 pp.,
+    13 script-generated figures + routes diagram); didactic review running. A19: no literature on multiplicative carries;
+    Q4-A no-go for exact digit transfer; Lean `digitPoly_mul_sub_dvd`; C-Q3′ registered.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
