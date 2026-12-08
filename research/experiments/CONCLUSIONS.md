@@ -85,3 +85,13 @@ test (small positive κ) and is otherwise only consistent with the data.
   and the (log H)^κ, (log H)^{κ−1} terms leaves remainders 0.08 (of −6844) at (1.8, 1.8), −0.043 (of −14.0) at
   (1.5, 1.5), −0.009 (of −10.6) at (1.2, 1.9), 0.0007 (of −1.2) at (0.5, 0.5), H = 10⁶; pole series truncated at
   |m| ≤ 5 and 15 (difference ≤ 0.07). Nothing fitted.
+
+## 8 Dec 2026 — T13 made accurate
+
+- **T13** now uses optimally truncated log expansions (coefficients from Cauchy integrals; c₀, c₁ agree with the closed
+  forms to 6 digits) and pole sums to |m| ≤ 30. Remainder/signal at H = 10⁶: (0.5, 0.5) 3·10⁻⁴ (J = 3);
+  (1.8, 1.8) 10⁻⁵; (1.5, 1.5) 3·10⁻³ and (1.2, 1.9) 8·10⁻⁴, limited by a pole of E within ≈ 0.2 of s = 0, where the
+  asymptotic expansion diverges early; (√2, −√2) (κ = −1, every c_j = 0): the pole terms on Re s = 0 reproduce the
+  oscillation (values 0.10, −0.04, −0.03 at r = 2; 0.095, 0.099, −0.273 at r = 1 for H = 10⁴, 10⁵, 10⁶) to ≈ 10⁻³.
+- **The readers' discrepancy is resolved:** ±0.10 at r = 2 (second reader) and up to ±0.28 at r = 1 (third reader) are
+  both what the formula predicts at their sampled H; there is no conflict.

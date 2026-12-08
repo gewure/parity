@@ -32,7 +32,7 @@ from lib.spectrum import (eval_joint, eval_single, exact_local_pair, is_prime, j
                           local_pair_closed, local_pair_enum, local_single, omega_table,
                           omega_trial, primes_upto, sd_const, sd_euler, single_table,
                           spectral_singular_series, spectral_ss_range, shift_average_constant, shift_average_b,
-                          shift_average_coefficients, shift_average_poles,
+                          shift_average_coefficients, shift_average_poles, shift_average_coefficients_all,
                           cgamma, twin_constant_closed)
 
 SEED = 20261207  # set once, at the construction of this repository; never per run
@@ -582,42 +582,45 @@ def t12(full: bool) -> Verdict:
                    "UNDER EH; unconditionally it is not.")
 
 
-@claim("T13", "[explore, DATA] The COMPLETE h-average of the spectral singular series on |z|, |w| < 2 (ROADMAP 2.7, after "
-              "ERRATA B9): with Riesz weights (1 - h/H)^2, R2(H) = sum_{h<=H} (1-h/H)^2 S(z,w;h) = H/3 + [p-adic pole "
-              "terms for p = 2, 3 < |zw|] + a (log H)^k + b (log H)^(k-1) + O((log H)^(k-2)), nothing fitted. Points: "
-              "(1.8,1.8) (zw = 3.24, 2- and 3-adic poles), (1.5,1.5) and (1.2,1.9) (2-adic), (0.5,0.5) (none).",
-       "No verdict (DATA): the remainder has no derived budget; the pole series is truncated at |m| <= M and its "
-       "truncation is shown by comparing M = 5 and M = 15. Recorded: remainder and its size relative to "
-       "R2 - H/3.", runtime="seconds; full about a minute")
+@claim("T13", "[explore, DATA] The COMPLETE h-average of the spectral singular series on |z|, |w| < 2, ACCURATE version "
+              "(8 Dec, after the third reading): R2(H) = sum_{h<=H} (1-h/H)^2 S(z,w;h) = H/3 + P_2(H) + sum_{j<=J} c_{2,j} "
+              "(log H)^(kappa-j) + remainder, with P_2 summed over p <= |zw|, zw != p, |m| <= 30, and c_{2,j} from Cauchy "
+              "integrals (J chosen per point: the expansion is asymptotic and diverges early when a pole of E is near 0). "
+              "Points: (0.5,0.5) J=3 (no poles); (1.5,1.5), (1.2,1.9) J=1 (2-adic pole near 0); (1.8,1.8) J=1 (2- and "
+              "3-adic); (sqrt2, -sqrt2) (kappa = -1: every c_j = 0, the remainder is P_2 alone, poles on Re s = 0).",
+       "No verdict (DATA): the remainder has no derived budget. Reported per point: remainder and remainder/|R2 - H/3|, "
+       "and for (sqrt2, -sqrt2) the size of the oscillation the pole terms must reproduce.",
+       runtime="about 10 s; full about 3 minutes")
 def t13(full: bool) -> Verdict:
     H = 10 ** 6 if full else 10 ** 5
     pr = primes_upto(10 ** 6 if full else 10 ** 5)
-    Hs = [10 ** 3, 10 ** 4, 10 ** 5] + ([10 ** 6] if full else [])
+    prc = primes_upto(10 ** 5)
+    Hs = [10 ** 4, 10 ** 5] + ([10 ** 6] if full else [])
     rows = {}
-    for z, w in [(1.8, 1.8), (1.5, 1.5), (1.2, 1.9), (0.5, 0.5)]:
-        kap = (1 - z) * (1 - w)
-        a, b = shift_average_coefficients(z, w, pr, riesz=2)
+    for z, w, J in [(0.5, 0.5, 3), (1.5, 1.5, 1), (1.2, 1.9, 1), (1.8, 1.8, 1), (2 ** 0.5, -(2 ** 0.5), 0)]:
+        kap, c, rho = shift_average_coefficients_all(z, w, prc, riesz=2, J=J)
         S = spectral_ss_range(z, w, H, pr)
-        s0 = s1 = s2 = 0.0
+        s0 = s1 = s2 = 0j
         vals = {}
         for h in range(1, H + 1):
-            v = S[h].real
+            v = S[h]
             s0 += v
             s1 += h * v
             s2 += h * h * v
             if h in Hs:
                 vals[h] = s0 - 2 * s1 / h + s2 / (h * h) - h / 3
-        row = {"zw": round(z * w, 3), "kappa": round(kap, 3), "R2-H/3": {str(h): round(vals[h], 3) for h in Hs}}
-        for M in (5, 15):
-            res = {}
-            for h in Hs:
-                L = math.log(h)
-                pred = shift_average_poles(z, w, h, pr, M=M, riesz=2).real + (a * L ** kap + b * L ** (kap - 1)).real
-                res[str(h)] = round(vals[h] - pred, 4)
-            row[f"remainder_M{M}"] = res
-        rows[f"z={z},w={w}"] = row
-    worst = max(abs(r["remainder_M15"][str(Hs[-1])]) / abs(r["R2-H/3"][str(Hs[-1])]) for r in rows.values())
-    return Verdict(DATA, f"H = {H}: largest |remainder| / |R2 - H/3| at the top H = {worst:.1e} over the 4 points",
-                   {"H": H, "rows": rows},
-                   "Singular series, not primes. The p-adic pole terms exist only for |zw| > p; for |zw| < 2 the "
-                   "formula reduces to the (log H)^kappa expansion of T7.")
+        rem = {}
+        for h in Hs:
+            L = math.log(h)
+            logs = sum(c[j] * L ** (kap - j) for j in range(J + 1))
+            pole = shift_average_poles(z, w, h, pr, M=30, riesz=2)
+            r = (vals[h] - pole - logs).real
+            rem[str(h)] = {"R2-H/3": round(vals[h].real, 4), "remainder": float(f"{r:.3e}"),
+                           "rel": float(f"{abs(r) / max(abs(vals[h].real), 1e-300):.1e}")}
+        rows[f"z={z:.3f},w={w:.3f}"] = {"kappa": round(kap.real, 3), "J": J, "rho": round(rho, 3), "by_H": rem}
+    top = str(Hs[-1])
+    return Verdict(DATA, f"H = {H}: remainder/signal at the top H: " + "; ".join(
+        f"{k}: {v['by_H'][top]['rel']}" for k, v in rows.items()), {"H": H, "rows": rows},
+                   "Asymptotic, not convergent: where a pole of E is within ~0.2 of s = 0 the log expansion cannot be "
+                   "pushed further and the remainder (~1e-3) is the size of the first omitted terms; an exact Hankel "
+                   "integral would be needed. Singular series, not primes.")

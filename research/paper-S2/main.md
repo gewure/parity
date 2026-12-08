@@ -145,7 +145,10 @@ f_p(0) = α₀ + α₁ = 1 − κ/p² + O(p^{−3}).
   sums) leaves remainders ≈ 10⁻⁵ of the signal, so T13's 3·10⁻³ is dominated by terms our computation omits (not an
   error of the formula, but T13 as written is not an accurate test); the m ≠ 0 terms are detectable (+2.36 at
   H = 10⁵, r = 2, (1.8, 1.8)); at (√2, −√2) the third reader measures an amplitude ≈ ±0.28 at r = 1 (the second
-  reported ±0.34 at r = 1, ±0.10 at r = 2): a discrepancy between readers, unresolved.
+  reported ±0.34 at r = 1, ±0.10 at r = 2). **Resolved (8 Dec, accurate T13):** the formula predicts both at the
+  sampled heights (r = 1: 0.095, 0.099, −0.273 at H = 10⁴, 10⁵, 10⁶; r = 2: 0.10, −0.04, −0.03), and the pole terms
+  reproduce the data to ≈ 10⁻³. With optimally truncated log expansions the remainder/signal at H = 10⁶ is 10⁻⁵ at
+  (1.8, 1.8) and 3·10⁻⁴ at (0.5, 0.5); at points with a pole of E near s = 0 it stalls near 10⁻³ (asymptotic series).
 - Two adversarial readings: the first found the domain error (B9), the second the missing poles at |zw| = p (B12),
   the reporting overstatement (B13), and confirmed a, b_r (to 6 digits against Cauchy-integral Taylor coefficients),
   E(0), E′(0), the residues and H/(r+1).

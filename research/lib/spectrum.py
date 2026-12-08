@@ -420,3 +420,31 @@ def shift_average_poles(z: complex, w: complex, H: float, primes: list[int], M: 
                   * (1 - p ** (-1 - s)) ** kap * cmath.exp(le))
             tot += a1 / math.log(p) * Dp * H ** s * kern(s)
     return tot
+
+
+def shift_average_coefficients_all(z: complex, w: complex, primes: list[int], riesz: int = 2, J: int = 3,
+                                   K: int = 64) -> tuple[complex, list[complex], float]:
+    """(κ, [c_{r,0}, …, c_{r,J}], ρ): all coefficients of the log expansion, c_{r,j} = a_j / Γ(κ + 1 - j), a_j the Taylor
+    coefficients at 0 of Φ_r(s) = ζ(s) (s ζ(s+1))^κ E(s) · s K_r(s), computed by a Cauchy integral on |s| = ρ, ρ below
+    half the distance to the nearest small-prime pole of E (ROADMAP §2.7; third reading, 8 Dec). The expansion is
+    asymptotic, not convergent: when a pole of E is close to 0 the coefficients grow quickly; truncate early.
+    Checked: c_0, c_1 agree with `shift_average_coefficients` to 6 digits."""
+    kap = (1 - z) * (1 - w)
+    dists = [abs(cmath.log(z * w) / math.log(p) - 1) for p in (2, 3, 5, 7, 11, 13)]
+    rho = min(0.25, 0.5 * min(dists))
+
+    def E_of_s(s):
+        t = 0j
+        for p in primes:
+            a0, a1 = local_alphas(z, w, p)
+            X = p ** (-s)
+            t += cmath.log((a0 + a1 * (1 - X) / (1 - z * w / p * X)) * (1 - X / p) ** kap)
+        return cmath.exp(t)
+
+    def Phi(s):
+        sK = 1 / (s + 1) if riesz == 1 else 2 / ((s + 1) * (s + 2))
+        return zeta_em(s) * cmath.exp(kap * cmath.log(s * zeta_em(s + 1))) * E_of_s(s) * sK
+
+    vals = [Phi(rho * cmath.exp(2j * math.pi * k / K)) for k in range(K)]
+    a = [sum(vals[k] * cmath.exp(-2j * math.pi * k * j / K) for k in range(K)) / K / rho ** j for j in range(J + 1)]
+    return kap, [a[j] * rgamma(kap + 1 - j) for j in range(J + 1)], rho
