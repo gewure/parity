@@ -136,7 +136,7 @@ prime factors and give every prime weight $0$. Data: \texttt{data/strip.dat}.}\l
 $\lambda(dm)=\lambda(d)\lambda(m)$, because the prime factors of $dm$ are those of $d$ together with those of $m$. So the
 multiples of $d$, read through $\lambda$, are the sequence $\lambda(1),\lambda(2),\lambda(3),\dots$ again, with every
 sign multiplied by the fixed sign $\lambda(d)$ (Figure~\ref{fig:multiples}):
-\[ \sum_{n\le x,\ d\mid n}\lambda(n)=\lambda(d)\sum_{m\le x/d}\lambda(m). \]
+\[ \sum_{n\le x,\ d\mid n}\lambda(n)=\lambda(d)\sum_{m\le x/d}\lambda(m). \] \Lean
 The prime number theorem is equivalent to $\sum_{m\le y}\lambda(m)=o(y)$. So the fake has the same number of multiples
 of $d$ as the constant sequence, up to a small error, for every $d$ --- and that is all a sieve looks at.
 \end{takeaway}
@@ -942,6 +942,7 @@ sign change gives a zero there.
 \item \texttt{inv\_Gamma\_eq\_zero\_of\_norm\_one}, \texttt{inv\_Gamma\_root\_of\_unity}: on the unit circle, $1/\Gamma$
 vanishes only at $-1$.
 \item \texttt{alt\_finrank\_ker\_mod\_two}: an alternating form's kernel has the parity of the dimension.
+\item \texttt{sum\_liouville\_multiples}: $\sum_{n\le x,\,d\mid n}\lambda(n)=\lambda(d)\sum_{m\le x/d}\lambda(m)$ (the box in \S\ref{sec:wall}).
 \item \texttt{twin\_imp\_K0}, \texttt{muSign\_neg\_imp\_K0}, \texttt{muSign\_pos\_imp\_K0'}, \texttt{K1\_imp\_K0\_and\_K0'},
 \texttt{dilatedTwins\_even\_imp\_K0}: the implications of Figure~\ref{fig:ladder}, without hypotheses.
 \item \texttt{digitPoly\_eval}, \texttt{digitPoly\_add\_two}, \texttt{derivative\_digitPoly\_add\_two},

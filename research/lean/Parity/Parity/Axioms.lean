@@ -12,6 +12,7 @@ import Parity.Trinity
 import Parity.DigitPoly
 import Parity.BarrierDense
 import Parity.Cracks
+import Parity.Multiples
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -76,3 +77,4 @@ import Parity.Cracks
 #print axioms Parity.muSign_pos_imp_K0'
 #print axioms Parity.dilatedTwins_even_imp_K0
 #print axioms Parity.K1_imp_K0_and_K0'
+#print axioms Parity.sum_liouville_multiples
