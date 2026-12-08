@@ -302,6 +302,10 @@ from another conversation, not an assessment of this repository.
     Keating–Rudnick's reversal exists additively over ℤ (digit reversal) but not multiplicatively (carries). The integer
     avatar of the mechanism is the Siegel-zero scenario (λ ≈ real character; Heath-Brown ⟹ twins), which GRH excludes:
     under the author's assumption the only known integer form of the char-p mechanism cannot occur.
+  - J4 dead (Reichardt asked what "avoid the difference 2" means): missing twins = a deviation ≈ 2C₂x of the shift-2
+    correlation of Λ′, which changes ‖Λ′‖_{U²}⁴ (an average over all shifts) by O(1/x); invisible to every Gowers norm and
+    inverse theorem. Synthesis: every known method sees one variable at a time or averages over the shift; a fixed shift
+    is invisible to both; char p escapes through a non-factoring formula for μ whose integer avatar GRH excludes.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

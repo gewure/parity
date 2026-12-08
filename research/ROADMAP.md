@@ -1126,6 +1126,13 @@ page references to arXiv:1808.04001v2 and 1204.0708):**
   and **GRH for Dirichlet L-functions (machine-checked; the author's working assumption) excludes it.** Under the
   assumption, the only known integer form of the mechanism that proves twin primes in characteristic p cannot occur.
 
+**Synthesis after J4 (8 Dec).** Every method in the catalogue sees either *one variable at a time* (Euler products,
+Selberg–Delange, primes in progressions) or *averages over the shift* (circle method, dispersion, MRT, Gowers norms and
+inverse theorems, entropy decrement via dilations). A fixed shift is invisible to both classes. Characteristic p escapes
+through a third kind of information, a formula for μ that does not factor (Pellet + the derivative trick), whose only
+known integer avatar (Siegel zeros) GRH excludes. What remains open in this catalogue: J1 (a multiplicative "reversal")
+and J2 (L-function families indexed by the shift), both without a starting object.
+
 **Ideas, filtered.**
 - **J1, an integer "reversal"** (★): a map, multiplicative where it matters, exchanging n + 2 with a progression
   condition, would turn twins into a progression problem (controlled under GRH). Digit reversal in base b already
@@ -1137,10 +1144,12 @@ page references to arXiv:1808.04001v2 and 1204.0708):**
 - **J3, zero language at fixed h** (reformulation): fixed h needs pair correlation of zeros against test functions of
   unbounded Fourier support; known for |α| < 1 (Montgomery), the h-average buys α ≥ 1 (Goldston–Montgomery). Not a
   route; sharpens §2.17.
-- **J4, a dichotomy through inverse theorems** (★★): if twins were finite, Λ would avoid difference 2, forcing structure
-  in λ at the edge; inverse theorems (Tao–Teräväinen; Gowers-norm inverse theorems) are bulk theorems and say nothing at
-  the edge. The one route by which an existing *method* might reach the edge; the missing piece is an edge inverse
-  theorem.
+- **J4, a dichotomy through inverse theorems** — **dead (8 Dec), with the reason computed.** "Λ would avoid the
+  difference 2" means: with finitely many twins, Σ_{n≤x} Λ(n)Λ(n+2) = O(1) instead of ~ 2C₂x, i.e. the balanced function
+  Λ′ = Λ − (model) has a shift-2 correlation that deviates from the prediction by ≈ 2C₂x. Inverse theorems are triggered
+  by large Gowers norms, and ‖f‖_{U²}⁴ ∝ N^{−3} Σ_h |Σ_n f(n) f̄(n+h)|²: a deviation of size x at a *single* h changes it by
+  O(x²/x³) = O(1/x). The same holds for every U^k (a fixed shift is a degenerate, infinite-complexity pattern). So even a
+  total absence of twins is invisible to every inverse theorem: the averaging floor (§2.17) on the structure-theory side.
 - **J5, Ax–Kochen transfer** (dead): transfer relates ℚ_p and F_p((t)), not ℤ and F_q[T].
 - **J6, minor-arc equidistribution of |S(α)|² against e(2α)** (dead): circular (§2.8).
 
