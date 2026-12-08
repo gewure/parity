@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the parity barrier sits</title>
+<meta name="claude:search" content="A research map of the parity barrier in sieve theory, using the twin prime conjecture as the test case. It explains what each kind of mathematical information can and cannot see, using a complex-plane picture, tables of conditional routes and rejected ideas, and a checklist for new ideas. Reads like a journal survey article with one diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, careful survey; every statement carries a status tag.
+   IDEA: a journal survey article with a margin of status labels.
+   PICTURE: the z-plane: what the sieve sees (right), what it cannot (left), the boundary where rotation = mirror.
+   COLOUR and TYPE: white, ink, ultramarine accent, cool grey; Spectral for text, Inter for labels.
+   LAYOUT: one reading column, wide figure and tables breaking out, sticky section links. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e6f0);--mute:light-dark(#5d6170,#9ea2b5);
+--acc:light-dark(#1d2bd8,#8f99ff);--line:light-dark(#dfe1e8,#2a2c40);--soft:light-dark(#f3f4f8,#161828);--warn:light-dark(#a3122e,#ff8a9d);
+--lit:light-dark(#e8ebff,#1f2450);--dark:light-dark(#d9dbe4,#24263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.col{max-width:720px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:500;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;font-weight:500;margin:56px 0 12px;text-wrap:balance}
+h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:28px 0 6px}
+.lede{font-size:20px;line-height:1.5;margin:0 0 18px}
+.note{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute)}
+nav{position:static;background:var(--bg);border-block:1px solid var(--line);z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);font:500 14px Inter,system-ui,sans-serif}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:6px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--soft);outline:2px solid var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:380px;background:var(--soft);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);margin-top:10px}
+.t{font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;padding:2px 6px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.t.lean{background:var(--acc);color:var(--bg)}.t.here{background:var(--lit);color:var(--acc)}
+.t.lit{border:1px solid var(--line);color:var(--ink)}.t.num{border:1px dashed var(--mute);color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font:13px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin:14px 0 0}
+table{border-collapse:collapse;width:100%;font:15px/1.45 Inter,system-ui,sans-serif;margin:14px 0 6px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:500}
+.v-dead{color:var(--warn);font-weight:600}.v-open{color:var(--acc);font-weight:600}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0}
+@media(max-width:760px){.core{grid-template-columns:minmax(0,1fr)}}
+.core div{border-top:3px solid var(--acc);padding-top:10px}
+.core b{display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;margin-bottom:6px}
+ol li,ul li{margin:6px 0}
+.wide{max-width:1100px}
+footer{border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){#rot{transition:stroke-dashoffset 1.2s ease}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <h1>Where the parity barrier sits</h1>
+  <p class="lede">A map of what each kind of information about the integers can see, and the one place where none of it reaches: the twin primes.</p>
+  <p class="note">J. Reichardt's parity programme, 7–8 December 2026. Written by Claude (claude-opus-5-5) in sessions directed by Reichardt. Nothing here has been read by a human specialist. Nothing here proves, or makes progress on, the twin prime conjecture; this document maps why.</p>
+  <div class="legend">
+   <span><span class="t lean">Lean</span> formally verified (Lean 4 / Mathlib)</span>
+   <span><span class="t here">proved here</span> on paper, read adversarially by AI instances</span>
+   <span><span class="t lit">lit</span> from the literature</span>
+   <span><span class="t num">num</span> finite computation, evidence for nothing asymptotic</span>
+  </div>
+ </div>
+ <div>
+  <div class="fig" id="plane"><svg id="ps" role="img" aria-label="The complex z-plane: right half-plane where Selberg's fake is negligible, left half-plane where it dominates, imaginary axis as the boundary"></svg></div>
+  <p class="cap">The z-plane of Σ z<sup>Ω(n)</sup>. Selberg's ambiguity is the rotation z ↦ −z. On the right the fake is negligible, on the left it dominates, and on the imaginary axis, where the rotation equals the mirror z ↦ z̄, the two are exactly equal in size. <span class="t lean">Lean</span></p>
+ </div>
+</div></header>
+
+<nav><div class="scroll">
+ <a href="#map">The map</a><a href="#plane-sec">Coordinates</a><a href="#kinds">Kinds of information</a><a href="#routes">Conditional routes</a><a href="#core">The core</a><a href="#tested">Ideas tested</a><a href="#lean">Lean</a><a href="#check">Checklist</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+<section id="map" class="col">
+<h2>The map in one page</h2>
+<p><b>The goal.</b> Infinitely many primes p with p + 2 prime; equivalently Σ<sub>n≤x</sub> Λ(n)Λ(n+2) → ∞, conjecturally ~ 2C₂x (Hardy–Littlewood).</p>
+<p><b>The barrier.</b> Sieve methods see a sequence only through its distribution in progressions ("Type I data"). Selberg's weights 1 + λ(n) (λ the Liouville function) have the same Type I data as the constant 1 but vanish on every prime. For pairs, the weights 1 − λ(n)λ(n+2) vanish on every twin pair (Polymath8b). So no argument that uses only such data can count primes or twins. <span class="t lean">Lean</span> <code>parity_barrier_primes</code>, <code>parity_barrier_twins</code></p>
+<p><b>The coordinates.</b> Encode Ω(n), the number of prime factors counted with multiplicity, as G(z, w) = Σ<sub>n≤x</sub> z<sup>Ω(n)</sup>w<sup>Ω(n+2)</sup>. Twins are the coefficient of zw. <span class="t lean">Lean</span> <code>jointCount_one_one</code>. In these coordinates every method has a visible region, and the barrier is a statement about where those regions lie.</p>
+</section>
+
+<div class="wide">
+<table class="stack"><thead><tr><th>kind of information</th><th>sees</th><th>blind to</th></tr></thead><tbody>
+<tr><td>Sieve (Type I)</td><td>the even part in z near 0; the right half-plane for the λ-fake</td><td>the odd part (primes); the left half-plane</td></tr>
+<tr><td>One variable at a time (Euler products, Selberg–Delange, RH/GRH, primes in progressions)</td><td>everything about n alone</td><td>correlations between n and n + 2</td></tr>
+<tr><td>Averages over the shift h (circle method, dispersion, Matomäki–Radziwiłł–Tao, Gowers norms, entropy decrement)</td><td>prime pairs for almost all h in windows ≥ ~(log x)⁶ (under GRH)</td><td>any single h: a floor near log x; a single-shift deviation is O(1/x) in every Gowers norm</td></tr>
+<tr><td>Bilinear (Type II) sums for p + 2</td><td>would break parity</td><td>nothing is known in the critical window near √x</td></tr>
+<tr><td>A formula for μ that needs no factoring</td><td>in F<sub>q</sub>[T]: everything (twin primes are a theorem there)</td><td>over ℤ no such formula exists; its integer avatar, a Siegel zero, is excluded by GRH</td></tr>
+</tbody></table>
+</div>
+
+<section id="plane-sec" class="col">
+<h2>The coordinate system: the z-plane</h2>
+</section>
+<div class="wide"><table class="stack"><thead><tr><th>object</th><th>definition</th><th>fact</th></tr></thead><tbody>
+<tr><td>joint spectrum</td><td>T(a, b) = #{n ≤ x : Ω(n) = a, Ω(n+2) = b}</td><td>T(1,1) = twin count <span class="t lean">Lean</span></td></tr>
+<tr><td>joint transform</td><td>G(z, w) = Σ T(a,b) z<sup>a</sup>w<sup>b</sup></td><td>the phase family e<sup>iθΩ</sup> carries exactly this information <span class="t num">num T2</span></td></tr>
+<tr><td>one-variable transform</td><td>gen(z) = Σ<sub>n≤x</sub> z<sup>Ω(n)</sup></td><td>Selberg–Delange: x(log x)<sup>z−1</sup>H(z)/Γ(z) + O(x(log x)<sup>Re z−2</sup>), |z| ≤ R &lt; 2 <span class="t lit">lit</span></td></tr>
+<tr><td>Selberg's fake</td><td>Σ(1+λ(n))z<sup>Ω(n)</sup> = gen(z) + gen(−z)</td><td>even in z <span class="t lean">Lean</span> <code>selbergGen_even</code></td></tr>
+<tr><td>gap-2 fake</td><td>G(z,w) − G(−z,−w)</td><td>odd under (z,w) ↦ (−z,−w) <span class="t lean">Lean</span> <code>gap2Gen_odd</code></td></tr>
+<tr><td>boundary line</td><td>w = −z</td><td>[z²]G(z, −z) = −(twin count), exactly <span class="t lean">Lean</span> <code>boundary_coeff_two</code></td></tr>
+</tbody></table></div>
+<div class="col">
+<p><b>Reading the plane.</b> z ↦ −z is a rotation by π, not a mirror; the mirror is z ↦ z̄. Selberg's ambiguity is that rotation. On the imaginary axis the rotation equals the mirror, and the fake is exactly as large as the signal for every x <span class="t lean">Lean</span>. On the right half-plane it is negligible, on the left dominant <span class="t lean">Lean</span>, under Selberg–Delange alone. The prime count is the odd part at 0, the derivative, obtained by comparing +0 with −0. In any group −0 = 0, and the sieve cannot tell +0 from −0.</p>
+</div>
+
+<section id="kinds" class="col">
+<h2>Eight kinds of information, and where each stops</h2>
+
+<h3>1. Type I (sieve) information</h3>
+<p><b>Reaches:</b> upper bounds of the right order; almost-primes (Chen's P₂); bounded gaps when combined with one-variable information (Maynard–Tao). <b>Stops:</b> cannot count primes or twins <span class="t lean">Lean</span>. With level x<sup>1−ε</sup> (Elliott–Halberstam) the ambiguity is one parameter (Bombieri); below level 1 it is a function space (Ford–Maynard), so no finite set of sign facts can replace EH <span class="t lit">lit</span>. Sieve data determine the even part of gen near 0, not the odd part. The λ-fake shows the visible region excludes the closed left half-plane; other fakes enlarge the blind region <span class="t here">proved here</span>.</p>
+
+<h3>2. One variable at a time</h3>
+<p><b>Reaches:</b> everything about Λ(n) alone: PNT, progressions, short intervals; under RH errors x<sup>1/2+ε</sup>. Selberg–Delange does break parity in one variable, because Σ z<sup>Ω(n)</sup>n<sup>−s</sup> = ζ(s)<sup>z</sup>·(holomorphic), and ζ's zero-free region is analytic, not sieve, information <span class="t lit">lit</span>. <b>Stops:</b> the shifted pair has no Euler product; n ↦ z<sup>Ω(n)</sup>w<sup>Ω(n+2)</sup> is not multiplicative. <b>RH/GRH</b> (assumed at Reichardt's direction, after Alpöge's announced machine-checked proof, not refereed) improve level and errors but give no twin statement: zero statistics are equivalent to <i>averaged</i> prime-pair statistics, never a fixed gap. Zero statistics deliver the level, not the parity.</p>
+
+<h3>3. Averages over the shift</h3>
+<p><b>Reaches:</b> Hardy–Littlewood for almost all h ≤ H, H ≥ x<sup>8/33+ε</sup> (MRT); Goldbach for almost all even numbers in windows (log N)<sup>6+ε</sup> under GRH; Chowla on average over slowly growing windows <span class="t lit">lit</span>. <b>Stops three ways.</b> <i>The floor:</i> averaging fails below H ≈ log x even under GRH, GLH and EH <span class="t lit">lit</span>. <i>The collapse:</i> from almost all h to h = 2 needs an exceptional set smaller than one; known methods leave ≈ H<sup>1/2</sup>. The only exact relation between shifts that respects Ω is dilation, with transmission factor zw: lossless on |z| = |w| = 1, which is why entropy decrement reaches Chowla, and r² at the twin corner <span class="t here">proved here</span>. <i>Invisibility:</i> a deviation of size x at a single h changes ‖f‖<sub>U²</sub> by O(1/x); a total absence of twins is invisible to every Gowers norm and inverse theorem <span class="t here">proved here</span>. Prime-pair counts across h ≤ 2000 are about half as dispersed as Poisson; sieved random models reproduce this, so it is local structure <span class="t num">num</span>.</p>
+
+<h3>4. The edge versus the bulk</h3>
+<p>Entropy-decrement and divisibility-graph methods (Tao; Helfgott–Radziwiłł; Pilatte; 2026 preprints of Lü–Wang–Wu and Lichtman) see the sign of λ, but only on integers with many prime factors in prescribed ranges. The rest form an exceptional set of density ≥ (log x)<sup>−1+o(1)</sup>, and <b>every twin prime is in it</b> <span class="t lit">lit</span>. Sieves are the opposite: they reach few prime factors, not the sign. Only the Euler product (one variable) and a second variable with ring structure (Friedlander–Iwaniec x² + y⁴, Heath-Brown x³ + 2y³) are both edge and sign. For pairs, the first does not exist; for the second, a prime pair is always a product of two prime elements, an even target <span class="t here">proved here</span>.</p>
+
+<h3>5. A precision budget</h3>
+<p>On the line w = −z the twin signal has size x(log x)<sup>−2</sup> at every radius r = |z|, while the trivial bound is x(log x)<sup>2r−2</sup>: a method must beat the trivial bound by (log x)<sup>−2r</sup> at some r <span class="t num">num T11</span>. Sieves save nothing; entropy methods save (log x)<sup>−c</sup> at r = 1 only. On the shifted primes Σ<sub>p</sub> w<sup>Ω(p+2)</sup> the twin coefficient needs (log x)<sup>−1</sup> uniformly on a circle; the 2026 claim (Lichtman, stated but not proved in the paper) would give (log x)<sup>−1/2</sup> at w = −1 only <span class="t lit">lit</span>.</p>
+
+<h3>6. A formula for μ that does not factor (characteristic p)</h3>
+<p>Over F<sub>q</sub>[T] twin primes are a theorem (Sawin–Shusterman) <span class="t lit">lit</span>. The parity-breaking step is Pellet's formula μ(f) = (−1)<sup>deg f</sup>χ(disc f) with disc f = ±Res(f, f′): since (f + 2)′ = f′, μ(f) and μ(f+2) are characters modulo the same f′. Over ℤ there is no derivation (Der(ℤ) = 0) and no additive Frobenius, so no shift-invariant derivative. Every continuous character of Gal(ℚ̄/ℚ) into ±1 is +1 on a positive density of primes (Chebotarev), while λ = −1 on all primes. The approximate version is the Siegel-zero scenario, which implies twin primes (Heath-Brown) and is excluded by GRH. Its finite trace: λ(n) = (n/163) on 37-smooth n, visible as a correlation 0.27 on [1000, 2000) that fades <span class="t num">num T14</span>.</p>
+
+<h3>7. Bilinear (Type II) information for p + 2</h3>
+<p>Friedlander–Iwaniec's asymptotic sieve: (R3) + (B) + side conditions ⟹ primes in the sequence; for a<sub>k</sub> = 1[k − 2 prime] this is twin primes <span class="t lit">lit</span>, stated in Lean as <code>hyp_FI_*</code>. In their words: "we have no idea how to prove … (B)". Decomposing p by Heath-Brown's identity turns (B) into sums over the quadric ab − mn = −2. Open: level beyond ½ for μ-convolutions in one progression, Type III, and the Type II × Type II pieces with no smooth variable, a window that never closes for θ &lt; 1 <span class="t lit">lit</span>. The 2026 weighted estimates have (B)'s shape and enough saving, but at divisor scale exp((log x)<sup>0.2</sup>) instead of x<sup>1/2</sup>.</p>
+
+<h3>8. Arithmetic geometry (root numbers)</h3>
+<p>Root numbers are the signs of functional equations, the mirror s ↔ 1 − s. Helfgott: in a one-parameter family, W(E<sub>t</sub>) = g·h·λ(M<sub>E</sub>(t)); Dokchitser–Dokchitser: p<sup>∞</sup>-Selmer parity equals the root number. With M<sub>E</sub> = x² − y², twin-prime parity is equivalent to equidistribution of Selmer parity in progressions <span class="t lit">lit</span>. No independent control of Selmer parity is known outside quadratic-twist families; even the average root number over all curves is open.</p>
+</section>
+
+<section id="routes" class="col"><h2>Conditional routes to twin primes</h2>
+<p>In every chain the parity-breaking content sits in the last open hypothesis, and none of them is a statement about zeros.</p></section>
+<div class="wide"><table class="stack"><thead><tr><th>hypothesis</th><th>implies</th><th>status</th><th>reference</th></tr></thead><tbody>
+<tr><td>Hardy–Littlewood (any constant)</td><td>twin primes</td><td>open</td><td><span class="t lean">Lean</span></td></tr>
+<tr><td>joint Selberg–Delange law + ∂<sub>z</sub>∂<sub>w</sub>F(0,0) &gt; 0</td><td>Hardy–Littlewood</td><td>open; ours as a formulation</td><td>roadmap §2.4</td></tr>
+<tr><td>Siegel zeros</td><td>twin primes</td><td>excluded by GRH</td><td>Heath-Brown 1983</td></tr>
+<tr><td>EH + Λ(n)μ(n+h) equidistributed in progressions</td><td>twin primes</td><td>open</td><td>Murty–Vatwani 2017</td></tr>
+<tr><td>(R3) + (B) + side conditions</td><td>twin primes</td><td>open</td><td>Friedlander–Iwaniec 1998</td></tr>
+<tr><td>GRH + pair correlation of Dirichlet L-zeros</td><td>EH (level ½ only)</td><td>open; abstract only</td><td>Kandhil–Languasco–Moree 2026</td></tr>
+<tr><td>Selmer parity equidistribution, family with M<sub>E</sub> = x² − y²</td><td>Chowla for λ(t² − 1), equivalently</td><td>open</td><td>Helfgott</td></tr>
+</tbody></table></div>
+
+<section id="core" class="col"><h2>The irreducible core: three names, one missing idea</h2></section>
+<div class="core wide">
+ <div><b>(B) for p + 2</b>The Type II × Type II correlation over ab − mn = −2 in Friedlander–Iwaniec's window near √x, with no smooth variable.</div>
+ <div><b>Murty–Vatwani's condition</b>Λ(n)μ(n+2) equidistributed in arithmetic progressions, together with Elliott–Halberstam.</div>
+ <div><b>λ along a quadratic, at the edge</b>Twin parity is λ(k² − 1); Landau's problem is λ(k² + 1). Equivalently (Helfgott), Selmer parity in a family of elliptic curves.</div>
+</div>
+<div class="col"><p>What the missing idea must do, in this map's coordinates: supply the part of G(z, −z) that is even under the double mirror, near z = 0, with error o(x(log x)<sup>−2</sup>), by information that is neither Type I, nor one-variable, nor an average over the shift, and say how it reaches the single shift h = 2.</p></div>
+
+<section id="tested" class="col"><h2>Ideas tested, with the reason</h2></section>
+<div class="wide"><table class="stack"><thead><tr><th>idea</th><th>verdict</th><th>reason</th></tr></thead><tbody id="ideas"></tbody></table></div>
+
+<section id="lean" class="col"><h2>Formal content</h2>
+<p>Lean 4 / Mathlib, project <code>research/lean/Parity</code>: 41 theorems on the standard axioms, no <code>sorry</code>.</p>
+<ul>
+<li>The goal and its equivalent forms; Hardy–Littlewood ⟹ twin primes.</li>
+<li>The joint spectrum and the twin cell; the boundary-line identity; evenness and oddness of the two fakes.</li>
+<li>P1, the parity half-plane: exact on the imaginary axis; on compact sets of the right and left half-planes under Selberg–Delange alone, with the Euler-product and Γ bounds proved.</li>
+<li>Barrier theorems: no Type-I-invariant procedure detects primes (given the PNT for λ); for twins, under binary Chowla in progressions.</li>
+<li>Friedlander–Iwaniec's (B), (R), (R3) for the shifted primes as named hypotheses (their theorem itself deliberately not stated).</li>
+<li>The local algebra of the spectral singular series (the side paper on averages of a two-parameter singular series).</li>
+<li>RH as a named assumption, <code>hyp_RH := RiemannHypothesis</code>.</li>
+</ul></section>
+
+<section id="check" class="col"><h2>A checklist for any new idea</h2>
+<ol>
+<li>Translate Selberg's example and the gap-2 fake into the idea's language. If they survive, the idea does not touch the barrier.</li>
+<li>Which kind of information above does it use? If one already listed, which wall does it pass, and how?</li>
+<li>Where does it act in the z-plane: the odd part at 0, the left half-plane, the line w = −z near the origin?</li>
+<li>Edge or bulk? Twin primes are in every bulk method's exceptional set.</li>
+<li>If it averages over shifts: how does it reach the single shift h = 2 past the floor, the collapse and Gowers invisibility?</li>
+<li>If it uses an analogy (physics, characteristic p): apply it to the exact object, the pair (n, n + 2), not to "shifts in general".</li>
+<li>Which of the three names of the core does it supply?</li>
+</ol>
+<p class="note">Not a proof of anything about twin primes; not a survey by a specialist; not checked by a human. Its value is the precise location of each wall, the formal statements, and the record of what was tried. Source: <code>research/map/MAP.md</code>; readings and errors in <code>research/LITERATURE.md</code>, <code>research/ERRATA.md</code>, <code>research/KNOWLEDGE.md</code>.</p>
+</section>
+</div></main>
+
+<script>{
+const ideas=[
+["Leave ±1 behind (phases, spectra)","dead","the phase family is the count table"],
+["Analytic continuation from the sieve-visible region","dead","the two models agree there and differ in the coefficient"],
+["Quantum measurement / superposition","dead","no mathematical mechanism; every n has a definite Ω"],
+["\"Parity barrier = sign problem\"","misleading","an information barrier, not a computational cost"],
+["Splitting-type gradings (ℤ[i])","dead","the ℤ[i]-Liouville function is χ₄"],
+["Thin structured gap families as a second variable","dead","a prime pair is an even target; counting needs a family of size x^(1−ε)"],
+["Finitely many sign facts below level 1","dead","the ambiguity is a function space"],
+["Shrinking the averaging window under GRH","dead","floor near log x; exceptional set ≈ H^½"],
+["Tilted entropy decrement","dead","O(1) dilation scales at the twin radius, each losing r²"],
+["The bulk middle k = p + 1","dead","the fake does not depend on k"],
+["Dilated gap families {2p}","dead","the link reaches semiprime pairs only"],
+["Friedlander–Iwaniec (B) via the split quadric","re-identification","the open core is the problem itself"],
+["A Galois object with sign λ(n)","dead","Chebotarev; characteristic p uses f's own roots"],
+["Integer \"reversal\"","dead for twins","it exchanges intervals and progressions, not shifts"],
+["Shift-invariant derivative","dead","Der(ℤ) = 0; no additive Frobenius; relaxed form = Siegel zeros"],
+["L-function families over the shift","no starting object","no family structure for Λ; the Goldbach series has a natural boundary under RH + LI"],
+["Inverse theorems / dichotomy","dead","a single shift is O(1/x) in every Gowers norm"],
+["Ax–Kochen transfer from F_q[T]","dead","transfers relate ℚ_p and F_p((t)), not ℤ and F_q[T]"],
+["Chirality / chiral seeds","dead","seeds ≤ 2(log q)² under GRH; amplification only over smooth numbers"],
+["Root numbers / Selmer parity","exact bridge","known equivalence (Helfgott); no independent input"],
+["Thue–Morse analogy (Mauduit–Rivat)","open as an analogy","needs λ Fourier-small at the edge"],
+["Complex-rank automorphic objects","no starting object","none known"]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('ideas').innerHTML=ideas.map(([a,v,r])=>`<tr><td>${esc(a)}</td><td class="${v.startsWith('dead')?'v-dead':'v-open'}">${esc(v)}</td><td>${esc(r)}</td></tr>`).join('');
+
+const s=document.getElementById('ps');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const cx=W/2,cy=H/2,u=Math.min(W,H)*0.3,small=W<520;
+ const css=getComputedStyle(document.documentElement);const v=n=>css.getPropertyValue(n).trim();
+ const zx=cx+0.75*u,zy=cy-0.5*u,nx=cx-0.75*u,ny=cy+0.5*u,bx=zx,by=cy+0.5*u;
+ const R=Math.hypot(zx-cx,zy-cy),a0=Math.atan2(zy-cy,zx-cx);
+ const arc=[];for(let i=0;i<=40;i++){const a=a0-Math.PI*i/40;arc.push((cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1))}
+ const f=small?11:13;
+ s.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${v('--acc')}"/></marker></defs>
+ <rect x="0" y="0" width="${cx}" height="${H}" fill="${v('--dark')}"/>
+ <rect x="${cx}" y="0" width="${W-cx}" height="${H}" fill="${v('--lit')}"/>
+ <line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="${v('--mute')}" stroke-width="1"/>
+ <line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="${v('--ink')}" stroke-width="3"/>
+ <polyline id="rot" points="${arc.join(' ')}" fill="none" stroke="${v('--acc')}" stroke-width="2" marker-end="url(#ah)"/>
+ <line x1="${zx}" y1="${zy+8}" x2="${bx}" y2="${by-8}" stroke="${v('--mute')}" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <circle cx="${zx}" cy="${zy}" r="6" fill="${v('--acc')}"/><circle cx="${nx}" cy="${ny}" r="6" fill="${v('--warn')}"/>
+ <circle cx="${bx}" cy="${by}" r="5" fill="none" stroke="${v('--mute')}" stroke-width="2"/>
+ <circle cx="${cx}" cy="${cy}" r="7" fill="${v('--bg')}" stroke="${v('--ink')}" stroke-width="2.5"/>
+ <g font-family="Inter,system-ui,sans-serif" font-size="${f}" fill="${v('--ink')}">
+ <text x="${zx+10}" y="${zy-8}" font-weight="600">z</text>
+ <text x="${nx-12}" y="${ny+20}" text-anchor="end" font-weight="600">−z</text>
+ <text x="${bx+10}" y="${by+16}" fill="${v('--mute')}">z̄ (mirror)</text>
+ <text x="${cx+12}" y="${cy+22}">+0 = −0</text>
+ <text x="${W-12}" y="22" text-anchor="end" font-weight="600">${small?'fake negligible':'right: sieve sees, fake negligible'}</text>
+ <text x="12" y="22" font-weight="600">${small?'fake dominates':'left: fake dominates, blind'}</text>
+ <text x="${cx+8}" y="${H-14}">${small?'Re z = 0':'Re z = 0: rotation = mirror'}</text>
+ <text x="${cx-R*0.72-6}" y="${cy-R*0.72-6}" text-anchor="end" fill="${v('--acc')}">rotation by π</text></g>`;
+ const r=document.getElementById('rot');const L=r.getTotalLength();r.style.strokeDasharray=L;r.style.strokeDashoffset=L;requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.strokeDashoffset=0}));
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}</script>
+</body>
+</html>
