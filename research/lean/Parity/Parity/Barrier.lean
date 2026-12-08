@@ -109,8 +109,10 @@ def DetectsTwins (a : ℕ → ℝ) : Prop := ∀ B : ℝ, ∃ x : ℕ, B ≤ twi
 
 /-- OPEN: binary Chowla in progressions with arbitrary log-power saving: the weights `1` and
 `1 - λ(n)λ(n+2)` (Polymath8b's gap-2 obstruction) have the same pair Type-I data to level `x^θ`.
-Believed (it follows from Chowla's conjecture with a power saving, uniform in progressions); not known
-in any form with a saving at a fixed shift. -/
+Believed (it follows from Chowla's conjecture with a power saving, uniform in progressions). Not known in
+this form (uniform in moduli up to `x^θ`). Known nearby (A16): logarithmically averaged binary Chowla (Tao 2016), with a
+rate for shift 1 (Pilatte); an unweighted bound `≪ X/(log X)^c` for fixed forms and residue classes is CLAIMED in an
+unrefereed AI-authored preprint (OpenAI, Sep 2026), not uniform in the moduli. -/
 def hyp_chowla_typeI (θ : ℝ) : Prop :=
   PairTypeIEquiv θ (fun _ => 1) (fun n => 1 - (liouville n : ℝ) * liouville (n + 2))
 

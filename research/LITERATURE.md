@@ -87,6 +87,9 @@ leans on. **No source has been read by a person.**
 | He04 | Helfgott, arXiv:math/0408141, Thm 6.6, Props 7.15–7.16 | root numbers in families: W(E_t) = g·h·λ(M_E(t)); equivalence with Chowla for M_E | read (model, A14) | A14 |
 | DD10 | Dokchitser–Dokchitser, Annals 2010, Thm 1.4 | p^∞-Selmer parity = root number for all E/ℚ, all p | read (model, A14) | A14 |
 | CCH | Conrad–Conrad–Helfgott, arXiv:math/0408153 | Pellet in F_q[u] gives constant root numbers (bias) | read (model, A14) | A14 |
+| Tao16 | Tao, arXiv:1509.05422 (Forum Math Pi 2016) | Thm 1.2: log-averaged two-point Chowla for λ(a₁n+b₁)λ(a₂n+b₂) | read (model, A16) | A16 |
+| OAI26 | OpenAI, "Ordinary two-point correlations of multiplicative functions" (Sep 2026, github openai/math; unrefereed, AI-authored) | claims unweighted binary Chowla ≪ X/(log X)^c for fixed forms and classes, not uniform | read §1 only (model, A16); NOT known (rule 11) | A16 |
+| Ford05 | Ford, on Bombieri's asymptotic sieve | R(ν), ν < 1, determine Σ a_n f(n) iff f weights even and odd Ω equally | read (model, A16) | A16 |
 | PR12 | Poonen–Rains, arXiv:1009.0287 | Prop 2.22(c): parity-conditioned Selmer laws have the same moments | read (model, A15) | A15 |
 | KS26 | Koymans–Smith, arXiv:2606.31649 (2026, unrefereed) | Selmer moments (order of magnitude) for y² = x(x−b)(x−u); non-isotrivial; parity not controlled | read (model, A15) | A15 |
 | BS13 | Bhargava–Shankar, arXiv:1312.7859 | average root number over all curves open; >55% equidistributed subfamily | read (model, A14) | A14 |

@@ -341,7 +341,10 @@ from another conversation, not an assessment of this repository.
     binary Chowla, the barrier's own hypothesis). ROADMAP §2.27: ten nature ideas (N1–N10) tested against the map; every
     physical way of computing a ℤ/2 maps to an Euler product, a continuous family/Frobenius (function fields) or positivity.
     LY (Lee–Yang zeros) explored: Lean `selbergGen_imAxis`, `selbergGen_zero_of_sign_change`; numerics to 10⁷; reformulation
-    "zero-free strip ⇒ twins" within the one-parameter family, crank-checked (same exchange rate); open question LY-Q1. A16 running.
+    "zero-free strip ⇒ twins" within the one-parameter family, crank-checked (same exchange rate); open question LY-Q1.
+    A16 returned: no prior study of these zeros; the one-parameter family is a model, not the exact ambiguity (Ford);
+    `hyp_chowla_typeI` docstring corrected (log-averaged forms with saving are known); an unrefereed AI-authored preprint
+    (OpenAI, Sep 2026) claims unweighted binary Chowla for fixed forms — recorded as a claim, not known.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

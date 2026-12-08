@@ -1384,8 +1384,10 @@ round sharpens the requirement: a breakthrough needs a substitute for (ii) or (i
   signatures of the parity parameter: (1) a real zero at ≈ −(1+d)N₁/((1−d)N₂) runs into the origin as d → −1 (−0.0198 at
   d = −0.9, 10⁶; predicted −0.0197); (2) the zeros near ±1.4i move onto the imaginary axis, from Re w ≈ log|d|/(2 log log x)
   + O(1/log log x) (−0.032 against −0.020 at d = −0.9; −0.21 against −0.13 at d = −0.5).
-- *Reformulation (heuristic, our analysis).* Within the one-parameter family (the form the ambiguity takes under EH,
-  Bombieri; A16 checks the exact form), a zero-free strip |Re w| < η, |Im w| ≤ Y for P_x forces |d| ≤ (log x)^{−2η}, hence
+- *Reformulation (heuristic, our analysis).* Within the one-parameter family (A16: by Ford, the 1 + δλ model is fair only
+  for the scalar prime count; at a fixed level ν < 1 even Λ_k, k ≥ 2, is undetermined, so the family is a model of the
+  ambiguity, not its exact form; and the twin weight 1 − λ(n)λ(n+2) is a valid fake only under binary Chowla in
+  progressions uniform in d ≤ x^θ, which is open), a zero-free strip |Re w| < η, |Im w| ≤ Y for P_x forces |d| ≤ (log x)^{−2η}, hence
   the twin asymptotic. **Crank check:** proving the strip by the argument principle needs P_x on its left edge
   Re w = −η, where the mirror term d·P(−w) must be smaller than P(w): that is |d| < (log x)^{−2η} again, the left
   half-plane, and the same exchange rate as the precision budget (map §3.5). So LY gives no new information; what it
@@ -1397,6 +1399,14 @@ round sharpens the requirement: a breakthrough needs a substitute for (ii) or (i
   question this round produces:** is there an Asano-type contraction (a zero-region-preserving product operation) that
   builds G_x(z, w), or a smoothing of it, from local factors at each prime *and* an archimedean factor? If yes, the
   zero-free strip would follow from the local zero-free regions; if no, LY is a reformulation and is closed.
+- *A16 (literature):* no study of the zeros of Σ z^{Ω(n)} or Σ_p z^{Ω(p+h)} found; the closest technique is Sokal's
+  theorem as used by Boyer–Goh for partition polynomials (zeros where two asymptotic regimes have equal size: here |z| = 2
+  against the Selberg–Delange regime, matching the ring in the numerics). No proved zero-free region in a fugacity
+  variable for any number-theoretic partition function was found. Novelty of LY not claimed (rule 12).
+- *A16 on F18:* Tao's log-averaged binary Chowla (Thm 1.2, read) covers λ(t−1)λ(t+1), and progressions by n = qm + r; a
+  log-averaged Selmer-parity result for M_E = t² − 1 would follow after redoing Helfgott's argument with 1/t weights
+  (not in print). An unweighted binary Chowla bound is claimed in an unrefereed 2026 preprint (OpenAI); if it holds, the
+  Cesàro Selmer statement follows too. Either way: no twin prime, as F18 says.
 
 ---
 
