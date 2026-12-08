@@ -332,6 +332,11 @@ from another conversation, not an assessment of this repository.
   - **Twenty-fourth block.** `research/map/MAP.md`: the comprehensive map (one-page map, formal statements, coordinates,
     the eight kinds of information and where each stops, conditional routes, irreducible core, ideas tested, Lean content,
     checklist for new ideas). A synthesis of recorded material; no new claims; read by nobody outside the session.
+  - **Twenty-fifth block.** Selmer side of M4 attacked (ROADMAP §2.26): Lean `alt_finrank_ker_mod_two` (alternating forms have
+    even rank in every characteristic: Selmer parity = parity of the number of places); T15 SUPPORTED (Selmer moments are
+    parity-blind in the alternating-matrix model; A15: this is Poonen–Rains Prop 2.22(c), known); Markov chains read parity off
+    a count of primes in one Frobenius class. Verdict: both Selmer-statistics techniques reduce to the sieve's walls. Paper S2:
+    sixth reading (of main.tex), S1–S4 found. Commit c914b8b was made after a failed edit (F17).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -533,6 +538,12 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > erratum as applied that was not. Found immediately from the traceback. Fixed in the next commit. **RULE:** chain dependent
 > bookkeeping on the success of the edit it records (`&&`, or one script that writes everything only after every anchor
 > has matched); never commit after a command whose output contains a traceback. `[transferable]`
+
+> **F17.** Commit c914b8b (8 Dec): the same error as F16 one day later. A heredoc Python script asserted an anchor in KNOWLEDGE.md
+> and failed after writing ROADMAP and lean/STATUS; the audit and commit were on the next line, outside the `&&` chain, and ran.
+> The timeline entry was missing from the commit. Found from the traceback; fixed in the next commit. **RULE (sharpened):** a
+> commit in the same command as an edit script must be joined to that script by `&&` on one logical line, and every edit
+> script checks all anchors before writing any file (as `scripts` in the scratchpad now do). `[transferable]`
 
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a

@@ -1305,12 +1305,22 @@ C·(x; 1/2)_∞, which vanishes at every moment point x = 2^m. **This is the par
 evaluations at x = 2^m > 0 (the analogue of Type I data in the right half-plane), parity is the evaluation at x = −1, and
 (x; 1/2)_∞ is the fake (the analogue of Selberg's 1 + λ; cf. 1/Γ vanishing at the non-positive integers). Joint moments
 over several p (#Sel₂, #Sel₃, …) are blind for the same reason, since p-parity is the same for all p and each factor is.
-Novelty: presumably known (Heath-Brown needed parity from congruence classes); literature round A15 checks.
+**Known** (A15, read): Poonen–Rains (arXiv:1009.0287) Prop. 2.22(c): conditioning on a prescribed parity leaves the moments
+unchanged, by substituting z = −p^m in their generating function (our C(x; 1/2)_∞ with z = −x), for every p; Sawin–Wood
+(arXiv:2210.06279, remark after Lemma 6.9): the even and odd limits are distinct measures with the same moments; Kane's
+uniqueness lemma needs the value at x = −1 separately. Our contribution is only the reading as a parity barrier.
 
 **S-3 (known mechanism, A14/A15).** Markov-chain methods (Swinnerton-Dyer, Kane, Klagsbrun–Mazur–Rubin) add one prime
-to the twisting parameter at a time, and each added prime moves the 2-Selmer rank by an amount whose parity is locally
-determined. So they obtain the parity distribution *from* the distribution of ω(n) mod 2 over the parameter. For twists by
-all squarefree n this is one-variable information (the PNT for μ). For n = t² − 1 it is Chowla.
+to the twisting parameter at a time; a prime in Frobenius class P₁ flips the 2-Selmer parity, one in P₂ does not (KMR
+Compositio Prop 7.1; Annals Thm 4.11: parity = Σ_v h_v + w(d), w(d) the number of P₁ primes of d; A15 read). In twist
+families reciprocity turns (−1)^{w(d)} into finitely many local characters, so the parity is periodic. In a non-isotrivial
+family each multiplicative prime contributes a constant −1, not a character in p, and the product is λ-type (A15, our
+analysis): for parameters t² − 1 that is Chowla.
+
+**A published family on the target** (A15, read; fresh unrefereed preprint): Koymans–Smith (arXiv:2606.31649, Thm 1.3, Ex.
+7.3) control the order of magnitude of Selmer moments for y² = x(x − b)(x − u); its multiplicative places are u and u − b,
+so with b = 2 the root number is λ(u)λ(u − 2) up to locally constant factors (Helfgott; our analysis): twin-prime Chowla.
+Selmer *sizes* are controlled there, parity is not, exactly as S-2 predicts.
 
 **Verdict.** Both Selmer-statistics techniques reduce exactly to the sieve's two walls: moments are blind
 (right half-plane / even data), and Markov chains need ω mod 2 at polynomial values (the open input). A proof of Selmer
