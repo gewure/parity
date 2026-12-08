@@ -11,6 +11,7 @@ import Parity.LeeYang
 import Parity.Trinity
 import Parity.DigitPoly
 import Parity.BarrierDense
+import Parity.Cracks
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -70,3 +71,8 @@ import Parity.BarrierDense
 #print axioms Parity.twin_detector_refutes_dense
 #print axioms Parity.gap2Gen_eq
 #print axioms Parity.gap2Gen_odd'
+#print axioms Parity.twin_imp_K0
+#print axioms Parity.muSign_neg_imp_K0
+#print axioms Parity.muSign_pos_imp_K0'
+#print axioms Parity.dilatedTwins_even_imp_K0
+#print axioms Parity.K1_imp_K0_and_K0'
