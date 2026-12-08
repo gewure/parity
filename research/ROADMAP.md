@@ -153,7 +153,8 @@ sequences apart. Yet b_n vanishes on every prime (Lean `selberg_weight_prime`).
 
 The whole parity ambiguity is the reflection z ↦ −z. Now compare sizes.
 
-**Proposition P1** (status, 7 Dec tenth block: (a), (d) Lean theorems; (b), (c) Lean theorems under
+**Proposition P1** (status, 8 Dec: all four parts Lean theorems; (b), (c) on compact sets under
+`hyp_selbergDelange` ALONE (`selberg_ambiguity_*_compact`); earlier status, 7 Dec tenth block: (a), (d) Lean theorems; (b), (c) Lean theorems under
 `hyp_selbergDelange` and explicit bounds on the constant, `HalfPlane.lean`; statements checked faithful by a
 fresh reader, and the proof re-derived by an adversarial reader, 7 Dec).
 (a) *Exact, every x:* if Re z = 0 then |gen_x(−z)| = |gen_x(z)|, hence |gen^B_x(z) − gen_x(z)| = |gen_x(z)|.

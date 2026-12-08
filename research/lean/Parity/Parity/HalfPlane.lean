@@ -175,6 +175,123 @@ theorem selberg_ambiguity_negligible_of_eulerH (hSD : hyp_selbergDelange)
     have hC : 0 ≤ C := le_trans (norm_nonneg _) (hup z hz)
     exact mul_le_mul (hup z hz) (hGK z hz) (norm_nonneg _) hC
 
+/-! ### The Euler-product half of the bounds -/
+
+/-- The logarithm of one Euler factor: `g_p(z) = z log(1 - 1/p) - log(1 - z/p)`. -/
+noncomputable def gFactor (z : ℂ) (p : ℕ) : ℂ :=
+  z * Complex.log (1 - (p : ℂ)⁻¹) - Complex.log (1 - z / (p : ℂ))
+
+lemma factor_eq_exp (z : ℂ) {p : ℕ} (hp : 2 ≤ p) (hz : ‖z‖ < 2) :
+    (1 - (p : ℂ)⁻¹) ^ z * (1 - z / (p : ℂ))⁻¹ = Complex.exp (gFactor z p) := by
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+  have hpne : (p : ℂ) ≠ 0 := by exact_mod_cast (by omega : p ≠ 0)
+  have h1 : (1 - (p : ℂ)⁻¹) ≠ 0 := by
+    intro h
+    have hinv : (p : ℂ)⁻¹ = 1 := by linear_combination -h
+    have : (p : ℂ) = 1 := inv_eq_one.mp hinv
+    have : (p : ℕ) = 1 := by exact_mod_cast this
+    omega
+  have h2 : (1 - z / (p : ℂ)) ≠ 0 := by
+    intro h
+    have hdiv : z / (p : ℂ) = 1 := by linear_combination -h
+    have hzp : z = p := (div_eq_one_iff_eq hpne).mp hdiv
+    have : ‖z‖ = p := by rw [hzp]; simp
+    have : (2 : ℝ) ≤ p := by exact_mod_cast hp
+    linarith
+  unfold gFactor
+  rw [Complex.cpow_def_of_ne_zero h1, sub_eq_add_neg (z * _), Complex.exp_add, Complex.exp_neg,
+    Complex.exp_log h2, mul_comm (Complex.log _) z]
+
+/-- **Per-prime bound.** For `p ≥ 2` and `‖z‖ ≤ R < 2`: `‖g_p(z)‖ ≤ (R + R²/(2 - R)) / p²`
+(the first-order terms `∓ z/p` cancel). -/
+lemma norm_gFactor_le {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 2) {z : ℂ} (hz : ‖z‖ ≤ R) {p : ℕ} (hp : 2 ≤ p) :
+    ‖gFactor z p‖ ≤ (R + R ^ 2 / (2 - R)) / (p : ℝ) ^ 2 := by
+  have hpR : (2 : ℝ) ≤ p := by exact_mod_cast hp
+  have hp0 : (0 : ℝ) < p := by linarith
+  set v : ℂ := -(p : ℂ)⁻¹ with hv
+  set u : ℂ := -(z / (p : ℂ)) with hu
+  have hnv : ‖v‖ = 1 / (p : ℝ) := by rw [hv, norm_neg, norm_inv]; simp
+  have hnu : ‖u‖ = ‖z‖ / (p : ℝ) := by rw [hu, norm_neg, norm_div]; simp
+  have hv1 : ‖v‖ < 1 := by rw [hnv]; rw [div_lt_one hp0]; linarith
+  have hvhalf : ‖v‖ ≤ 1 / 2 := by rw [hnv]; gcongr
+  have hu1 : ‖u‖ ≤ R / 2 := by rw [hnu]; exact div_le_div₀ hR0 hz (by norm_num) hpR
+  have hu1' : ‖u‖ < 1 := by linarith
+  have e1 := Complex.norm_log_one_add_sub_self_le hv1
+  have e2 := Complex.norm_log_one_add_sub_self_le hu1'
+  have hg : gFactor z p = z * (Complex.log (1 + v) - v) - (Complex.log (1 + u) - u) := by
+    unfold gFactor; rw [hv, hu]; ring_nf
+  rw [hg]
+  -- bound each error term
+  have b1 : ‖Complex.log (1 + v) - v‖ ≤ 1 / (p : ℝ) ^ 2 := by
+    refine e1.trans ?_
+    have hinv : (1 - ‖v‖)⁻¹ ≤ 2 := by
+      rw [inv_le_comm₀ (by linarith) (by norm_num)]; linarith
+    rw [hnv] at hinv ⊢
+    have : (1 / (p : ℝ)) ^ 2 * (1 - 1 / (p : ℝ))⁻¹ / 2 ≤ (1 / (p : ℝ)) ^ 2 * 2 / 2 := by gcongr
+    calc (1 / (p : ℝ)) ^ 2 * (1 - 1 / (p : ℝ))⁻¹ / 2 ≤ (1 / (p : ℝ)) ^ 2 * 2 / 2 := this
+      _ = 1 / (p : ℝ) ^ 2 := by ring
+  have b2 : ‖Complex.log (1 + u) - u‖ ≤ R ^ 2 / (2 - R) / (p : ℝ) ^ 2 := by
+    refine e2.trans ?_
+    have hinv : (1 - ‖u‖)⁻¹ ≤ 2 / (2 - R) := by
+      rw [inv_le_comm₀ (by linarith) (by positivity)]
+      rw [inv_div]; linarith
+    have hnu2 : ‖u‖ ^ 2 ≤ R ^ 2 / (p : ℝ) ^ 2 := by
+      rw [hnu, div_pow]; gcongr
+    calc ‖u‖ ^ 2 * (1 - ‖u‖)⁻¹ / 2 ≤ R ^ 2 / (p : ℝ) ^ 2 * (2 / (2 - R)) / 2 := by
+          gcongr
+      _ = R ^ 2 / (2 - R) / (p : ℝ) ^ 2 := by field_simp
+  calc ‖z * (Complex.log (1 + v) - v) - (Complex.log (1 + u) - u)‖
+      ≤ ‖z‖ * ‖Complex.log (1 + v) - v‖ + ‖Complex.log (1 + u) - u‖ := by
+        refine (norm_sub_le _ _).trans ?_; rw [norm_mul]
+    _ ≤ R * (1 / (p : ℝ) ^ 2) + R ^ 2 / (2 - R) / (p : ℝ) ^ 2 := by gcongr
+    _ = (R + R ^ 2 / (2 - R)) / (p : ℝ) ^ 2 := by ring
+
+/-- **The Euler-product bounds.** For every `R < 2` there is `B` with
+`exp(-B) ≤ ‖eulerH z‖ ≤ exp B` for all `‖z‖ ≤ R`. -/
+theorem eulerH_bounds {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 2) :
+    ∃ B : ℝ, ∀ z : ℂ, ‖z‖ ≤ R → Real.exp (-B) ≤ ‖eulerH z‖ ∧ ‖eulerH z‖ ≤ Real.exp B := by
+  set c : ℝ := R + R ^ 2 / (2 - R) with hc
+  have hsum : Summable (fun p : Nat.Primes => ((p : ℕ) : ℝ) ^ (-2 : ℝ)) :=
+    Nat.Primes.summable_rpow.mpr (by norm_num)
+  refine ⟨c * ∑' p : Nat.Primes, ((p : ℕ) : ℝ) ^ (-2 : ℝ), fun z hz => ?_⟩
+  have hzlt : ‖z‖ < 2 := lt_of_le_of_lt hz hR
+  have hbound : ∀ p : Nat.Primes, ‖gFactor z p‖ ≤ c * ((p : ℕ) : ℝ) ^ (-2 : ℝ) := by
+    intro p
+    have hp2 : 2 ≤ (p : ℕ) := p.2.two_le
+    have h := norm_gFactor_le hR0 hR hz hp2
+    have hp0 : (0 : ℝ) < (p : ℕ) := by exact_mod_cast (by omega : 0 < (p : ℕ))
+    rw [Real.rpow_neg hp0.le, Real.rpow_two]
+    calc ‖gFactor z p‖ ≤ c / ((p : ℕ) : ℝ) ^ 2 := h
+      _ = c * (((p : ℕ) : ℝ) ^ 2)⁻¹ := by ring
+  have hsg : Summable (fun p : Nat.Primes => gFactor z p) :=
+    Summable.of_norm_bounded (hsum.mul_left c) hbound
+  have hprod : eulerH z = Complex.exp (∑' p : Nat.Primes, gFactor z p) := by
+    have h := hsg.hasSum.cexp
+    unfold eulerH
+    rw [← h.tprod_eq]
+    congr 1
+    funext p
+    exact factor_eq_exp z p.2.two_le hzlt
+  have hS : ‖∑' p : Nat.Primes, gFactor z p‖ ≤ c * ∑' p : Nat.Primes, ((p : ℕ) : ℝ) ^ (-2 : ℝ) := by
+    rw [← tsum_mul_left]
+    exact tsum_of_norm_bounded (hsum.mul_left c).hasSum hbound
+  rw [hprod, Complex.norm_exp]
+  have hre := Complex.abs_re_le_norm (∑' p : Nat.Primes, gFactor z p)
+  constructor
+  · exact Real.exp_le_exp.mpr (by linarith [abs_le.mp (hre.trans hS)])
+  · exact Real.exp_le_exp.mpr (by linarith [abs_le.mp (hre.trans hS)])
+
+/-- **P1(b) on compact sets, resting on Selberg–Delange alone.** -/
+theorem selberg_ambiguity_negligible_compact (hSD : hyp_selbergDelange)
+    {K : Set ℂ} (hKc : IsCompact K) {σ₀ R : ℝ} (hσ₀ : 0 < σ₀) (hR0 : 0 ≤ R) (hR : R < 2)
+    (hK : ∀ z ∈ K, σ₀ ≤ z.re ∧ ‖z‖ ≤ R) :
+    ∀ ε > 0, ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x → ∀ z ∈ K, ‖gen x (-z)‖ ≤ ε * ‖gen x z‖ := by
+  obtain ⟨B, hB⟩ := eulerH_bounds hR0 hR
+  refine selberg_ambiguity_negligible_of_eulerH hSD hKc (h₀ := Real.exp (-B)) (C := Real.exp B)
+    hσ₀ hR (Real.exp_pos _) hK (fun z hz => (hB z (hK z hz).2).1) (fun z hz => ?_)
+  have : ‖-z‖ ≤ R := by rw [norm_neg]; exact (hK z hz).2
+  exact (hB (-z) this).2
+
 /-- **P1(c).** On the left half-plane the roles exchange: if `Re z ≤ -σ₀ < 0` on `K` (with the
 constant bounded below at `-z` and above at `z`), then `gen x z` is eventually negligible against
 `gen x (-z)`, so Selberg's transform `gen x z + gen x (-z)` is dominated by the reflected term.
@@ -194,6 +311,28 @@ theorem selberg_ambiguity_dominant (hSD : hyp_selbergDelange)
     intro w hw; simpa using hlow (-w) hw
   have hup' : ∀ w ∈ {w : ℂ | -w ∈ K}, ‖sdConst (-w)‖ ≤ C := fun w hw => hup (-w) hw
   obtain ⟨x₀, hx₀⟩ := selberg_ambiguity_negligible hSD hσ₀ hR hc hK' hlow' hup' ε hε
+  refine ⟨x₀, fun x hx z hz => ?_⟩
+  have := hx₀ x hx (-z) (by simpa using hz)
+  simpa using this
+
+/-- **P1(c) on compact sets, resting on Selberg–Delange alone.** -/
+theorem selberg_ambiguity_dominant_compact (hSD : hyp_selbergDelange)
+    {K : Set ℂ} (hKc : IsCompact K) {σ₀ R : ℝ} (hσ₀ : 0 < σ₀) (hR0 : 0 ≤ R) (hR : R < 2)
+    (hK : ∀ z ∈ K, z.re ≤ -σ₀ ∧ ‖z‖ ≤ R) :
+    ∀ ε > 0, ∃ x₀ : ℕ, ∀ x : ℕ, x₀ ≤ x → ∀ z ∈ K, ‖gen x z‖ ≤ ε * ‖gen x (-z)‖ := by
+  intro ε hε
+  have hKc' : IsCompact {w : ℂ | -w ∈ K} := by
+    have : {w : ℂ | -w ∈ K} = (fun w => -w) '' K := by
+      ext w; constructor
+      · intro hw; exact ⟨-w, hw, neg_neg w⟩
+      · rintro ⟨v, hv, rfl⟩; simpa using hv
+    rw [this]; exact hKc.image continuous_neg
+  have hK' : ∀ w ∈ {w : ℂ | -w ∈ K}, σ₀ ≤ w.re ∧ ‖w‖ ≤ R := by
+    intro w hw
+    obtain ⟨h1, h2⟩ := hK (-w) hw
+    simp only [Complex.neg_re, norm_neg] at h1 h2
+    exact ⟨by linarith, h2⟩
+  obtain ⟨x₀, hx₀⟩ := selberg_ambiguity_negligible_compact hSD hKc' hσ₀ hR0 hR hK' ε hε
   refine ⟨x₀, fun x hx z hz => ?_⟩
   have := hx₀ x hx (-z) (by simpa using hz)
   simpa using this

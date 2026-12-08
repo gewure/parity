@@ -38,6 +38,9 @@ import Parity.LocalFactor
 #print axioms Parity.selberg_ambiguity_dominant
 #print axioms Parity.invGamma_bounds
 #print axioms Parity.selberg_ambiguity_negligible_of_eulerH
+#print axioms Parity.eulerH_bounds
+#print axioms Parity.selberg_ambiguity_negligible_compact
+#print axioms Parity.selberg_ambiguity_dominant_compact
 #print axioms Parity.parity_barrier_primes
 #print axioms Parity.parity_barrier_twins
 #print axioms Parity.twin_detector_refutes

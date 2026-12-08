@@ -43,6 +43,8 @@ The last column stays "pending" until a reader other than the formaliser has don
 | twin mass of the constant weight is unbounded ⟺ the twin prime conjecture | `detectsTwins_one_iff` | `Barrier.lean` | PROVED | pending |
 | the local factor of 𝔖: f_p(k) = α₀ + α₁(zwq)^k for all k (rational identity over ℂ, q = 1/p) | `localRatio_eq` | `LocalFactor.lean` | PROVED | pending |
 | local mean value α₀ + α₁(1 − q)/(1 − zwq²) = 1 | `local_mean_one` | `LocalFactor.lean` | PROVED | pending |
+| Euler product of the Selberg–Delange constant: ∀R<2 ∃B, e^{−B} ≤ ‖H(z)‖ ≤ e^{B} for ‖z‖ ≤ R (per-prime log bound (R + R²/(2−R))/p², first-order terms cancel) | `eulerH_bounds` | `HalfPlane.lean` | PROVED | pending |
+| **P1(b), P1(c) on compact sets, under Selberg–Delange alone** | `selberg_ambiguity_negligible_compact`, `selberg_ambiguity_dominant_compact` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` | pending |
 | Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 
 Ranges: "n ≤ N" means 1 ≤ n ≤ N (`Finset.Icc 1 N`) throughout. Ω(0) = 0 and λ(0) = 0 in Mathlib; n = 0
@@ -106,7 +108,7 @@ debts):
 | statement | where | status | why not yet / plan |
 |---|---|---|---|
 | P1(b), P1(c) | ROADMAP §2.3 | **formalised 7 Dec (tenth block)** under `hyp_selbergDelange` and explicit bounds on `sdConst` | remaining debt: the bounds themselves (next row) |
-| bounds on `sdConst` on compacts of {Re z > 0, ‖z‖ < 2} | `HalfPlane.lean` | **Γ half proved** (`invGamma_bounds`, 7 Dec); **Euler-product half open** | remaining: ‖H(z)‖ ≥ h₀ on K and ‖H(−z)‖ ≤ C on K; route: `cexp_tsum_eq_tprod` (H = exp Σ_p log factor_p), \|log factor_p(z)\| ≤ c(R)/p² for p ≥ 3 uniformly on ‖z‖ ≤ R < 2, the p = 2 factor separately; days |
+| bounds on `sdConst` on compacts of {Re z > 0, ‖z‖ < 2} | `HalfPlane.lean` | **both halves proved** (`invGamma_bounds` 7 Dec; `eulerH_bounds` 8 Dec): P1 now rests on `hyp_selbergDelange` alone | remaining: ‖H(z)‖ ≥ h₀ on K and ‖H(−z)‖ ≤ C on K; route: `cexp_tsum_eq_tprod` (H = exp Σ_p log factor_p), \|log factor_p(z)\| ≤ c(R)/p² for p ≥ 3 uniformly on ‖z‖ ≤ R < 2, the p = 2 factor separately; days |
 | closed form of the local factor E_p(z, w; h) | §2.4 | derived; checked by T4 | finite exact computation; days (geometric series over valuations) |
 | exact parts of S2: Σ_k P(v_p(h)=k) f_p(k) = 1; f_p(1), f_p(∞); E′(0) = 0 at the origin | §2.7 | derived; checked numerically | days each |
 | S2 asymptotic (the (log H)^κ term with a, b) | §2.7 | conjecture, numerically supported | needs a Selberg–Delange contour in h; not in Mathlib; months; not planned before a paper proof exists |
@@ -132,3 +134,9 @@ Both fixed the same day (ERRATA B1, B2); `hyp_FI_R3_shiftedPrimes` added. Everyt
 with the notes recorded in the table. P1(b), P1(c) are non-vacuous (K = {1}, resp. {−1}, satisfy the
 bounds, using Mathlib's sdConst(−1) = 0). Not checked by the reader: Selberg 1954, Delange, Tenenbaum
 themselves; FI's side conditions in detail.
+
+## 2026-12-08 — P1 on Selberg–Delange alone
+
+`eulerH_bounds` (H(z) = exp Σ_p g_p(z), ‖g_p‖ ≤ (R + R²/(2−R))/p² via `Complex.norm_log_one_add_sub_self_le`,
+`HasSum.cexp`, `Nat.Primes.summable_rpow`); with `invGamma_bounds` this discharges the constant bounds:
+`selberg_ambiguity_negligible_compact`, `selberg_ambiguity_dominant_compact`. 39 theorems printed, standard axioms.

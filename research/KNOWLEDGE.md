@@ -284,6 +284,10 @@ from another conversation, not an assessment of this repository.
     confirmed; Selberg–Delange's theorem does not apply as is, so the contour argument is to be proved by hand; ERRATA
     B15–B18 (tail bounds, RH remark, (z, w)-dependent cut and uniformity, a false sentence about zeros of e_p). T13 is
     an inaccurate test (omitted terms dominate its remainder); recorded.
+  - **Twentieth block (8 Dec; Reichardt: "all of them").** (1) T13 made accurate (Cauchy-integral coefficients, optimal
+    truncation, |m| ≤ 30): remainder/signal 10⁻⁵ at (1.8, 1.8), 3·10⁻⁴ at (0.5, 0.5), ≈10⁻³ where a pole of E is near 0;
+    the readers' (√2, −√2) discrepancy resolved (both right at their H). (2) Lean: `eulerH_bounds`; P1(b), (c) on compact
+    sets now rest on `hyp_selbergDelange` alone; 39 theorems. (3) Contour argument by hand: in progress.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -304,7 +308,8 @@ A document may not claim more than this board does.
 - The (1,1) cell of the joint Ω-spectrum is exactly the twin count.
 - Selberg's transform is gen(z) + gen(−z); its z¹ coefficient is 0, gen's is π(N); 1 + λ ≥ 0, vanishing
   on primes.
-- P1(b), P1(c) under `hyp_selbergDelange` and explicit bounds on the Selberg–Delange constant.
+- P1(b), P1(c) under `hyp_selbergDelange` and explicit bounds on the Selberg–Delange constant; on compact sets under
+  `hyp_selbergDelange` alone (8 Dec).
 - On Re z = 0: ‖gen_N(−z)‖ = ‖gen_N(z)‖ for every N (P1(a)).
 
 **PROVED ON PAPER HERE, UNREAD:** P1(b), P1(c), from Selberg–Delange (ROADMAP §2.3). The closed form of
