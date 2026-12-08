@@ -513,6 +513,12 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > (here: the pair (n, n+2)) and write the image; an analogy remembered at the level of "it connects X and Y" is not a
 > computation. `[transferable]`
 
+> **F16.** Commit e4ddd7c (8 Dec): two scripts in one command; the first (paper edits) stopped at a mismatched anchor before
+> writing (by design), the second (ERRATA B21 "Applied: yes", KNOWLEDGE, review index) ran anyway, and the commit recorded an
+> erratum as applied that was not. Found immediately from the traceback. Fixed in the next commit. **RULE:** chain dependent
+> bookkeeping on the success of the edit it records (`&&`, or one script that writes everything only after every anchor
+> has matched); never commit after a command whose output contains a traceback. `[transferable]`
+
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
 budget before the run; no verdict where no budget exists; never `pkill -f` a pattern in the issuing

@@ -1,12 +1,13 @@
 # Averages of a two-parameter singular series over the shift
 
-*Working draft, 7–8 Dec 2026. **Theorem with a written proof, read by four AI readers; no human reading.****Third adversarial reading (8 Dec, `../reviews/2026-12-08-paper-S2-adversarial-8c2ed4b.md`):
+*Working draft, 7–8 Dec 2026. **Theorem with a written proof; fifth reading (8 Dec): "proof complete modulo cited
+standard results"; read by AI instances only, no human reading.****Third adversarial reading (8 Dec, `../reviews/2026-12-08-paper-S2-adversarial-8c2ed4b.md`):
 nothing fatal; the expansion agrees with an independent brute force to H = 10⁶ at nine point/weight pairs; Lemma 2
 confirmed; but the textbook Selberg–Delange theorem does NOT apply as is (branch point one unit inside the
 half-plane of absolute convergence, pole at 1, poles of E in [0, 1)); the contour argument must be proved by hand
 with the method's tools. Gaps G-1 to G-5 recorded below (ERRATA B15–B18).**
  Written by Claude (claude-opus-5-5) in a session directed by J. Reichardt.
-**Status: proof OUTLINE, not a proof.** The derivation of §3–§4 has been read once adversarially in an earlier
+**Status (8 Dec): proof written (§4A), complete modulo cited standard results per the fifth reading; §4 is the earlier outline, kept for the record.** The derivation of §3–§4 has been read once adversarially in an earlier
 form (`../reviews/2026-12-07-P1-S2-adversarial-pre-a1223cf.md`; it found the domain error that §4 repairs); the
 pole terms are under a second reading (`../reviews/2026-12-07-S2-complete-adversarial-269466e.md`, pending).
 Nothing here bears on primes; it is a statement about singular series (AGENTS rule 9).*
@@ -149,7 +150,8 @@ never coincide in Re s > −1 (p^{1+s} = q^{1+s} forces Re s = −1), and since 
 since s_{p,m} ≠ 0 and the minimum is attained at small |m|; repair of the fourth reading's F2: without it a pole with
 0 ≤ Re s < δ/2, e.g. s_{3,0} = 0.070 at (1.8, 1.8), could fall inside the Hankel circle and its residue be lost).
 Fix c > 0 such that ζ(σ + it) ≠ 0 for σ ≥ 1 − c/log(|t| + 2), **all** t (classical zero-free region), and put
-c₀ = min(c/2, δ log 2 / 2) (repair of F3: the first version defined δ from T₀ and T₀ from δ).
+c₀ = min(c/3, δ log 2 / 2), with c at most the constant of the zero-free region for which
+|log ζ(1 + s)| ≪ log log(|t| + 3) is proved (fifth reading, G2: with c/2 the curve could sit on the edge of that region) (repair of F3: the first version defined δ from T₀ and T₀ from δ).
 
 **(c) The contour (repaired, F1, F3, F4).** C = Γ ∪ ℋ_H: the curve Γ: s = −c₀/log(|t| + 2) + it, t ∈ ℝ, which passes
 through s₀ = −c₀/log 2 at t = 0; and the Hankel contour ℋ_H around the cut [s₀, 0]: from s₀ along the lower bank to
@@ -160,7 +162,8 @@ only singularities are s = 1 and the poles s_{p,m} with σ_p ≥ 0 (p ≤ |zw|);
 |ζ(s)| ≪ (|t| + 2)^{1/2+ε} (for −1/2 < Re s ≤ 0 from the functional equation, not convexity: F5), |log ζ(1 + s)| ≪ log log(|t| + 3) (zero-free region; the branch of ζ(1+s)^κ is the
 one continued from Re s > 0 along C), so |ζ(1 + s)^κ| ≪ (log(|t| + 3))^{C₁}; |E(s)| ≪ 1 away from pole lines and
 ≪ log(|t| + 2) where C runs at distance ≍ 1/log|t| from a pole line on Re s = 0 (case |zw| = p, zw ≠ p). Hence
-|D(s) K_r(s) H^s| ≪ H^{Re s} (|t| + 2)^{−1/2−r+ε} on C: absolutely integrable for r ≥ 1.
+|D(s) K_r(s) H^s| ≪ H^{Re s} (|t| + 2)^{−1/2−r+ε} on Γ (not on all of C: the circle and banks of ℋ_H are treated in (e)):
+absolutely integrable for r ≥ 1. The integrand is discontinuous across the cut at s₀ (two branches), harmless.
 
 **(d) Shifting.** Connect Re s = 2 and C by horizontal segments at heights ±T_j → ∞ chosen (as in §4, step 4) where every
 small-prime factor satisfies |1 − (zw/p)p^{−s}| ≥ η > 0; there |D K_r H^s| ≪_η H² T_j^{−1/2−r+ε}(log T_j)^{C₁} → 0. By
@@ -169,25 +172,31 @@ the residue theorem,
 - Res_{s=1} = (lim_{s→1}(s − 1)ζ(s)) · ∏_p (1 − p^{−1})F_p(1) · K_r(1) H, where ∏_p (1 − p^{−s})F_p(s) = ζ(s+1)^κ E(s)
   is holomorphic at s = 1. Each factor (1 − 1/p)F_p(1) = α₀ + α₁(1 − 1/p)/(1 − zw/p²) is **exactly 1** (Lean:
   `local_mean_one`), so the product is 1 trivially; and K_r(1) = 1/(r+1). So Res_{s=1} = H/(r+1). (The Euler product
-  D = ∏_p F_p is justified because 𝔖(h) = ∏_p f_p(v_p(h)) is a product over the primes dividing h of factors
-  depending only on v_p(h), times the absolutely convergent ∏_{p∤h} f_p(0): F8.)
+  D = ∏_p F_p, corrected after the fifth reading, G1: the factor ∏_{p∤h} f_p(0) depends on h and some f_p(0) can vanish
+  (f₂(0) = 0 at z = w = 0, which is why 𝔖(0, 0; h) = 0 for odd h), so no global normalisation by ∏_p f_p(0) is used.
+  Instead: for y ≥ 2, ∏_{p≤y} F_p(s) = Σ_h (∏_{p≤y} f_p(v_p(h))) h^{−s} on Re s = 2, and ∏_{p≤y} f_p(v_p(h)) → 𝔖(z, w; h)
+  for each h as y → ∞, with the domination |∏_{p≤y} f_p(v_p(h))| ≪ h^{log₂|zw|−1+ε} + 1 of (a), uniformly in y; dominated
+  convergence gives D(s) = lim_y ∏_{p≤y} F_p(s) = ∏_p F_p(s) on Re s = 2, hence everywhere by continuation.)
 - At s_{p,m} only the p-factor is singular, with a simple pole; F_p(s) = α₀/(1 − p^{−s}) + α₁/(1 − (zw/p)p^{−s}) gives
   residue α₁/log p of the second term, so Res = (α₁/log p) D^{(p)}(s_{p,m}) K_r(s_{p,m}) H^{s_{p,m}}. The series over m
   converges absolutely (|D^{(p)}(s_{p,m})| ≪ |m|^{(1−σ_p)/2+ε}(log|m|)^{C₁}, |K_r| ≪ |m|^{−1−r}): this is P_r(H).
 
 **(e) The Hankel loop (repaired, F1: the first version used a fixed radius, on which H^{Re s} grows).** Φ_r is
-holomorphic in |s| < δ (no singularity of ζ(s), E(s), ζ(1 + s)^{±1}, sK_r(s) there; (sζ(s+1))^κ is holomorphic near 0
-since sζ(s+1) → 1), so on |s| ≤ |s₀| ≤ δ/2, Φ_r(s) = Σ_{j≤J} a_j s^j + R_J(s) with |a_j| ≤ M(δ/2)^{−j} and
+holomorphic in |s| < δ: ζ(s), E(s) and sK_r(s) are holomorphic there, and sζ(1 + s) is holomorphic and non-zero there (it
+tends to 1 at 0 and ζ(1 + s) has no zero in the region by the choice of δ), so (sζ(1+s))^κ is holomorphic (fifth reading:
+the first wording "ζ(1 + s)^{±1} has no singularity near 0" was false, ζ(1 + s) has a pole at 0). The Cauchy constants
+M, M′ are the maxima of |Φ_r| on |s| = δ/2 and depend on (z, w, r) only, so on |s| ≤ |s₀| ≤ δ/2, Φ_r(s) = Σ_{j≤J} a_j s^j + R_J(s) with |a_j| ≤ M(δ/2)^{−j} and
 |R_J(s)| ≤ M′|s|^{J+1} (Cauchy). Substituting s = u/log H, ℋ_H becomes the loop of radius 1 around [s₀ log H, 0], and
-Hankel's formula with truncation (Tenenbaum, Part II ch. 0, Thm 0.17/Cor. 0.18, cited from the reader's memory, not
-read here) gives (1/2πi)∫ u^{j−κ−1}e^u du = 1/Γ(κ + 1 − j) + O_j(e^{−|s₀| log H/2}). Hence
+Hankel's formula with truncation (Hankel's formula: Tenenbaum, Part II, Thm 0.17, confirmed via a citation in
+arXiv:2401.04817; the truncation bound for the loop around [−X, 0] follows in one line from |e^u| = e^{Re u} on the banks
+beyond −X) gives (1/2πi)∫ u^{j−κ−1}e^u du = 1/Γ(κ + 1 − j) + O_j(e^{−|s₀| log H/2}). Hence
   (1/2πi)∫_{ℋ_H} Φ_r(s) s^{−κ−1} H^s ds = Σ_{j≤J} a_j (log H)^{κ−j}/Γ(κ + 1 − j) + O_J((log H)^{Re κ − J − 1}),
 the remainder because ∫_{ℋ_H} |s|^{J−Re κ} H^{Re s} |ds| ≪ (log H)^{Re κ − J − 1}: on the circle H^{Re s} ≤ e and the
 length is 2π/log H; on the banks ∫_{1/log H}^{|s₀|} x^{J − Re κ} H^{−x} dx ≪ (log H)^{Re κ − J − 1} (times e^{π|Im κ|}
 from the branch).
 
-**(f) The rest of C.** On Γ (|t| ≥ 0, away from s₀): the integrand is ≪ H^{−c₀/log(|t|+2)} (|t| + 2)^{−1/2−r+ε}
-(log|t|)^{C₁+1}. Splitting at |t| = exp(√log H): the lower part is ≪ exp(−c₀√log H)·O(1) (integrable weight), the upper
+**(f) The rest of C.** On Γ: the integrand is ≪ H^{−c₀/log(|t|+2)} (|t| + 2)^{−1/2−r+ε}
+(log(|t| + 3))^{C₁+1}; the part with |t| ≤ T₁ (any fixed T₁) is O(H^{−c₀/log(T₁+2)}), a power saving (fifth reading). Splitting at |t| = exp(√log H): the lower part is ≪ exp(−c₀√log H)·O(1) (integrable weight), the upper
 part ≪ exp(−(r − 1/2 − 2ε)√log H). So this contributes O(exp(−c′√log H)) = o((log H)^{Re κ − J − 1}) for every J.
 
 **Conclusion.** M_r(H) = H/(r+1) + P_r(H) + Σ_{j≤J} c_{r,j}(log H)^{κ−j} + O_{J,z,w,r}((log H)^{Re κ − J − 1}),
@@ -240,6 +249,7 @@ found in the sources checked by model readers.
 
 ## 7. What is missing before this is a theorem
 
-(i) steps 2, 4, 5 written out with all estimates; (ii) a reading of Tenenbaum's Selberg–Delange theorem with its
-hypotheses checked against Φ_r; (iii) a second adversarial reading of the full proof; (iv) a literature check by a
-person; (v) the formalisable parts (§3, the α-decomposition, the factorisation identities) in Lean.
+Done (8 Dec): (i) the proof written out (§4A); (iii) adversarial readings of it (fourth and fifth); (v) the local algebra in
+Lean. Remaining: (ii′) the cited standard results read in the sources: the Riesz-mean Perron formula, the zero-free region
+of ζ and |log ζ(1 + s)| ≪ log log(|t| + 3) in it (Montgomery–Vaughan Thm 6.7, from memory), the convexity/functional-equation
+bounds for ζ near Re s = 0; (iv) a literature check and a reading by a human specialist.

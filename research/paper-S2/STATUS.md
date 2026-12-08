@@ -51,3 +51,9 @@ of the repaired §4A, the two citations read in the source, a person.
 `SPECIALIST-SUMMARY.md` drafted: statement, checks, unchecked points, four questions for a specialist. Not for circulation
 until the fifth reading is processed and Reichardt has read it.
 
+## 2026-12-08 (fifth reading)
+
+Verdict: proof complete modulo cited standard results. G1 (Euler-product justification when some f_p(0) = 0) and G2
+(c₀ = c/3) fixed; expository points applied (in the commit after e4ddd7c, which had recorded B21 before the text was changed:
+KNOWLEDGE F16). Remaining: the cited standard results read in the sources; a human reading.
+

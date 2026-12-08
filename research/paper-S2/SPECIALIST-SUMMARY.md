@@ -1,7 +1,7 @@
 # Averages of a two-parameter singular series: summary for a specialist reader
 
-*Draft, 8 Dec 2026, prepared by Claude (claude-opus-5-5) in a session directed by J. Reichardt. Not for circulation until
-the fifth reading of the proof (pending) is processed and Reichardt has read it. Produced with AI assistance throughout;
+*Draft, 8 Dec 2026, prepared by Claude (claude-opus-5-5) in a session directed by J. Reichardt. Fifth reading processed
+(verdict: "proof complete modulo cited standard results"); not for circulation until Reichardt has read it. Produced with AI assistance throughout;
 no human specialist has read the mathematics.*
 
 ## The object
@@ -37,7 +37,8 @@ half-plane of absolute convergence.
 - **Numerics, nothing fitted:** to H = 10⁶ at seven points (κ from −0.4 to 2.25, including points with pole terms and with
   poles on Re s = 0); remainder/signal down to 10⁻⁵ where the expansion is well-conditioned; independently reproduced by
   three model readers.
-- **Five adversarial readings by fresh model instances** (no human): they found and we corrected a domain error (the
+- **Five adversarial readings by fresh model instances** (no human; the last: "proof complete modulo cited standard
+  results"): they found and we corrected a domain error (the
   formula fails for |zw| ≥ 2 without the pole terms), missing poles on Re s = 0, errors in the first contour argument (a
   fixed Hankel radius; a choice of cut that could swallow a pole; a circular definition), and reporting overstatements.
   All are recorded with the corrections (ERRATA B9, B12–B19).
