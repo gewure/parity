@@ -703,6 +703,58 @@ rotation, near $z=0$, with error smaller than $x(\log x)^{-2}$, from information
 one variable at a time, nor an average over the shift --- and it must reach the single shift $h=2$.
 
 %======================================================================
+\section{The smallest crack, and where it stops}\label{sec:crack}
+%======================================================================
+
+Twin primes are the top of a ladder. Its lowest rung that is still a parity statement at the fixed shift $2$ is
+\[ \text{K0:}\qquad \lambda(p+2)=-1\ \text{ for infinitely many primes } p, \]
+that is, $p+2$ has an \emph{odd} number of prime factors infinitely often; K0$'$ is the same with $+1$. Twin primes imply
+K0, since a prime has one prime factor. In the refereed literature both signs are open \cite{Pin10,GGPY08}. What is known
+is a statement about \emph{some} shift: Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$
+\cite{Pin10} \lit. His positivity argument knows how often a tuple member is prime and how often $\lambda=-1$ at an extra
+position, but only separately; it concludes that \emph{some} member works. Prescribing the member would need a sieve level
+above $1$, beyond even Elliott--Halberstam \here.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,rounded corners,fill=soft,align=center,text width=3.3cm,minimum height=0.9cm},
+  goal/.style={draw=wall,very thick,rounded corners,fill=wall!8,align=center,text width=3.3cm,minimum height=0.9cm},
+  claim/.style={draw=amber,thick,dashed,rounded corners,fill=amber!8,align=center,text width=3.3cm,minimum height=0.9cm},
+  imp/.style={-{Stealth[length=5pt]},thick,plus}]
+\node[box] (K0) at (0,0) {\textbf{K0}: $\lambda(p+2)=-1$\\infinitely often};
+\node[box] (K0p) at (4.4,0) {\textbf{K0$'$}: $\lambda(p+2)=+1$\\infinitely often};
+\node[box] (K1) at (2.2,2.0) {\textbf{K1}: $\sum_{p\le x}\lambda(p+2)$\\$=o(\pi(x))$};
+\node[claim] (MU) at (2.2,4.0) {$\mu(p+2)=\pm1$, each for half of the primes (claimed, 2026)};
+\node[goal] (TW) at (-4.4,4.0) {\textbf{twin primes}};
+\node[box] (DT) at (-4.4,2.0) {twins up to a dilation:\\$p+2=a\cdot q$, $q$ prime,\\$\Omega(a)$ even};
+\draw[imp] (K1) -- (K0); \draw[imp] (K1) -- (K0p);
+\draw[imp] (MU) to[bend right=15] (K0); \draw[imp] (MU) to[bend left=25] (K0p);
+\draw[imp] (TW) -- node[left,font=\tiny,align=right] {$a=1$} (DT);
+\draw[imp] (DT) -- (K0);
+\node[font=\small\bfseries,ok] at (2.2,5.1) {cancellation branch (bulk)};
+\node[font=\small\bfseries,wall] at (-4.4,5.1) {twins branch (edge)};
+\end{tikzpicture}
+\caption{\textbf{The ladder of cracks at the shift 2.} Blue arrows are implications proved in Lean, with no hypotheses
+\Lean. The dashed box is a claim in an unrefereed 2026 preprint. The two branches share only the bottom rung.}\label{fig:ladder}
+\end{figure}
+
+\paragraph{The 2026 claims.} Two 2026 preprints, unrefereed and prepared with AI assistance, claim the cancellation
+statement for $\mu$: Lü, Wang and Wu \cite{LWW26} state that each sign of $\mu(p+2)$ occurs for half of the primes $p$
+with $p+2$ squarefree, and Lichtman \cite{Lic26} states a rate. Since $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$, either claim
+would give K0 and K0$'$ (Figure~\ref{fig:ladder}). We treat them as claims. Their mechanism fits the map
+(\S\ref{sec:cell}): they restrict to $p+2$ having a few prime factors in a medium window, and that forced factor $a$ acts
+as a \emph{second variable}, which makes a bilinear (Type~II) estimate possible.
+
+\paragraph{Where it stops.} Twin primes are exactly the case $a=1$, and there the second variable, and with it the gain,
+disappears. No choice of window helps: the integers $p+2$ with no prime factor in the window always include the twins,
+and they have density at least of order $1/\log x$. Murty and Vatwani's theorem \cite{MV17} shows what would cross:
+equidistribution of $\Lambda(n)\mu(n+2)$ in progressions to level about $\sqrt x$ (with Elliott--Halberstam for the
+primes at that level). Since the twins contribute a share $1/\log x$ of that sum, such a statement must carry sign
+information \emph{on} a set of density $1/\log x$ --- the edge \here. The smallest crack lives on the cancellation
+branch; the twins branch begins exactly where the manufactured variable ends.
+
+%======================================================================
 \section{The same wall, seen through zeros}\label{sec:zeros}
 %======================================================================
 
@@ -890,6 +942,8 @@ sign change gives a zero there.
 \item \texttt{inv\_Gamma\_eq\_zero\_of\_norm\_one}, \texttt{inv\_Gamma\_root\_of\_unity}: on the unit circle, $1/\Gamma$
 vanishes only at $-1$.
 \item \texttt{alt\_finrank\_ker\_mod\_two}: an alternating form's kernel has the parity of the dimension.
+\item \texttt{twin\_imp\_K0}, \texttt{muSign\_neg\_imp\_K0}, \texttt{muSign\_pos\_imp\_K0'}, \texttt{K1\_imp\_K0\_and\_K0'},
+\texttt{dilatedTwins\_even\_imp\_K0}: the implications of Figure~\ref{fig:ladder}, without hypotheses.
 \item \texttt{digitPoly\_eval}, \texttt{digitPoly\_add\_two}, \texttt{derivative\_digitPoly\_add\_two},
 \texttt{digitPoly\_mul\_sub\_dvd}: digit polynomials, the no-carry shift, and the carry identity.
 \end{itemize}}

@@ -98,3 +98,10 @@ paragraph dropped; private paths replaced by "the accompanying repository"; figu
 claim that Fact 1(b) fails at z = −1 (the Lean form |gen(z)| ≤ ε|gen(−z)| has no division; the text now says so).
 Open before submission: the primary sources behind the [lit] statements should be read by the author or a specialist;
 the repository must be archived publicly (DOI) for "the accompanying repository" to be citable.
+
+## 2026-12-09 — the smallest crack
+
+New §7 "The smallest crack, and where it stops" with the ladder figure (implications from `Cracks.lean`, no hypotheses):
+K0 open in refereed literature (Pintz, GGPY); the 2026 claims (LWW, Lichtman: unrefereed, AI-assisted) presented as
+claims; mechanism (manufactured second variable) and the structural stop at a = 1 (A23, A24). Four references added and
+verified on arXiv abstract pages (LWW's title is "On the Hardy–Littlewood–Chowla conjecture"). 24 pages.
