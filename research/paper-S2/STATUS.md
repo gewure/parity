@@ -39,3 +39,9 @@ ERRATA B15–B18 applied. T13 noted as an inaccurate test (omitted terms dominat
 §4A: the proof written out by hand (Mellin; singularities and the (z, w)-dependent cut; contour along the zero-free
 region; shifting with horizontal segments; residue at s = 1 equal to H/(r+1) via the Lean theorem `local_mean_one`;
 pole residues; Hankel loop with Cauchy bounds; the far contour, exp(−c′√log H)). Not yet read; four weak points listed.
+
+## 2026-12-08 (fourth reading)
+
+Proof read: no fatal finding; F1–F3 repaired (Hankel radius 1/log H; δ < min|s_{p,m}|; non-circular c₀ from a zero-free
+region valid for all t); F4–F10 applied. Status: theorem with a written proof, read by AI instances only. Next: a re-read
+of the repaired §4A, the two citations read in the source, a person.

@@ -149,3 +149,11 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 
 > **B18.** (8 Dec 2026; paper-S2 Lemma 2 consequence) "the zero of e_p, if any, is excluded by α₀ ≠ 0". e_p does vanish
 > (near p^{−s} ≈ p/(z + w − 1)); α₀ ≠ 0 gives only E(0) ≠ 0. **Found by:** same. **Applied:** yes.
+
+> **B19.** (8 Dec 2026; paper-S2 §4A, commit 16524e4) Three gaps in the written proof: (F1) Hankel circle of fixed radius,
+> on which H^{Re s} grows, so the R_J bound and the O(H^{−ρ/2}) claim were false; (F2) δ chosen without excluding poles
+> with 0 ≤ Re s < δ/2 (e.g. s_{3,0} = 0.070 at (1.8, 1.8)); (F3) δ defined from T₀ and T₀ from δ. Plus contour pieces not
+> meeting, "convexity" left of 0 (functional equation), citations, the Euler-product justification, wording.
+> **Replacement:** §4A repaired (radius 1/log H; δ < min|s_{p,m}|; c₀ from a zero-free region valid for all t).
+> **Found by:** fourth adversarial reading (`reviews/2026-12-08-paper-S2-proof-adversarial-16524e4.md`). **Applied:** yes.
+

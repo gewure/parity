@@ -1,6 +1,6 @@
 # Averages of a two-parameter singular series over the shift
 
-*Working draft, 7–8 Dec 2026.**Third adversarial reading (8 Dec, `../reviews/2026-12-08-paper-S2-adversarial-8c2ed4b.md`):
+*Working draft, 7–8 Dec 2026. **Theorem with a written proof, read by four AI readers; no human reading.****Third adversarial reading (8 Dec, `../reviews/2026-12-08-paper-S2-adversarial-8c2ed4b.md`):
 nothing fatal; the expansion agrees with an independent brute force to H = 10⁶ at nine point/weight pairs; Lemma 2
 confirmed; but the textbook Selberg–Delange theorem does NOT apply as is (branch point one unit inside the
 half-plane of absolute convergence, pole at 1, poles of E in [0, 1)); the contour argument must be proved by hand
@@ -23,10 +23,11 @@ the main-term constant of the conjectured joint distribution of (Ω(n), Ω(n + h
 
 ## 2. Statement
 
-**Conjecture-theorem S2** (outline of proof in §4). Let |z|, |w| < 2, zw ∉ {2, 3}, κ = (1 − z)(1 − w), r ∈ {1, 2},
+**Theorem S2** (proof in §4A, written 8 Dec and repaired after the fourth adversarial reading; read by AI instances
+only, no human specialist; constants depend on (z, w, r)). Let |z|, |w| < 2, zw ∉ {2, 3}, κ = (1 − z)(1 − w), r ∈ {1, 2},
 K_r(s) = r!/(s(s+1)⋯(s+r)). For every J ≥ 0, as H → ∞,
 
-  Σ_{h≤H} (1 − h/H)^r 𝔖(z, w; h) = H/(r+1) + P_r(H) + Σ_{j=0}^{J} c_{r,j} (log H)^{κ−j} + O_J((log H)^{Re κ − J − 1}),
+  Σ_{h≤H} (1 − h/H)^r 𝔖(z, w; h) = H/(r+1) + P_r(H) + Σ_{j=0}^{J} c_{r,j} (log H)^{κ−j} + O_{J,z,w,r}((log H)^{Re κ − J − 1}),
 
 where
 - c_{r,j} = Φ_r^{(j)}(0)/(j! Γ(κ + 1 − j)), Φ_r(s) = ζ(s) (s ζ(s+1))^κ E(s) · s K_r(s); so c_{r,0} = −E(0)/(2Γ(1+κ)) and
@@ -144,14 +145,19 @@ except for the branch point of ζ(s+1)^κ at s = 0 and branch points at zeros of
 ζ(s)); s = 0 (from K_r; part of Φ_r s^{−κ−1}); and the poles of the small-prime factors of E, on the lines
 Re s = σ_p := log_p|zw| − 1 (p ≤ 13 only, since σ_p < −1/2 for p ≥ 17 when |zw| < 4). Poles of two different primes
 never coincide in Re s > −1 (p^{1+s} = q^{1+s} forces Re s = −1), and since zw ∉ {2, 3} none lies at s = 0. Choose
-δ = δ(z, w) with 0 < δ < 1/2, δ < |σ_p| for every p with σ_p < 0, and δ so small that ζ(1 + s) ≠ 0 for |Re s| ≤ δ,
-|Im s| ≤ T₀ (possible: ζ(1 + it) ≠ 0 and continuity on a compact set).
+δ = δ(z, w) with 0 < δ < 1/2, δ < |σ_p| for every p with σ_p < 0, and **δ < min_{p ≤ |zw|, m} |s_{p,m}|** (positive,
+since s_{p,m} ≠ 0 and the minimum is attained at small |m|; repair of the fourth reading's F2: without it a pole with
+0 ≤ Re s < δ/2, e.g. s_{3,0} = 0.070 at (1.8, 1.8), could fall inside the Hankel circle and its residue be lost).
+Fix c > 0 such that ζ(σ + it) ≠ 0 for σ ≥ 1 − c/log(|t| + 2), **all** t (classical zero-free region), and put
+c₀ = min(c/2, δ log 2 / 2) (repair of F3: the first version defined δ from T₀ and T₀ from δ).
 
-**(c) The contour.** C consists of: the Hankel loop ℋ around the cut [−δ, 0] (radius δ/2 about 0, both banks of the
-cut); the segments Re s = −δ, δ/2 ≤ |Im s| ≤ T₀; and the curves Re s = −c₀/log(|Im s| + 2) for |Im s| ≥ T₀, with c₀
-from the zero-free region of ζ and T₀ such that the curve meets Re s = −δ at |Im s| = T₀. Between Re s = 2 and C the
+**(c) The contour (repaired, F1, F3, F4).** C = Γ ∪ ℋ_H: the curve Γ: s = −c₀/log(|t| + 2) + it, t ∈ ℝ, which passes
+through s₀ = −c₀/log 2 at t = 0; and the Hankel contour ℋ_H around the cut [s₀, 0]: from s₀ along the lower bank to
+−1/log H, the circle |s| = 1/log H, back along the upper bank to s₀ (H large, so 1/log H < |s₀|). The pieces meet at
+s₀ (no gaps). Since |s₀| ≤ δ/2 < δ, the region between Re s = 2 and C contains no pole with σ_p < 0 and the circle
+contains no s_{p,m}. Between Re s = 2 and C the
 only singularities are s = 1 and the poles s_{p,m} with σ_p ≥ 0 (p ≤ |zw|); no zero of ζ(s + 1) lies there. On C:
-|ζ(s)| ≪ (|t| + 2)^{1/2+ε} (convexity), |log ζ(1 + s)| ≪ log log(|t| + 3) (zero-free region; the branch of ζ(1+s)^κ is the
+|ζ(s)| ≪ (|t| + 2)^{1/2+ε} (for −1/2 < Re s ≤ 0 from the functional equation, not convexity: F5), |log ζ(1 + s)| ≪ log log(|t| + 3) (zero-free region; the branch of ζ(1+s)^κ is the
 one continued from Re s > 0 along C), so |ζ(1 + s)^κ| ≪ (log(|t| + 3))^{C₁}; |E(s)| ≪ 1 away from pole lines and
 ≪ log(|t| + 2) where C runs at distance ≍ 1/log|t| from a pole line on Re s = 0 (case |zw| = p, zw ≠ p). Hence
 |D(s) K_r(s) H^s| ≪ H^{Re s} (|t| + 2)^{−1/2−r+ε} on C: absolutely integrable for r ≥ 1.
@@ -160,34 +166,41 @@ one continued from Re s > 0 along C), so |ζ(1 + s)^κ| ≪ (log(|t| + 3))^{C₁
 small-prime factor satisfies |1 − (zw/p)p^{−s}| ≥ η > 0; there |D K_r H^s| ≪_η H² T_j^{−1/2−r+ε}(log T_j)^{C₁} → 0. By
 the residue theorem,
   M_r(H) = Res_{s=1} + Σ_{p ≤ |zw|} Σ_m Res_{s = s_{p,m}} + (1/2πi)∫_C D(s)K_r(s)H^s ds.
-- Res_{s=1} = (lim_{s→1}(s − 1)ζ(s)) · ∏_p (1 − p^{−1})F_p(1) · K_r(1) H. Each Euler factor
-  (1 − 1/p)F_p(1) = α₀ + α₁(1 − 1/p)/(1 − zw/p²) = 1 (**Lean: `local_mean_one`**), the product converges absolutely
-  (Lemma 2 at s = 1), and K_r(1) = 1/(r+1). So Res_{s=1} = H/(r+1).
+- Res_{s=1} = (lim_{s→1}(s − 1)ζ(s)) · ∏_p (1 − p^{−1})F_p(1) · K_r(1) H, where ∏_p (1 − p^{−s})F_p(s) = ζ(s+1)^κ E(s)
+  is holomorphic at s = 1. Each factor (1 − 1/p)F_p(1) = α₀ + α₁(1 − 1/p)/(1 − zw/p²) is **exactly 1** (Lean:
+  `local_mean_one`), so the product is 1 trivially; and K_r(1) = 1/(r+1). So Res_{s=1} = H/(r+1). (The Euler product
+  D = ∏_p F_p is justified because 𝔖(h) = ∏_p f_p(v_p(h)) is a product over the primes dividing h of factors
+  depending only on v_p(h), times the absolutely convergent ∏_{p∤h} f_p(0): F8.)
 - At s_{p,m} only the p-factor is singular, with a simple pole; F_p(s) = α₀/(1 − p^{−s}) + α₁/(1 − (zw/p)p^{−s}) gives
   residue α₁/log p of the second term, so Res = (α₁/log p) D^{(p)}(s_{p,m}) K_r(s_{p,m}) H^{s_{p,m}}. The series over m
   converges absolutely (|D^{(p)}(s_{p,m})| ≪ |m|^{(1−σ_p)/2+ε}(log|m|)^{C₁}, |K_r| ≪ |m|^{−1−r}): this is P_r(H).
 
-**(e) The Hankel loop.** Φ_r is holomorphic in |s| < 2ρ for some ρ = ρ(z, w) ≤ δ/2 (no singularity of ζ(s), E(s),
-ζ(1 + s)^{±1}, sK_r(s) near 0; note (sζ(s+1))^κ is holomorphic near 0 since sζ(s+1) → 1). With Cauchy's bounds
-|a_j| ≤ M ρ^{−j} for its Taylor coefficients, write Φ_r(s) = Σ_{j≤J} a_j s^j + R_J(s), |R_J(s)| ≤ M′|s|^{J+1} on |s| ≤ ρ.
-Substituting s = u/log H and using Hankel's formula with the standard truncation estimate (the loop of radius ρ log H
-around the cut [−δ log H, 0]: (1/2πi)∫ u^{j−κ−1}e^u du = 1/Γ(κ + 1 − j) + O_j(e^{−δ log H/2}(δ log H)^{|Re κ|+J+1})):
-  (1/2πi)∫_ℋ Φ_r(s) s^{−κ−1} H^s ds = Σ_{j≤J} a_j (log H)^{κ−j}/Γ(κ + 1 − j) + O_J((log H)^{Re κ − J − 1}).
-(The bound for R_J: ∫_ℋ |s|^{J+1−Re κ−1} H^{Re s} |ds| ≪ (log H)^{Re κ − J − 1}.) The parts of ℋ outside |s| ≤ ρ, and
-the segments Re s = −δ, contribute O(H^{−ρ/2}).
+**(e) The Hankel loop (repaired, F1: the first version used a fixed radius, on which H^{Re s} grows).** Φ_r is
+holomorphic in |s| < δ (no singularity of ζ(s), E(s), ζ(1 + s)^{±1}, sK_r(s) there; (sζ(s+1))^κ is holomorphic near 0
+since sζ(s+1) → 1), so on |s| ≤ |s₀| ≤ δ/2, Φ_r(s) = Σ_{j≤J} a_j s^j + R_J(s) with |a_j| ≤ M(δ/2)^{−j} and
+|R_J(s)| ≤ M′|s|^{J+1} (Cauchy). Substituting s = u/log H, ℋ_H becomes the loop of radius 1 around [s₀ log H, 0], and
+Hankel's formula with truncation (Tenenbaum, Part II ch. 0, Thm 0.17/Cor. 0.18, cited from the reader's memory, not
+read here) gives (1/2πi)∫ u^{j−κ−1}e^u du = 1/Γ(κ + 1 − j) + O_j(e^{−|s₀| log H/2}). Hence
+  (1/2πi)∫_{ℋ_H} Φ_r(s) s^{−κ−1} H^s ds = Σ_{j≤J} a_j (log H)^{κ−j}/Γ(κ + 1 − j) + O_J((log H)^{Re κ − J − 1}),
+the remainder because ∫_{ℋ_H} |s|^{J−Re κ} H^{Re s} |ds| ≪ (log H)^{Re κ − J − 1}: on the circle H^{Re s} ≤ e and the
+length is 2π/log H; on the banks ∫_{1/log H}^{|s₀|} x^{J − Re κ} H^{−x} dx ≪ (log H)^{Re κ − J − 1} (times e^{π|Im κ|}
+from the branch).
 
-**(f) The rest of C.** On Re s = −c₀/log(|t| + 2), |t| ≥ T₀: the integrand is ≪ H^{−c₀/log(|t|+2)} (|t| + 2)^{−1/2−r+ε}
+**(f) The rest of C.** On Γ (|t| ≥ 0, away from s₀): the integrand is ≪ H^{−c₀/log(|t|+2)} (|t| + 2)^{−1/2−r+ε}
 (log|t|)^{C₁+1}. Splitting at |t| = exp(√log H): the lower part is ≪ exp(−c₀√log H)·O(1) (integrable weight), the upper
 part ≪ exp(−(r − 1/2 − 2ε)√log H). So this contributes O(exp(−c′√log H)) = o((log H)^{Re κ − J − 1}) for every J.
 
 **Conclusion.** M_r(H) = H/(r+1) + P_r(H) + Σ_{j≤J} c_{r,j}(log H)^{κ−j} + O_{J,z,w,r}((log H)^{Re κ − J − 1}),
 c_{r,j} = a_j/Γ(κ + 1 − j), which is §2. ∎ (Constants depend on (z, w); uniformity is not claimed, §2.)
 
-*Status: written by Claude, 8 Dec; not yet read by anyone else. Weak points a reader should attack: the choice of
-heights T_j when two small primes have pole lines (both factors bounded below simultaneously); the bound
-|log ζ(1+s)| ≪ log log |t| on the curve (standard, Tenenbaum Part II ch. 3, not read here); 𝔖(h) ≪ h^{ε} for
-|zw| < 2 (used in (a); follows from f_p(k) bounded uniformly in p for p > |zw| and the finitely many small primes, to
-be written); the Hankel truncation estimate (standard, Tenenbaum Part II ch. 5 Thm 0.17 / Corollary, not read here).*
+*Status: written by Claude, 8 Dec; read by a fourth fresh model reader (`../reviews/2026-12-08-paper-S2-proof-adversarial-16524e4.md`):
+no fatal finding; gaps F1 (Hankel radius), F2 (δ vs small positive poles), F3 (circular δ/T₀) repaired above; F4–F10
+(gaps in the contour, functional equation, citations, Euler-product justification, wording) applied. Confirmed by
+that reader: kernel, 𝔖(h) ≪ h^ε, pole positions and non-coincidence, Lemma 2, E near pole lines, branch, both residue
+computations, m-series, c_{r,0}, c_{r,1}, step (f); the heights T_j are fine (each prime's bad set has density O(η)).
+Citations still from memory: |log ζ(1 + s)| ≪ log log|t| in the zero-free region (Montgomery–Vaughan Thm 6.7 or
+Tenenbaum Part II ch. 3), Hankel's formula with truncation (Tenenbaum Part II ch. 0). The repaired version has not
+been re-read.*
 
 ## 5. Evidence and checks so far
 

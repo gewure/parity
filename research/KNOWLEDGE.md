@@ -287,7 +287,9 @@ from another conversation, not an assessment of this repository.
   - **Twentieth block (8 Dec; Reichardt: "all of them").** (1) T13 made accurate (Cauchy-integral coefficients, optimal
     truncation, |m| ≤ 30): remainder/signal 10⁻⁵ at (1.8, 1.8), 3·10⁻⁴ at (0.5, 0.5), ≈10⁻³ where a pole of E is near 0;
     the readers' (√2, −√2) discrepancy resolved (both right at their H). (2) Lean: `eulerH_bounds`; P1(b), (c) on compact
-    sets now rest on `hyp_selbergDelange` alone; 39 theorems. (3) Contour argument by hand: in progress.
+    sets now rest on `hyp_selbergDelange` alone; 39 theorems. (3) Contour argument written by hand (paper §4A); fourth
+    reading: no fatal finding, three gaps repaired (ERRATA B19). paper-S2 is now a theorem with a written proof, read
+    by AI instances only; next a re-read of the repaired proof, the two cited estimates read in the source, a person.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
