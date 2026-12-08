@@ -1719,6 +1719,27 @@ against the refereed record ≈ 0.677 (Baker–Harman, known only from a search 
 likely on the Type I side) or the claim needs scrutiny: a question for a specialist. (v) **Verdict: the a → 1 limit is
 structural** — the parity barrier reappears exactly where the manufactured second variable disappears.
 
+### 2.34 Sources of sign at the edge without a second variable: three candidates closed (9 Dec)
+
+*Reasoning by Claude, no computation. The requirement (§2.33, corrected): sign information on a set of density ≍ 1/log x
+(the edge), at the fixed shift 2, with no second variable.*
+
+1. **Exact primality detectors through divisor sums.** m is prime iff σ(m) − m − 1 < √m (a composite has a divisor
+   ≤ √m and its cofactor ≥ √m). Moments of σ(p+2) are divisor sums over shifted primes, plausibly accessible to Type I
+   methods. But the twins form an atom at Y := σ(m)/m − 1 − 1/m = 0 that contributes nothing to any positive moment;
+   isolating it needs #{p : p+2 composite} to precision x/log²x, i.e. parity. The fake 1 + λ(p+2) differs from the truth
+   in these moments by Σ_p λ(p+2)(σ(p+2)/(p+2))^k, a cancellation-branch sum: if the bulk methods make it o(π(x)), the
+   moments are fake-invariant. Closed: the fork (§2.32) again.
+2. **Inclusion–exclusion over the manufactured variable.** With T(a) = #{p : p + 2 = a·q, q prime beyond the window, a
+   window-smooth}, twins = T(1) = S − Σ_{a≠1} T(a), S = Σ_a T(a). But S counts p + 2 whose part beyond the window is a
+   single prime: the parity of the large prime factors, the "one global site" of §2.27 (LY-Q1), parity-blocked. Closed.
+3. **Approaching the origin from the right half-plane.** For fixed z > 0 the fake is negligible (P1); the twin coefficient
+   needs radius ≲ 1/log log x, where the fake is a fixed fraction e^{−2c} of the truth (§3.5 corrected, the paper's
+   precision trade-off); values on a real segment do not determine the coefficient stably. Closed.
+
+All three land on the same point: at the edge the only parity-sensitive quantity is the parity of the number of large
+prime factors, and every reformulation either computes something parity-even or reintroduces that parity.
+
 ---
 
 ## 3. The routes
