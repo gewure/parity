@@ -59,6 +59,7 @@ gave it, so that **Lean is the ledger and numerics are the scout**:
 | `PROJECT-BRIEF.md` | the brief; drafted from the request, awaiting the author |
 | `research/KNOWLEDGE.md` | state, timeline, status board, fallacies, checklist |
 | `research/ROADMAP.md` | the mathematics and the routes |
+| `research/map/MAP.md` | the map: where the parity barrier sits, what each kind of information reaches, ideas tested |
 | `research/RESEARCH-USES.md` | the routes as a rated table |
 | `research/LITERATURE.md`, `research/literature-rounds/` | sources with verification status; raw round reports |
 | `research/inputs/` | the opening request and Astra's reflection, verbatim |

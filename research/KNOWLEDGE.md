@@ -328,7 +328,10 @@ from another conversation, not an assessment of this repository.
     M2: −1 is a rotation by π in ℂ, the mirror is conjugation, the parity boundary is where they coincide; M3 chirality
     (dead, quantified); M4: root numbers = parity, Helfgott + Dokchitser make twin parity equivalent to Selmer parity
     equidistribution in a family with M_E = x² − y² (A14: known bridge, no independent Selmer input; the cleanest target
-    for new information); M5 Thue–Morse analogy. The comprehensive map (research/map/) in progress.
+    for new information); M5 Thue–Morse analogy.
+  - **Twenty-fourth block.** `research/map/MAP.md`: the comprehensive map (one-page map, formal statements, coordinates,
+    the eight kinds of information and where each stops, conditional routes, irreducible core, ideas tested, Lean content,
+    checklist for new ideas). A synthesis of recorded material; no new claims; read by nobody outside the session.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
