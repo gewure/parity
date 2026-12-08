@@ -1,0 +1,6 @@
+x=10000 D=30
+  sieve data, kappa = kappa_fake            : status=0 min twin mass / true = 0.0000 (twins n>D: 200); corr(w*, Polymath fake) = +0.011 [0s]
+  sieve data, kappa = kappa_fake/4          : status=0 min twin mass / true = 0.0000 (twins n>D: 200); corr(w*, Polymath fake) = -0.017 [1s]
+  + Chowla (excludes Polymath's fake)       : status=0 min twin mass / true = 0.0000 (twins n>D: 200); corr(w*, Polymath fake) = -0.010 [0s]
+  + Chowla + prime counts in classes        : status=0 min twin mass / true = 0.0000 (twins n>D: 200); corr(w*, Polymath fake) = +0.010 [0s]
+  exact sieve data + Chowla + primes        : status=0 min twin mass / true = 0.0000 (twins n>D: 200); corr(w*, Polymath fake) = +0.010 [2s]

@@ -1587,6 +1587,12 @@ bound |Σ_p λ(p+2) − Σ A_θ(n)λ(n+2)| ≤ (1/θ − 1 + o(1))π(x) holds (G
 is a reformulation of the edge as level plus Chowla-with-saving; it gives no unconditional improvement. Closest
 literature: Murty–Vatwani 2017; Pintz arXiv:1004.1065 (some d ≤ C(θ), never a prescribed d). E1 closed as a route.
 
+**L1 run (8 Dec, `explore/fakefinder/`, x = 10⁴, level 30, DATA).** Sieve data on pairs (tolerance at Polymath's fake
+discrepancy, at a quarter of it, and exact), plus a Chowla constraint that excludes Polymath's fake, plus prime counts in
+classes: in every variant the minimum twin mass is 0, and the optimal fake is uncorrelated with Polymath's (|corr| ≤ 0.02).
+As predicted (Ford–Maynard: a function space of fakes). Larger runs were stopped at Reichardt's request: heavy local
+computation whose outcome is predictable is not to be run; the tool stays available for single cheap checks.
+
 **Next, for the goal.** The one instrument worth building is L1 (it turns every future idea's item-1 check into a
 computation); it needs an LP solver. E1 is a candidate for a weaker, still-open statement (Σ_p λ(p + 2) bounds from level),
 pending a literature check that it is not folklore.

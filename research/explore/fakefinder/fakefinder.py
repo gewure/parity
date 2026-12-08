@@ -57,7 +57,7 @@ def solve(x, D, kappa, extra_chowla=None, W=2.0):
         A_all = vs(A_ub)
     b_all = np.concatenate(b_ub)
     t0 = time.time()
-    res = linprog(twin[1:x + 1], A_ub=A_all, b_ub=b_all, bounds=(0, W), method='highs')
+    res = linprog(twin[1:x + 1], A_ub=A_all, b_ub=b_all, bounds=(0, W), method='highs', options={'time_limit': 600})
     return res, twin[1:x + 1].sum(), time.time() - t0, lam, om
 
 
@@ -74,6 +74,6 @@ if __name__ == "__main__":
     D = int(sys.argv[2]) if len(sys.argv) > 2 else 20
     kf = kappa_fake(x, D)
     print(f"x={x} D={D} kappa_fake={kf:.3f}")
-    for kap in (kf, kf / 2, kf / 4, kf / 8, 0.0):
+    for kap in (0.0,):
         res, T, dt, lam, om = solve(x, D, kap)
-        print(f"  kappa={kap:.3f}: status={res.status} min tau={res.fun:.3f} of {T:.0f} twins ({res.fun / T:.3f})  [{dt:.1f}s]")
+        print(f"  kappa={kap:.3f}: status={res.status} min tau={res.fun:.3f} of {T:.0f} twins ({res.fun / T:.3f})  [{dt:.1f}s]", flush=True)
