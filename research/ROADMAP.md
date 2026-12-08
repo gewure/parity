@@ -1399,6 +1399,20 @@ round sharpens the requirement: a breakthrough needs a substitute for (ii) or (i
   question this round produces:** is there an Asano-type contraction (a zero-region-preserving product operation) that
   builds G_x(z, w), or a smoothing of it, from local factors at each prime *and* an archimedean factor? If yes, the
   zero-free strip would follow from the local zero-free regions; if no, LY is a reformulation and is closed.
+- *LY-Q1, answered: no (our analysis, 8 Dec).* Write n = s(n)·r(n) with s the y-smooth and r the y-rough part. Then
+  z^{Ω(n)}w^{Ω(n+2)} = [z^{Ω(s(n))}w^{Ω(s(n+2))}]·[z^{Ω(r(n))}w^{Ω(r(n+2))}]. For y = x^{o(1)}, the small-prime data
+  (v_p(n), v_p(n+2))_{p≤y} of n uniform in a long interval are distributed, by the Chinese remainder theorem (fundamental
+  lemma of the sieve), as a product over p of the local laws whose transforms are E_p(z, w; 2). That is the
+  Asano-contractible part, a product of local pieces, and it is exactly Type I information. What is left is **one global
+  "site"**: the pair (Ω(r(n)), Ω(r(n+2))), bounded by u = log x/log y, whose even/odd split is precisely what Bombieri's
+  and Ford's analyses leave undetermined (A16). A contraction combines sites; it says nothing inside a single site. So the
+  decomposition LY-Q1 asks for exists and is the sieve's own (Buchstab) decomposition: **LY is a reformulation, closed.**
+  What it leaves is a picture worth keeping (map §2): the fake as an Ising model, its zeros on the P1 boundary, and the
+  core quantity Σ_p λ(p+2) as the position of a zero.
+- *A side observation (our analysis; the complexity claim is memory, unverified).* A Pellet-type formula over ℤ (λ(n) as
+  a character value of a quantity computable from n without factoring) would compute λ(n) in polynomial time without
+  factoring, for which no algorithm is known (nor a proof that none exists). So the J1′ impossibility (Der(ℤ) = 0) has a
+  computational face. It does not rule out proof mechanisms that compute nothing: Friedlander–Iwaniec computes no λ(n).
 - *A16 (literature):* no study of the zeros of Σ z^{Ω(n)} or Σ_p z^{Ω(p+h)} found; the closest technique is Sokal's
   theorem as used by Boyer–Goh for partition polynomials (zeros where two asymptotic regimes have equal size: here |z| = 2
   against the Selberg–Delange regime, matching the ring in the numerics). No proved zero-free region in a fugacity

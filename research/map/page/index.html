@@ -221,7 +221,7 @@ const ideas=[
 ["Thue–Morse analogy (Mauduit–Rivat)","open as an analogy","needs λ Fourier-small at the edge"],
 ["Complex-rank automorphic objects","no starting object","none known"],
 ["Nature's ways to compute a ℤ/2 (topological index, SUSY, bootstrap, diffraction, Hückel, BEC, RG)","dead or interpretation","each maps to an Euler product, a continuous family or Frobenius (function fields only), or positivity"],
-["Lee–Yang zeros","reformulation, open question","a zero-free strip forces twins in the one-parameter family; proving it costs the precision budget unless a structural (Asano-type) theorem exists"]];
+["Lee–Yang zeros","reformulation, closed","a zero-free strip forces twins in the one-parameter family, but proving it costs the precision budget; the only product structure is the sieve's own, and parity sits in the large prime factors"]];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('ideas').innerHTML=ideas.map(([a,v,r])=>`<tr><td>${esc(a)}</td><td class="${v.startsWith('dead')?'v-dead':'v-open'}">${esc(v)}</td><td>${esc(r)}</td></tr>`).join('');
 

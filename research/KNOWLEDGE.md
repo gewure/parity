@@ -345,6 +345,9 @@ from another conversation, not an assessment of this repository.
     A16 returned: no prior study of these zeros; the one-parameter family is a model, not the exact ambiguity (Ford);
     `hyp_chowla_typeI` docstring corrected (log-averaged forms with saving are known); an unrefereed AI-authored preprint
     (OpenAI, Sep 2026) claims unweighted binary Chowla for fixed forms — recorded as a claim, not known.
+  - **Twenty-seventh block.** LY-Q1 answered negatively: the contractible (product) part of G is the CRT/fundamental-lemma
+    part, i.e. Type I; parity sits in one global site (the rough parts' prime-factor counts). LY closed as a reformulation.
+    A17 (catalogue of every known parity break) started.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

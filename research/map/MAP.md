@@ -221,7 +221,7 @@ shift, and say how it reaches the single shift h = 2.
 | Thue–Morse analogy (Mauduit–Rivat) | open as an analogy | needs λ Fourier-small at the edge | §2.25 M5 |
 | complex-rank automorphic objects (I2) | no starting object | none known | §2.18 |
 | nature's ways to compute a ℤ/2 (topological index, SUSY localization, bootstrap, diffraction, Hückel, BEC, RG; N2–N10) | dead or interpretation | each maps to an Euler product, a continuous family / Frobenius (function fields only), or positivity | §2.27 |
-| Lee–Yang zeros (N1) | reformulation; open question LY-Q1 | a zero-free strip forces twins within the one-parameter family, but proving it costs the precision budget; needs a structural (Asano-type) theorem | §2.27 |
+| Lee–Yang zeros (N1) | reformulation, closed | a zero-free strip forces twins within the one-parameter family, but proving it costs the precision budget; the only product (Asano-contractible) structure is the CRT part, i.e. Type I, and parity sits in one global site (the large prime factors) | §2.27 |
 
 ## 7. Formal content (Lean 4 / Mathlib, `research/lean/Parity`, 41 theorems on the standard axioms)
 
