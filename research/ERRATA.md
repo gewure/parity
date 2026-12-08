@@ -157,3 +157,9 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > **Replacement:** §4A repaired (radius 1/log H; δ < min|s_{p,m}|; c₀ from a zero-free region valid for all t).
 > **Found by:** fourth adversarial reading (`reviews/2026-12-08-paper-S2-proof-adversarial-16524e4.md`). **Applied:** yes.
 
+> **B20.** (8 Dec 2026; ROADMAP §2.21 J1 and the conversation of that block) "a map, multiplicative where it matters,
+> exchanging n + 2 with a progression condition, would turn twins into a progression problem". Keating–Rudnick's reversal
+> exchanges short intervals with progressions; it maps a twin pair (f, f + 2) to (f*, f* + 2T^n), still a binary problem.
+> J1 is irrelevant to twins. **Replacement:** §2.22. **Found by:** Claude, when developing J1 at Reichardt's request (by
+> computing what the map does to the specific object). **Applied:** yes.
+

@@ -1134,7 +1134,8 @@ known integer avatar (Siegel zeros) GRH excludes. What remains open in this cata
 and J2 (L-function families indexed by the shift), both without a starting object.
 
 **Ideas, filtered.**
-- **J1, an integer "reversal"** (★): a map, multiplicative where it matters, exchanging n + 2 with a progression
+- **J1, an integer "reversal"** (★; **dead for twins, §2.22 and ERRATA B20**: reversal exchanges intervals with
+  progressions, not shifts): a map, multiplicative where it matters, exchanging n + 2 with a progression
   condition, would turn twins into a progression problem (controlled under GRH). Digit reversal in base b already
   exchanges intervals and residue classes mod b^k; the missing property is multiplicativity, destroyed by carries. The precise question: which weaker
   property (multiplicative on smooth parts? on rough parts? up to a bounded error?) would suffice, and is any such map
@@ -1152,6 +1153,41 @@ and J2 (L-function families indexed by the shift), both without a starting objec
   total absence of twins is invisible to every inverse theorem: the averaging floor (§2.17) on the structure-theory side.
 - **J5, Ax–Kochen transfer** (dead): transfer relates ℚ_p and F_p((t)), not ℤ and F_q[T].
 - **J6, minor-arc equidistribution of |S(α)|² against e(2α)** (dead): circular (§2.8).
+
+### 2.22 J1 developed: the reversal does not touch twins; the real mechanism is a shift-invariant derivative
+
+*8 Dec, on Reichardt's "develope J1". Reasoning by Claude; the facts about F_q[T] are from A11's reading of
+Sawin–Shusterman and Keating–Rudnick; the conclusions are ours, not read by anyone else.*
+
+**1. What the reversal does (Keating–Rudnick, Lemma 4.2).** f* = T^{deg f}f(1/T) is multiplicative, (fg)* = f*g*, maps
+irreducibles to irreducibles (f(0) ≠ 0), and turns "top coefficients fixed" (a short interval) into "bottom coefficients
+fixed" (a progression mod T^k). It exchanges **short intervals** with **progressions**.
+
+**2. What it does to a twin pair: nothing useful.** (f + 2)* = T^n(f(1/T) + 2) = f* + 2T^n: a twin pair becomes a pair of
+primes differing by 2T^n (in the leading coefficient only), still a binary problem at a fixed difference. Over ℤ, base-b
+digit reversal maps (n, n + 2) to (m, m + 2b^{D−1}) (absent carries) and does not preserve primality at all.
+**Correction (ERRATA B20):** §2.21 described J1 as "a map exchanging n + 2 with a progression condition"; reversal
+exchanges intervals with progressions, not shifts. **J1 is irrelevant to twin primes** (relevant only to primes in short
+intervals, a one-variable problem controlled under RH).
+
+**3. The fixed-shift mechanism in characteristic p.** Pellet: μ(f) = (−1)^{deg f}χ(disc f), and disc f = ±Res(f, f′) is
+a Jacobi symbol with modulus f′ (Sawin–Shusterman Lemmas 3.1–3.2, per A11). Since (f + 2)′ = f′, **both μ(f) and μ(f + 2)
+are characters modulo the same modulus f′**, so μ(f)μ(f + 2) is one character of f(f + 2) mod f′, and the fixed-shift
+correlation becomes a character sum. The derivative trick r + s^p is the same phenomenon ((s^p)′ = 0). The essential
+property: **a derivative invariant under the shift**.
+
+**4. Over ℤ there is no such derivative.** Der(ℤ) = 0: an additive D with D(ab) = aD(b) + bD(a) has D(1) = D(1·1) = 2D(1),
+so D(1) = 0 and D(n) = nD(1) = 0. The candidates that exist are not shift-invariant: the arithmetic derivative (p′ = 1,
+Leibniz) is not additive; Buium's p-derivations δ_p(n) = (n − n^p)/p, the accepted integer analogue of derivations
+(arithmetic differential equations), satisfy δ_p(n + 2) ≠ δ_p(n). The integer substitute for "λ is a character" is the
+Siegel-zero scenario (§2.21), excluded by GRH.
+
+**The question J1 turns into (J1′).** Is there any family of maps D_n on ℤ (not a derivation; possibly depending on the
+size of n, a prime p, or a residue class) such that (a) λ(n), or λ on numbers with few prime factors, is a character
+evaluated at something built from n and D_n, and (b) D_{n+2} = D_n? Condition (a) without (b) is the Siegel-zero
+avatar; (b) without (a) is trivial (a constant D). Both together would be the integer form of the characteristic-p
+mechanism. We know no candidate and no proof that none exists beyond Der(ℤ) = 0. ★ (a precise question, no starting
+object). This closes J1 in its original form and leaves J1′ and J2 as the catalogue's two open directions.
 
 ---
 

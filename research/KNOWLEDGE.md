@@ -306,6 +306,11 @@ from another conversation, not an assessment of this repository.
     correlation of Λ′, which changes ‖Λ′‖_{U²}⁴ (an average over all shifts) by O(1/x); invisible to every Gowers norm and
     inverse theorem. Synthesis: every known method sees one variable at a time or averages over the shift; a fixed shift
     is invisible to both; char p escapes through a non-factoring formula for μ whose integer avatar GRH excludes.
+  - J1 developed (Reichardt: "develope J1"): reversal exchanges intervals and progressions, not shifts; a twin pair maps
+    to another binary pair (B20, F15). The real char-p mechanism for a fixed shift is a derivative invariant under the
+    shift ((f+2)′ = f′, so μ(f), μ(f+2) are characters modulo the same f′); Der(ℤ) = 0, and the integer candidates
+    (arithmetic derivative, Buium's p-derivations) are not shift-invariant. Open: J1′ (a shift-invariant family D_n
+    making λ a character) and J2.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -493,6 +498,13 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > **RULE:** when a prediction is a sum of terms of very different sizes, report the remainder against each term it is
 > meant to test (here: against the log terms and the m ≠ 0 terms separately), and include a test point where the
 > dominant term vanishes (the reader's (√2, −√2), where a = b = 0, is the model). `[transferable]`
+
+> **F15.** ROADMAP §2.21 J1 (8 Dec): the reversal of Keating–Rudnick offered as a way to turn twins into a progression
+> problem, from the memory that it "relates shifts and progressions". Computing its effect on a twin pair shows it
+> relates *intervals* and progressions and maps the pair to another binary pair (ERRATA B20). Found by Claude on
+> developing J1. **RULE:** before proposing that a transformation helps with an object, apply it to that exact object
+> (here: the pair (n, n+2)) and write the image; an analogy remembered at the level of "it connects X and Y" is not a
+> computation. `[transferable]`
 
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
