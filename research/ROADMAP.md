@@ -1629,6 +1629,21 @@ often (Teräväinen, Amer. J. Math. 2024; Srinivasan, Proc. AMS 2022), by an alg
 product law on the values), not by sieves. (vi) The ladder forks: twins and Σ_p λ(p+2) = o(π(x)) do not imply each other;
 they share only K0.
 
+**A22 (Pintz's mechanism, 8 Dec; `literature-rounds/2026-12-08/A22-pintz-mechanism.md`; Pintz read in full, model
+reading).** GPY weights on an admissible tuple n + H plus one extra position n + r: the weighted share of primes in the
+tuple (Bombieri–Vinogradov) and the weighted share of λ(n+r) = −1 (exactly 1/2, by λ in progressions to level 1/2) are
+known separately; if their sum exceeds 1, some n carries two events, so either two tuple members are prime or a prime p has
+λ(p + r − h_i) = −1. Only *separate* averages are used, never the joint mass, hence a disjunction over positions. **Why d
+cannot be prescribed, quantitatively:** a single position (k = 1) would need ϑ·M₁ > 1 with M₁ = 1, i.e. level above 1;
+Elliott–Halberstam stops exactly at the parity boundary. Pintz's 0.729 comes from k = 2, H = {0, 2}, r = 1 (minimising his
+(3.22) gives 0.7230; Maynard weights 0.7215 — ours, unchecked). Conditional corollary (ours, immediate): with r = 4,
+λ(p+2) = −1 or λ(p+4) = −1 infinitely often. A GGPY-style variant (forms s_i m − 2, λ at m) yields only "K0 or two forms
+prime", and the second branch is already a Maynard-type theorem, so it says nothing about K0. Under level ≈ 1 the
+remaining obstruction is an upper bound for prime pairs (p, 9p + 16) below κ* ≈ 1.8 times the Hardy–Littlewood count,
+while 2 is the sieve limit: a parity problem again. No improvement of Pintz's constants found in the literature.
+**Verdict:** the smallest collapse (four shifts to one) is the parity barrier itself; K0 stays open, and the positivity
+method can never prescribe the shift.
+
 **The square-factor trick is circular (our analysis).** K0 holds if p + 2 = a s² with λ(a) = −1 (e.g. a prime) for
 infinitely many primes p, and s ≥ 2 looks like a second free variable. But Σ_{a,s}(1 − λ(a))/2·Λ(a s² − 2) =
 ½ΣΛ(as² − 2) − ½Σ_p λ(p+2)·#{s : s² | p+2}: complete multiplicativity makes square factors invisible to λ, so the trick
