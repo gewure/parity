@@ -44,6 +44,7 @@ The last column stays "pending" until a reader other than the formaliser has don
 | the local factor of 𝔖: f_p(k) = α₀ + α₁(zwq)^k for all k (rational identity over ℂ, q = 1/p) | `localRatio_eq` | `LocalFactor.lean` | PROVED | pending |
 | local mean value α₀ + α₁(1 − q)/(1 − zwq²) = 1 | `local_mean_one` | `LocalFactor.lean` | PROVED | pending |
 | alternating bilinear form over any field (char 2 included), finite dim: dim ker B ≡ dim V (mod 2) (ROADMAP §2.26: Selmer parity = number of local places) | `alt_finrank_ker_mod_two`, `alt_finrank_ker_mod_two'` | `Alternating.lean` | PROVED | pending |
+| Selberg's fake on the imaginary axis is 2 Re gen(iy) (real); a sign change of Re gen(iy) on [a, b] gives a zero of the fake on the axis (§2.27 LY) | `selbergGen_imAxis`, `selbergGen_zero_of_sign_change` | `LeeYang.lean` | PROVED | pending |
 | Euler product of the Selberg–Delange constant: ∀R<2 ∃B, e^{−B} ≤ ‖H(z)‖ ≤ e^{B} for ‖z‖ ≤ R (per-prime log bound (R + R²/(2−R))/p², first-order terms cancel) | `eulerH_bounds` | `HalfPlane.lean` | PROVED | pending |
 | **P1(b), P1(c) on compact sets, under Selberg–Delange alone** | `selberg_ambiguity_negligible_compact`, `selberg_ambiguity_dominant_compact` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` | pending |
 | Hardy–Littlewood (any positive constant) ⟹ the conjecture (R1) | `twinPrimeConjecture_of_twinAsymp` | `Reductions.lean` | PROVED | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |

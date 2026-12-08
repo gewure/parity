@@ -1279,6 +1279,8 @@ Helfgott's thesis is titled "Root numbers and the parity problem"). No one has p
 Selmer-parity statistics are for quadratic-twist families (character-like parity); even the average root number over all
 elliptic curves is open (Bhargava–Shankar). **The cleanest statement of where new information could come from:
 arithmetic-geometric control of Selmer parity in one non-isotrivial family.** ★★ as a target, ☆ as a method today.
+*Corrected 8 Dec (F18, §2.27): the family statement is binary Chowla, which the twin barrier assumes; the parity-breaking
+target is the prime-indexed subfamily E_{p+1}, i.e. Σ_p λ(p + 2).*
 
 **M5 (analogy).** Thue–Morse t(n) = (−1)^{s₂(n)} is the parity of *additive* digits, as λ is of *multiplicative* ones.
 Mauduit–Rivat proved t balanced over the primes (Gelfond's problem), via the uniformly small Fourier transform of t. The
@@ -1330,6 +1332,71 @@ ones cannot be extended. M4 stays ★★ as a target, and as a method it is now 
 direction: a *signed* global statistic of Selmer groups (something evaluating at x = −1), e.g. a global pairing or
 a cohomological Euler characteristic whose sign is not a product of local signs. None is known; this is the precise
 shape a new idea here would have to take.
+
+### 2.27 Nature as a source: what physics uses to compute a ℤ/2, and the Lee–Yang picture (8 Dec)
+
+*Directed by Reichardt: "explore what nobody has done … look for things that are unorthodox, creative and reasonably
+complex … our main inspiration shall be nature." Each idea is stated as an object, a prediction and a refutation
+(prompts/11), then tested against the map (`research/map/MAP.md` §8). The one with content, LY, was explored.*
+
+**Correction first (F18).** §2.25 M4 called Selmer-parity equidistribution in the family M_E = t² − 1 "the cleanest
+target for new information". It is aimed wrongly. That statement is equivalent to binary Chowla for λ(t−1)λ(t+1), which
+is believed true, is the *hypothesis* under which the twin barrier is proved (`parity_barrier_twins` assumes binary Chowla
+in progressions), and in log-averaged form is plausibly a theorem (Tao 2016; memory, being checked in A16). Proving it
+would not produce one twin prime. The parity-breaking Selmer statement is the *edge* one: Selmer parity over the
+prime-indexed subfamily E_{p+1}, i.e. Σ_p λ(p + 2) in progressions (Murty–Vatwani, the map's core name 2).
+
+**The physics question.** In nature a ℤ/2 quantity (a parity, a sign, a topological invariant) is computed in four ways:
+(i) a product of local signs; (ii) deformation invariance along a continuous family (spectral flow, homotopy);
+(iii) localization to the fixed points of a symmetry (Witten index, Atiyah–Bott, Lefschetz); (iv) positivity
+(Lee–Yang, de la Vallée Poussin's 3 + 4 cos θ + cos 2θ ≥ 0, cluster expansions). The ideas:
+
+| # | idea (nature) | mathematical object | verdict, reason |
+|---|---|---|---|
+| N1 | Lee–Yang zeros (Ising model) | complex zeros of gen_x(z), P_x(w) = Σ_{p≤x} w^{Ω(p+2)} | **explored, below**: an exact portrait of the barrier and a reformulation; no new information source yet |
+| N2 | thermodynamic stability (concave entropy) | log-concavity / Lorentzian property of the joint spectrum T(a, b) | every fake has parity-gapped support, so is never Lorentzian; but stability is a bulk property: at the edge (the cell (1,1) is a corner of the support) it is vacuous, and the bulk counts are not where twins are. Edge wall |
+| N3 | topological insulators: bulk–boundary correspondence, mod-2 index | root number (product of local signs) = Selmer parity (zero modes mod 2) = Dokchitser–Dokchitser; `alt_finrank_ker_mod_two` is the mod-2 index | the third computation, spectral flow, needs a continuous family: that is the function-field case (Pellet, CCH constant root numbers); over ℤ, Der(ℤ) = 0 (§2.23). Dead, same wall |
+| N4 | supersymmetry, Witten index, localization | Möbius inversion = SUSY pairing (Spector); localization needs a group action with fixed points | the action is Frobenius (function fields) or Connes' scaling (multiplicative, not additive). Dead, same wall |
+| N5 | conformal bootstrap (positivity + crossing) | positive-definiteness of correlations + spectral (Kuznetsov) expansions | the fakes are genuine non-negative weights, so positivity cannot exclude them; crossing (spectral theory) gives level of distribution, not parity (§3.2 of the map). Dead |
+| N6 | quasicrystal diffraction, hyperuniformity | Bragg peaks of the primes = singular series; continuous part | the fake has the same Bragg part; parity is in the continuous part: the circle method restated. Our J2 sub-Poisson finding is Bragg (local) structure. Dead |
+| N7 | chemistry: Hückel, Coulson–Rushbrooke pairing theorem (bipartite spectra are mirror-symmetric) | λ is the bipartition of the divisibility graph (edges n ~ pn); additive edges n ~ n + 2 are the frustration | this is Helfgott–Radziwiłł's graph method: bulk. Edge wall |
+| N8 | Bose–Einstein condensation | the primon gas at fugacity z = 2 condenses into the mode of the prime 2 | explains the ring of zeros near |z| = 2 (numerics below), the domain |z|, |w| < 2 of S2 and its p-adic pole terms for |zw| ≥ p (condensation into the modes 2 and 3). Interpretation only, not parity |
+| N9 | BCS pairing | Selberg's fake is a "pair condensate" (Ω even only) | a picture of the fake, not a method |
+| N10 | renormalization group + conformal symmetry | dilation h ↦ ph plus inversion on ℚ (SL₂(ℤ) acting on a/b) | averages over binary forms (a, a + 2b) are shift averages (Green–Tao–Ziegler). Shift-average wall |
+
+**What the round says.** Every mechanism nature uses to compute a ℤ/2 maps to one of: an Euler product (i, iv), a
+continuous family or a Frobenius (ii, iii: function fields only), or sieve positivity (iv). The integers lack an
+*additive* continuity and an *additive* fixed-point symmetry; that absence is §2.23 (Der(ℤ) = 0) seen from physics. So the
+round sharpens the requirement: a breakthrough needs a substitute for (ii) or (iii) that acts along n ↦ n + 2.
+
+**LY, the Lee–Yang picture (explored; `explore/ly/lee_yang.py`, outputs `out_1e6.txt`, `out_1e7.txt`; Lean `LeeYang.lean`).**
+- *Exact.* Selberg's fake gen(z) + gen(−z) is even (an Ising-type ℤ/2: λ is the spin flip, z the field). On the imaginary
+  axis it equals 2 Re gen(iy), so every sign change of Re gen(iy) is a zero on the axis (Lean: `selbergGen_imAxis`,
+  `selbergGen_zero_of_sign_change`). As in the Ising model, the fake's Lee–Yang zeros sit on the imaginary field axis,
+  which is exactly the boundary line of P1. With Selberg–Delange, arg gen(iy) ≈ y log log x + O(1), giving about
+  (Y/π) log log x zeros on 0 < y < Y (heuristic count; the sign changes need Selberg–Delange, not formalised).
+- *Numerics, x = 10⁶ and 10⁷ (DATA).* gen_x has a zero at −1/π(x) (the primes), one near −1 (its distance from −1 measures
+  Σ λ(n), so RH is a statement about it), a ring near |z| ≈ 1.6–2.1 (N8), and **no zero** in |Re z| < 0.25,
+  0.2 < |Im z| < 1.8. The fake has zeros exactly on the imaginary axis (±0.0022i = ±i/√π₂(x), ±1.375i, ±1.833i at 10⁶).
+  The shifted-prime slice P_x(w)/w has **no zero** in |Re w| < 0.25, |Im w| < 1.8 and a zero near −1 (−0.996 at 10⁶,
+  −1.088 at 10⁷) whose distance from −1 measures Σ_p λ(p+2): **the map's core quantity 2 is the position of a Lee–Yang zero**.
+- *The one-parameter family* P_d(w) = P(w) − d P(−w) (weights 1 + d λ(p)λ(p+2); d = −1 is the gap-2 fake). Two
+  signatures of the parity parameter: (1) a real zero at ≈ −(1+d)N₁/((1−d)N₂) runs into the origin as d → −1 (−0.0198 at
+  d = −0.9, 10⁶; predicted −0.0197); (2) the zeros near ±1.4i move onto the imaginary axis, from Re w ≈ log|d|/(2 log log x)
+  + O(1/log log x) (−0.032 against −0.020 at d = −0.9; −0.21 against −0.13 at d = −0.5).
+- *Reformulation (heuristic, our analysis).* Within the one-parameter family (the form the ambiguity takes under EH,
+  Bombieri; A16 checks the exact form), a zero-free strip |Re w| < η, |Im w| ≤ Y for P_x forces |d| ≤ (log x)^{−2η}, hence
+  the twin asymptotic. **Crank check:** proving the strip by the argument principle needs P_x on its left edge
+  Re w = −η, where the mirror term d·P(−w) must be smaller than P(w): that is |d| < (log x)^{−2η} again, the left
+  half-plane, and the same exchange rate as the precision budget (map §3.5). So LY gives no new information; what it
+  gives is the right *shape* for one: a structural zero-free theorem.
+- *Which structural theorems exclude zeros, and what each would need here.* Lee–Yang/Asano contraction: a product
+  structure (the singular series 𝔖(z, w) is one, the archimedean part is not: open question LY-Q1). Cluster expansion
+  (Kotecký–Preiss): bounds on polymer weights, which here are correlations at the edge. Positivity of de la Vallée
+  Poussin type: needs log G to have non-negative coefficients, i.e. an Euler product. **LY-Q1, the precise open
+  question this round produces:** is there an Asano-type contraction (a zero-region-preserving product operation) that
+  builds G_x(z, w), or a smoothing of it, from local factors at each prime *and* an archimedean factor? If yes, the
+  zero-free strip would follow from the local zero-free regions; if no, LY is a reformulation and is closed.
 
 ---
 

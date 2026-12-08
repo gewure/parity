@@ -337,6 +337,11 @@ from another conversation, not an assessment of this repository.
     parity-blind in the alternating-matrix model; A15: this is Poonen–Rains Prop 2.22(c), known); Markov chains read parity off
     a count of primes in one Frobenius class. Verdict: both Selmer-statistics techniques reduce to the sieve's walls. Paper S2:
     sixth reading (of main.tex), S1–S4 found. Commit c914b8b was made after a failed edit (F17).
+  - **Twenty-sixth block.** Reichardt: explore the unknown; nature as inspiration. F18 (M4 mis-aimed: Selmer equidistribution =
+    binary Chowla, the barrier's own hypothesis). ROADMAP §2.27: ten nature ideas (N1–N10) tested against the map; every
+    physical way of computing a ℤ/2 maps to an Euler product, a continuous family/Frobenius (function fields) or positivity.
+    LY (Lee–Yang zeros) explored: Lean `selbergGen_imAxis`, `selbergGen_zero_of_sign_change`; numerics to 10⁷; reformulation
+    "zero-free strip ⇒ twins" within the one-parameter family, crank-checked (same exchange rate); open question LY-Q1. A16 running.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -544,6 +549,15 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > The timeline entry was missing from the commit. Found from the traceback; fixed in the next commit. **RULE (sharpened):** a
 > commit in the same command as an edit script must be joined to that script by `&&` on one logical line, and every edit
 > script checks all anchors before writing any file (as `scripts` in the scratchpad now do). `[transferable]`
+
+> **F18.** ROADMAP §2.25 M4 and the report to Reichardt (8 Dec) presented equidistribution of Selmer parity in the family
+> M_E = t² − 1 as "the cleanest target for new information" for twin primes, and the next block attacked it. That statement
+> is binary Chowla for λ(t−1)λ(t+1): believed true, the hypothesis of the twin barrier itself (`parity_barrier_twins`), and
+> in log-averaged form plausibly a theorem (Tao). Proving it gives no twin prime. Found by the author of this entry while
+> re-reading the map's edge/bulk section for §2.27. The §2.26 analysis (moments blind, Markov chains need prime counts)
+> stands, but its target was the wrong one. **RULE:** before attacking an equivalent form, check which way it points:
+> does it *break* the barrier (an edge statement involving Λ) or *assume* it (a statement about λ alone, Chowla-type)?
+> `[transferable]`
 
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
