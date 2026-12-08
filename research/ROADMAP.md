@@ -1554,6 +1554,35 @@ has a precise answer.*
   refuted. For λ the same statistic is exactly 1. The digital Möbius forgets multiplication completely: carries erase it.
   **The digit route is closed at accessible scale** (a finite test cannot close it asymptotically).
 
+### 2.31 Candidate round with three independent lenses: ergodic theory, logic, arithmetic geometry (8 Dec)
+
+*Three idea generators with no session context, each told to apply MAP §8 to its own ideas (`explore/candidates/`:
+`ergodic.md`, `logic.md`, `arithmetic-geometry.md`; scripts in `explore/candidates/scripts/`). 15 ideas; nothing below has
+been read by a second reader. Verdict: no candidate for twin primes; four useful by-products.*
+
+| id | idea | verdict | what it gives the map |
+|---|---|---|---|
+| E1 | "Palm squeeze": λ seen from a typical prime ≈ Selberg-weighted (1−λ)/2, within 1/θ − 1 in total variation | conditional, not twins | under λ(n+2), λ(n)λ(n+2) equidistributed against Selberg weights to level θ > 1/2: |Σ_p λ(p+2)| ≤ (1/θ − 1 + o(1))π(x). Converts the edge into *level*; the gap-2 fake survives (error (1−θ)π(x) against x/log²x). Presumed folklore until checked |
+| E2–E5 | Sarnak for the primes; Bergelson–Richter dynamics on Ω; strong stationarity; spectral rigidity | dead | Sarnak gives o(x) (vacuous at the edge); E4 is tilted entropy decrement again, now exact: ν(qp) = (log q/log D)² vs ν(p) = 1 |
+| L1 | a *fake-finder*: the LP "minimise twin mass of a non-negative weight subject to given linear information"; by Farkas either a proof shape or the worst fake | instrument (★★ as a tool) | would make checklist item 1 automatic and complete; Ford–Maynard 2407.14368 is its one-prime asymptotic version. Needs an LP solver (none in this environment: no numpy/scipy) |
+| L2 | pseudorandomness dichotomy: over F_q[T] Pellet makes μ a small algebraic circuit; over ℤ any approximate version is a correlation of λ with a small circuit, forbidden by Sarnak-type statements (AC⁰: Green, unconditional); Siegel zeros are the one known instance | no-go (★★ as closure) | closes the whole "formula for λ" family (J1′, §2.30 digits, statistical Pellet) at the level o(1); caveat: the precision budget asks for (log x)^{−1}. No natural-proofs barrier: the barrier is informational |
+| L3 | "re-glued integers": transport multiplication along a bijection; addition and multiplication each standard, distributivity broken | organising (★) | orders fakes by how much of the +/× link they respect (none, Type I, Type II, full); Hardy–Littlewood for every h ≠ 2 does not imply h = 2 for arguments treating the primes as a predicate |
+| L4, L5 | ultraproducts of F_q[T]; nonstandard models, reverse mathematics, tameness of (ℤ, +, P) | dead | q → ∞ removes the barrier; p → ∞ contains twins internally but ℤ maps to constants (units); transfers move only local, i.e. Type I, statements |
+| AG1 | twin Chowla over F_q[T] by topology (Grothendieck–Lefschetz + homological stability), without Pellet | function fields only (★) | data: C₂ = −q; C₃(q) = q(a_q² − 2q) for q ≡ 1 mod 3 (a_q from y² = x³ + 16), 0 for q ≡ 2 mod 3 (fitted q ≤ 43, confirmed 61–79; `chowla_q.py`); non-Tate cohomology. Wall: S_n grows, no stabilisation map known |
+| AG2 | Pellet over ℤ dissected | reduces to J1′ | exact identity (checked on 81 053 odd squarefree n ≤ 2·10⁵, `jacobi_deriv.py`): if D obeys the product rule and every D(p) is a non-residue mod p, then λ(n) = (−1)^{k(k−1)/2}(D(n)/n), k = #{p | n, p ≡ 3 mod 4}; natural derivations (p′ = 1, Buium) give squares, hence only reciprocity signs |
+| AG3 | the q → 1 (F₁) limit | no-go | an Euler characteristic is blind to a rank-one local system: at q = 1 the weight μ(f)μ(f+h) equals 1 and the fake survives exactly; from degree 3 the counts are not polynomials in q |
+| AG4, AG5 | AKS/Borger; F₁ geometries | dead | primality has a formula without factoring (AKS), the sign does not; monoid-based F₁ sees λ but loses addition, Λ-rings keep addition with trivial Frobenius on ℤ: the barrier as that split |
+
+**Corrections and notes for the map.** (i) Sawin–Shusterman need both Pellet moduli fixed on fibres g₀ + s^p, which covers
+non-constant shifts; "shift-invariant derivative" (map §3.6) is the special case (§2.23 is right). (ii) Qualitative twin
+primes over F_q[T] are elementary for every q ≥ 3 (Hall; Pollack, arXiv:2101.08038, abstract only); Sawin–Shusterman's
+content is the asymptotic. (iii) L2 and AG3 together sharpen the "pattern" of §2.27: any mechanism that computes the sign
+by a short formula is either function-field (Pellet), exceptional (Siegel zero), or excluded by pseudorandomness.
+
+**Next, for the goal.** The one instrument worth building is L1 (it turns every future idea's item-1 check into a
+computation); it needs an LP solver. E1 is a candidate for a weaker, still-open statement (Σ_p λ(p + 2) bounds from level),
+pending a literature check that it is not folklore.
+
 ---
 
 ## 3. The routes

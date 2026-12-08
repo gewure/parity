@@ -366,6 +366,9 @@ from another conversation, not an assessment of this repository.
   - **Thirtieth block** (Reichardt: readable paper with many graphics, then keep searching). paper-map first draft (15 pp.,
     13 script-generated figures + routes diagram); didactic review running. A19: no literature on multiplicative carries;
     Q4-A no-go for exact digit transfer; Lean `digitPoly_mul_sub_dvd`; C-Q3′ registered.
+  - **Thirty-first block.** paper-map revised after the didactic review (4 FATAL fixed; B25; 17 pp., 17 figures). Candidate
+    round with three fresh lenses (ROADMAP §2.31): 15 ideas, none for twins; by-products: fake-finder LP (L1, needs a solver),
+    pseudorandomness no-go for formula-type mechanisms (L2), q → 1 no-go (AG3), Palm squeeze (E1, conditional, weaker target).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
