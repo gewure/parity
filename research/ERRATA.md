@@ -202,3 +202,13 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > titles we attached were wrong. **Found by:** bibliography verification against Crossref/zbMATH/arXiv
 > (`paper-map/data/refs-verification.md`). **Applied:** yes (paper-map refs.tex; LITERATURE Mer23/Mer25). Rule (rule 6
 > extended to references): no bibliographic field from memory.
+
+> **B27.** (8 Dec 2026; paper-map revision at fc58591) The revision introduced three false statements and a silent layout
+> bug: (i) every takeaway box (including the label legend) was missing from the PDF — `\colorbox{soft}\bgroup…\egroup`
+> passes one token; (ii) "among any admissible k shifts, at least two give primes" (for k = 2 that is the twin prime
+> conjecture; correct: for every sufficiently large k); (iii) "the fake's zeros all lie on the imaginary axis [num]": only
+> inside |z| < 1.95 (16 of 22 sit on the ring near |z| = 2), inherited from a wrong premise in the first reading's C8;
+> (iv) the joint-law route drawn as a theorem arrow. Plus: `parity_barrier_twins` also assumes the conjecture; Murty–Vatwani
+> misstated; "level 1" wording; KNOWLEDGE §0b item 0 said "odd" component where "even" is right. **Found by:** second fresh
+> reading (`reviews/2026-12-08-paper-map-second-e980105.md`). **Applied:** yes. Rule: proof-read the *PDF text*
+> (`pdftotext`), not only the source, after every layout change.

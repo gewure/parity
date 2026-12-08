@@ -47,7 +47,7 @@ as breaking the barrier, F4; route A is now the goal route):
    that Bombieri's asymptotic sieve consumes under EH (λ or μ; plain, sieve-weighted or in progressions)?
    Then **route D**: the dimension of the ambiguity at level θ < 1. Also audit the 2026 shifted-prime claims; state them as `hyp_*`; compute the
    distance to the twin coefficient (exponent ½ → 1, one point → a circle, main terms).
-0. **Route A**, now with the precise target of §2.9: the component of G(z, −z) odd under the joint
+0. **Route A**, now with the precise target of §2.9: the component of G(z, −z) even (corrected 8 Dec from "odd": the twin cell has a + b = 2; B27) under the joint
    reflection, near z = 0, with error o(x(log x)^{−2}); what saving σ(H) the h-average gives for it.
    First theorem = route S2, the h-average of 𝔖(z, w; h) (§2.7, predicted and
    scouted; sharply only at κ = 0.25, 0.5, see T7 and F6); a derivation of the next coefficient b, so

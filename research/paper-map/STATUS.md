@@ -65,3 +65,11 @@ opening, plain Table 1, glossary); new figures N1 (the fork), N2 (multiples of d
 window); Fig. 2 right and Fig. 6 redone (relative differences at three x; footprint/π(x) at three x); Fig. 8 bar bug fixed;
 Fig. 12 placements fixed, preprint marked; Lean appendix with hypotheses; references with reading status. 17 pages.
 Remaining: a second reading of the revision; formal statement check of the cited Lean theorems.
+
+## 2026-12-08 — second reading applied
+
+Second fresh reading (`research/reviews/2026-12-08-paper-map-second-e980105.md`): 4 FATAL (boxes invisible in the PDF;
+Maynard–Tao misstated; zeros-on-axis overstated; a non-theorem drawn as a theorem), 9 SERIOUS, 14 MINOR, 7 didactic. All
+FATAL and SERIOUS applied, MINOR and didactic mostly (Fig. 3 kept). Counts quoted in the text now generated
+(`forkDev`, `nOwnErrors`, `nErrata`). 56 cited references. 23 pages. Remaining: a third reading; the Lean statement check;
+a person.
