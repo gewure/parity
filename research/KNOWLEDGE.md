@@ -348,6 +348,9 @@ from another conversation, not an assessment of this repository.
   - **Twenty-seventh block.** LY-Q1 answered negatively: the contractible (product) part of G is the CRT/fundamental-lemma
     part, i.e. Type I; parity sits in one global site (the rough parts' prime-factor counts). LY closed as a reformulation.
     A17 (catalogue of every known parity break) started.
+  - A17 returned (ROADMAP §2.28): five unconditional sources of Type II information; MAP §3.4 "only two kinds" false (F19,
+    corrected in map and page); no known result in the cell (one free variable, two prime conditions); nearest mechanism the
+    dispersion/spectral line, GMPP 2026 (n² + h, almost all h; unrefereed); open question C-Q1 (almost-all dilations).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -564,6 +567,13 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > stands, but its target was the wrong one. **RULE:** before attacking an equivalent form, check which way it points:
 > does it *break* the barrier (an edge statement involving Λ) or *assume* it (a statement about λ alone, Chowla-type)?
 > `[transferable]`
+
+> **F19.** MAP §3.4 (written 8 Dec) said "only two kinds of method are both edge and sign: the Euler product and a second
+> variable with ring structure". False: digit/Fourier methods, GL(2) spectral methods and averages over a second variable
+> also break parity (A17, 43 entries). It was written from the roadmap's own earlier survey without a catalogue. Found by
+> A17. Corrected in MAP and page the same day; the conclusion the map uses (nothing known reaches (p, p+2)) survives.
+> **RULE:** a sentence of the form "only k kinds of X exist" is a literature claim and needs a catalogue behind it
+> (leancoop F5: "no method does X" is a literature claim). `[transferable]`
 
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a

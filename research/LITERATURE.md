@@ -87,6 +87,15 @@ leans on. **No source has been read by a person.**
 | He04 | Helfgott, arXiv:math/0408141, Thm 6.6, Props 7.15–7.16 | root numbers in families: W(E_t) = g·h·λ(M_E(t)); equivalence with Chowla for M_E | read (model, A14) | A14 |
 | DD10 | Dokchitser–Dokchitser, Annals 2010, Thm 1.4 | p^∞-Selmer parity = root number for all E/ℚ, all p | read (model, A14) | A14 |
 | CCH | Conrad–Conrad–Helfgott, arXiv:math/0408153 | Pellet in F_q[u] gives constant root numbers (bias) | read (model, A14) | A14 |
+| GMPP26 | Grimmelt–Merikoski–Pandey–Pascadi, arXiv:2610.41356 (Oct 2026; unrefereed; AI statement) | primes n² + h for almost all h ≤ X^{1/2−o(1)}; spectral Type II using the h-average | read §1 (model, A17); not known (rule 11) | A17 |
+| GS24 | Green–Sawhney, arXiv:2410.04189 | Gowers norms as a Type II engine (norm-form setting); their "parity" is 2-adic, not Selberg's | read Thm 1.1, §1.1–1.2 (model, A17) | A17 |
+| HBL15 | Heath-Brown–Li, arXiv:1504.00531 | primes a² + p⁴ | read intro (model, A17) | A17 |
+| Mer23 | Merikoski, arXiv:2302.11331 | largest prime factor of n² + 1 (spectral) | read §1 (model, A17) | A17 |
+| MM21 | Matomäki–Merikoski, arXiv:2112.11412 | Siegel zeros and prime patterns | read §1 (model, A17) | A17 |
+| MMT24 | Matomäki–Merikoski–Teräväinen, arXiv:2401.17570 | multiplicative-group sieve | read §1 (model, A17) | A17 |
+| May19 | Maynard, "Digits of primes", arXiv:1910.13402 | Fourier structure of digit sets | read §2, §6 (model, A17) | A17 |
+| FI18 | Friedlander–Iwaniec, arXiv:1807.06648 | Bredikhin–Linnik revisited | read Thm 1 (model, A17) | A17 |
+| FMy24 | Ford–Maynard, arXiv:2407.14368 | prime-producing sieves; Table 1 | read (model, A17) | A17 |
 | Tao16 | Tao, arXiv:1509.05422 (Forum Math Pi 2016) | Thm 1.2: log-averaged two-point Chowla for λ(a₁n+b₁)λ(a₂n+b₂) | read (model, A16) | A16 |
 | OAI26 | OpenAI, "Ordinary two-point correlations of multiplicative functions" (Sep 2026, github openai/math; unrefereed, AI-authored) | claims unweighted binary Chowla ≪ X/(log X)^c for fixed forms and classes, not uniform | read §1 only (model, A16); NOT known (rule 11) | A16 |
 | Ford05 | Ford, on Bombieri's asymptotic sieve | R(ν), ν < 1, determine Σ a_n f(n) iff f weights even and odd Ω equally | read (model, A16) | A16 |

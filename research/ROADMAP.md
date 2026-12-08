@@ -1422,6 +1422,40 @@ round sharpens the requirement: a breakthrough needs a substitute for (ii) or (i
   (not in print). An unweighted binary Chowla bound is claimed in an unrefereed 2026 preprint (OpenAI); if it holds, the
   Cesàro Selmer statement follows too. Either way: no twin prime, as F18 says.
 
+### 2.28 The catalogue of known parity breaks (A17), and the nearest mechanism (8 Dec)
+
+*Literature round A17 (`literature-rounds/2026-12-08/A17-catalogue-of-parity-breaks.md`, 43 entries; 11 sources read in
+full sections, ~20 abstract only).*
+
+- **Five sources of parity-breaking (Type II) information over ℤ, unconditionally:** Euler products / multiplicative
+  structure of the set; norm-form (ring) structure; additive Fourier structure of the set (digits; exponential sums for
+  Piatetski-Shapiro and Beatty, where the information is cheap); GL(2) spectral theory after Cauchy–Schwarz; an average
+  over a second free variable. Conditional: an exceptional character. The map's former claim "only two kinds" was false
+  (F19, corrected).
+- **The tabulation by (free variables, prime conditions)** (observation about these sources, not a literature claim):
+  every known break has either one prime condition on a structured set, or a second free variable (polynomial variable,
+  shift, common difference, or the variables of a norm form). **No unconditional result over ℤ has one free variable and
+  two prime conditions** (p, p + 2), **nor one free variable and a prime condition of degree ≥ 2** (n² + 1). Twin primes and
+  Landau's problem are both outside every known mechanism, in the same cell. Only Siegel zeros (conditional) and F_q[T]
+  reach (p, p + 2).
+- **The nearest unconditional mechanism** (A17's analysis, not published): dispersion + spectral theory, Linnik → Bredikhin
+  → Bombieri–Friedlander–Iwaniec → Duke–Friedlander–Iwaniec → Merikoski → Grimmelt–Merikoski–Pandey–Pascadi (arXiv:2610.41356,
+  Oct 2026; fresh, AI statement, not "known"): primes n² + h for almost all h ≤ X^{1/2−o(1)}, the first parity break on a thin
+  polynomial sequence that does not factor over a number field. Their sequence is the irreducible sibling of the map's core
+  name 3 (k² − 1 is h = −1, reducible, not covered). The gap to twins is two steps: (a) remove the h-average, which their
+  Type II estimate uses (hard barrier at H = X^{1/3}); (b) replace the smooth variable r in r² + h by a prime: their
+  Cauchy–Schwarz produces a representation count of a binary quadratic form (automorphic, so Voronoi/Kuznetsov apply); for
+  k = p + 2 = mn it produces Σ_m Λ(n₁m − 2)Λ(n₂m − 2), prime pairs along dilated forms again. Plus (c): their Type II range
+  ends at X^{1/4}, FI's (B) needs about x^{1/2}.
+- **A question A17 raises and nobody has searched:** prime pairs (n₁m − 2, n₂m − 2) for almost all dilation pairs
+  (n₁, n₂). Caution (our analysis, 8 Dec): even a full asymptotic for almost all pairs would not obviously give (B), because
+  the main terms Σ γ'(n₁)γ'(n₂)𝔖(n₁, n₂) need not cancel for an arbitrary bounded γ; whether the μ in (B) forces the needed
+  cancellation is the first thing to check. Registered as open question C-Q1.
+- **What this means for the goal.** The breakthrough cell is (one free variable, two prime conditions), shared with
+  Landau's n² + 1. The most recent progress (2026) came from the spectral line and from averaging over a second variable;
+  the honest frontier is step (a), a single-h version of GMPP for n² + h, which would already be the first prime result
+  in the (one variable, degree-2 condition) cell. That is not twin primes, but it is the same cell, and nobody has it.
+
 ---
 
 ## 3. The routes

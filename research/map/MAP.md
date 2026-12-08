@@ -121,8 +121,14 @@ costs the same as the precision budget (§3.5).
   Lichtman) see the sign of λ, but only on integers with many prime factors in prescribed ranges; integers without them form an
   exceptional set bounded trivially, of density ≥ (log x)^{−1+o(1)}, and **every twin prime is in it** **[lit, A6]**.
 - Sieves are the opposite: they reach integers with few prime factors but not the sign.
-- Only two kinds of method are both edge and sign: the Euler product (one variable) and a second variable with ring
-  structure (Friedlander–Iwaniec x² + y⁴, Heath-Brown x³ + 2y³). For pairs the first does not exist; for the second, a prime
+- *Corrected 8 Dec (F19, A17):* an earlier version said only two kinds of method are both edge and sign. The catalogue of
+  known parity breaks (A17, 43 entries) shows more. Every known unconditional parity break over ℤ takes its Type II
+  information from one of: an Euler product / multiplicative structure of the set; a norm-form (ring) structure
+  (Friedlander–Iwaniec x² + y⁴, Heath-Brown x³ + 2y³); additive Fourier structure of the set (digits: Mauduit–Rivat,
+  Bourgain, Maynard; Piatetski-Shapiro, Beatty); GL(2) spectral theory after Cauchy–Schwarz (Duke–Friedlander–Iwaniec,
+  Merikoski, Grimmelt–Merikoski–Pandey–Pascadi 2026, unrefereed); or an average over a second free variable (MRT, Green–Sawhney).
+  **None reaches one free variable with two prime conditions, such as (p, p + 2)** **[lit A17; "not found", not proved]**.
+  For the ring mechanism and pairs, a prime
   pair is always a product of *two* prime elements in any ring encoding, an even target **[proved here, §2.13]**, and the
   thin-variable large sieve needs a non-square discriminant (Xiao) **[lit]**.
 
