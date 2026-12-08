@@ -1597,6 +1597,32 @@ computation whose outcome is predictable is not to be run; the tool stays availa
 computation); it needs an LP solver. E1 is a candidate for a weaker, still-open statement (Σ_p λ(p + 2) bounds from level),
 pending a literature check that it is not folklore.
 
+### 2.32 Looking for the smallest crack (8 Dec)
+
+*Reichardt: "lets continue with finding more ideas — find cracks in the wall and explore them." Reasoning by Claude, no
+computation.*
+
+**C1. Twin pairs as norm pairs in a cubic field (reduces to core name 1).** For α ∈ O_K and γ ∈ O_K, N(α+γ) − N(α) is a
+polynomial of degree d − 1 in the coordinates of α (the top terms cancel). Requiring it to equal 2 defines a
+"norm-difference variety" of dimension d − 1, on which (N(α), N(α)+2) are twin candidates with ring structure on *both*
+members, apparently escaping the one-variable cell. Worked out for K = ℚ(∛D), α = a + bθ + cθ²: with γ = 2 the condition is
+(a + 1)² = D·bc; with γ = θ (D = 2) it is b(b + 1) = ac; with γ = 1 every difference is odd (one member even). In each
+case the integer points are parametrised by divisors (a quadric surface), i.e. the family is the divisor-sum structure of
+the quadric ab − mn = −2 (§2.19, core name 1) again, and the §2.13 obstruction (a prime pair is two prime elements; even
+target) applies. Recorded as a precise reduction; no route.
+
+**The ladder of cracks (what "a crack" would mean at the fixed shift 2).**
+- K0: λ(p+2) = −1 for infinitely many primes p (Ω(p+2) odd infinitely often). Believed open; Pintz (arXiv:1004.1065, A20)
+  remarks that even Elliott–Halberstam cannot give λ(p+d) = −1 for one prescribed d.
+- K0′: λ(p+2) = +1 infinitely often — expected to follow from Chen's lower bound against the twin upper bound (p+2 a
+  semiprime infinitely often); to be confirmed (A21).
+- K1: Σ_{p≤x} λ(p+2) = o(π(x)) (claimed for μ in an unrefereed 2026 preprint; open for λ).
+- K2: twin primes.
+In E1's identity (§2.31), K0 failing would mean λ(n)λ(n+2) correlates strongly and negatively with Selberg sieve weights,
+i.e. a massive failure of Chowla at the edge. K0 is therefore the smallest statement in the empty cell that is still a
+parity statement; it is the proposed first target. Literature round A21 checks what is known on each rung (and on the
+Landau analogue λ(n²+1)).
+
 ---
 
 ## 3. The routes
