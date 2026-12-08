@@ -73,3 +73,11 @@ Maynard–Tao misstated; zeros-on-axis overstated; a non-theorem drawn as a theo
 FATAL and SERIOUS applied, MINOR and didactic mostly (Fig. 3 kept). Counts quoted in the text now generated
 (`forkDev`, `nOwnErrors`, `nErrata`). 56 cited references. 23 pages. Remaining: a third reading; the Lean statement check;
 a person.
+
+## 2026-12-08 — third reading applied
+
+Third fresh reading (`research/reviews/2026-12-08-paper-map-third-e3e3934.md`): no FATAL; S1 (catalogue reading status
+misstated; Merikoski n²+1 paper wrongly listed as a parity break, now the Gaussian-primes paper Mer25), S2 (Siegel zeros:
+an infinite sequence is needed; HB83 not opened, said so), S3 (twin-barrier label omitted `hyp_twinsDense`; repaired
+statements not yet checked) applied; M1–M18 applied. 22 pages. Remaining before a human expert: statement check of
+`BarrierDense.lean`.

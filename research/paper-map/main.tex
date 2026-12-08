@@ -51,7 +51,7 @@ integers that gives every prime weight zero: the \emph{parity barrier}. This pap
 the twin prime conjecture. It proves nothing about twin primes. It offers one coordinate system in which every kind of
 information we tried has a visible region; pictures of where each region ends; Lean proofs of the exact statements
 behind several pictures; numerical experiments anyone can rerun; a catalogue of 43 parity-breaking results we collected
-(read by an AI reader, several only in their introductions) and the one cell of problems they leave empty; and an honest
+(an AI reader read 11 of them in part, about 20 only in their abstracts, and the rest only as cited by other sources) and the one cell of problems they leave empty; and an honest
 list of ideas that failed, with the reason. The aim is didactic: to let a reader see the shape of the wall.
 \end{abstract}
 
@@ -100,8 +100,8 @@ inputs, bounded gaps. It never proves that a set contains a single prime. (Textb
 \legend{$x=10^5$,$x=10^6$,$x=10^7$,square-root size at $10^6$}
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{What a sieve sees.} Left: the sieve of Eratosthenes up to $100$; removing the multiples of $2,3,5,7$
-(blue shades) leaves $1$ and the primes (red; $2,3,5,7$ themselves are red too). Right: the relative difference between
+\caption{\textbf{What a sieve sees.} Top: the sieve of Eratosthenes up to $100$; removing the multiples of $2,3,5,7$
+(blue shades) leaves $1$ and the primes (red; $2,3,5,7$ themselves are red too). Bottom: the relative difference between
 how many multiples of $d$ Selberg's fake (Figure~\ref{fig:strip}) has and how many all integers have. The differences are
 of square-root size and shrink as $x$ grows \num; that they tend to $0$ is the prime number theorem \lit. A sieve cannot
 tell the fake from the integers --- yet the fake contains no primes. Data: \texttt{data/sieve\_grid.tex},
@@ -197,16 +197,17 @@ reliable on the right; the question lives on the left. \num. Data: \texttt{data/
 \paragraph{Twin primes.} For twin primes the analogous weights are $1-\lambda(n)\lambda(n+2)$, which vanish whenever $n$
 and $n+2$ are both prime (Polymath8b \cite{P8b}). They fool a sieve \emph{provided} $\lambda(n)\lambda(n+2)$ cancels on the
 multiples of every $d$ --- binary Chowla's conjecture in progressions, which is believed but not proved. So for twins the
-barrier is a theorem \emph{under Chowla} \LeanH{binary Chowla in progressions}, and nobody expects Chowla to fail. (In
-Lean the statement is about \emph{density}: no procedure that sees only sieve data can decide, for weights between $0$
-and $2$, whether a weight puts mass $\gg x/(\log x)^2$ on twin pairs --- assuming Chowla, and assuming twins do have that
-density. An earlier formalisation that asked only for ``unbounded'' mass was true for a trivial reason, and was
-replaced.)
+barrier is a theorem \emph{under Chowla}: a procedure that sees only sieve data and recognised twin pairs at their true
+density would, assuming binary Chowla in progressions, refute the quantitative twin prime conjecture
+\LeanH{binary Chowla in progressions; statement check of this version pending}. Nobody expects Chowla to fail. (Stated as
+a barrier, the Lean theorem also assumes that twins have density $\gg x/(\log x)^2$, which is open. An earlier
+formalisation that asked only for ``unbounded'' mass was true for a trivial reason, and was replaced.)
 
 \begin{takeaway}
 \textbf{The wall in one sentence.} Sieve information cannot see whether an integer has an even or an odd number of prime
 factors, and a prime is exactly an integer with \emph{one} --- an odd number --- of prime factors. More level alone is not enough:
-the ambiguity persists at every level short of Elliott--Halberstam's \cite{Fo05,FM24}.
+below Elliott--Halberstam's level the ambiguity is a whole function space, and even under EH one unknown parameter
+remains \cite{Fo05,FM24,Bom76}.
 \end{takeaway}
 
 \begin{figure}[!htbp]
@@ -238,7 +239,7 @@ Appendix~\ref{app:gloss}.
 \begin{takeaway}
 \textbf{How sure is each statement? Five labels.}\\[2pt]
 \Lean{} \emph{Machine-checked proof.} The statement is a theorem in the proof assistant Lean; the computer has verified
-every step. (Still pending: a second reader confirming that the formal statement says exactly what our words say.)\\
+every step. (A fresh AI reader has checked that the formal statements say what our words say; no person has.)\\
 \lit{} \emph{From the published literature.} Someone else proved it; we cite where. Where we opened the source, the
 reading was done by an AI reader, not by a person; some classical results are cited without our having opened the source
 (each reference in Appendix~\ref{app:bib} says which).\\
@@ -261,8 +262,8 @@ vanishes on every prime, and averages to $1+o(1)$. Is it invisible to sieves too
 No. By the Selberg--Delange theorem \cite{Sel54,Del59,Del71,Ten15} (the prime number theorem for $\sum z^{\Omega(n)}$, from its Dirichlet series
 $\zeta(s)^z\times(\text{harmless})$) the average of $z^{\Omega(n)}$ is governed by $1/\Gamma(z)$, and $1/\Gamma$ vanishes
 only at $0,-1,-2,\dots$ \lit. On the unit circle, where all roots of unity live, \emph{the only such point is $-1$}
-\Lean. So the average of $\lambda=(-1)^{\Omega}$ cancels beyond every power of $\log x$ (at $z=-1$ every term of the
-Selberg--Delange expansion vanishes, which is the prime number theorem for $\lambda$), while the average of
+\Lean. So the sum of $\lambda=(-1)^{\Omega}$ over $n\le x$ cancels beyond every power of $\log x$ (at $z=-1$ every term of the
+Selberg--Delange expansion vanishes, which is the prime number theorem for $\lambda$), while the sum of
 $\omega^{\Omega(n)}$ is of size $x(\log x)^{-3/2}$. Sieve axioms ask for errors smaller than every power of $\log x$;
 the parity fake meets that, the trinity fake does not. Figure~\ref{fig:trinity} shows the difference growing with $x$.
 
@@ -345,7 +346,8 @@ $|z|=1.85$ because Selberg--Delange needs $|z|<2$. The prime count is the slope 
 \begin{fact}[The parity half-plane]\label{fact:P1}
 (a) On the imaginary axis the true term and the fake have the same size: $|\mathrm{gen}_x(iy)|=|\mathrm{gen}_x(-iy)|$ for
 every $x$ and $y$ \Lean. (b) On any compact set of the open right half-plane inside $|z|<2$,
-$\mathrm{gen}_x(-z)/\mathrm{gen}_x(z)\to0$; on the left half-plane the ratio tends to $\infty$ \LeanH{the Selberg--Delange
+$\mathrm{gen}_x(-z)/\mathrm{gen}_x(z)\to0$; on any compact set of the open left half-plane inside $|z|<2$ the
+ratio tends to $\infty$ \LeanH{the Selberg--Delange
 asymptotic}. (c) The prime count is $\mathrm{gen}_x'(0)$, the slope at the origin. The fake is even, so its slope at $0$
 is zero whatever the primes do \Lean.\\
 \emph{Reading} \heur: a method that cannot distinguish $z$ from $-z$ sees $\mathrm{gen}_x$ where the fake is negligible
@@ -455,7 +457,7 @@ means: these methods see the landscape of bars, not a single bar.
 Three things stop averaging methods at $h=2$:
 \begin{enumerate}
 \item \emph{The floor.} Below windows of length about $\log x$ the averaging arguments fail even under GRH (the $h=0$
-term dominates; \cite[footnote~4]{MRT19}) \lit.
+term dominates; Matomäki--Radziwi\l\l--Tao, as reported in our reading \cite{MRT19}) \lit.
 \item \emph{The collapse.} Going from ``almost all $h$'' to ``$h=2$'' needs an exceptional set smaller than one element;
 known methods leave about $\sqrt H$ exceptions (for the Goldbach analogue under GRH, \cite{KPP93}) \lit.
 \item \emph{Invisibility.} Gowers norms, the engine behind many results on patterns in primes, average correlations over
@@ -498,7 +500,7 @@ sign of $\lambda$ at a fixed shift --- but only on integers that have prime fact
 \emph{bulk}. The integers without such factors form an exceptional set, and every twin prime is in it (Figure~\ref{fig:edge}). Sieves are the mirror image: they reach the edge but not the sign.
 
 \subsection{A precision budget}\label{sec:budget}
-How good must an estimate be? Three steps \heur{} (checked numerically, claim T11 of the repository):
+How good must an estimate be? Three steps \heur{} (the scaling in $r$ compared with data, no verdict: claim T11 of the repository):
 \begin{enumerate}
 \item On the line $w=-z$, $G(z,-z)=\sum_n z^{\Omega(n)}(-z)^{\Omega(n+2)}$. Its $z^2$ coefficient is minus the twin
 count (the cell $(1,1)$ of Figure~\ref{fig:checker}).
@@ -546,7 +548,7 @@ continuous $\pm1$-valued character of $\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)$ 
 \caption{\textbf{Integers as polynomials with carries.} Reading the base-$10$ digits of $n$ as coefficients gives
 $f_n$ with $f_n(10)=n$. Adding $2$ without a carry adds $2$ to the polynomial, so its derivative --- the ingredient of the
 function-field proof --- is unchanged \Lean. Multiplication is where it breaks: $f_mf_n$ and $f_{mn}$ differ by a
-multiple of $T-10$ whose coefficients are the carries \Lean. The ``digital Möbius function'' (Möbius of $f_n$ reduced
+multiple of $T-10$ \Lean{} (its coefficients are the carries, as the example shows). The ``digital Möbius function'' (Möbius of $f_n$ reduced
 mod a small prime $\ell$, computed by Pellet without factoring) shows no measurable correlation with $\lambda(n)$, and in our test no
 correlation between the values at $m$, $n$ and $mn$ \num.}\label{fig:digits}
 \end{figure}
@@ -566,8 +568,9 @@ equals the root number \cite{DD10} \lit. So twin-prime parity questions can be r
 curve even or odd''. Two cautions. Balance over the \emph{whole} family is binary Chowla, believed true and assumed by the
 twin barrier; only a version over a prime-indexed subfamily would break parity. And the two tools for statistics of
 Selmer groups are themselves parity-blind: moments of Selmer sizes cannot see parity (Figure~\ref{fig:selmer}), and
-Markov-chain methods obtain parity by counting prime factors mod $2$. Underneath both, Selmer parity is the size of an
-alternating matrix mod $2$, and alternating forms have even rank in every characteristic \Lean.
+Markov-chain methods (Swinnerton-Dyer, Kane, Klagsbrun--Mazur--Rubin, as reported in our readings) obtain parity by counting
+prime factors mod $2$. Underneath both, in the random-matrix model (and in 2-descent via the Cassels--Tate pairing), Selmer
+parity is the size of an alternating matrix mod $2$, and alternating forms have even rank in every characteristic \Lean.
 
 \begin{figure}[!htbp]
 \centering
@@ -591,11 +594,11 @@ Selberg's fake.}\label{fig:selmer}
 \section{The known ways through the wall, and the empty cell}\label{sec:cell}
 %======================================================================
 
-The parity barrier has been broken, many times, for other problems. We collected 43 such results (model readings, several
-only of introductions; Appendix~\ref{app:bib}). They take their bilinear information from five places: an Euler product;
+The parity barrier has been broken, many times, for other problems. We collected 43 such results (an AI reader read 11 in sections, about 20 only in their
+abstracts, the rest as cited elsewhere; Appendix~\ref{app:bib}). They take their bilinear information from five places: an Euler product;
 the arithmetic of a number ring (Friedlander--Iwaniec, primes $x^2+y^4$, using the Gaussian integers \cite{FI98a}; Heath-Brown,
 $x^3+2y^3$ \cite{HB01}); the Fourier structure of digit sets (Mauduit--Rivat, Bourgain, Maynard \cite{MR10,Bou15,May19,May19s}); GL(2) spectral theory and
-dispersion (Duke--Friedlander--Iwaniec, Merikoski \cite{DFI95,Mer23}); and averaging over a second free variable \cite{MRT19,GT08,GS24} \lit.
+dispersion (Duke--Friedlander--Iwaniec, Merikoski \cite{DFI95,Mer25}); and averaging over a second free variable \cite{MRT19,GT08,GS24} \lit.
 
 \begin{figure}[!htbp]
 \centering
@@ -617,7 +620,7 @@ dispersion (Duke--Friedlander--Iwaniec, Merikoski \cite{DFI95,Mer23}); and avera
 many simultaneous \emph{prescribed} prime conditions. Every unconditional result we collected has either one prime condition on a
 structured set, or a second free variable to average over or to factor with. The cell ``one free variable, two prime
 conditions'' is empty --- and twin primes, Goldbach and Sophie Germain primes all live there. Its nearest neighbours
-fall short: Chen gets $p+2$ with at most two prime factors, Maynard--Tao get two primes among $k$ shifts ($k$ large) without saying which. Only a Siegel zero \cite{HB83} (excluded by GRH) or the function-field setting reach the cell. $^\dagger$Claimed in an
+fall short: Chen gets $p+2$ with at most two prime factors, Maynard--Tao get two primes among $k$ shifts ($k$ large) without saying which. Only Siegel zeros \cite{HB83} (an infinite sequence; excluded by GRH) or the function-field setting reach the cell. $^\dagger$Claimed in an
 unrefereed 2026 preprint \cite{GMPP26}. Sources: \cite{PS53,May19,FI98a,HB01,MRT19,HBL,FIw97,GT08,GS24,Chen73,Maynard15}. This is ``not found among 43 results'', not a theorem \lit{} (model reading).}\label{fig:cell}
 \end{figure}
 
@@ -642,9 +645,9 @@ the parity-breaking content sits in the hypothesis itself.
   status/.style={font=\tiny,text=black!60}]
 \node[goal] (T) at (0,0) {infinitely many\\twin primes};
 \node[hyp] (HL) at (-5.2,2.4) {Hardy--Littlewood for $(p,p+2)$, any positive constant};
-\node[hyp] (FI) at (-5.2,0.8) {Friedlander--Iwaniec: level $>x^{2/3}$ \emph{and} bilinear condition (B) for $p+2$};
+\node[hyp] (FI) at (-5.2,0.8) {Friedlander--Iwaniec: level $>x^{2/3}$ \emph{and} bilinear condition (B) for $p+2$ (with side conditions)};
 \node[hyp] (MV) at (-5.2,-0.8) {Elliott--Halberstam \emph{and} $\Lambda(n)\mu(n+2)$ balanced in progressions (Murty--Vatwani)};
-\node[hyp] (SZ) at (-5.2,-2.4) {a Siegel zero (exceptional character)};
+\node[hyp] (SZ) at (-5.2,-2.4) {infinitely many Siegel zeros (exceptional characters)};
 \node[hyp] (JL) at (5.2,1.6) {joint Selberg--Delange law for $(\Omega(n),\Omega(n+2))$ near the origin};
 \node[hyp] (SEL) at (5.2,-1.2) {Selmer parity balanced over a prime-indexed family of elliptic curves};
 \draw[open] (HL) -- (T); \draw[open] (FI) -- (T); \draw[open] (MV) -- (T); \draw[open] (SZ) -- (T);
@@ -652,8 +655,8 @@ the parity-breaking content sits in the hypothesis itself.
 \draw[open,dashed] (SEL) -- (T);
 \node[status,anchor=north] at (SZ.south) {excluded by GRH};
 \node[status,anchor=south] at (HL.north) {HL $\Rightarrow$ twins: Lean};
-\node[status,anchor=north,align=center] at (JL.south) {our formulation; implies HL only if $\partial_z\partial_wF(0,0)>0$,\\and that reduction is not yet proved};
-\node[status,anchor=north] at (SEL.south) {a face of core name 3};
+\node[status,anchor=north,align=center,yshift=-3pt] at (JL.south) {our formulation; implies HL only if $\partial_z\partial_wF(0,0)>0$,\\and that reduction is not yet proved};
+\node[status,anchor=north] at (SEL.south) {the Selmer form of the polynomial core (below)};
 \end{tikzpicture}
 \caption{\textbf{Routes that would work.} Every solid arrow is a theorem (\lit{}, or \Lean{} where marked); every box is
 open. Dashed arrows are not theorems: the joint-law route needs a positivity condition and a reduction not yet proved
@@ -667,7 +670,7 @@ which appears under three names. We believe they are faces of one difficulty; no
 \item \textbf{Bilinear:} Friedlander--Iwaniec's condition (B) for $p+2$ --- correlations over the quadric $ab-mn=-2$ with
 no smooth variable, in the window near $\sqrt x$.
 \item \textbf{Distributional:} Murty--Vatwani's hypothesis \cite{MV17}: $\Lambda(n)\mu(n+2)$ is equidistributed in
-arithmetic progressions relative to its mean, to level $x^{1-\theta}$, together with Elliott--Halberstam. Its simplest
+arithmetic progressions relative to its mean, to level $x^{1-\theta}$, together with Elliott--Halberstam for the primes at level $x^{\theta}$. Its simplest
 shadow is the cancellation of $\sum_{p\le x}\mu(p+2)$.
 \item \textbf{Polynomial:} $\lambda$ along the values of $k^2-1=(k-1)(k+1)$ at the edge; equivalently, Selmer parity over
 a prime-indexed family of elliptic curves.
@@ -714,7 +717,7 @@ particle number). Where are their zeros?
 \end{axis}
 \end{tikzpicture}
 \caption{\textbf{The zeros.} Left: zeros of $\mathrm{gen}_x$ (blue): one at $-1/\pi(x)$ (invisible at this scale), one
-near $-1$ (its distance from $-1$ reflects $\sum\lambda(n)$), the rest roughly around $|z|=2$, where the gas ``condenses''
+near $-1$ (its distance from $-1$ reflects $\sum\lambda(n)$), the rest at $1.6\lesssim|z|\lesssim2.2$, first in the left half-plane, where the gas ``condenses''
 into its cheapest particle, the prime $2$. Inside $|z|<1.95$ all \fakeInner{} zeros of the fake (orange) lie on the imaginary axis at $x=10^7$ \num; the others
 sit on the ring near $|z|=2$ with the true zeros. On the axis the fake is a real function, so every sign change is a zero
 \Lean. Middle: zeros of the twin slice $P_x(w)=\sum_{p\le x}w^{\Omega(p+2)}$ (divided by $w$) with $|w|<2.6$; none near the
@@ -728,11 +731,12 @@ Figure~\ref{fig:zeros} answers. Inside $|z|<1.95$ the fake's zeros lie on the im
 Figure~\ref{fig:plane}.
 The reason is elementary, much weaker than the Lee--Yang theorem: on that axis the fake equals
 $2\operatorname{Re}\mathrm{gen}_x(iy)$, a real function, so every sign change is a zero \Lean. Inside $|z|<1.95$ the true functions have no
-zeros near that line \num{} (near $|z|=2$ zeros appear everywhere, including close to the axis). And the quantity at the heart of the problem, $\sum_{p\le x}\lambda(p+2)$, is reflected, to
+zeros within $0.25$ of that line (the nearest is at $\operatorname{Re}z\approx-0.39$) \num; near $|z|=2$ zeros appear
+everywhere, including close to the axis. And the quantity at the heart of the problem, $\sum_{p\le x}\lambda(p+2)$, is reflected, to
 first order, in the position of the slice's zero near $-1$ \heur.
 
 \begin{takeaway}
-\textbf{What the zeros say.} A breakthrough, in this language, would be a theorem keeping zeros away from the imaginary
+\textbf{What the zeros say.} A breakthrough, in this language, could take the form of a theorem keeping zeros away from the imaginary
 axis. The obvious ways physics proves such theorems (product structures, cluster expansions, positivity) each reduce, in
 the cases we examined, to sieve information or to an Euler product, and proving a zero-free strip directly appears to
 cost as much as the original problem \heur. The picture is exact; it is not yet a method.
@@ -812,8 +816,8 @@ reader. Its value is the precise location of each wall, the formal statements, a
 Möbius function ($\lambda$ on squarefree $n$, $0$ otherwise); $\log p$ if $n$ is a power of $p$, else $0$.
 \item[Sieve information, level.] The counts of multiples $A_d$ for $d\le D$, with small average error; $D=x^\theta$ is the
 level (Fig.~\ref{fig:ruler}). Also called Type~I information.
-\item[Type II (bilinear) information.] Estimates for sums $\sum\alpha_m\beta_n a_{mn}$ with arbitrary coefficients; what
-breaks parity (\S\ref{sec:typeII}, row 7 of Fig.~\ref{fig:matrix}).
+\item[Type II (bilinear) information.] Estimates for sums $\sum\alpha_m\beta_n a_{mn}$ with arbitrary coefficients; the kind
+of information that can break parity (\S\ref{sec:typeII}, row 7 of Fig.~\ref{fig:matrix}).
 \item[Bombieri--Vinogradov, Elliott--Halberstam (EH).] Primes are well distributed in progressions to level $x^{1/2}$
 (theorem), to almost $x$ (conjecture).
 \item[Selberg--Delange.] The prime number theorem for $\sum z^{\Omega(n)}$: from its Dirichlet series $\zeta(s)^z\times$
@@ -823,7 +827,8 @@ breaks parity (\S\ref{sec:typeII}, row 7 of Fig.~\ref{fig:matrix}).
 in Fig.~\ref{fig:bars}.
 \item[Chowla's conjecture.] $\lambda(n)\lambda(n+h)$ averages to $0$; believed, open (log-averaged form: Tao).
 \item[RH, GRH, Siegel zero.] The Riemann hypothesis; its generalisation to Dirichlet $L$-functions; a hypothetical real zero
-very close to $1$ that GRH excludes (it would imply twin primes, Heath-Brown \cite{HB83}).
+very close to $1$ that GRH excludes (an infinite sequence of such zeros would imply twin primes, Heath-Brown \cite{HB83};
+source not opened).
 \item[Gowers norms, $U^2$.] Measures of how a function correlates with itself over all shifts; the engine behind results on
 patterns in primes.
 \item[Entropy decrement, bulk, exceptional set.] Tao's method for sign patterns of $\lambda$; it needs a prime factor in
@@ -837,8 +842,9 @@ whose rank bounds the number of independent rational points, with the same parit
 
 \section{Formal statements (Lean 4 / Mathlib)}\label{app:lean}
 Project \texttt{research/lean/Parity}. Each theorem builds without \texttt{sorry} on \texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound}; hypotheses are named \texttt{hyp\_*} and passed as arguments. The check of
-each statement against its informal reading by a second reader is pending.
+\texttt{Classical.choice}, \texttt{Quot.sound}; hypotheses are named \texttt{hyp\_*} and passed as arguments. The statements were
+checked against their informal readings by a fresh AI reader on 8 December 2026, except the \texttt{*\_dense} barrier
+theorems and \texttt{gap2Gen\_*}, added after that check; no person has checked any statement.
 {\small\sloppy
 \begin{itemize}
 \item \texttt{twinPrimeConjecture\_iff\_countUnbounded}: the conjecture iff the twin count is unbounded.
@@ -867,7 +873,7 @@ vanishes only at $-1$.
 Every bibliographic field below was checked on 8 December 2026 against an online record (Crossref, zbMATH Open or the
 arXiv API); the queries and records are in \texttt{data/refs-verification.md}. The bracket gives our reading status:
 \emph{AI reading} = the source was opened and the cited passage read by an AI reader; \emph{via report} = known through
-another source's account; \emph{not opened} = cited for a well-known statement, source not opened by us. The full
+another source's account; \emph{abstract only} = only the abstract was read; \emph{not opened} = cited for a well-known statement, source not opened by us. The full
 catalogue of 43 parity-breaking results and every reading record are in the project repository
 (\texttt{research/LITERATURE.md}, \texttt{research/literature-rounds/}).
 \begin{thebibliography}{99}\small
