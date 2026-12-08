@@ -81,3 +81,20 @@ misstated; Merikoski n²+1 paper wrongly listed as a parity break, now the Gauss
 an infinite sequence is needed; HB83 not opened, said so), S3 (twin-barrier label omitted `hyp_twinsDense`; repaired
 statements not yet checked) applied; M1–M18 applied. 22 pages. Remaining before a human expert: statement check of
 `BarrierDense.lean`.
+
+## 2026-12-08 — outside review (Gemini) and the author's direction on disclosure
+
+Reichardt forwarded an outside review by another AI system and directed: drop reading-status and "who read it"
+statements from the paper (kept in the repository: LITERATURE.md, refs.tex, refs-verification.md, reviews/); keep a
+standard AI-use statement. Content points adopted: trinity section scoped to multiplicative fakes, with the Buchstab /
+Möbius alternation as the structural source and the (s−1)^{−z} explanation of 1/Γ; Harman's sieve and Ford–Maynard's
+Type I/II map added (lower bounds need less than FI's asymptotic sieve; the gap for {p+2} is Type II, not level);
+precision budget corrected for small r (at r ≍ 1/log log x no size saving, but edge information); abstract no longer
+claims one coordinate system for everything; zeros given their elementary origins (Jentzsch–Szegő-type ring, n = 1,
+first-order root); Gowers: infinite complexity; Helfgott's formula explained; Selmer moments as an indeterminate moment
+problem; the empty cell unified as "degree two in one free variable" (with n² + 1), ternary Goldbach added; joint-law
+caption corrected (F includes Γ factors; the coefficient extraction is a routine Cauchy argument); physics pattern
+paragraph dropped; private paths replaced by "the accompanying repository"; figure defects fixed. Not adopted: the
+claim that Fact 1(b) fails at z = −1 (the Lean form |gen(z)| ≤ ε|gen(−z)| has no division; the text now says so).
+Open before submission: the primary sources behind the [lit] statements should be read by the author or a specialist;
+the repository must be archived publicly (DOI) for "the accompanying repository" to be citable.
