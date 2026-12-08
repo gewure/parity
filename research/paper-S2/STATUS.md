@@ -45,3 +45,9 @@ pole residues; Hankel loop with Cauchy bounds; the far contour, exp(−c′√lo
 Proof read: no fatal finding; F1–F3 repaired (Hankel radius 1/log H; δ < min|s_{p,m}|; non-circular c₀ from a zero-free
 region valid for all t); F4–F10 applied. Status: theorem with a written proof, read by AI instances only. Next: a re-read
 of the repaired §4A, the two citations read in the source, a person.
+
+## 2026-12-08 (specialist summary)
+
+`SPECIALIST-SUMMARY.md` drafted: statement, checks, unchecked points, four questions for a specialist. Not for circulation
+until the fifth reading is processed and Reichardt has read it.
+
