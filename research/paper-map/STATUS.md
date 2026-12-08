@@ -45,3 +45,12 @@ study of these zeros found), the parity-versus-trinity statement via 1/Γ (no ch
 4. Reichardt reads before anything leaves the repository.
 
 ## 2026-12-08 — created
+
+## 2026-12-08 — first draft
+
+`main.tex` (15 pages, 13 figures, 1 table), compiled with tectonic; every figure from `scripts/make_figures.py`
+(data in `data/`, quoted numbers in `data/numbers.tex`; three independent twin counts to 10⁶ agree: 8169). Figures: the
+sieve and Type I data; Selberg's fake (strip); the parity half-plane (heat map); the checkerboard; Lee–Yang zeros and the
+moving parity dial; parity vs trinity footprints; the requirement matrix; one bar among shifts; edge and bulk; integers
+as polynomials with carries; Selmer laws with equal moments; the empty cell. Not read by anyone outside the session.
+Next: fresh didactic/adversarial reading; formatted bibliography; statement check of the cited Lean theorems.

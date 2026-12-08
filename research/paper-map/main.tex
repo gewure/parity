@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{colormaps}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\captionsetup{font=small,labelfont=bf,width=.95\textwidth}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{plus}{HTML}{1D4ED8}
+\definecolor{minus}{HTML}{EA580C}
+\definecolor{wall}{HTML}{B91C1C}
+\definecolor{soft}{HTML}{F1F5F9}
+\definecolor{ok}{HTML}{15803D}
+
+\newcommand{\Lean}{\textsf{\color{plus}[Lean]}}
+\newcommand{\lit}{\textsf{\color{black!70}[lit]}}
+\newcommand{\num}{\textsf{\color{minus}[num]}}
+\newcommand{\here}{\textsf{\color{ok}[here]}}
+\newcommand{\heur}{\textsf{\color{black!50}[heur]}}
+
+\newtheorem{fact}{Fact}
+\theoremstyle{definition}
+\newtheorem*{keypoint}{In one sentence}
+
+\newenvironment{takeaway}{\par\smallskip\noindent\begin{minipage}{\linewidth}\colorbox{soft}\bgroup\begin{minipage}{.97\linewidth}\smallskip\small}{\smallskip\end{minipage}\egroup\end{minipage}\par\smallskip}
+
+\input{data/numbers.tex}
+
+\title{Where the parity barrier sits\\[4pt]\large A map of what each kind of information can see,\\ drawn around the twin prime conjecture}
+\author{Jasper Reichardt\thanks{Produced with extensive use of an AI system (Anthropic Claude) for derivations, code,
+numerics, formal proofs and drafting; see \S\ref{sec:how}. Not refereed. No human specialist has read this text.}}
+\date{Draft, 8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sieve methods count primes by looking at how a set of integers distributes in arithmetic progressions. Since Selberg it
+has been known that this information cannot tell the primes apart from a ``fake'' set of integers that contains no
+primes at all: the \emph{parity barrier}. This paper is a map of that barrier, drawn for the twin prime conjecture. It
+contains no proof of anything about twin primes. What it offers is a single coordinate system in which every kind of
+information we tried has a visible region, pictures of where each region ends, formal (Lean) proofs of the exact
+statements behind the pictures, numerical experiments that anyone can rerun, a catalogue of the 43 known results that do
+break parity and of the one empty cell they leave, and an honest list of ideas that failed and why. The aim is didactic:
+to let a reader see the shape of the wall.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%======================================================================
+\section{The question and the wall, in one picture}
+%======================================================================
+
+A \emph{twin prime} pair is a pair of primes that differ by $2$: $(3,5)$, $(5,7)$, $(11,13)$, $(17,19)$, \dots{} Up to
+one million there are \twinsSix{} such pairs, up to ten million \twinsSeven{}. The \emph{twin prime conjecture} says the
+list never ends. It is open.
+
+The best tools we have for problems like this are \emph{sieves}. A sieve starts from all integers and removes those
+divisible by $2$, by $3$, by $5$, \dots{}; what survives is, roughly, the primes. To do this a sieve needs only one kind
+of information: for each modulus $d$, how many members of the set are divisible by $d$. We call this \emph{Type~I
+information}. It is remarkably powerful. It gives the right order of magnitude for twin primes as an upper bound, it
+proves that $p+2$ has at most two prime factors infinitely often (Chen), and together with other inputs it proves that
+prime gaps are bounded (Zhang, Maynard, Tao). But it never proves that a set contains a single prime.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=3.6cm,xmin=0.3,xmax=60.7,ymin=-0.2,ymax=2.2,ytick={0,1.5},yticklabels={$1+\lambda(n)$,$\lambda(n)$},
+  xtick={1,10,20,30,40,50,60},axis lines=none,clip=false,
+  colormap={pm}{color=(minus) color=(plus)}]
+\addplot[scatter,only marks,mark=square*,mark size=3.1pt,point meta=\thisrow{lam}] table[x=n,y expr=1.5]{data/strip.dat};
+\addplot[only marks,mark=*,mark size=1.1pt,white] table[x=n,y expr=1.5,restrict expr to domain={\thisrow{prime}}{1:1}]{data/strip.dat};
+\addplot[ybar,bar width=4.5pt,fill=plus!60,draw=none] table[x=n,y expr=0.35*\thisrow{weight}]{data/strip.dat};
+\node[anchor=east,font=\small] at (axis cs:0,1.5) {$\lambda(n)$};
+\node[anchor=east,font=\small] at (axis cs:0,0.35) {$1+\lambda(n)$};
+\pgfplotsinvokeforeach{1,10,20,30,40,50,60}{\node[font=\scriptsize,anchor=north] at (axis cs:#1,-0.05) {#1};}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Selberg's fake.} Top row: the Liouville function $\lambda(n)=(-1)^{\Omega(n)}$ for $n\le 60$, where
+$\Omega(n)$ counts prime factors with multiplicity (blue $+1$: an even number of prime factors; orange $-1$: odd; white
+dots: primes). Bottom: the weights $1+\lambda(n)$, which keep exactly the integers with an even number of prime factors
+and give every prime weight $0$. Because $\lambda$ is ``balanced'' in every arithmetic progression, the bottom row has the
+same Type~I information as the constant sequence $1$. A sieve cannot tell them apart; one contains all primes, the other
+none. Data: \texttt{scripts/make\_figures.py}.}\label{fig:strip}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.56cm,y=0.56cm]
+\input{data/sieve_grid.tex}
+\end{tikzpicture}\hspace{0.4cm}
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=6.2cm,ybar,bar width=5pt,xlabel={modulus $d$},ylabel={multiples of $d$ up to $10^5$},xtick={1,...,12},ymode=log,
+  legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east,fill=white},ymin=5000]
+\addplot[fill=black!35,draw=none] table[x=d,y=one]{data/typeI.dat};
+\addplot[fill=plus!70,draw=none] table[x=d,y=fake]{data/typeI.dat};
+\legend{all integers,Selberg's fake $1+\lambda$}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{What a sieve sees.} Left: the sieve of Eratosthenes up to $100$. Removing multiples of $2,3,5,7$ (blue
+shades, darker for larger primes) leaves the primes (red). Right: the only information a sieve uses is how many members
+of a set are multiples of each $d$ (``Type~I information''). The grey bars count all integers up to $10^5$, the blue
+bars count Selberg's fake (Figure~\ref{fig:strip}), which contains no primes. The bars agree to within a fraction of a
+percent for every $d$ --- and they keep agreeing as $x$ grows. Data: \texttt{data/sieve.dat}, \texttt{data/typeI.dat}.}\label{fig:sieve}
+\end{figure}
+
+Figure~\ref{fig:sieve} shows what a sieve sees, and Figure~\ref{fig:strip} shows why that is not enough. Selberg's weights $1+\lambda(n)$ are $2$ on integers with an even number of prime
+factors and $0$ on those with an odd number, primes included. Because $\lambda$ cancels in every arithmetic progression
+(this is the prime number theorem in progressions), the weighted set looks, to a sieve, exactly like the set of all
+integers. Any argument that uses only Type~I information must therefore give the same answer for both, and one of them
+has no primes. For twin primes the same trick works with the weights $1-\lambda(n)\lambda(n+2)$, which vanish whenever
+$n$ and $n+2$ are both prime (Polymath8b). This is the \emph{parity barrier}.
+
+\begin{takeaway}
+\textbf{The wall in one sentence.} Sieve information cannot see whether an integer has an even or an odd number of prime
+factors --- and a prime is exactly an integer with \emph{one} prime factor, an odd number.
+\end{takeaway}
+
+\paragraph{What this paper is.} It is a map. We fix one coordinate system (\S\ref{sec:plane}) in which every method has
+a visible region, and we draw where each region ends (\S\ref{sec:kinds}). We prove the exact statements behind the
+pictures in the proof assistant Lean, we compute what can be computed, and we catalogue the known results that do get
+past the wall (\S\ref{sec:cell}). The catalogue leaves one cell empty, and twin primes sit in it. Section~\ref{sec:tried}
+lists the ideas we tried and why each one failed; \S\ref{sec:checklist} turns the map into a checklist for new ideas.
+
+\paragraph{How to read the labels.} Every statement carries one of five labels: \Lean{} (formally verified in Lean~4 with
+Mathlib; theorem names in Appendix~\ref{app:lean}), \lit{} (a published result, read in its source), \here{} (proved on
+paper in this project and read adversarially by AI instances, not by a person), \num{} (a finite computation; it is
+evidence for nothing asymptotic), \heur{} (a heuristic).
+
+%======================================================================
+\section{A coordinate system: the $z$-plane}\label{sec:plane}
+%======================================================================
+
+The idea that started this project was to leave the two values $\pm1$ of $\lambda$ behind and keep the full information
+of $\Omega(n)$. A clean way to do that is a generating function. For a complex number $z$ put
+\[
+  \mathrm{gen}_x(z)=\sum_{n\le x} z^{\Omega(n)}, \qquad G_x(z,w)=\sum_{n\le x} z^{\Omega(n)}\,w^{\Omega(n+2)} .
+\]
+The coefficient of $z^1$ in $\mathrm{gen}_x$ counts primes; the coefficient of $z^1w^1$ in $G_x$ counts twin pairs
+\Lean. Setting $z=-1$ gives back $\lambda$: $\mathrm{gen}_x(-1)=\sum_{n\le x}\lambda(n)$. So $z$ is a dial: at $z=1$ it
+counts everything, at $z=-1$ it measures parity, and near $z=0$ it isolates the integers with few prime factors.
+
+\paragraph{The fake is a rotation.} Selberg's fake in these coordinates is
+\[
+  \sum_{n\le x}(1+\lambda(n))\,z^{\Omega(n)}=\mathrm{gen}_x(z)+\mathrm{gen}_x(-z),
+\]
+which is an \emph{even} function of $z$ \Lean. The ambiguity a sieve cannot resolve is the map $z\mapsto -z$: a rotation by
+$180^\circ$. (A mirror would be $z\mapsto\bar z$; the two agree only on the imaginary axis, and that line will be the
+boundary of everything that follows.) For pairs the fake is $G(z,w)-G(-z,-w)$, odd under the double rotation \Lean.
+
+\paragraph{Where the fake hides.} By the Selberg--Delange method \lit, for $|z|<2$,
+\[ \mathrm{gen}_x(z)\approx \frac{H(z)}{\Gamma(z)}\, x\,(\log x)^{z-1}. \]
+The size is governed by $(\log x)^{\operatorname{Re} z}$. On the right half-plane, $\mathrm{gen}(-z)$ is smaller than
+$\mathrm{gen}(z)$ by a power of $\log x$, so adding the fake changes nothing visible; on the left half-plane the fake
+\emph{dominates}; and on the imaginary axis the two have exactly the same size, for every $x$ \Lean. Figure~\ref{fig:plane}
+shows this for $x=10^6$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=8.6cm,view={0}{90},axis equal image,xmin=-1.9,xmax=1.9,ymin=-1.9,ymax=1.9,
+  xlabel={$\operatorname{Re} z$},ylabel={$\operatorname{Im} z$},colorbar,colorbar style={ylabel={$\log_{10}|\mathrm{gen}(-z)|/|\mathrm{gen}(z)|$},ylabel style={font=\scriptsize}},
+  colormap={div}{color=(plus) color=(white) color=(minus)},point meta min=-3,point meta max=3,unbounded coords=jump]
+\addplot3[surf,shader=flat corner,mesh/ordering=y varies] table[x=x,y=y,z=c,meta=c]{data/ratio.dat};
+\draw[very thick,black] (axis cs:0,-1.85) -- (axis cs:0,1.85);
+\node[font=\scriptsize,fill=white,inner sep=1pt] at (axis cs:1.05,1.35) {sieve sees};
+\node[font=\scriptsize,fill=white,inner sep=1pt] at (axis cs:-1.05,1.35) {blind};
+\fill (axis cs:0.9,0.5) circle (1.6pt) node[right,font=\scriptsize] {$z$};
+\fill (axis cs:-0.9,-0.5) circle (1.6pt) node[left,font=\scriptsize] {$-z$};
+\draw[-{Stealth[length=4pt]},thick] (axis cs:0.9,0.5) arc[start angle=29,end angle=209,radius=1.03];
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The parity half-plane.} Colour shows how much larger Selberg's fake term $\mathrm{gen}(-z)$ is than the
+true term $\mathrm{gen}(z)$, for $x=10^6$ ($\log_{10}$ scale): blue where the fake is negligible, orange where it
+dominates. The black line is the imaginary axis, where the two are \emph{exactly} equal in size \Lean. The arrow is the
+rotation $z\mapsto -z$ that a sieve cannot detect. Primes live at the origin, on the boundary. Data:
+\texttt{data/ratio.dat}.}\label{fig:plane}
+\end{figure}
+
+\begin{fact}[The parity half-plane, P1]\label{fact:P1}
+Information that does not distinguish $z$ from $-z$ can resolve $\mathrm{gen}_x$ only where the fake is negligible: the
+open right half-plane. The prime count is the derivative at $z=0$, which sits on the boundary; it is the \emph{odd} part
+of $\mathrm{gen}_x$, obtained by comparing ``$+0$'' with ``$-0$'' --- and a sieve cannot tell $+0$ from $-0$.
+\Lean{} (exact on the imaginary axis; on compact subsets of the two half-planes under Selberg--Delange). The content is
+classical (Selberg; Bombieri's asymptotic sieve); the packaging as a half-plane was not found in the sources we opened.
+\end{fact}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=A,width=6.4cm,height=6.4cm,view={0}{90},axis equal image,xmin=-0.5,xmax=7.5,ymin=-0.5,ymax=7.5,
+  xlabel={$\Omega(n)$},ylabel={$\Omega(n+2)$},title={\small all $n\le 10^6$},colormap/viridis,point meta min=0,point meta max=5.5,
+  unbounded coords=jump,xtick={0,...,7},ytick={0,...,7}]
+\addplot[matrix plot*,mesh/cols=8,point meta=explicit] table[x=a,y=b,meta=c]{data/joint.dat};
+\draw[wall,very thick] (axis cs:0.5,0.5) rectangle (axis cs:1.5,1.5);
+\end{axis}
+\begin{axis}[at={(A.east)},anchor=west,xshift=1.1cm,width=6.4cm,height=6.4cm,view={0}{90},axis equal image,xmin=-0.5,xmax=7.5,ymin=-0.5,ymax=7.5,
+  xlabel={$\Omega(n)$},title={\small the gap-2 fake $1-\lambda(n)\lambda(n+2)$},colormap/viridis,point meta min=0,point meta max=5.5,
+  unbounded coords=jump,xtick={0,...,7},ytick={0,...,7},colorbar,colorbar style={ylabel={$\log_{10}$ count},ylabel style={font=\scriptsize}}]
+\addplot[matrix plot*,mesh/cols=8,point meta=explicit] table[x=a,y=b,meta=c]{data/fake.dat};
+\draw[wall,very thick] (axis cs:0.5,0.5) rectangle (axis cs:1.5,1.5);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The checkerboard.} Left: how often $(\Omega(n),\Omega(n+2))=(a,b)$ for $n\le10^6$. The red square is
+$(1,1)$: the \twinCellSix{} twin pairs. Right: the same table under the fake weights $1-\lambda(n)\lambda(n+2)$, which
+double the cells with $a+b$ odd and erase the cells with $a+b$ even --- a checkerboard, with the twin cell on a white
+square. Sieve information cannot tell the two tables apart. Data: \texttt{data/joint.dat}, \texttt{data/fake.dat}.}\label{fig:checker}
+\end{figure}
+
+\paragraph{The checkerboard.} For twin primes the picture is a table rather than a line. Figure~\ref{fig:checker}
+shows the joint table of $(\Omega(n),\Omega(n+2))$ and what the fake does to it: it erases every cell with $a+b$ even,
+including the twin cell $(1,1)$, and doubles the rest. A sieve sees only sums of this table that are blind to the
+checkerboard pattern. In the $z$-plane language, twin primes sit at the origin of the line $w=-z$, where the coefficient
+of $z^2$ in $G(z,-z)$ is exactly minus the twin count \Lean.
+
+%======================================================================
+\section{The same wall, seen through zeros}\label{sec:zeros}
+%======================================================================
+
+Physicists study a system through the complex zeros of its partition function (Lee and Yang, 1952). Our generating
+functions are partition functions of a ``gas'' whose particles are prime factors (the ``primon gas''; $z$ is the
+fugacity, $\Omega(n)$ the particle number). Where are their zeros?
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=6.6cm,axis equal image,xmin=-2.6,xmax=2.6,ymin=-2.6,ymax=2.6,xlabel={$\operatorname{Re}$},ylabel={$\operatorname{Im}$},
+  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=1},title={\small Lee--Yang zeros, $x=10^7$}]
+\draw[black!30] (axis cs:0,-2.6) -- (axis cs:0,2.6);
+\draw[black!30] (axis cs:-2.6,0) -- (axis cs:2.6,0);
+\draw[black!25,dashed] (axis cs:0,0) circle[radius=2];
+\addplot[only marks,mark=*,mark size=2.2pt,plus] table[x=re,y=im]{data/zeros_gen.dat};
+\addplot[only marks,mark=square*,mark size=2pt,minus] table[x=re,y=im]{data/zeros_fake.dat};
+\addplot[only marks,mark=triangle*,mark size=2.6pt,ok] table[x=re,y=im]{data/zeros_slice.dat};
+\legend{$\mathrm{gen}_x(z)$, fake $\mathrm{gen}_x(z)+\mathrm{gen}_x(-z)$, slice $P_x(w)/w$}
+\end{axis}
+\end{tikzpicture}\hspace{.2cm}
+\begin{tikzpicture}
+\begin{axis}[width=6.2cm,height=6.6cm,xmin=-2.3,xmax=0.4,ymin=-2.2,ymax=2.2,xlabel={$\operatorname{Re} w$},
+  title={\small moving the parity dial $d$ from $0$ to $-1$},colorbar,colorbar style={ylabel={$d$},ylabel style={font=\scriptsize}},
+  colormap={dd}{color=(minus) color=(black!20) color=(plus)},point meta min=-1,point meta max=0]
+\draw[black!30] (axis cs:0,-2.2) -- (axis cs:0,2.2);
+\addplot[scatter,only marks,mark=*,mark size=1.1pt,point meta=\thisrow{d}] table[x=re,y=im]{data/traj.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Left: the zeros.} Blue: zeros of $\mathrm{gen}_x$; one sits at $-1/\pi(x)$ (invisible at this scale), one near $-1$ (its distance from $-1$
+measures $\sum\lambda(n)$), the rest on a ring near $|z|=2$, where the gas ``condenses'' into its cheapest particle, the
+prime $2$. Orange: the fake's zeros lie \emph{exactly on the imaginary axis} \Lean, like the Lee--Yang zeros of an Ising
+magnet, whose $\mathbb Z/2$ spin-flip symmetry is the analogue of $z\mapsto -z$. Green: zeros of the twin slice
+$P_x(w)=\sum_{p\le x}w^{\Omega(p+2)}$ (divided by $w$); none near the imaginary axis. \textbf{Right:} weighting twin pairs
+by $1+d$ and running $d$ from $0$ (blue) to $-1$ (orange, the fake), $x=10^6$: a zero on the negative real axis runs into
+the origin (at $d=-0.9$ it sits at \edgeZeroMeasured, predicted \edgeZeroPredicted) and a line of zeros moves onto the
+imaginary axis. \num. Data: \texttt{data/zeros\_*.dat}, \texttt{data/traj.dat}.}\label{fig:zeros}
+\end{figure}
+
+Figure~\ref{fig:zeros} answers. The fake has its zeros exactly on the imaginary axis --- the boundary of
+Figure~\ref{fig:plane} --- because on that line it equals $2\operatorname{Re}\mathrm{gen}_x(iy)$, a real function, and
+every sign change is a zero \Lean. The true functions have no zeros near that line \num. And the quantity at the heart of
+the problem, $\sum_{p\le x}\lambda(p+2)$, is literally the position of a zero: the green zero near $-1$.
+
+\begin{takeaway}
+\textbf{What the zeros say.} A breakthrough, in this language, would be a theorem that keeps zeros away from the
+imaginary axis. We checked the obvious ways physics proves such theorems (product structures, cluster expansions,
+positivity): each one reduces to sieve information or to an Euler product, and proving the zero-free strip directly costs
+exactly as much as the original problem (\S\ref{sec:budget}). The picture is exact; it is not yet a method.
+\end{takeaway}
+
+%======================================================================
+\section{Why a parity, and not a trinity?}\label{sec:trinity}
+%======================================================================
+
+If the wall is about ``even or odd'', why not ``remainder mod $3$''? Replace $-1$ by a cube root of unity
+$\omega=e^{2\pi i/3}$ and build the analogous fake $f_3(n)=1-\cos\big(2\pi(\Omega(n)-1)/3\big)$: it is non-negative, it
+vanishes on every prime, and its average is $1+o(1)$. Is it invisible to sieves too?
+
+No, and the reason is a single fact about the Gamma function. The average of $z^{\Omega(n)}$ is governed by $1/\Gamma(z)$,
+which vanishes only at $0,-1,-2,\dots$ \lit. On the unit circle --- where all the roots of unity live --- \emph{the only
+such point is $-1$} \Lean. So $\lambda=(-1)^{\Omega}$ is the one ``$k$-ity'' whose average cancels completely; the
+average of $\omega^{\Omega(n)}$ is of size $x(\log x)^{-3/2}$, which sieve data detect.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5.6cm,xmode=log,ymode=log,xlabel={moduli $d\le D$},ylabel={$\sum_{d\le D}|R(d)|$},
+  legend style={font=\scriptsize,at={(1.03,0.5)},anchor=west},xmin=1,xmax=1000]
+\addplot[thick,minus,mark=square*,mark size=1.4pt] table[x=D,y=trinity]{data/footprint.dat};
+\addplot[thick,plus,mark=*,mark size=1.4pt] table[x=D,y=parity]{data/footprint.dat};
+\addplot[dashed,black,domain=1:1000] {\piSix};
+\legend{trinity fake $1-\cos(2\pi(\Omega-1)/3)$, parity fake $1+\lambda$, number of primes $\pi(10^6)$}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Footprints in the sieve data.} For each fake, $R(d)$ is the difference between how many (weighted)
+multiples of $d$ it has and how many the constant sequence has, $x=10^6$. The parity fake leaves a footprint far below
+the number of primes it hides (\footParityHundred{} at $D=100$); the trinity fake's footprint exceeds it
+(\footTrinityHundred{} against $\pi(10^6)=\piSix$). A sieve would notice the trinity fake. \num. Data:
+\texttt{data/footprint.dat}.}\label{fig:trinity}
+\end{figure}
+
+\begin{takeaway}
+\textbf{The barrier is a parity because $-1$ is the only root of unity that lands on a pole of $\Gamma$.} A ``trinity
+barrier'' does not exist (Figure~\ref{fig:trinity}).
+\end{takeaway}
+
+%======================================================================
+\section{Kinds of information, and where each one stops}\label{sec:kinds}
+%======================================================================
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=2.25cm,y=0.66cm,font=\small,scale=0.88,transform shape]
+\foreach \c/\t in {1/{the edge\\(few factors)},2/{the sign\\(parity of $\Omega$)},3/{one fixed\\shift $h=2$}} {
+  \node[align=center,font=\scriptsize\bfseries,text width=1.9cm] at (\c+1.55,1.0) {\t};}
+\foreach \r/\m/\a/\b/\cc in {
+  1/{sieve (Type I)}/1/0/1,
+  2/{one variable (Euler products, RH)}/1/1/0,
+  3/{averages over the shift}/1/1/0,
+  4/{bulk sign methods (Tao et al.)}/0/1/1,
+  5/{Gowers norms, inverse theorems}/1/1/0,
+  6/{GL(2) spectral / dispersion}/1/1/0,
+  7/{bilinear (Type II) for $p+2$}/1/1/1,
+  8/{function fields $\mathbb F_q[T]$ (Pellet)}/1/1/1,
+  9/{Siegel zero (excluded by GRH)}/1/1/1} {
+  \node[anchor=east,align=right] at (2.05,-\r) {\m};
+  \foreach \v [count=\c] in {\a,\b,\cc} {
+    \ifnum\v=1 \fill[ok!55] (\c+1.1,-\r-0.42) rectangle (\c+2.0,-\r+0.42); \node at (\c+1.55,-\r) {\checkmark};
+    \else \fill[wall!25] (\c+1.1,-\r-0.42) rectangle (\c+2.0,-\r+0.42); \node at (\c+1.55,-\r) {$\times$}; \fi}}
+\draw[wall,very thick,rounded corners] (2.06,-7.5) rectangle (5.04,-6.5);
+\node[anchor=west,font=\scriptsize,wall,align=left] at (5.1,-7) {would suffice;\\nothing known};
+\draw[black!50,rounded corners] (2.06,-9.5) rectangle (5.04,-7.55);
+\node[anchor=west,font=\scriptsize,align=left] at (5.1,-8.5) {suffice, but not\\available over $\mathbb Z$};
+\end{tikzpicture}
+\caption{\textbf{The requirement matrix.} Twin primes need all three columns at once: information about integers with
+few prime factors (the \emph{edge}), about the parity of their number (the \emph{sign}), at one \emph{fixed} shift. Each
+known kind of information is missing at least one, except three: bilinear (Type~II) estimates for the shifted primes,
+which would suffice but are not known (\S\ref{sec:typeII}); function fields, where they hold but have no integer
+version (\S\ref{sec:ff}); and a Siegel zero, which GRH excludes.}\label{fig:matrix}
+\end{figure}
+
+Figure~\ref{fig:matrix} is the map in one table. Each row is a kind of information; the three columns are what twin
+primes need. We go through the rows.
+
+\subsection{One variable at a time}
+Everything about $n$ alone is in good shape: the prime number theorem, primes in progressions, and under the Riemann
+hypothesis error terms of size $x^{1/2+\varepsilon}$. In the $z$-plane, Selberg--Delange \emph{does} break parity in one
+variable, because $\sum z^{\Omega(n)}n^{-s}=\zeta(s)^z\times(\text{harmless})$ and the zero-free region of $\zeta$ is
+analytic, not sieve, information \lit. What fails for pairs is the \emph{Euler product}: $n\mapsto z^{\Omega(n)}w^{\Omega(n+2)}$
+is not multiplicative, so nothing like $\zeta(s)^z$ exists. Assuming RH and GRH (which we did throughout, see
+\S\ref{sec:how}) improves levels and error terms but gives no twin statement: statistics of zeros are equivalent to
+\emph{averaged} prime-pair statistics, never to a fixed gap \lit.
+
+\subsection{Averages over the shift: seeing the landscape, not the bar}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=5.2cm,ybar,bar width=3pt,xmin=0,xmax=122,ymin=0,xlabel={shift $h$},ylabel={pairs $p,p+h\le10^6$},
+  legend style={font=\scriptsize,at={(0.5,1.03)},anchor=south,legend columns=3}]
+\addplot[fill=plus!55,draw=none] table[x=h,y=count]{data/pairs.dat};
+\addplot[sharp plot,mark=none,thick,black] table[x=h,y=predicted]{data/pairs.dat};
+\addplot[fill=wall,draw=none] coordinates {(2,\pairsTwoSix)};
+\legend{counted,Hardy--Littlewood prediction,the twin bar $h=2$}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{One bar.} Prime pairs $(p,p+h)$ up to $10^6$ for even $h\le120$, and the Hardy--Littlewood prediction
+(the black line; the jumps come from the ``singular series'', i.e.\ divisibility by $3,5,7,\dots$). Averaging methods
+prove that \emph{almost all} bars have the predicted height. The conjecture is about \emph{one} bar (red: \pairsTwoSix{}
+counted, \pairsTwoPredSix{} predicted). \num. Data: \texttt{data/pairs.dat}.}\label{fig:bars}
+\end{figure}
+
+If we average over the gap $h$, much more is known: prime pairs $(p,p+h)$ have the predicted frequency for almost all
+$h$ in long enough windows (Matomäki--Radziwi\l\l--Tao; under GRH even in windows of length $(\log x)^{6}$) \lit.
+Figure~\ref{fig:bars} shows what that means: these methods see the landscape of bars, not a single bar. Three things stop
+them at $h=2$:
+\begin{enumerate}
+\item \emph{The floor.} Below windows of length about $\log x$ averaging fails even under GRH \lit.
+\item \emph{The collapse.} Going from ``almost all $h$'' to ``$h=2$'' needs an exceptional set smaller than one element;
+known methods leave about $\sqrt H$ exceptions \lit.
+\item \emph{Invisibility.} Gowers norms and inverse theorems, the modern engine for patterns in primes, measure
+correlations averaged over shifts. A complete absence of twins changes them by $O(1/x)$ \here.
+\end{enumerate}
+The only exact link between different shifts that respects $\Omega$ is dilation: multiplying $n$ and $n+2$ by a prime $p$
+turns shift $2$ into shift $2p$, at a cost of the factor $zw$ \here. On the unit circle $|z|=|w|=1$ that cost is
+nothing (which is why entropy-decrement methods reach Chowla's conjecture on average); at the twin corner $z,w\to0$ it
+is everything.
+
+\subsection{The edge and the bulk}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=H,width=7.4cm,height=5.4cm,ybar,bar width=7pt,xlabel={$\Omega(n)$},ylabel={count},title={\small $n\le10^6$},xmin=0.3,xmax=10.7,ymin=0,
+  xtick={1,...,10},scaled y ticks=base 10:-5]
+\addplot[fill=plus!45,draw=none] table[x=k,y=count]{data/omega_hist.dat};
+\addplot[fill=wall,draw=none] coordinates {(1,\piSix)};
+\node[font=\scriptsize,anchor=south west,wall] at (axis cs:0.6,1.3e5) {edge: primes};
+\draw[wall,-{Stealth[length=3pt]}] (axis cs:1.1,1.3e5) -- (axis cs:1,0.85e5);
+\node[font=\scriptsize] at (axis cs:7.5,1.6e5) {bulk};
+\end{axis}
+\begin{axis}[at={(H.east)},anchor=west,xshift=1.3cm,width=7.4cm,height=5.4cm,ybar,bar width=7pt,xlabel={$\Omega(p+2)$},title={\small primes $p\le10^6$},xmin=0.3,xmax=10.7,ymin=0,
+  xtick={1,...,10}]
+\addplot[fill=plus!45,draw=none] table[x=k,y=count]{data/omega_p2.dat};
+\addplot[fill=wall,draw=none] coordinates {(1,\twinsSix)};
+\node[font=\scriptsize,anchor=south west,wall] at (axis cs:0.6,1.4e4) {twins};
+\draw[wall,-{Stealth[length=3pt]}] (axis cs:1.1,1.4e4) -- (axis cs:1,0.9e4);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Edge and bulk.} Left: how many integers up to $10^6$ have $k$ prime factors; the average is
+\meanOmega{} and grows like $\log\log x$ (\loglogSix{} here). Primes are the edge, $k=1$. Right: the same for $p+2$, $p$
+prime; twin primes are its edge. Modern sign methods work in the bulk and treat the edge as an exceptional set; sieves
+reach the edge but not the sign. \num. Data: \texttt{data/omega\_*.dat}.}\label{fig:edge}
+\end{figure}
+
+The most powerful recent methods (entropy decrement, divisibility graphs: Tao, Helfgott--Radziwi\l\l, Pilatte) do see the
+sign of $\lambda$ at a fixed shift --- but only on integers with many prime factors in prescribed ranges, the \emph{bulk}
+of Figure~\ref{fig:edge}. Integers without such factors form an exceptional set of density at least
+$(\log x)^{-1+o(1)}$, and every twin prime is in it \lit. Sieves are the mirror image: they reach the edge but not the
+sign.
+
+\subsection{A precision budget}\label{sec:budget}
+How much better than trivial must an estimate be? On the line $w=-z$ the twin count contributes $x(\log x)^{-2}$ at every
+radius $r=|z|$, while the trivial bound is $x(\log x)^{2r-2}$. A method must save a factor $(\log x)^{-2r}$ at some radius
+\num. Sieves save nothing; entropy methods save a small power of $\log x$, and only at $r=1$. This exchange rate is the
+same one the zero picture of \S\ref{sec:zeros} demands: a zero-free strip of width $\eta$ costs a saving of
+$(\log x)^{-2\eta}$.
+
+\subsection{Bilinear (Type~II) information}\label{sec:typeII}
+What would suffice is known precisely. Friedlander and Iwaniec's asymptotic sieve counts primes in a sequence given Type~I
+information to a high level and one \emph{bilinear} estimate, their condition (B): sums
+$\sum_m\big|\sum_{n}\gamma(n)\mu(mn)a_{mn}\big|$ must be small when $n$ is near $\sqrt x$ \lit. For $a_k=1[k-2\text{
+prime}]$ this is the twin prime conjecture. In their words: ``we have no idea how to prove (B)''. Decomposing $p$ with
+Heath-Brown's identity turns (B) into sums over the quadric $ab-mn=-2$; the part that remains open has no smooth variable
+at all \here.
+
+\subsection{Function fields, and the missing derivative}\label{sec:ff}
+Over polynomials with coefficients in a finite field, twin primes are a \emph{theorem} (Sawin--Shusterman) \lit. The
+parity-breaking step is Pellet's formula: the Möbius function of a polynomial $f$ is a character of its discriminant,
+which is built from the derivative $f'$. Since $(f+2)'=f'$, the derivative does not see the shift, and $\mu(f)$,
+$\mu(f+2)$ become characters to the \emph{same} modulus. Over the integers no such derivative exists (every derivation
+of $\mathbb Z$ is zero), and no character of $\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)$ can be $-1$ on all primes
+(Chebotarev) \here.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small,scale=0.92,transform shape]
+\node[draw,rounded corners,fill=soft,align=center] (n) at (0,0) {$n=1234$};
+\node[draw,rounded corners,fill=soft,align=center] (f) at (6.0,0) {$f_n(T)=T^3+2T^2+3T+4$};
+\draw[-{Stealth}] (n) -- node[above=2pt,font=\scriptsize] {digits} (f);
+\node[draw,rounded corners,fill=soft,align=center] (n2) at (0,-1.4) {$n+2=1236$};
+\node[draw,rounded corners,fill=soft,align=center] (f2) at (6.0,-1.4) {$f_{n+2}=f_n+2$};
+\draw[-{Stealth}] (n2) -- node[above,font=\scriptsize] {no carry} (f2);
+\node[align=left,ok,font=\scriptsize] at (11.0,-1.4) {$f'_{n+2}=f'_n$: the shift-\\invariant derivative \Lean};
+\node[draw,rounded corners,fill=soft] (m) at (0,-2.9) {$17\times18=306$};
+\node[draw,rounded corners,fill=soft] (g) at (6.0,-2.9) {$(T+7)(T+8)=T^2+15T+56$};
+\draw[-{Stealth}] (m) -- (g);
+\node[align=left,wall,font=\scriptsize] at (11.0,-2.9) {coefficients $15,56\ge10$:\\carries destroy factorisation};
+\end{tikzpicture}
+\caption{\textbf{Integers as polynomials with carries.} Reading the base-$10$ digits of $n$ as coefficients gives a
+polynomial $f_n$ with $f_n(10)=n$. Adding $2$ without a carry adds $2$ to the polynomial, so its derivative --- the
+ingredient of the function-field proof --- is unchanged \Lean. Multiplication is where it breaks: the product of digit
+polynomials matches the product of integers only up to carries, so the factorisation of $f_n$ is not that of $n$. Its
+``Möbius function'', computed by Pellet without factoring, shows no correlation with $\lambda(n)$ \num.}\label{fig:digits}
+\end{figure}
+
+There is one place where the integers do carry such a derivative: in their digits (Figure~\ref{fig:digits}). What fails
+there is multiplication, because of carries. In this language the integers are ``a polynomial ring with carries'', and
+transferring the function-field proof would require controlling carries in \emph{multiplication} --- a problem we have
+not found treated anywhere \here.
+
+\subsection{Elliptic curves and Selmer groups}
+Root numbers of elliptic curves are signs of functional equations, and in a one-parameter family they equal
+$\pm\lambda$ of a polynomial (Helfgott); the parity of the Selmer rank equals the root number (Dokchitser--Dokchitser)
+\lit. So parity questions about $\lambda(t^2-1)$ are questions about Selmer parity in a family. Two cautions. First,
+equidistribution in the whole family is binary Chowla, which is \emph{believed true and assumed} by the twin barrier; it
+gives no twin prime. The statement that would break parity is the one over the subfamily indexed by primes. Second, the
+two techniques that produce Selmer statistics both stop at the wall: \emph{moments} of Selmer sizes are blind to parity
+(Figure~\ref{fig:selmer}), and \emph{Markov-chain} methods obtain parity by counting prime factors mod $2$ --- the
+original problem. Underneath both: Selmer parity is the size of an alternating matrix mod $2$, and alternating forms have
+even rank in every characteristic \Lean, so none of the arithmetic in the matrix ever reaches the parity.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5cm,ybar,bar width=8pt,xlabel={$s=\dim\mathrm{Sel}_2$},ylabel={probability},xtick={0,...,6},ymin=0,
+  legend style={font=\scriptsize,at={(1.03,0.5)},anchor=west}]
+\addplot[fill=plus!60,draw=none] table[x=j,y=even]{data/selmer.dat};
+\addplot[fill=minus!70,draw=none] table[x=j,y=odd]{data/selmer.dat};
+\legend{even parity,odd parity}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Two laws with the same moments.} In the standard random model of Selmer groups, the law of
+$s=\dim\mathrm{Sel}_2$ given even parity (blue) and given odd parity (orange) have \emph{identical} moments:
+$E[2^{s}]=\selMomA$, $E[4^{s}]=\selMomB$, $E[8^{s}]=\selMomC$, \dots{} (Poonen--Rains \lit; checked here \num). Methods that
+compute average sizes of Selmer groups cannot see parity --- the Selmer-group version of Selberg's fake.}\label{fig:selmer}
+\end{figure}
+
+
+%======================================================================
+\section{The known ways through the wall, and the empty cell}\label{sec:cell}
+%======================================================================
+
+The parity barrier has been broken, many times, for other problems. We catalogued 43 such results (Appendix~\ref{app:cat}
+lists the sources). They take their bilinear information from five places: an Euler product; the arithmetic of a number
+ring (Friedlander--Iwaniec, primes $x^2+y^4$, using the Gaussian integers; Heath-Brown, $x^3+2y^3$); the Fourier
+structure of digit sets (Mauduit--Rivat, Bourgain, Maynard); GL(2) spectral theory and dispersion (Duke--Friedlander--Iwaniec,
+Merikoski); and averaging over a second free variable \lit.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=4.15cm,y=1.95cm,font=\scriptsize]
+\foreach \i/\t in {1/{one free variable},2/{two free variables},3/{three or more}} {\node[font=\small\bfseries] at (\i,3.75) {\t};}
+\foreach \j/\t in {1/{one prime condition},2/{two prime conditions},3/{three or more}} {\node[font=\small\bfseries,anchor=east,align=right,text width=2.2cm] at (0.5,\j) {\t};}
+\foreach \i in {1,2,3} {\foreach \j in {1,2,3} {\draw[black!25,fill=soft] (\i-0.47,\j-0.45) rectangle (\i+0.47,\j+0.45);}}
+\node[align=center] at (1,1) {primes (PNT);\\restricted digits\\(Maynard);\\$\lfloor n^c\rfloor$ (Piatetski-Shapiro)};
+\node[align=center] at (2,1) {$x^2+y^4$ (FI);\\$x^3+2y^3$ (HB);\\$n^2+h$, $h$ averaged};
+\node[align=center] at (3,1) {norm forms in\\many variables};
+\node[align=center] at (2,2) {$(p,p+h)$, $h$ averaged\\(MRT); $a^2+p^4$\\(Heath-Brown--Li)};
+\node[align=center] at (3,2) {Green--Sawhney;\\Fouvry--Iwaniec};
+\node[align=center] at (3,3) {primes in arithmetic\\progressions (Green--Tao)};
+\node[align=center] at (2,3) {---};
+\draw[wall,very thick,fill=wall!10] (1-0.47,2-0.45) rectangle (1+0.47,2+0.45);
+\node[align=center,wall] at (1,2) {\textbf{empty}\\twins $(p,p+2)$;\\Goldbach $(p,N-p)$;\\Sophie Germain $(p,2p+1)$};
+\node[wall,align=center] at (1,0.32) {also empty: one variable, one prime\\condition of degree 2 (Landau, $n^2+1$)};
+\end{tikzpicture}
+\caption{\textbf{Where the known results sit.} Each cell is a shape of problem: how many free integer variables, how many
+simultaneous prime conditions. Every known unconditional result over $\mathbb Z$ has either one prime condition on a
+structured set, or a second free variable to average over or to factor with. The cell ``one free variable, two prime
+conditions'' is empty --- and twin primes, Goldbach and Sophie Germain primes all live there. (Only a Siegel zero, excluded
+by GRH, or the function-field setting reach it.) This is ``not found among 43 results'', not a theorem. \lit.}\label{fig:cell}
+\end{figure}
+
+Sorting the results by the shape of the problem (Figure~\ref{fig:cell}) gives the most concrete statement of where a
+breakthrough has to happen. The closest recent work, a 2026 preprint on primes of the form $n^2+h$ for almost all $h$, uses
+the average over $h$ inside its key estimate; we checked that the method needs at least $X^{1/3}$ values of $h$ and gives
+nothing at a single $h$ \here.
+
+%======================================================================
+\section{Ideas we tested}\label{sec:tried}
+%======================================================================
+
+The map was drawn by trying things. Table~\ref{tab:tried} lists them, each with the wall it hit. We include the failures
+because they are the map: each one marks a place where the wall is.
+
+\begin{table}[!htbp]
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.2cm}X}
+\toprule
+idea & verdict & why \\
+\midrule
+keep all of $\Omega$, not just its parity & dead & the phase family $e^{i\theta\Omega}$ carries exactly the count table \\
+analytic continuation from where the sieve sees & dead & real and fake agree there and differ only in the coefficient \\
+finitely many extra sign facts & dead & below level 1 the ambiguity is a whole function space (Ford--Maynard) \\
+shrink the averaging window under GRH & dead & floor near $\log x$; about $\sqrt H$ exceptions \\
+dilations, tilted entropy decrement & dead & each dilation loses a factor $|zw|$ at the twin corner \\
+a ``hidden layer'': number rings & dead for pairs & norms multiply, so a prime pair is always two prime objects \\
+a symmetry flipping $\lambda$ that commutes with $+2$ & impossible & it would force $\lambda(n+c)=-\lambda(n)$ \\
+$\lambda$ locally like a character & refuted \num & the one trace is Heegner's $163$; the limit is a Siegel zero \\
+L-functions indexed by the shift & no object & no family structure for $\Lambda$ \\
+Selmer statistics & dead & moments blind; Markov chains count primes mod $2$ \\
+Lee--Yang zeros & reformulation & the only product structure is the sieve's own \\
+a trinity instead of a parity & answered & only $-1$ lands on a pole of $\Gamma$ \\
+topological indices, supersymmetry, bootstrap, diffraction, Hückel, BEC & dead or picture & each reduces to an Euler product, a continuous family (function fields), or positivity \\
+digit polynomials & open (carries) & the derivative exists; multiplication carries are the obstacle \\
+\bottomrule
+\end{tabularx}
+\caption{Ideas tested, with the wall each one met. Details and sources: the project roadmap, \S2.3--\S2.30.}\label{tab:tried}
+\end{table}
+
+\paragraph{A pattern.} Whenever nature computes a $\pm1$ --- a parity, a sign, a topological invariant --- it does so in
+one of four ways: as a product of local signs; by deforming along a continuous family; by localising to the fixed points
+of a symmetry; or by positivity. Over the integers the first and last are the Euler product and the sieve, which we have;
+the middle two need an \emph{additive} continuity or an \emph{additive} symmetry, which the integers lack. That absence is
+the wall seen from physics.
+
+%======================================================================
+\section{A checklist for a new idea}\label{sec:checklist}
+%======================================================================
+
+\begin{enumerate}
+\item Translate Selberg's example and the gap-2 fake into the idea's language. If they survive, the idea does not touch
+the wall.
+\item Which row of Figure~\ref{fig:matrix} does it use? Which missing column does it supply, and how?
+\item Where does it act in the $z$-plane --- the odd part at $0$, the left half-plane, the imaginary axis?
+\item Edge or bulk? Twin primes are in every bulk method's exceptional set.
+\item If it averages over shifts: how does it get to one shift, past the floor, the collapse and the invisibility?
+\item Which cell of Figure~\ref{fig:cell} does it occupy? If it needs a second variable, where does that come from?
+\item If it uses an analogy, apply it to the exact object, the pair $(n,n+2)$.
+\end{enumerate}
+
+%======================================================================
+\section{How this was made, and what it is not}\label{sec:how}
+%======================================================================
+
+This map was produced in a research programme directed by the author with extensive use of an AI system, under a strict
+method: every number comes from a script in the project repository; every formal statement is a Lean theorem on the
+standard axioms; every literature statement is marked with whether its source was read, and by whom; errors are recorded
+rather than erased (we made and corrected nineteen, some of which changed this map). Throughout we assumed the Riemann
+hypothesis and GRH, following the November 2026 announcement of a machine-checked proof of RH (not refereed); nothing on
+the map depends on it.
+
+\textbf{It is not} a proof of anything about twin primes, not a survey by a specialist, and not checked by a human
+reader. Its value is the precise location of each wall, the formal statements and the record of what was tried.
+
+\appendix
+\section{Formal statements (Lean 4 / Mathlib)}\label{app:lean}
+Project \texttt{research/lean/Parity}; every theorem below builds without \texttt{sorry} and depends only on
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. A check of each statement against its informal reading
+by an independent reader is pending.
+\begin{itemize}\small\sloppy
+\item Goal and reductions: \texttt{twinPrimeConjecture\_iff\_countUnbounded}, \texttt{twinPrimeConjecture\_of\_twinAsymp}.
+\item Coordinates: \texttt{jointCount\_one\_one}, \texttt{selbergGen\_eq}, \texttt{selbergGen\_even}, \texttt{gap2Gen\_odd}, \texttt{boundary\_coeff\_two}.
+\item Half-plane: \texttt{norm\_selbergGen\_sub\_of\_re\_eq\_zero}, \texttt{selberg\_ambiguity\_negligible\_compact}, \texttt{selberg\_ambiguity\_dominant\_compact}.
+\item Barrier: \texttt{parity\_barrier\_primes}, \texttt{parity\_barrier\_twins}.
+\item Zeros: \texttt{selbergGen\_imAxis}, \texttt{selbergGen\_zero\_of\_sign\_change}.
+\item Trinity: \texttt{inv\_Gamma\_eq\_zero\_of\_norm\_one}, \texttt{inv\_Gamma\_root\_of\_unity}.
+\item Selmer algebra: \texttt{alt\_finrank\_ker\_mod\_two}.
+\item Digits: \texttt{digitPoly\_eval}, \texttt{digitPoly\_add\_two}, \texttt{derivative\_digitPoly\_add\_two}.
+\end{itemize}
+
+\section{Sources}\label{app:cat}
+The catalogue of parity breaks and the literature behind every \lit{} label are in the project repository
+(\texttt{research/LITERATURE.md} and \texttt{research/literature-rounds/}), with the reading status of each source. A
+formatted bibliography will replace this appendix before the text circulates.
+
+\end{document}
