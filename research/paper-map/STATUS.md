@@ -54,3 +54,14 @@ sieve and Type I data; Selberg's fake (strip); the parity half-plane (heat map);
 moving parity dial; parity vs trinity footprints; the requirement matrix; one bar among shifts; edge and bulk; integers
 as polynomials with carries; Selmer laws with equal moments; the empty cell. Not read by anyone outside the session.
 Next: fresh didactic/adversarial reading; formatted bibliography; statement check of the cited Lean theorems.
+
+## 2026-12-08 — revision after the first reading
+
+Fresh didactic/adversarial reading (`research/reviews/2026-12-08-paper-map-didactic-64f0bae.md`): 4 FATAL (do-not-claim
+items; the twin barrier without its Chowla hypothesis), 12 SERIOUS, 14 MINOR, 10 didactic, 4 new figures proposed. All
+FATAL and SERIOUS applied; MINOR applied except C25 wording kept as counts; D1–D9 added (multiples box, worked Legendre
+example 22 vs 2, level of distribution, concrete sizes, precision budget in three steps, Lee–Yang sentence, Selmer
+opening, plain Table 1, glossary); new figures N1 (the fork), N2 (multiples of d), N3 (level ruler), N4 (prime factor in a
+window); Fig. 2 right and Fig. 6 redone (relative differences at three x; footprint/π(x) at three x); Fig. 8 bar bug fixed;
+Fig. 12 placements fixed, preprint marked; Lean appendix with hypotheses; references with reading status. 17 pages.
+Remaining: a second reading of the revision; formal statement check of the cited Lean theorems.

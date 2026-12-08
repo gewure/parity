@@ -185,3 +185,10 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > its range; cover note out of date. **Found by:** sixth adversarial reading
 > (`reviews/2026-12-08-paper-S2-tex-adversarial-16afa5f.md`). **Applied:** yes (main.tex, SPECIALIST-SUMMARY.md, table
 > regenerated, claim suite rerun).
+
+> **B25.** (8 Dec 2026; `research/map/MAP.md` §0 table, map page, paper-map draft 64f0bae) "prime pairs for almost all h in
+> windows ≥ (log x)^6 (GRH)" is on the do-not-claim list: the (log N)^{6+ε} windows under GRH are Kaczorowski–Perelli–Pintz's,
+> for Goldbach; for prime pairs the unconditional range is H ≥ x^{8/33+ε} (MRT). Same reading: the twin barrier stated
+> without its Chowla hypothesis; Sawin–Shusterman without p odd, q > 685090p²; [Lean] glossed as "formally verified"; and
+> 26 further points. **Found by:** fresh didactic reading (`reviews/2026-12-08-paper-map-didactic-64f0bae.md`). **Applied:**
+> yes (MAP, page, paper-map revision).

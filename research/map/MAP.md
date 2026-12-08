@@ -29,7 +29,7 @@ and the barrier is a statement about where those regions are.
 |---|---|---|
 | sieve (Type I) | the even part in z near 0; the right half-plane for the λ-fake | the odd part (primes), the left half-plane |
 | one variable at a time (Euler products, Selberg–Delange, RH/GRH, primes in progressions) | everything about n alone | correlations between n and n + 2 |
-| averages over the shift h (circle method, dispersion, Matomäki–Radziwiłł–Tao, Gowers norms, inverse theorems, entropy decrement) | prime pairs for almost all h in windows ≥ ~(log x)^{6} (GRH) | any single h: a floor near log x, and a single-shift deviation is O(1/x) in every Gowers norm |
+| averages over the shift h (circle method, dispersion, Matomäki–Radziwiłł–Tao, Gowers norms, inverse theorems, entropy decrement) | prime pairs for almost all h ≤ H, H ≥ x^{8/33+ε} (MRT); for Goldbach, under GRH, windows (log N)^{6+ε} (KPP) | any single h: a floor near log x, and a single-shift deviation is O(1/x) in every Gowers norm |
 | bilinear (Type II) sums for p + 2 | would break parity | nothing is known in the critical window near √x |
 | a formula for μ that needs no factoring | in F_q[T]: everything (twin primes are a theorem there) | over ℤ: no such formula; its integer avatar (a Siegel zero) is excluded by GRH |
 
