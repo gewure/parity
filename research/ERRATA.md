@@ -224,3 +224,8 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > `gap2Gen_eq`, `gap2Gen_odd'` proved. That the new hypotheses are *necessary* is not proved. **Found by:** independent
 > Lean statement check (`reviews/2026-12-08-lean-statement-check-1a2910d.md`). **Applied:** yes. Rule: a "barrier"
 > theorem must be checked against the cheapest counterexample class (sparse, degenerate, bounded) before it is cited.
+
+> **B29.** (9 Dec 2026; A16 line ~117, the A23 brief, ROADMAP §2.33) Lü–Wang–Wu's dependency was named as OpenAI's
+> "Ordinary two-point correlations of multiplicative functions"; it is OpenAI's "The Poisson–Dirichlet law for prime
+> predecessors" (their ref. [17]), public at github.com/openai/math. LWW import no unproved lemma from it. **Found by:**
+> A23. **Applied:** recorded here (A16 is not rewritten).

@@ -1612,7 +1612,8 @@ the quadric ab − mn = −2 (§2.19, core name 1) again, and the §2.13 obstruc
 target) applies. Recorded as a precise reduction; no route.
 
 **The ladder of cracks (what "a crack" would mean at the fixed shift 2).**
-- K0: λ(p+2) = −1 for infinitely many primes p (Ω(p+2) odd infinitely often). Believed open; Pintz (arXiv:1004.1065, A20)
+- K0: λ(p+2) = −1 for infinitely many primes p (Ω(p+2) odd infinitely often). Open in refereed work; *claimed* in an
+  unrefereed 2026 preprint (LWW Thm 2; A23); Pintz (arXiv:1004.1065, A20)
   remarks that even Elliott–Halberstam cannot give λ(p+d) = −1 for one prescribed d.
 - K0′: λ(p+2) = +1 infinitely often — expected to follow from Chen's lower bound against the twin upper bound (p+2 a
   semiprime infinitely often); to be confirmed (A21).
@@ -1680,6 +1681,26 @@ reaches twin primes exactly when its saving beats the density of the edge it can
 construction. This is the precision budget (map §3.5) and the edge–bulk dichotomy (§2.12) in one inequality, and it
 explains the fork: K1 = o(π(x)) is compatible with any exceptional set of density o(1), twins need one of density
 o((log x)^{−1}) *handled with sign*.
+
+**A23 (the K0 crack, 9 Dec; `literature-rounds/2026-12-09/A23-K0-crack.md`, model reading; LWW's 40-page core not
+checked).** (i) **K0 is claimed in writing:** Lü–Wang–Wu (arXiv:2610.20242 v2) Thm 2: for each sign κ = ±1,
+#{p ≤ x : μ(p+2) = κ} = (½∏_{p>2}(1 − 1/(p(p−1))) + o(1))π(x), giving K0 and K0′ for a positive proportion of primes;
+the deduction from their Thm 1 (Σ_p μ(p+2) = o(π(x))) was re-derived and is correct, so everything rests on Thm 1:
+*plausible with gaps* (omitted details p. 46, p. 22, p. 16; several "by calculation"; ineffective constants). Status: open
+in refereed work, **claimed, unrefereed**. Lichtman arXiv:2611.28392 Thm 1.2 would also give it; still no proof (v1).
+(ii) **How parity is broken there:** not by "seeing the sign of p+2" but by a Type II estimate for the sequence
+*restricted to p+2 having K prime factors in a medium window*: the forced medium factor a acts as a second variable
+(Friedlander–Iwaniec-like); Cauchy–Schwarz over the cofactor h discards μ(h); cancellation comes from μ of the prime-side
+Vaughan variable (major arcs) and graph expansion (minor arcs). Type II ranges: LWW M, N ≥ x^{1/5} with Type I level x^{2/5};
+Lichtman M, N ≥ x^δ with level x^{1/20}. Twins get weight 0. (iii) **The nearest point on the twins branch (our
+inference, needs a specialist):** the Type II bound never uses the cofactor, so the method should also give an asymptotic
+for p + 2 = a·q with a a product of K primes from the medium window and q prime: **"twins up to a medium dilation"**
+(Ω(p+2) = K + 1 bounded, P⁺(p+2) ≥ p^{1−o(1)}). Registered as open question C-Q4 (`hyp_dilated_twins_medium`, not yet
+in Lean). (iv) **Where it stops:** the method needs a ≠ 1 with prime factors in a fixed window whose top cannot exceed
+exp((log x)^{1/2}) (Lichtman); twins are exactly a = 1, where the Cauchy–Schwarz gains nothing. Structural, not a matter of
+constants. (v) A second, positivity-type route (OpenAI, "Prime predecessors with an even number of prime factors":
+μ(p−1) = 1 infinitely often, a *fixed* shift, sign-selecting weight built from medium primes) exists; adapting it to K0
+looks straightforward but is unwritten and rests on unproved statements of a companion paper.
 
 **Consequence for the search.** On the twins branch, a crack needs edge information with sign at a saving beyond
 (log x)^{−1}: for instance a bulk method whose exceptional set has density o((log x)^{−1}) and whose sign information is
