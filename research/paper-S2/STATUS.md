@@ -33,3 +33,9 @@ sketched (step 4, 5′). Remaining: explicit constants, Tenenbaum's hypotheses r
 Nothing fatal; expansion confirmed against an independent brute force at nine point/weight pairs; Lemma 2 confirmed.
 Selberg–Delange's theorem does not apply as is: the contour argument is to be proved by hand (list in §4 step 5′).
 ERRATA B15–B18 applied. T13 noted as an inaccurate test (omitted terms dominate its remainder).
+
+## 2026-12-08 (proof written)
+
+§4A: the proof written out by hand (Mellin; singularities and the (z, w)-dependent cut; contour along the zero-free
+region; shifting with horizontal segments; residue at s = 1 equal to H/(r+1) via the Lean theorem `local_mean_one`;
+pole residues; Hankel loop with Cauchy bounds; the far contour, exp(−c′√log H)). Not yet read; four weak points listed.
