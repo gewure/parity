@@ -14,9 +14,9 @@
 \begin{abstract}
 For complex $z,w$ with $|z|,|w|<2$ let $\Sg(z,w;h)=\prod_p E_p(z,w;h)/(E_p(z)E_p(w))$, where $E_p(z,w;h)$ is the mean of
 $z^{v_p(n)}w^{v_p(n+h)}$ and $E_p(z)$ that of $z^{v_p(n)}$. At $z=w=0$ this is the Hardy--Littlewood singular series of
-the pair $(n,n+h)$; on the lines $z=1$ and $w=1$ it is identically $1$. We prove an asymptotic expansion of the Riesz
+the pair $(n,n+h)$; on the lines $z=1$ and $w=1$ it is identically $1$. For $zw\notin\{2,3\}$ we prove an asymptotic expansion of the Riesz
 means $\sum_{h\le H}(1-h/H)^r\Sg(z,w;h)$, $r\in\{1,2\}$: a main term $H/(r+1)$, an explicit sum of oscillating terms
-$H^{s}$ coming from the primes $2$ and $3$ when $|zw|\ge p$, and a full expansion in powers $(\log H)^{\kappa-j}$ with
+$H^{s}$ coming from each prime $p\in\{2,3\}$ with $p\le|zw|$, and a full expansion in powers $(\log H)^{\kappa-j}$ with
 $\kappa=(1-z)(1-w)$. At $z=w=0$ it reduces to the known second-order term $-\tfrac12\log H$ of the average of the twin
 singular series. The result concerns singular series only; it says nothing about primes.
 \end{abstract}
@@ -26,7 +26,7 @@ singular series. The result concerns singular series only; it says nothing about
 For a prime $p$, $q=1/p$, and $|z|<p$ put $E_p(z)=(1-q)/(1-qz)$, the mean of $z^{v_p(n)}$ over $n$. For $h\ge1$ let
 $E_p(z,w;h)$ be the mean over $n$ of $z^{v_p(n)}w^{v_p(n+h)}$, and $f_p(k)=E_p(z,w;h)/(E_p(z)E_p(w))$ for $v_p(h)=k$.
 \begin{lemma}[local factor]\label{lem:local}
-For every $k\ge0$, $f_p(k)=\alpha_0+\alpha_1(zw/p)^k$ with
+Let $|z|,|w|<p$ and $zw\ne p$. For every $k\ge0$, $f_p(k)=\alpha_0+\alpha_1(zw/p)^k$ with
 \[\alpha_0=\frac{1-q}{(1-qzw)E_p(z)E_p(w)},\qquad \alpha_1=-\frac{\kappa\,(p^2-zw)}{(p-1)^2(p-zw)},\qquad \kappa=(1-z)(1-w),\]
 and $\alpha_0+\alpha_1(1-q)/(1-zwq^2)=1$.
 \end{lemma}
@@ -34,8 +34,10 @@ and $\alpha_0+\alpha_1(1-q)/(1-zwq^2)=1$.
 Writing $n=p^ku$, $h=p^kv$ in the case $v_p(n)=k$ and summing geometric series gives
 $E_p(z,w;h)=(1-q)\big[\sum_{a<k}(qzw)^a+(qzw)^k\beta+w^k(qz)^{k+1}/(1-qz)\big]$ with
 $\beta=(1-2q)/(1-q)+qw/(1-qw)$; the stated form and the identity are rational-function identities in $(z,w,q)$, formally
-verified in Lean~4/Mathlib (\texttt{localRatio\_eq}, \texttt{local\_mean\_one}). That the closed form is the local density
-was checked by enumeration modulo $p^K$.
+verified in Lean~4/Mathlib (\texttt{localRatio\_eq}, \texttt{local\_mean\_one}). The closed form for $E_p(z,w;h)$ is
+the derivation just given; as a consistency check it was compared with enumeration modulo $p^K$. At $zw=p$ the
+decomposition degenerates ($\alpha_0,\alpha_1$ have a pole) although $f_p(k)$ itself is defined; this is the reason
+for the exclusion $zw\notin\{2,3\}$ below.
 \end{proof}
 The second identity says that the mean of $f_p(v_p(h))$ over $h$ is $1$. Define $\Sg(z,w;h)=\prod_p f_p(v_p(h))$ (an
 absolutely convergent product, since $f_p(0)=1-\kappa/p^2+O(p^{-3})$).
@@ -46,18 +48,22 @@ $J\ge0$, as $H\to\infty$,
 \[\sum_{h\le H}\Big(1-\frac hH\Big)^r\Sg(z,w;h)=\frac{H}{r+1}+P_r(H)+\sum_{j=0}^J c_{r,j}(\log H)^{\kappa-j}
 +O_{J,z,w,r}\big((\log H)^{\operatorname{Re}\kappa-J-1}\big),\]
 where $c_{r,j}=a_j/\Gamma(\kappa+1-j)$, $a_j$ the Taylor coefficients at $0$ of
-$\Phi_r(s)=\zeta(s)(s\zeta(s+1))^{\kappa}E(s)\,sK_r(s)$, with $E$ as in Lemma~\ref{lem:euler}; in particular
+$\Phi_r(s)=\zeta(s)(s\zeta(s+1))^{\kappa}E(s)\,sK_r(s)$ (principal branch of the power, $s\zeta(s+1)$ being close to $1$ near
+$0$), with $E$ as in Lemma~\ref{lem:euler}; in particular
 $c_{r,0}=-E(0)/(2\Gamma(1+\kappa))$,
 $E(0)=\prod_p(1-1/p)^{\kappa-1}(1-z/p)(1-w/p)/(1-zw/p)$; and
 \[P_r(H)=\sum_{\substack{p\in\{2,3\}\\ p\le|zw|,\ zw\ne p}}\ \sum_{m\in\mathbb Z}\frac{\alpha_1(p)}{\log p}\,
 D^{(p)}(s_{p,m})K_r(s_{p,m})H^{s_{p,m}},\qquad s_{p,m}=\log_p(zw)-1+\frac{2\pi i m}{\log p},\]
-$D^{(p)}$ being $D(s)=\sum_h\Sg(z,w;h)h^{-s}$ with its $p$-factor removed; the series over $m$ converges absolutely.
+$D^{(p)}$ being the analytic continuation (Lemma~\ref{lem:euler}) of $D(s)=\sum_h\Sg(z,w;h)h^{-s}$ with its $p$-factor
+removed; the series over $m$ converges absolutely.
 \end{theorem}
 \begin{remark}
 At $z=w=0$: $\kappa=1$, $E(0)=1$, $E'(0)=0$, and the theorem gives $\sum_{h\le H}(1-h/H)\Sg(h)=H/2-\tfrac12\log H+
 \tfrac12(1-\gamma-\log2\pi)+o(1)$, the classical result for the twin singular series
-\cite{Goldston,FriedlanderGoldston,MS}. A non-integer secondary term $(\log H)^{1/2}$ occurs for singular series of sums
-of two squares \cite{DDNS}. For fixed $(z,w)$ the error term is not uniform near $|zw|\in\{2,3\}$, and the expansion in
+(Goldston \cite{Goldston}, as cited in \cite[eq.~(47)]{MS}; see also \cite{FriedlanderGoldston,Vaughan,GS}). A
+non-integer secondary term $(\log H)^{1/2}$ occurs in averages of the singular series for sums of two squares
+\cite{DDNS}, and the mechanism (a Dirichlet series in $h$ with a singularity at $s=0$) is used for divisor-function
+singular series with integer exponents by Conrey and Keating \cite{CK}. For fixed $(z,w)$ the error term is not uniform near $|zw|\in\{2,3\}$, and the expansion in
 $j$ is asymptotic, not convergent.
 \end{remark}
 
@@ -77,7 +83,9 @@ $\pm\kappa X/p$ cancel, and $(1-c)/(1-cX)-1=O((1+|X|)/p)$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}
-\emph{(a) Mellin.} $\Sg(z,w;h)\ll h^{\max(0,\log_2|zw|-1)+\varepsilon}$, so for $c=2$ the Riesz-mean Perron formula \cite[Thm.~40, Lemma~11]{HardyRiesz} gives
+\emph{(a) Mellin.} $\Sg(z,w;h)\ll h^{\max(0,\log_2|zw|-1)+\varepsilon}$ (by Lemma~\ref{lem:local},
+$|f_p(k)|\le C(1+|zw/p|^k)$ with $C$ independent of $p$, $f_p(k)=1+O(p^{-2})$ for $p>p_0$ and $p\nmid h$, and
+$C^{\omega(h)}\ll h^\varepsilon$), so for $c=2$ the Riesz-mean Perron formula \cite[Thm.~40, Lemma~11]{HardyRiesz} gives
 $M_r(H):=\sum_{h\le H}(1-h/H)^r\Sg(h)=\frac1{2\pi i}\int_{(c)}D(s)K_r(s)H^s\,ds$, absolutely convergent.
 
 \emph{(b) Singularities and constants.} In $\operatorname{Re}s>-1/2$, $DK_r$ has the pole $s=1$, the poles $s_{p,m}$ on
@@ -93,8 +101,14 @@ then $\Gamma$ below lies strictly inside the region of \cite[Thm.~6.7]{MV} for a
 \emph{(c) Contour.} $\mathcal C=\Gamma\cup\mathcal H_H$, where $\Gamma:s=-c_0/\log(|t|+2)+it$ passes through
 $s_0=-c_0/\log2$, and $\mathcal H_H$ goes from $s_0$ along the lower bank of $[s_0,0]$ to $-1/\log H$, around the circle
 $|s|=1/\log H$, and back along the upper bank. Between $\operatorname{Re}s=2$ and $\mathcal C$ lie exactly $s=1$ and the
-$s_{p,m}$ with $\sigma_p\ge0$. On $\Gamma$: $|\zeta(s)|\ll(|t|+2)^{1/2}\log(|t|+2)$ (functional equation and convexity \cite[Thm.~11]{Titchmarsh}),
-$|\zeta(1+s)^\kappa|\ll(\log(|t|+3))^{C_1}$ for the branch continued from $\operatorname{Re}s>0$, $E(s)\ll\log(|t|+2)$,
+$s_{p,m}$ with $\sigma_p\ge0$. On $\Gamma$: $|\zeta(s)|\ll(|t|+2)^{1/2}\log(|t|+2)$, from $\zeta(s)=\chi(s)\zeta(1-s)$ with
+$|\chi(s)|\asymp(|t|+2)^{1/2-\operatorname{Re}s}$ (Stirling's formula, uniform for $\operatorname{Re}s$ in a bounded
+interval), $(|t|+2)^{-\operatorname{Re}s}\le e^{c_0}$ on $\Gamma$, and $|\zeta(1-s)|\ll\log(|t|+2)$ near $\operatorname{Re}=1$
+\cite[Thm.~6.7]{MV};
+$|\zeta(1+s)^\kappa|\ll(\log(|t|+3))^{C_1}$ for the branch continued from $\operatorname{Re}s>0$; $E(s)\ll\log(|t|+2)$,
+because the product over $p>13$ converges uniformly and each small-prime factor satisfies
+$|1-(zw/p)p^{-s}|\ge\big||zw/p|p^{-\operatorname{Re}s}-1\big|$, which is $\ge1-p^{-\delta/2}$ if $\sigma_p<0$ (as
+$c_0/\log2\le\delta/2$) and $\gg1/\log(|t|+2)$ if $\sigma_p\ge0$;
 and $K_r(s)\ll|t|^{-1-r}$; the integrand is $\ll H^{\operatorname{Re}s}(|t|+2)^{-1/2-r+\varepsilon}$.
 
 \emph{(d) Residues.} Shift the line of integration to $\mathcal C$ along horizontal segments at heights $T_j\to\infty$ at
@@ -117,8 +131,11 @@ $O(\exp(-c'\sqrt{\log H}))$; the part with bounded $|t|$ is a power saving. \qed
 \section{Numerical check}
 Table~\ref{tab} compares $M_2(H)-H/3$ with $P_2(H)+\sum_{j\le J}c_{2,j}(\log H)^{\kappa-j}$ (pole series truncated at
 $|m|\le30$, $c_{2,j}$ from Cauchy integrals, nothing fitted). At $(\sqrt2,-\sqrt2)$, $\kappa=-1$ and every $c_{2,j}$
-vanishes: the remainder is $P_2$ alone, with poles on $\operatorname{Re}s=0$. Where a pole of $E$ lies close to $0$
-($(1.5,1.5)$, $(1.2,1.9)$) the asymptotic expansion cannot be pushed beyond $J=1$ and the remainder stalls.
+vanishes: the prediction is $P_2$ alone, with poles on $\operatorname{Re}s=0$. Where a pole of $E$ lies close to $0$
+($(1.5,1.5)$, $(1.2,1.9)$, and nearest, at distance about $0.07$, $(1.8,1.8)$) the asymptotic expansion cannot be pushed
+beyond $J=1$ and the remainder decreases only slowly. The Euler product is computed over $p\le10^6$ with the tail
+$\prod_{p>10^6}f_p(0)$ completed through $\sum_{p>10^6}p^{-2}$, evaluated exactly from the prime zeta function. The
+remainders are data: the $O$-constant of the theorem is not explicit, so no error budget is attached to them.
 \begin{table}[h]\small
 \caption{$M_2(H)-H/3$ and the remainder after the prediction, for $H=10^4,10^5,10^6$
 (script \texttt{scripts/table.py}, output \texttt{data/table.tex}).}\label{tab}
@@ -134,11 +151,15 @@ $\Sg(z,w;h)$ is the main-term constant one would conjecture for $\sum_{n\le x}z^
 describes its average over the shift. Nothing here bears on prime pairs or on the parity problem.
 
 \section{Status of the argument}
-The local algebra (Lemma~\ref{lem:local}) is formally verified. The rest has been read by five independent AI instances
+The two rational-function identities of Lemma~\ref{lem:local} are formally verified in Lean (a check of the Lean
+statements against the lemma by an independent reader is pending; that the closed form is the local density is
+derived above, not formalised). The rest has been read by six independent AI instances
 in adversarial mode, which found and led to the correction of ten errors in earlier versions (a domain error for
-$|zw|\ge2$, missing poles on $\operatorname{Re}s=0$, and gaps in the contour argument). The standard results used in
+$|zw|\ge2$, missing poles on $\operatorname{Re}s=0$, and gaps in the contour argument; the sixth found a bias in the
+numerical tail and wrong references, corrected here). The standard results used in
 (a)--(f) are cited, not re-proved; their statements were checked against the sources (Hardy--Riesz, Montgomery--Vaughan,
-Titchmarsh, Whittaker--Watson; Lau--Wu only as quoted) by an AI reader. No human specialist has read this text.
+Whittaker--Watson; Lau--Wu only as quoted) by an AI reader; the uniform Stirling bound in step (c) is standard but was
+not checked in a source. No human specialist has read this text.
 
 \section{Disclosure}
 This work was produced with extensive use of AI systems (Anthropic Claude): the derivations, the code, the numerics and
@@ -146,15 +167,16 @@ the drafting. The author directed the work and is responsible for it; the verifi
 verification that has been done.
 
 \begin{thebibliography}{9}
-\bibitem{DDNS} C.~David, L.~Devin, J.~Nam, J.~Schlitt, \emph{Lower order terms for expected value of traces of Frobenius of a family of cyclic covers}, arXiv:2105.05048 (Thm.~1.2).
-\bibitem{FriedlanderGoldston} J.~Friedlander, D.~A.~Goldston, \emph{Some singular series averages and the distribution of Goldbach numbers in short intervals}, Illinois J. Math. 39 (1995).
-\bibitem{Goldston} D.~A.~Goldston, \emph{On Bombieri and Davenport's theorem concerning small gaps between primes}, Mathematika 39 (1992).
+\bibitem{CK} B.~Conrey, J.~P.~Keating, \emph{Moments of zeta and correlations of divisor-sums: III}, Indag. Math. (2015), arXiv:1506.06844.
+\bibitem{DDNS} C.~David, L.~Devin, J.~Nam, J.~Schlitt, \emph{Lemke Oliver and Soundararajan bias for consecutive sums of two squares}, Math. Ann. (2021), arXiv:2105.05048.
+\bibitem{FriedlanderGoldston} J.~Friedlander, D.~A.~Goldston, \emph{Some singular series averages and the distribution of Goldbach numbers in short intervals}, Illinois J. Math. 39 (1995), 158--180 (as reported in \cite{GS}).
+\bibitem{Goldston} D.~A.~Goldston, Glasgow Math. J. 32 (1990), 285--297 (as cited in \cite{MS}, eq.~(47)).
+\bibitem{GS} D.~A.~Goldston, A.~I.~Suriajaya, \emph{The error term in the Ces\`aro mean of the prime pair singular series}, arXiv:2007.14616.
+\bibitem{Vaughan} R.~C.~Vaughan, \emph{On a variance associated with the distribution of primes in arithmetic progressions}, Proc. London Math. Soc. (3) 82 (2001), 533--553 (as reported in \cite{GS}).
 \bibitem{MS} H.~L.~Montgomery, K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004).
 \bibitem{MV} H.~L.~Montgomery, R.~C.~Vaughan, \emph{Multiplicative Number Theory I}, Cambridge (2007).
 \bibitem{HardyRiesz} G.~H.~Hardy, M.~Riesz, \emph{The General Theory of Dirichlet's Series}, Cambridge (1915).
 \bibitem{LauWu} Y.-K.~Lau, J.~Wu, \emph{Sums of some multiplicative functions over a special set of integers}, Acta Arith. 101 (2002), Lemma 5 (as quoted in arXiv:1606.04877, Lemma 17).
-\bibitem{Titchmarsh} E.~C.~Titchmarsh, \emph{The Zeta-Function of Riemann}, Cambridge Tract 26 (1930).
 \bibitem{WW} E.~T.~Whittaker, G.~N.~Watson, \emph{A Course of Modern Analysis}, \S12.22.
-\bibitem{Tenenbaum} G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., AMS (2015).
 \end{thebibliography}
 \end{document}

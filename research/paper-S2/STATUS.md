@@ -63,3 +63,11 @@ KNOWLEDGE F16). Remaining: the cited standard results read in the sources; a hum
 All five cited results read in sources and used within hypotheses (Hardy–Riesz Thm 40; MV Thm 6.6, 6.7; Titchmarsh 1930
 Thm 11; Whittaker–Watson §12.22; Lau–Wu Lemma 5 as quoted). Fixes: c₀ = min(c₁/5, δ log 2/2) in MV's normalisation;
 δ < c₁/log 5 added. main.tex written (table from scripts/table.py), compiled with tectonic.
+
+## 2026-12-08 (sixth reading, of main.tex)
+
+No fatal finding. S1 (table biased by the Euler-product tail; ERRATA B23) fixed in `lib/spectrum.py` and the table
+regenerated; S2–S3 references corrected (DDNS title; Goldston 1990 as cited in MS; Friedlander–Goldston and Vaughan
+marked "as reported in" Goldston–Suriajaya); S4 cover note rewritten; M1–M7 and E1–E3 applied (Titchmarsh citation replaced
+by an inline functional-equation argument; the uniform Stirling bound is flagged as not checked in a source). Remaining
+before sending: Reichardt reads the cover note and the paper; the Lean statement check of `localRatio_eq`/`local_mean_one`.

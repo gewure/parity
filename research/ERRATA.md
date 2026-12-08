@@ -174,3 +174,14 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > δ log 2/2) with c₁ from Montgomery–Vaughan Thm 6.6, and δ < c₁/log 5. **Found by:** A12 (model reader with the sources,
 > `literature-rounds/2026-12-08/A12-standard-results-S2.md`). **Applied:** yes (main.md, main.tex).
 
+
+> **B23.** (8 Dec 2026; `lib/spectrum.py` `ratio_tail`, paper-S2 table, claims T7/T13) The Euler-product tail Σ_{p>P} p⁻² was
+> approximated by 1/(P log P), 6.4% too large at P = 10⁶ (7.238·10⁻⁸ against 6.778·10⁻⁸). The resulting bias in the Riesz
+> means grows like H and dominated the table's H = 10⁶ column: at (0.5, 0.5) the printed remainder −3.85·10⁻⁴ is −1.20·10⁻⁶
+> after correction; at (√2, −√2) 1.71·10⁻³ becomes 1.72·10⁻⁴. **Replacement:** `prime_zeta_tail`, P(2) − Σ_{p≤P}p⁻² with P(2)
+> from Möbius inversion of log ζ(2k); checked against a direct sum to 2·10⁷ plus an integral tail (agreement to 2·10⁻¹¹).
+> Also in the same reading: DDNS title wrong; Goldston reference wrong (Mathematika 1992 for Glasgow 1990); Friedlander–
+> Goldston cited as read; abstract and Lemma 1 missing zw ≠ p; "formally verified" overstated; Titchmarsh cited outside
+> its range; cover note out of date. **Found by:** sixth adversarial reading
+> (`reviews/2026-12-08-paper-S2-tex-adversarial-16afa5f.md`). **Applied:** yes (main.tex, SPECIALIST-SUMMARY.md, table
+> regenerated, claim suite rerun).

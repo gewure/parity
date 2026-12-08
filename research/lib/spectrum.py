@@ -273,15 +273,43 @@ def ratio_tail(z: complex, w: complex, P: int) -> complex:
     """Analytic completion of Σ_{p > P} log f_p(0) (RULES R23).
 
     For p ∤ h, f_p(0) = 1 + c₂/p² + O(1/p³) with c₂ = c₂(z, w), read off exactly from the closed form at
-    two large primes by Richardson extrapolation; Σ_{p > P} 1/p² = 1/(P log P) (1 + O(1/log P)) by the
-    prime number theorem. The omitted part is O(1/(P log² P)) relative, far below what the
-    claims resolve. Without this term the Cesàro mean of 𝔖 over h ≤ H is biased by about
+    two large primes by Richardson extrapolation; Σ_{p > P} 1/p² exactly, from the prime zeta function
+    (`prime_zeta_tail`; before 8 Dec the PNT approximation 1/(P log P), 6.4% too large at 10⁶: ERRATA B23). Without this term the Cesàro mean of 𝔖 over h ≤ H is biased by about
     (H/2)·c₂/(P log P), which is visible at H = P = 10⁶ (KNOWLEDGE F5)."""
     q1, q2 = 10 ** 6 + 3, 2 * 10 ** 6 + 3          # primes
     e1 = (local_ratio(z, w, q1, 0) - 1) * q1 * q1
     e2 = (local_ratio(z, w, q2, 0) - 1) * q2 * q2
     c2 = 2 * e2 - e1                                 # removes the O(1/p) correction to p²(f_p - 1)
-    return c2 / (P * math.log(P))
+    return c2 * prime_zeta_tail(2.0, P)
+
+
+def prime_zeta(s: float) -> float:
+    """P(s) = Σ_p p^{-s} = Σ_{k≥1} μ(k)/k · log ζ(ks), real s > 1 (Möbius inversion of log ζ = Σ_k P(ks)/k).
+    Terms with 2^{-ks} below 1e-18 are dropped."""
+    def mu(k: int) -> int:
+        r, m, d = 1, k, 2
+        while d * d <= m:
+            if m % d == 0:
+                m //= d
+                if m % d == 0:
+                    return 0
+                r = -r
+            d += 1
+        return -r if m > 1 else r
+    K = int(60 / s) + 2
+    return sum(mu(k) / k * math.log(zeta_em(k * s).real) for k in range(1, K + 1) if mu(k))
+
+
+_PZ_CACHE: dict[tuple[float, int], float] = {}
+
+
+def prime_zeta_tail(s: float, P: int) -> float:
+    """Σ_{p > P} p^{-s} = P(s) - Σ_{p ≤ P} p^{-s}. Replaces the PNT approximation 1/(P log P) used for s = 2 before
+    8 Dec (6.4% too large at P = 10⁶; sixth reading of paper-S2, finding S1; ERRATA B23)."""
+    key = (s, P)
+    if key not in _PZ_CACHE:
+        _PZ_CACHE[key] = prime_zeta(s) - math.fsum(q ** (-s) for q in primes_upto(P))
+    return _PZ_CACHE[key]
 
 
 def spectral_ss_range(z: complex, w: complex, H: int, primes: list[int]) -> list[complex]:
