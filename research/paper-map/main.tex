@@ -230,9 +230,9 @@ is infinite-dimensional, and under EH (level $x^{1-\varepsilon}$) it shrinks to 
 More level is valuable, but it does not by itself break parity.}\label{fig:ruler}
 \end{figure}
 
-\paragraph{What this paper is, and its limits.} It is a map; it proves nothing about twin primes, and no person has
-checked it. We fix one coordinate system (\S\ref{sec:plane}) in which every method has a visible region, and draw where
-each region ends (\S\ref{sec:kinds}). We prove some exact statements behind the pictures in the proof assistant Lean,
+\paragraph{What this paper is, and its limits.} It is a map; it proves nothing about twin primes. We introduce a coordinate system
+(\S\ref{sec:plane}) in which the barrier becomes visible, and a requirement matrix that records, for each kind of
+information, where it stops (\S\ref{sec:kinds}). We prove some exact statements behind the pictures in the proof assistant Lean,
 compute what can be computed, and sort the known results that get past the wall (\S\ref{sec:cell}). Section~\ref{sec:tried}
 lists the ideas we tried and why each failed; \S\ref{sec:checklist} turns the map into a checklist. A glossary is in
 Appendix~\ref{app:gloss}.
@@ -407,7 +407,7 @@ the line $w=-z$: the coefficient of $z^2$ in $G(z,-z)$ is exactly minus the twin
   4/{bulk sign methods (Tao et al.)}/0/1/1,
   5/{Gowers norms, inverse theorems}/1/1/0,
   6/{dispersion (divisor-type weights)}/1/0/1,
-  7/{Type II for $p+2$ + level $>x^{2/3}$}/2/2/2,
+  7/{Type II for $p+2$ (+ level $\ge x^{1/2}$)}/2/2/2,
   8/{function fields $\mathbb F_q[T]$}/1/1/1,
   9/{a Siegel zero}/2/2/2} {
   \node[anchor=east,align=right] at (2.05,-\r) {\m};
@@ -450,7 +450,7 @@ means: these methods see the landscape of bars, not a single bar.
 \begin{axis}[width=\textwidth,height=5.2cm,xmin=0,xmax=122,ymin=0,area legend,xlabel={shift $h$},ylabel={primes $p\le10^6$ with $p+h$ prime},
   legend style={font=\scriptsize,at={(0.5,1.03)},anchor=south,legend columns=3}]
 \addplot[ybar,bar width=3pt,bar shift=0pt,fill=plus!55,draw=none] table[x=h,y=count]{data/pairs.dat};
-\addplot[only marks,mark=-,mark size=3pt,thick,black] table[x=h,y=predicted]{data/pairs.dat};
+\addplot[only marks,mark=-,mark size=3pt,thick,black,legend image code/.code={\draw[black,thick] (0cm,0cm) -- (0.3cm,0cm);}] table[x=h,y=predicted]{data/pairs.dat};
 \addplot[ybar,bar width=3pt,bar shift=0pt,fill=wall,draw=none] coordinates {(2,\pairsTwoSix)};
 \legend{counted,Hardy--Littlewood prediction,the twin bar $h=2$}
 \end{axis}
@@ -486,8 +486,8 @@ corner $z,w\to0$ it costs everything \heur.
   xtick={1,...,10},scaled y ticks=base 10:-5]
 \addplot[fill=plus!45,draw=none,bar shift=0pt] table[x=k,y=count]{data/omega_hist.dat};
 \addplot[fill=wall,draw=none,bar shift=0pt] coordinates {(1,\piSix)};
-\node[font=\scriptsize,anchor=south,wall] at (axis cs:1,1.25e5) {primes};
-\draw[wall,-{Stealth[length=3pt]}] (axis cs:1,1.25e5) -- (axis cs:1,0.85e5);
+\node[font=\scriptsize,anchor=south west,wall] at (axis cs:0.55,2.35e5) {primes};
+\draw[wall,-{Stealth[length=3pt]}] (axis cs:0.95,2.35e5) -- (axis cs:1,0.85e5);
 \end{axis}
 \end{tikzpicture}\hspace{0.1cm}
 \begin{tikzpicture}
@@ -573,8 +573,8 @@ correlation between the values at $m$, $n$ and $mn$ \num.}\label{fig:digits}
 \end{figure}
 
 There is one place where the integers do carry such a derivative: their digits (Figure~\ref{fig:digits}). What fails
-there is multiplication, because of carries. Carries in addition are well studied (e.g.\ \cite{DF09}); a model literature
-search found no treatment of carries in multiplication and factorisation, and in our experiments no multiplicative
+there is multiplication, because of carries. Carries in addition are well studied (e.g.\ \cite{DF09}); we found no treatment
+in the literature of carries in multiplication and factorisation, and in our experiments no multiplicative
 information survived them \num. In this language the integers
 are ``a polynomial ring with carries''.
 
@@ -846,8 +846,7 @@ of information that can break parity (\S\ref{sec:typeII}, row 7 of Fig.~\ref{fig
 in Fig.~\ref{fig:bars}.
 \item[Chowla's conjecture.] $\lambda(n)\lambda(n+h)$ averages to $0$; believed, open (log-averaged form: Tao).
 \item[RH, GRH, Siegel zero.] The Riemann hypothesis; its generalisation to Dirichlet $L$-functions; a hypothetical real zero
-very close to $1$ that GRH excludes (an infinite sequence of such zeros would imply twin primes, Heath-Brown \cite{HB83};
-).
+very close to $1$ that GRH excludes (an infinite sequence of such zeros would imply twin primes, Heath-Brown \cite{HB83}).
 \item[Gowers norms, $U^2$.] Measures of how a function correlates with itself over all shifts; the engine behind results on
 patterns in primes.
 \item[Entropy decrement, bulk, exceptional set.] Tao's method for sign patterns of $\lambda$; it needs a prime factor in
@@ -872,6 +871,15 @@ Project \texttt{research/lean/Parity}. Each theorem builds without \texttt{sorry
 \item \texttt{norm\_gen\_neg\_of\_re\_eq\_zero}: Fact~\ref{fact:P1}(a). \texttt{gen\_coeff\_one}, \texttt{selberg\_coeff\_one}:
 Fact~\ref{fact:P1}(c) (the prime count is the $z^1$ coefficient; the fake's is $0$). \texttt{selberg\_ambiguity\_negligible\_compact},
 \texttt{selberg\_ambiguity\_dominant\_compact} (\texttt{hyp\_selbergDelange}): Fact~\ref{fact:P1}(b).
+\item \emph{Hypotheses used below.} Classical theorems taken as hypotheses (not formalised): \texttt{hyp\_selbergDelange},
+\texttt{hyp\_liouville\_typeI} (the prime number theorem for $\lambda$ in sieve form), \texttt{hyp\_chebyshev}. Open
+conjectures: \texttt{hyp\_chowla\_typeI'} (binary Chowla in progressions), \texttt{hyp\_twinsDense}, \texttt{hyp\_twinAsymp}.
+The barrier theorems carry the side condition $\theta\ge\frac12$ (sieve level at least $\sqrt x$): below it, cheap
+constructions satisfy their conclusion without any $\lambda$ information (for $\theta\le0$ this is proved in Lean), so the
+condition is what makes the theorems say something about parity. The twin version reads
+\begin{quote}\small\ttfamily theorem parity\_barrier\_twins\_dense (h$\theta$ : 1/2 $\le$ $\theta$) (h : hyp\_chowla\_typeI' $\theta$)\\
+\ \ (hT : hyp\_twinsDense) : $\neg$ $\exists$ P, ($\forall$ a b, PairTypeIEquiv' $\theta$ a b $\to$ (P a $\leftrightarrow$ P b)) $\wedge$\\
+\ \ $\forall$ a, ($\forall$ n, 0 $\le$ a n $\wedge$ a n $\le$ 2) $\to$ (P a $\leftrightarrow$ DetectsTwinsDensely a)\end{quote}
 \item \texttt{parity\_barrier\_primes\_dense} (sieve level $x^\theta$ with $\theta\ge\frac12$ --- below it the hypotheses do no work; \texttt{hyp\_liouville\_typeI}: the prime number theorem for $\lambda$ in
 sieve form; \texttt{hyp\_chebyshev}): no procedure invariant under sieve data decides, for weights $0\le a\le2$, whether $a$
 puts mass $\gg x/\log x$ on primes. \texttt{parity\_barrier\_twins\_dense}, \texttt{twin\_detector\_refutes\_dense}
