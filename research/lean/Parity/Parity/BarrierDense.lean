@@ -11,7 +11,9 @@ weights can no longer fake detection, and the proof goes through Selberg's (resp
 are taken over moduli with `d₁ d₂ ≤ x^θ` (the earlier definition bounded `d₁`, `d₂` separately, so its Chowla hypothesis
 failed for `θ ≥ 1/2`).
 
-We do not prove that the hypotheses are *necessary* (that no other pair of weights separates detection without them);
+The barrier theorems take `1/2 ≤ θ` (level at least `√x`): below it the λ/Chowla hypotheses are idle (θ ≤ 0: proved
+from density alone by a shift witness; small θ > 0: rough-number witnesses, argued) — statement check of 8 Dec,
+`reviews/2026-12-08-lean-statement-check-barrierdense-d596133.md`. We do not prove that the hypotheses are *necessary* (that no other pair of weights separates detection without them);
 we believe the parity weights are the essential obstruction (Selberg, Bombieri, Ford–Maynard), which is a literature
 statement.
 -/
@@ -46,7 +48,7 @@ lemma not_detectsPrimesDensely_of_zero {a : ℕ → ℝ} (h : ∀ x, primeMass a
 /-- **The parity barrier for primes (repaired).** Given the prime number theorem for `λ` in Type-I form and Chebyshev's
 bound, no property invariant under Type-I equivalence decides, for every weight `0 ≤ a ≤ 2`, whether `a` puts
 positive-density mass on the primes. -/
-theorem parity_barrier_primes_dense {θ : ℝ} (h : hyp_liouville_typeI θ) (hC : hyp_chebyshev) :
+theorem parity_barrier_primes_dense {θ : ℝ} (_hθ : 1 / 2 ≤ θ) (h : hyp_liouville_typeI θ) (hC : hyp_chebyshev) :
     ¬ ∃ P : (ℕ → ℝ) → Prop, (∀ a b, TypeIEquiv θ a b → (P a ↔ P b)) ∧
         ∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n ∧ a n ≤ 2) → (P a ↔ DetectsPrimesDensely a) := by
   rintro ⟨P, hinv, hdet⟩
@@ -88,7 +90,7 @@ lemma not_detectsTwinsDensely_of_zero {a : ℕ → ℝ} (h : ∀ x, twinMass a x
 /-- **The parity barrier for twin primes (repaired, conditional).** Under binary Chowla in progressions, if twin pairs
 have positive density relative to `x/(log x)²`, then no property invariant under pair Type-I equivalence decides, for
 every weight `0 ≤ a ≤ 2`, whether `a` puts positive-density mass on twin pairs. -/
-theorem parity_barrier_twins_dense {θ : ℝ} (h : hyp_chowla_typeI' θ) (hT : hyp_twinsDense) :
+theorem parity_barrier_twins_dense {θ : ℝ} (_hθ : 1 / 2 ≤ θ) (h : hyp_chowla_typeI' θ) (hT : hyp_twinsDense) :
     ¬ ∃ P : (ℕ → ℝ) → Prop, (∀ a b, PairTypeIEquiv' θ a b → (P a ↔ P b)) ∧
         ∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n ∧ a n ≤ 2) → (P a ↔ DetectsTwinsDensely a) := by
   rintro ⟨P, hinv, hdet⟩
@@ -101,10 +103,10 @@ theorem parity_barrier_twins_dense {θ : ℝ} (h : hyp_chowla_typeI' θ) (hT : h
   exact not_detectsTwinsDensely_of_zero twinMass_gap2 ((hdet _ hb).mp h2)
 
 /-- A pair-Type-I-invariant dense twin detector would refute the quantitative twin prime conjecture (under Chowla). -/
-theorem twin_detector_refutes_dense {θ : ℝ} (h : hyp_chowla_typeI' θ)
+theorem twin_detector_refutes_dense {θ : ℝ} (hθ : 1 / 2 ≤ θ) (h : hyp_chowla_typeI' θ)
     (hP : ∃ P : (ℕ → ℝ) → Prop, (∀ a b, PairTypeIEquiv' θ a b → (P a ↔ P b)) ∧
         ∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n ∧ a n ≤ 2) → (P a ↔ DetectsTwinsDensely a)) :
-    ¬ hyp_twinsDense := fun hT => parity_barrier_twins_dense h hT hP
+    ¬ hyp_twinsDense := fun hT => parity_barrier_twins_dense hθ h hT hP
 
 /-! ## The gap-2 transform, defined (replaces the tautological `gap2Gen_odd`) -/
 

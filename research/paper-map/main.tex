@@ -199,7 +199,7 @@ and $n+2$ are both prime (Polymath8b \cite{P8b}). They fool a sieve \emph{provid
 multiples of every $d$ --- binary Chowla's conjecture in progressions, which is believed but not proved. So for twins the
 barrier is a theorem \emph{under Chowla}: a procedure that sees only sieve data and recognised twin pairs at their true
 density would, assuming binary Chowla in progressions, refute the quantitative twin prime conjecture
-\LeanH{binary Chowla in progressions; statement check of this version pending}. Nobody expects Chowla to fail. (Stated as
+\LeanH{binary Chowla in progressions, sieve level at least $\sqrt x$}. Nobody expects Chowla to fail. (Stated as
 a barrier, the Lean theorem also assumes that twins have density $\gg x/(\log x)^2$, which is open. An earlier
 formalisation that asked only for ``unbounded'' mass was true for a trivial reason, and was replaced.)
 
@@ -843,8 +843,8 @@ whose rank bounds the number of independent rational points, with the same parit
 \section{Formal statements (Lean 4 / Mathlib)}\label{app:lean}
 Project \texttt{research/lean/Parity}. Each theorem builds without \texttt{sorry} on \texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}; hypotheses are named \texttt{hyp\_*} and passed as arguments. The statements were
-checked against their informal readings by a fresh AI reader on 8 December 2026, except the \texttt{*\_dense} barrier
-theorems and \texttt{gap2Gen\_*}, added after that check; no person has checked any statement.
+checked against their informal readings by fresh AI readers on 8 December 2026 (the \texttt{*\_dense} barrier theorems
+and \texttt{gap2Gen\_*} in a second check); no person has checked any statement.
 {\small\sloppy
 \begin{itemize}
 \item \texttt{twinPrimeConjecture\_iff\_countUnbounded}: the conjecture iff the twin count is unbounded.
@@ -855,10 +855,10 @@ theorems and \texttt{gap2Gen\_*}, added after that check; no person has checked 
 \item \texttt{norm\_gen\_neg\_of\_re\_eq\_zero}: Fact~\ref{fact:P1}(a). \texttt{gen\_coeff\_one}, \texttt{selberg\_coeff\_one}:
 Fact~\ref{fact:P1}(c) (the prime count is the $z^1$ coefficient; the fake's is $0$). \texttt{selberg\_ambiguity\_negligible\_compact},
 \texttt{selberg\_ambiguity\_dominant\_compact} (\texttt{hyp\_selbergDelange}): Fact~\ref{fact:P1}(b).
-\item \texttt{parity\_barrier\_primes\_dense} (\texttt{hyp\_liouville\_typeI}: the prime number theorem for $\lambda$ in
+\item \texttt{parity\_barrier\_primes\_dense} (sieve level $x^\theta$ with $\theta\ge\frac12$ --- below it the hypotheses do no work; \texttt{hyp\_liouville\_typeI}: the prime number theorem for $\lambda$ in
 sieve form; \texttt{hyp\_chebyshev}): no procedure invariant under sieve data decides, for weights $0\le a\le2$, whether $a$
 puts mass $\gg x/\log x$ on primes. \texttt{parity\_barrier\_twins\_dense}, \texttt{twin\_detector\_refutes\_dense}
-(\texttt{hyp\_chowla\_typeI'}, binary Chowla in progressions with combined moduli $d_1d_2\le x^\theta$, open; and
+($\theta\ge\frac12$; \texttt{hyp\_chowla\_typeI'}, binary Chowla in progressions with combined moduli $d_1d_2\le x^\theta$, open; and
 \texttt{hyp\_twinsDense}, twins with density $\gg x/(\log x)^2$, open): the same for twins.
 \item \texttt{selbergGen\_imAxis}, \texttt{selbergGen\_zero\_of\_sign\_change}: the fake is real on the imaginary axis; a
 sign change gives a zero there.
