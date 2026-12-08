@@ -116,6 +116,8 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <p><b>Reading the plane.</b> z ↦ −z is a rotation by π, not a mirror; the mirror is z ↦ z̄. Selberg's ambiguity is that rotation. On the imaginary axis the rotation equals the mirror, and the fake is exactly as large as the signal for every x <span class="t lean">Lean</span>. On the right half-plane it is negligible, on the left dominant <span class="t lean">Lean</span>, under Selberg–Delange alone. The prime count is the odd part at 0, the derivative, obtained by comparing +0 with −0. In any group −0 = 0, and the sieve cannot tell +0 from −0.</p>
 </div>
 
+<div class="col"><p><b>The Lee–Yang picture.</b> Selberg's fake is even in z, like an Ising model in its magnetic field. On the imaginary axis it is real-valued, so its zeros sit exactly on that axis, the boundary line of the half-plane picture <span class="t lean">Lean</span>. The true transforms have no zeros near the axis <span class="t num">num to 10⁷</span>: gen<sub>x</sub> has a zero at −1/π(x), one near −1 whose distance measures Σλ(n), and a ring near |z| = 2 (condensation into the prime 2). The shifted-prime slice Σ<sub>p</sub> w<sup>Ω(p+2)</sup> has a zero near −1 whose distance measures Σ<sub>p</sub> λ(p+2). In this language a breakthrough is a structural zero-free theorem near the imaginary axis; proving one by the argument principle costs the same as the precision budget below.</p></div>
+
 <section id="kinds" class="col">
 <h2>Eight kinds of information, and where each stops</h2>
 
@@ -141,7 +143,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <p>Friedlander–Iwaniec's asymptotic sieve: (R3) + (B) + side conditions ⟹ primes in the sequence; for a<sub>k</sub> = 1[k − 2 prime] this is twin primes <span class="t lit">lit</span>, stated in Lean as <code>hyp_FI_*</code>. In their words: "we have no idea how to prove … (B)". Decomposing p by Heath-Brown's identity turns (B) into sums over the quadric ab − mn = −2. Open: level beyond ½ for μ-convolutions in one progression, Type III, and the Type II × Type II pieces with no smooth variable, a window that never closes for θ &lt; 1 <span class="t lit">lit</span>. The 2026 weighted estimates have (B)'s shape and enough saving, but at divisor scale exp((log x)<sup>0.2</sup>) instead of x<sup>1/2</sup>.</p>
 
 <h3>8. Arithmetic geometry (root numbers)</h3>
-<p>Root numbers are the signs of functional equations, the mirror s ↔ 1 − s. Helfgott: in a one-parameter family, W(E<sub>t</sub>) = g·h·λ(M<sub>E</sub>(t)); Dokchitser–Dokchitser: p<sup>∞</sup>-Selmer parity equals the root number. With M<sub>E</sub> = x² − y², twin-prime parity is equivalent to equidistribution of Selmer parity in progressions <span class="t lit">lit</span>. No independent control of Selmer parity is known outside quadratic-twist families; even the average root number over all curves is open.</p>
+<p>Root numbers are the signs of functional equations, the mirror s ↔ 1 − s. Helfgott: in a one-parameter family, W(E<sub>t</sub>) = g·h·λ(M<sub>E</sub>(t)); Dokchitser–Dokchitser: p<sup>∞</sup>-Selmer parity equals the root number. With M<sub>E</sub> = x² − y², binary Chowla for λ(t−1)λ(t+1) is equivalent to equidistribution of Selmer parity in progressions <span class="t lit">lit</span>. That is the barrier's own hypothesis, not a way through it; the parity-breaking version is the prime-indexed subfamily, i.e. Σ<sub>p</sub> λ(p + 2). Moments of Selmer sizes are parity-blind (Poonen–Rains), and Markov-chain methods need prime counts mod 2. No independent control of Selmer parity is known outside quadratic-twist families; even the average root number over all curves is open.</p>
 </section>
 
 <section id="routes" class="col"><h2>Conditional routes to twin primes</h2>
@@ -153,14 +155,14 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <tr><td>EH + Λ(n)μ(n+h) equidistributed in progressions</td><td>twin primes</td><td>open</td><td>Murty–Vatwani 2017</td></tr>
 <tr><td>(R3) + (B) + side conditions</td><td>twin primes</td><td>open</td><td>Friedlander–Iwaniec 1998</td></tr>
 <tr><td>GRH + pair correlation of Dirichlet L-zeros</td><td>EH (level ½ only)</td><td>open; abstract only</td><td>Kandhil–Languasco–Moree 2026</td></tr>
-<tr><td>Selmer parity equidistribution, family with M<sub>E</sub> = x² − y²</td><td>Chowla for λ(t² − 1), equivalently</td><td>open</td><td>Helfgott</td></tr>
+<tr><td>Selmer parity equidistribution, family with M<sub>E</sub> = x² − y²</td><td>Chowla for λ(t² − 1), equivalently (the barrier's hypothesis; no twin follows)</td><td>open</td><td>Helfgott</td></tr>
 </tbody></table></div>
 
 <section id="core" class="col"><h2>The irreducible core: three names, one missing idea</h2></section>
 <div class="core wide">
  <div><b>(B) for p + 2</b>The Type II × Type II correlation over ab − mn = −2 in Friedlander–Iwaniec's window near √x, with no smooth variable.</div>
  <div><b>Murty–Vatwani's condition</b>Λ(n)μ(n+2) equidistributed in arithmetic progressions, together with Elliott–Halberstam.</div>
- <div><b>λ along a quadratic, at the edge</b>Twin parity is λ(k² − 1); Landau's problem is λ(k² + 1). Equivalently (Helfgott), Selmer parity in a family of elliptic curves.</div>
+ <div><b>λ along a quadratic, at the edge</b>Twin parity is λ(k² − 1); Landau's problem is λ(k² + 1). Equivalently (Helfgott), Selmer parity over a prime-indexed family of elliptic curves.</div>
 </div>
 <div class="col"><p>What the missing idea must do, in this map's coordinates: supply the part of G(z, −z) that is even under the double mirror, near z = 0, with error o(x(log x)<sup>−2</sup>), by information that is neither Type I, nor one-variable, nor an average over the shift, and say how it reaches the single shift h = 2.</p></div>
 
@@ -217,7 +219,9 @@ const ideas=[
 ["Root numbers / Selmer parity","exact bridge","known equivalence (Helfgott); no independent input"],
 ["Selmer statistics (moments, Markov chains)","dead","moments of Selmer sizes are parity-blind (Poonen–Rains); Markov chains need the prime count mod 2; alternating forms make parity = number of places (Lean)"],
 ["Thue–Morse analogy (Mauduit–Rivat)","open as an analogy","needs λ Fourier-small at the edge"],
-["Complex-rank automorphic objects","no starting object","none known"]];
+["Complex-rank automorphic objects","no starting object","none known"],
+["Nature's ways to compute a ℤ/2 (topological index, SUSY, bootstrap, diffraction, Hückel, BEC, RG)","dead or interpretation","each maps to an Euler product, a continuous family or Frobenius (function fields only), or positivity"],
+["Lee–Yang zeros","reformulation, open question","a zero-free strip forces twins in the one-parameter family; proving it costs the precision budget unless a structural (Asano-type) theorem exists"]];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('ideas').innerHTML=ideas.map(([a,v,r])=>`<tr><td>${esc(a)}</td><td class="${v.startsWith('dead')?'v-dead':'v-open'}">${esc(v)}</td><td>${esc(r)}</td></tr>`).join('');
 

@@ -37,7 +37,8 @@ and the barrier is a statement about where those regions are.
 1. Friedlander–Iwaniec's condition (B) for p + 2: bilinear sums Σ_m |Σ_{n~N} γ(n)μ(mn)1[mn − 2 prime]| small for N near √x;
 2. Murty–Vatwani's condition: Λ(n)μ(n+2) equidistributed in progressions (with Elliott–Halberstam);
 3. control of λ at the values of the quadratic k² − 1 = (k−1)(k+1) at the edge (numbers with few prime factors) — equivalently
-   (Helfgott) of Selmer parity in a suitable family of elliptic curves.
+   (Helfgott) of Selmer parity over the prime-indexed subfamily E_{p+1} of a suitable family of elliptic curves. (Over the
+   whole family it is binary Chowla, the barrier's own hypothesis: F18.)
 
 ---
 
@@ -69,6 +70,15 @@ rotation. On the imaginary axis the rotation equals the mirror, and the fake is 
 **[Lean: `norm_selbergGen_sub_of_re_eq_zero`]**; on the right half-plane it is negligible, on the left dominant
 **[Lean: `selberg_ambiguity_negligible_compact`, `selberg_ambiguity_dominant_compact`, under Selberg–Delange alone]**. The
 prime count is the *odd* part at 0, the derivative, obtained by comparing +0 and −0: the sieve cannot tell +0 from −0.
+
+**The Lee–Yang picture** (ROADMAP §2.27). Selberg's fake is even in z, like an Ising model in its field; on the imaginary
+axis it is real-valued, so its zeros sit on that axis **[Lean: `selbergGen_imAxis`, `selbergGen_zero_of_sign_change`]**,
+the boundary line of P1. The true transforms have no zeros near the axis **[num to 10⁷]**: gen_x has zeros at −1/π(x),
+near −1 (its distance measures Σλ(n)), and on a ring near |z| = 2 (condensation into the prime 2); the shifted-prime
+slice P_x(w) = Σ_p w^{Ω(p+2)} has a zero near −1 whose distance measures Σ_p λ(p+2) (core name 2). Weighting twins by
+1 + d moves a real zero into the origin and a line of zeros onto the imaginary axis as d → −1. In this language a
+breakthrough is a *structural zero-free theorem* for P_x near the imaginary axis; proving it by the argument principle
+costs the same as the precision budget (§3.5).
 
 ## 3. Kinds of information, and what each reaches
 
@@ -149,8 +159,11 @@ proved in the paper) would give (log x)^{−1/2} at w = −1 only **[lit A6; num
 
 ### 3.8 Arithmetic geometry (root numbers)
 Root numbers are signs of functional equations (the mirror s ↔ 1 − s). Helfgott: in a one-parameter family,
-W(E_t) = g·h·λ(M_E(t)); Dokchitser–Dokchitser: p^∞-Selmer parity = root number. With M_E = x² − y², twin-prime parity is
-equivalent to equidistribution of Selmer parity in progressions **[lit A14]**. No independent control of Selmer parity is
+W(E_t) = g·h·λ(M_E(t)); Dokchitser–Dokchitser: p^∞-Selmer parity = root number. With M_E = x² − y², binary Chowla for
+λ(t−1)λ(t+1) is equivalent to equidistribution of Selmer parity in progressions **[lit A14]**; that is the barrier's own
+hypothesis, not a way through it (F18). The parity-breaking version is the prime-indexed subfamily E_{p+1}, i.e.
+Σ_p λ(p + 2). Both Selmer-statistics techniques reduce to the walls: moments of Selmer sizes are parity-blind
+(Poonen–Rains), Markov chains need prime counts mod 2 **[ROADMAP §2.26]**. No independent control of Selmer parity is
 known outside quadratic-twist families (where it is character-like); even the average root number over all curves is open.
 
 ## 4. Conditional routes to twin primes
@@ -163,7 +176,7 @@ known outside quadratic-twist families (where it is character-like); even the av
 | EH + Λ(n)μ(n+h) equidistributed in progressions | twin primes | open | Murty–Vatwani 2017 |
 | (R3) + (B) + FI side conditions | twin primes | open | Friedlander–Iwaniec 1998 §9 |
 | GRH + pair correlation of Dirichlet L-zeros | EH (level half only) | open; abstract only | Kandhil–Languasco–Moree 2026 |
-| Selmer parity equidistribution in a family with M_E = x² − y² | Chowla for λ(t² − 1) (equivalent) | open | Helfgott; A14 |
+| Selmer parity equidistribution in a family with M_E = x² − y² | Chowla for λ(t² − 1) (equivalent; the barrier's hypothesis, no twin) | open | Helfgott; A14; F18 |
 
 In every chain the parity-breaking content sits in the last open hypothesis, and none of them is a statement about zeros.
 
@@ -174,7 +187,7 @@ Three names, one missing idea:
    variable.
 2. **Murty–Vatwani's condition**: Λ(n)μ(n+2) equidistributed in progressions.
 3. **λ along the values of a quadratic polynomial at the edge**: twin parity is λ(k² − 1), Landau's problem is λ(k² + 1);
-   equivalently Selmer parity in a family (Helfgott).
+   equivalently Selmer parity over a prime-indexed subfamily (Helfgott; F18).
 
 What the missing idea must do, in this map's coordinates: supply the part of G(z, −z) that is even under the double mirror,
 near z = 0, with error o(x(log x)^{−2}), by information that is neither Type I, nor one-variable, nor an average over the
@@ -207,6 +220,8 @@ shift, and say how it reaches the single shift h = 2.
 | Selmer statistics (moments, Markov chains) for that family | dead | moments of Selmer sizes are parity-blind (Poonen–Rains 2.22(c); fake (x; 1/2)_∞); Markov chains need the prime count mod 2; alternating forms make parity = number of places (Lean) | §2.26, T15 |
 | Thue–Morse analogy (Mauduit–Rivat) | open as an analogy | needs λ Fourier-small at the edge | §2.25 M5 |
 | complex-rank automorphic objects (I2) | no starting object | none known | §2.18 |
+| nature's ways to compute a ℤ/2 (topological index, SUSY localization, bootstrap, diffraction, Hückel, BEC, RG; N2–N10) | dead or interpretation | each maps to an Euler product, a continuous family / Frobenius (function fields only), or positivity | §2.27 |
+| Lee–Yang zeros (N1) | reformulation; open question LY-Q1 | a zero-free strip forces twins within the one-parameter family, but proving it costs the precision budget; needs a structural (Asano-type) theorem | §2.27 |
 
 ## 7. Formal content (Lean 4 / Mathlib, `research/lean/Parity`, 41 theorems on the standard axioms)
 
