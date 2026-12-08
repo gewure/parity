@@ -105,3 +105,11 @@ New §7 "The smallest crack, and where it stops" with the ladder figure (implica
 K0 open in refereed literature (Pintz, GGPY); the 2026 claims (LWW, Lichtman: unrefereed, AI-assisted) presented as
 claims; mechanism (manufactured second variable) and the structural stop at a = 1 (A23, A24). Four references added and
 verified on arXiv abstract pages (LWW's title is "On the Hardy–Littlewood–Chowla conjecture"). 24 pages.
+
+## 2026-12-09 — outside review round 3
+
+Applied: the dilation rung was equivalent to K0 as worded (a unconstrained) — now "Ω(a) = K fixed and even", intended a
+small; Chen's theorem added as the disjunction K0 ∨ K0′ (new Lean theorem `chen_imp_K0_or_K0'`); "squarefree" in the
+claim box; matrix row 7 annotation (level ½ is Bombieri–Vinogradov, Type II unknown); Murty–Vatwani level stated as
+x^{1−θ} with primes at x^θ; Lichtman's rate marked "without proof in the current version"; θ ≥ ½ explained (rough
+composites; a semantic guard, unused in the proof); duplicate appendix paragraph merged.

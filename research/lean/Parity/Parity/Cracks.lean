@@ -126,3 +126,33 @@ theorem K1_imp_K0_and_K0' (h : K1) : K0 ∧ K0' :=
   ⟨K1_imp_sign (Or.inr rfl) h, K1_imp_sign (Or.inl rfl) h⟩
 
 end Parity
+
+namespace Parity
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.Omega
+
+/-- Chen's theorem in the weak form used here: `Ω(p+2) ≤ 2` for infinitely many primes `p` (a KNOWN THEOREM, Chen 1973;
+not formalised, taken as a hypothesis). -/
+def hyp_chen : Prop := Set.Infinite {p : ℕ | p.Prime ∧ Ω (p + 2) ≤ 2}
+
+/-- **Chen gives the disjunction K0 ∨ K0′**: `p + 2` is a prime (`λ = −1`) or has exactly two prime factors (`λ = +1`)
+infinitely often; deciding *which* is the open part. -/
+theorem chen_imp_K0_or_K0' (h : hyp_chen) : K0 ∨ K0' := by
+  by_contra hne
+  push Not at hne
+  obtain ⟨h0, h1⟩ := hne
+  have hsub : {p : ℕ | p.Prime ∧ Ω (p + 2) ≤ 2} ⊆
+      {p : ℕ | p.Prime ∧ liouville (p + 2) = -1} ∪ {p : ℕ | p.Prime ∧ liouville (p + 2) = 1} := by
+    intro p hp
+    obtain ⟨hpP, hΩ⟩ := hp
+    have hpos : Ω (p + 2) ≠ 0 := by
+      rw [Ne, cardFactors_eq_zero_iff_eq_zero_or_one]; omega
+    have hl : liouville (p + 2) = (-1) ^ Ω (p + 2) := liouville_apply (by omega)
+    interval_cases hk : Ω (p + 2)
+    · exact absurd rfl hpos
+    · left; exact ⟨hpP, by rw [hl]; norm_num⟩
+    · right; exact ⟨hpP, by rw [hl]; norm_num⟩
+  exact h ((Set.not_infinite.mp h0).union (Set.not_infinite.mp h1) |>.subset hsub)
+
+end Parity

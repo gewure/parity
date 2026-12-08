@@ -415,7 +415,7 @@ the line $w=-z$: the coefficient of $z^2$ in $G(z,-z)$ is exactly minus the twin
     \ifnum\v=1 \fill[ok!55] (\c+1.1,-\r-0.42) rectangle (\c+2.0,-\r+0.42); \node at (\c+1.55,-\r) {\checkmark};\fi
     \ifnum\v=0 \fill[wall!25] (\c+1.1,-\r-0.42) rectangle (\c+2.0,-\r+0.42); \node at (\c+1.55,-\r) {$\times$};\fi
     \ifnum\v=2 \fill[amber!35] (\c+1.1,-\r-0.42) rectangle (\c+2.0,-\r+0.42); \node at (\c+1.55,-\r) {?};\fi}}
-\node[anchor=west,font=\scriptsize,align=left] at (5.1,-6.9) {would suffice together;\\neither part known};
+\node[anchor=west,font=\scriptsize,align=left] at (5.1,-6.9) {would suffice; level $\tfrac12$ is\\Bombieri--Vinogradov, Type II unknown};
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-8.05) {holds there; no known\\integer analogue};
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-9.15) {would suffice;\\excluded by GRH};
 \end{tikzpicture}
@@ -710,7 +710,8 @@ Twin primes are the top of a ladder. Its lowest rung that is still a parity stat
 \[ \text{K0:}\qquad \lambda(p+2)=-1\ \text{ for infinitely many primes } p, \]
 that is, $p+2$ has an \emph{odd} number of prime factors infinitely often; K0$'$ is the same with $+1$. Twin primes imply
 K0, since a prime has one prime factor. In the refereed literature both signs are open \cite{Pin10,GGPY08}. What is known
-is a statement about \emph{some} shift: Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$
+is a statement about \emph{some} shift, and a disjunction: Chen's theorem gives $\Omega(p+2)\le2$ for infinitely many
+$p$, so K0 or K0$'$ holds, without deciding which \cite{Chen73} \lit\ \Lean. For the shift, Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$
 \cite{Pin10} \lit. His positivity argument knows how often a tuple member is prime and how often $\lambda=-1$ at an extra
 position, but only separately; it concludes that \emph{some} member works. Prescribing the member would need a sieve level
 above $1$, beyond even Elliott--Halberstam \here.
@@ -725,23 +726,27 @@ above $1$, beyond even Elliott--Halberstam \here.
 \node[box] (K0) at (0,0) {\textbf{K0}: $\lambda(p+2)=-1$\\infinitely often};
 \node[box] (K0p) at (4.4,0) {\textbf{K0$'$}: $\lambda(p+2)=+1$\\infinitely often};
 \node[box] (K1) at (2.2,2.0) {\textbf{K1}: $\sum_{p\le x}\lambda(p+2)$\\$=o(\pi(x))$};
-\node[claim] (MU) at (2.2,4.0) {$\mu(p+2)=\pm1$, each for half of the primes (claimed, 2026)};
+\node[claim] (MU) at (2.2,4.0) {$\mu(p+2)=\pm1$, each for half of the primes with $p+2$ squarefree (claimed, 2026)};
 \node[goal] (TW) at (-4.4,4.0) {\textbf{twin primes}};
-\node[box] (DT) at (-4.4,2.0) {twins up to a dilation:\\$p+2=a\cdot q$, $q$ prime,\\$\Omega(a)$ even};
+\node[box] (DT) at (-4.4,2.0) {twins up to a small dilation:\\$p+2=a\cdot q$, $q$ prime,\\$\Omega(a)=K$ fixed and even};
 \draw[imp] (K1) -- (K0); \draw[imp] (K1) -- (K0p);
 \draw[imp] (MU) to[bend right=15] (K0); \draw[imp] (MU) to[bend left=25] (K0p);
 \draw[imp] (TW) -- node[left,font=\tiny,align=right] {$a=1$} (DT);
 \draw[imp] (DT) -- (K0);
+\node[draw=ok,thick,rounded corners,fill=ok!8,align=center,text width=6.2cm] (CH) at (2.2,-1.6) {Chen (theorem): $\Omega(p+2)\le2$ infinitely often $\Rightarrow$ K0 \emph{or} K0$'$; which one is open};
 \node[font=\small\bfseries,ok] at (2.2,5.1) {cancellation branch (bulk)};
 \node[font=\small\bfseries,wall] at (-4.4,5.1) {twins branch (edge)};
 \end{tikzpicture}
 \caption{\textbf{The ladder of cracks at the shift 2.} Blue arrows are implications proved in Lean, with no hypotheses
-\Lean. The dashed box is a claim in an unrefereed 2026 preprint. The two branches share only the bottom rung.}\label{fig:ladder}
+\Lean; the green box is Chen's theorem, which gives the disjunction (also proved in Lean from Chen's statement). In the
+dilation box $K$ is fixed (with $K=0$ it is twin primes); the intended case is $a$ small, built from a few primes of a
+medium window. The dashed box is a claim in an unrefereed 2026 preprint. The two branches share only the bottom rung.}\label{fig:ladder}
 \end{figure}
 
 \paragraph{The 2026 claims.} Two 2026 preprints, unrefereed and prepared with AI assistance, claim the cancellation
 statement for $\mu$: Lü, Wang and Wu \cite{LWW26} state that each sign of $\mu(p+2)$ occurs for half of the primes $p$
-with $p+2$ squarefree, and Lichtman \cite{Lic26} states a rate. Since $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$, either claim
+with $p+2$ squarefree, and Lichtman \cite{Lic26} states a rate for $\sum_{p\le x}\mu(p+2)$ (without proof in the current version of that
+paper). Since $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$, either claim
 would give K0 and K0$'$ (Figure~\ref{fig:ladder}). We treat them as claims. Their mechanism fits the map
 (\S\ref{sec:cell}): they restrict to $p+2$ having a few prime factors in a medium window, and that forced factor $a$ acts
 as a \emph{second variable}, which makes a bilinear (Type~II) estimate possible.
@@ -749,8 +754,9 @@ as a \emph{second variable}, which makes a bilinear (Type~II) estimate possible.
 \paragraph{Where it stops.} Twin primes are exactly the case $a=1$, and there the second variable, and with it the gain,
 disappears. No choice of window helps: the integers $p+2$ with no prime factor in the window always include the twins,
 and they have density at least of order $1/\log x$. Murty and Vatwani's theorem \cite{MV17} shows what would cross:
-equidistribution of $\Lambda(n)\mu(n+2)$ in progressions to level about $\sqrt x$ (with Elliott--Halberstam for the
-primes at that level). Since the twins contribute a share $1/\log x$ of that sum, such a statement must carry sign
+equidistribution of $\Lambda(n)\mu(n+2)$ in progressions to level $x^{1-\theta}$, together with equidistribution of the
+primes to level $x^{\theta}$; with Bombieri--Vinogradov for the primes this asks for level slightly above $\sqrt x$, and more
+level for the primes lowers it. Since the twins contribute a share $1/\log x$ of that sum, such a statement must carry sign
 information \emph{on} a set of density $1/\log x$ --- the edge \here. The smallest crack lives on the cancellation
 branch; the twins branch begins exactly where the manufactured variable ends.
 
@@ -926,17 +932,16 @@ Fact~\ref{fact:P1}(c) (the prime count is the $z^1$ coefficient; the fake's is $
 \item \emph{Hypotheses used below.} Classical theorems taken as hypotheses (not formalised): \texttt{hyp\_selbergDelange},
 \texttt{hyp\_liouville\_typeI} (the prime number theorem for $\lambda$ in sieve form), \texttt{hyp\_chebyshev}. Open
 conjectures: \texttt{hyp\_chowla\_typeI'} (binary Chowla in progressions), \texttt{hyp\_twinsDense}, \texttt{hyp\_twinAsymp}.
-The barrier theorems carry the side condition $\theta\ge\frac12$ (sieve level at least $\sqrt x$): below it, cheap
-constructions satisfy their conclusion without any $\lambda$ information (for $\theta\le0$ this is proved in Lean), so the
-condition is what makes the theorems say something about parity. The twin version reads
+The barrier theorems carry the side condition $\theta\ge\frac12$ (sieve level at least $\sqrt x$). It is not used in the
+proofs; it is a semantic guard. Below it there are $x^\theta$-rough composites up to $x$, and weights built from them
+satisfy the conclusions without any $\lambda$ information (for $\theta\le0$ this is proved in Lean); for $\theta\ge\frac12$
+every composite up to $x$ has a prime factor at most $x^\theta$, so the only remaining obstruction is parity. The twin version reads
 \begin{quote}\small\ttfamily theorem parity\_barrier\_twins\_dense (h$\theta$ : 1/2 $\le$ $\theta$) (h : hyp\_chowla\_typeI' $\theta$)\\
 \ \ (hT : hyp\_twinsDense) : $\neg$ $\exists$ P, ($\forall$ a b, PairTypeIEquiv' $\theta$ a b $\to$ (P a $\leftrightarrow$ P b)) $\wedge$\\
 \ \ $\forall$ a, ($\forall$ n, 0 $\le$ a n $\wedge$ a n $\le$ 2) $\to$ (P a $\leftrightarrow$ DetectsTwinsDensely a)\end{quote}
-\item \texttt{parity\_barrier\_primes\_dense} (sieve level $x^\theta$ with $\theta\ge\frac12$ --- below it the hypotheses do no work; \texttt{hyp\_liouville\_typeI}: the prime number theorem for $\lambda$ in
-sieve form; \texttt{hyp\_chebyshev}): no procedure invariant under sieve data decides, for weights $0\le a\le2$, whether $a$
-puts mass $\gg x/\log x$ on primes. \texttt{parity\_barrier\_twins\_dense}, \texttt{twin\_detector\_refutes\_dense}
-($\theta\ge\frac12$; \texttt{hyp\_chowla\_typeI'}, binary Chowla in progressions with combined moduli $d_1d_2\le x^\theta$, open; and
-\texttt{hyp\_twinsDense}, twins with density $\gg x/(\log x)^2$, open): the same for twins.
+\item \texttt{parity\_barrier\_primes\_dense}: the prime version (no procedure invariant under sieve data decides, for
+weights $0\le a\le2$, whether $a$ puts mass $\gg x/\log x$ on primes); \texttt{twin\_detector\_refutes\_dense}: the twin
+version with conclusion $\neg$\,\texttt{hyp\_twinsDense}.
 \item \texttt{selbergGen\_imAxis}, \texttt{selbergGen\_zero\_of\_sign\_change}: the fake is real on the imaginary axis; a
 sign change gives a zero there.
 \item \texttt{inv\_Gamma\_eq\_zero\_of\_norm\_one}, \texttt{inv\_Gamma\_root\_of\_unity}: on the unit circle, $1/\Gamma$
@@ -944,7 +949,8 @@ vanishes only at $-1$.
 \item \texttt{alt\_finrank\_ker\_mod\_two}: an alternating form's kernel has the parity of the dimension.
 \item \texttt{sum\_liouville\_multiples}: $\sum_{n\le x,\,d\mid n}\lambda(n)=\lambda(d)\sum_{m\le x/d}\lambda(m)$ (the box in \S\ref{sec:wall}).
 \item \texttt{twin\_imp\_K0}, \texttt{muSign\_neg\_imp\_K0}, \texttt{muSign\_pos\_imp\_K0'}, \texttt{K1\_imp\_K0\_and\_K0'},
-\texttt{dilatedTwins\_even\_imp\_K0}: the implications of Figure~\ref{fig:ladder}, without hypotheses.
+\texttt{dilatedTwins\_even\_imp\_K0}: the implications of Figure~\ref{fig:ladder}, without hypotheses;
+\texttt{chen\_imp\_K0\_or\_K0'} (\texttt{hyp\_chen}, Chen's theorem): the disjunction.
 \item \texttt{digitPoly\_eval}, \texttt{digitPoly\_add\_two}, \texttt{derivative\_digitPoly\_add\_two},
 \texttt{digitPoly\_mul\_sub\_dvd}: digit polynomials, the no-carry shift, and the carry identity.
 \end{itemize}}

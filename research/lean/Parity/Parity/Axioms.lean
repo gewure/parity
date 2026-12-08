@@ -78,3 +78,4 @@ import Parity.Multiples
 #print axioms Parity.dilatedTwins_even_imp_K0
 #print axioms Parity.K1_imp_K0_and_K0'
 #print axioms Parity.sum_liouville_multiples
+#print axioms Parity.chen_imp_K0_or_K0'
