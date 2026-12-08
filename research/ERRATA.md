@@ -192,3 +192,13 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > without its Chowla hypothesis; Sawin–Shusterman without p odd, q > 685090p²; [Lean] glossed as "formally verified"; and
 > 26 further points. **Found by:** fresh didactic reading (`reviews/2026-12-08-paper-map-didactic-64f0bae.md`). **Applied:**
 > yes (MAP, page, paper-map revision).
+
+> **B26.** (8 Dec 2026; paper-map bibliography, LITERATURE.md) Titles and identifications typed from memory were wrong:
+> arXiv:1009.0287 is Poonen–Rains "Random maximal isotropic subspaces and Selmer groups" (JAMS 2012), not "Self cup
+> products…"; arXiv:0806.3583 is Diaconis–Fulman "Carries, shuffling, and an amazing matrix" (Amer. Math. Monthly 2009);
+> arXiv:math/0401215 is Ford "On Bombieri's asymptotic sieve"; arXiv:2302.11331 is Merikoski "On Gaussian primes in sparse
+> sets", not the n²+1 paper (arXiv:1908.08816); GMPP26's title is "Primes and the Möbius function over quadratic
+> polynomials"; Delange 1959 is in Bull. Sci. Math. The A15/A19 readings themselves read the right arXiv ids; only the
+> titles we attached were wrong. **Found by:** bibliography verification against Crossref/zbMATH/arXiv
+> (`paper-map/data/refs-verification.md`). **Applied:** yes (paper-map refs.tex; LITERATURE Mer23/Mer25). Rule (rule 6
+> extended to references): no bibliographic field from memory.

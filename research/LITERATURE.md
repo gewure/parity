@@ -93,7 +93,8 @@ leans on. **No source has been read by a person.**
 | GMPP26 | Grimmelt–Merikoski–Pandey–Pascadi, arXiv:2610.41356 (Oct 2026; unrefereed; AI statement) | primes n² + h for almost all h ≤ X^{1/2−o(1)}; Type II by Cauchy–Schwarz over m and over (h₁, h₂), Voronoi (via Poisson) and the large sieve, NOT spectral (spectral input, Selberg 3/16, only in Type I₂; A18) | read §1 (A17), §8 in full (A18) (model, A17); not known (rule 11) | A17 |
 | GS24 | Green–Sawhney, arXiv:2410.04189 | Gowers norms as a Type II engine (norm-form setting); their "parity" is 2-adic, not Selberg's | read Thm 1.1, §1.1–1.2 (model, A17) | A17 |
 | HBL15 | Heath-Brown–Li, arXiv:1504.00531 | primes a² + p⁴ | read intro (model, A17) | A17 |
-| Mer23 | Merikoski, arXiv:2302.11331 | largest prime factor of n² + 1 (spectral) | read §1 (model, A17) | A17 |
+| Mer25 | Merikoski, "On Gaussian primes in sparse sets", arXiv:2302.11331 (Compositio 2025) | (corrected 8 Dec: earlier listed as the n²+1 paper) | read §1 (model, A17) | A17 |
+| Mer23 | Merikoski, largest prime factor of n² + 1, JEMS 25 (2023), arXiv:1908.08816 | spectral Type II | not opened | bib check |
 | MM21 | Matomäki–Merikoski, arXiv:2112.11412 | Siegel zeros and prime patterns | read §1 (model, A17) | A17 |
 | MMT24 | Matomäki–Merikoski–Teräväinen, arXiv:2401.17570 | multiplicative-group sieve | read §1 (model, A17) | A17 |
 | May19 | Maynard, "Digits of primes", arXiv:1910.13402 | Fourier structure of digit sets | read §2, §6 (model, A17) | A17 |
