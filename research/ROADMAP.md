@@ -1496,6 +1496,45 @@ has a precise answer.*
   would need a structure in which p(p + 2) behaves as *one* prime object; no number ring, quaternion order or matrix ring
   does (norms and determinants of prime elements are prime powers). Recorded as the precise form of the idea; no route.
 
+### 2.30 "One object" structures, and an additive substitute for the derivative (8 Dec)
+
+*Reichardt: "do both" (the two directions proposed after §2.28). Reasoning by Claude; Lean `DigitPoly.lean`; numerics
+`explore/digits/` (DATA).*
+
+**Direction 1: a structure in which p(p + 2) is one prime object.** Closed, four obstructions.
+- *O1 (exact, CRT).* The pair is encoded by the reducible polynomial x(x + 2), and ℚ[x]/(x(x + 2)) ≅ ℚ × ℚ: every
+  algebraic encoding of (n, n + 2) factors through a split algebra, where the pair is two objects. Landau's x² + 1 is
+  irreducible, so n + i is one object in ℤ[i], and Landau's problem is still open (a one-variable family is thin):
+  "one object" is necessary for a ring mechanism, not sufficient.
+- *O2 (composition algebras; memory, unverified: Hurwitz quaternions, Conway–Smith octavians).* Norms are multiplicative
+  and an element of norm pq factors into elements of norms p and q; the pair is again two objects.
+- *O3 (non-UFD orders).* Irreducible elements of composite norm exist (in ℤ[√−5], 1 + √−5 has norm 6 and is irreducible), so
+  "one object" holds at the level of elements; but ideals factor into two primes, and counting irreducibles is
+  class-group (Hecke character) information, one-variable (memory: Narkiewicz). And k² − 1 as a norm needs the split
+  form x² − y², back to O1.
+- *O4.* Without a multiplicative norm the link between the structure's factorisation and primality is lost.
+
+**Direction 2: an additive substitute for the derivative.**
+- *A1 (exact).* A symmetry that flips λ and commutes with n ↦ n + 2 is impossible: it would give λ(n + c) = −λ(n) for all
+  n; approximate versions are failures of Chowla. The function-field mechanism is not a symmetry but a *representation*
+  (Pellet: μ(f) is a character of disc f = ±Res(f, f′)) with a shift-invariant modulus f′.
+- *A2 (exact; Lean `digitPoly_add_two`, `derivative_digitPoly_add_two`, `digitPoly_eval`).* The base-b digit polynomial
+  f_n (f_n(b) = n) satisfies f_{n+2} = f_n + 2 whenever adding 2 makes no carry (80% of n in base 10), so **its
+  derivative is shift-invariant: the integers do carry the derivative of the function-field proof, in their digits.**
+  What fails is multiplication: a ring homomorphism from ℤ lands in the constants, and the digit map is only an
+  *approximate* ring homomorphism, exact up to carries. In this language ℤ is "F_b[T] with carries", and the
+  requirement for transferring Sawin–Shusterman is control of carries in multiplication.
+- *Numerics (C-Q3, x = 2·10⁵, bases 10 and 16, ℓ ∈ {3, 5, 7, 11}).* ν_ℓ(n) = Möbius of f_n in F_ℓ[T], computed by Pellet
+  without factoring: corr(λ, ν) and corr(λλ′, νν′) are all within ~1.4 N^{−1/2} (noise). ν itself has a twin bias
+  (mean ν(n)ν(n + 2) = +0.042 for b = 10, ℓ = 3): the function-field mechanism visible in the digits, about digit
+  polynomials, not integers. Primality of n implies irreducibility of f_n over ℤ (Cohn; Brillhart–Filaseta–Odlyzko;
+  memory, unverified), not conversely.
+- **Verdict.** Direction 2 produces a precise requirement rather than a route: a carry-controlled transfer from F_b[T] to
+  ℤ for *multiplicative* statistics. Additive carries are understood (Mauduit–Rivat, Maynard work through them;
+  Diaconis–Fulman's carries chain, memory); multiplicative carries are the unexplored part. Registered as C-Q3:
+  is there any statistic linking λ(n) to the factorisation of f_n beyond Cohn's one-way implication? The numerics say:
+  not at the level of correlations.
+
 ---
 
 ## 3. The routes

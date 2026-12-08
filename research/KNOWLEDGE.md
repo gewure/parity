@@ -358,6 +358,11 @@ from another conversation, not an assessment of this repository.
   - A18 returned (ROADMAP §2.28): GMPP's Type II is Voronoi/Poisson + large sieve after a Cauchy–Schwarz over (h₁, h₂), not
     spectral (map, page, LITERATURE corrected); any averaging set needs > X^{1/3} shifts; at a single h the method is out of
     range (density barrier N > X^{1/2}). Step (a) closed for this method; C-Q2 registered (at best X^{1/4}, still an average).
+  - **Twenty-ninth block** (Reichardt: "do both"). ROADMAP §2.30: "one object" structures closed (CRT split algebra;
+    composition algebras; non-UFD irreducibles bring class-group information only); additive substitute: the digit polynomial
+    has a shift-invariant derivative away from carries (Lean `digitPoly_add_two`), ℤ = "F_b[T] with carries"; digital Möbius
+    uncorrelated with λ (numerics); C-Q3 registered. Reichardt asked whether the map should be an exploratory paper: yes;
+    `research/paper-map/` started.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

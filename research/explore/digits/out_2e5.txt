@@ -1,0 +1,4 @@
+b = 10, l =  3: corr(lambda, nu) = -0.00050; corr(lambda lambda', nu nu') = +0.00203; mean nu(n)nu(n+2) = +0.0420; no-carry rate = 0.800; N^-1/2 = 0.00224
+b = 10, l =  7: corr(lambda, nu) = -0.00052; corr(lambda lambda', nu nu') = +0.00228; mean nu(n)nu(n+2) = +0.0049; no-carry rate = 0.800; N^-1/2 = 0.00224
+b = 10, l = 11: corr(lambda, nu) = +0.00085; corr(lambda lambda', nu nu') = +0.00232; mean nu(n)nu(n+2) = -0.0007; no-carry rate = 0.800; N^-1/2 = 0.00224
+b = 16, l =  5: corr(lambda, nu) = +0.00310; corr(lambda lambda', nu nu') = +0.00082; mean nu(n)nu(n+2) = -0.0233; no-carry rate = 0.875; N^-1/2 = 0.00224

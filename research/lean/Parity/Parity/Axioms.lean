@@ -9,6 +9,7 @@ import Parity.LocalFactor
 import Parity.Alternating
 import Parity.LeeYang
 import Parity.Trinity
+import Parity.DigitPoly
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -59,3 +60,6 @@ import Parity.Trinity
 #print axioms Parity.selbergGen_zero_of_sign_change
 #print axioms Parity.inv_Gamma_eq_zero_of_norm_one
 #print axioms Parity.inv_Gamma_root_of_unity
+#print axioms Parity.digitPoly_eval
+#print axioms Parity.digitPoly_add_two
+#print axioms Parity.derivative_digitPoly_add_two
