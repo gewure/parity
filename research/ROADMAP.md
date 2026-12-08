@@ -1245,6 +1245,45 @@ weights; and it would have to handle the μ-twisted divisors above √x. None is
 no starting object, and a natural-boundary warning.** With J1′ closed (§2.23), the catalogue of §2.18–§2.24 has no live
 direction left.
 
+### 2.25 Mirror ideas: +0 and −0, rotations versus reflections, chirality, root numbers, Thue–Morse (8 Dec)
+
+*On Reichardt's question "how does a mirror work … what is the analogy of 0 … can we prove that no −0 exists?".
+Lean: `selbergGen_even`, `gap2Gen_odd`. Literature: A14 (`literature-rounds/2026-12-08/A14-root-numbers-selmer-parity.md`).*
+
+**−0.** In ℤ (in any group) −0 = 0: 0 + 0 = 0, so 0 is its own inverse, and inverses are unique. "+0 versus −0" exists only
+where the *direction of approach* matters: floating point (1/(+0) = +∞, 1/(−0) = −∞) and the two banks of a branch cut.
+paper-S2's (log H)^κ terms are exactly the jump of ζ(s+1)^κ between the banks "+0" and "−0" of its cut at s = 0.
+
+**M1 (exact, Lean).** Selberg's fake transform gen(z) + gen(−z) is **even** in z (`selbergGen_even`): its odd
+coefficients vanish, in particular the z¹-coefficient that counts primes (`selberg_coeff_one`). The prime count is the
+derivative at 0, i.e. the odd part, detected by comparing z = +ε with z = −ε. **The sieve sees only the even part near 0:
+it cannot tell +0 from −0.** For twins the roles exchange: the fake G(z,w) − G(−z,−w) is **odd** under the double mirror
+(z,w) ↦ (−z,−w) (`gap2Gen_odd`), and twins sit in the even coefficient zw, which the fake has zero.
+
+**M2 (exact).** On ℝ, −1 is a reflection; on ℂ, z ↦ −z is a **rotation by π**, and the mirror is conjugation z ↦ z̄. The parity
+boundary (the imaginary axis, §2.3) is exactly where rotation by π equals the mirror (−z = z̄), which is why the fake equals
+the signal there (`gen_neg_eq_conj_of_re_eq_zero`). Among rotations z ↦ e^{iφ}z only φ = π yields a perfect fake under the
+standard sieve criterion, because 1/Γ vanishes at −1 (§2.3 correction, third reading).
+
+**M3 (analogy, quantified, dead).** Sieve information is "achiral"; parity needs a chiral probe correlating with λ
+without factoring: a real character with χ(p) = −1 on many small primes (a "chiral seed"). Heegner's 163 is one (p < 41;
+T14's outlier). Multiplicativity amplifies a seed over smooth numbers only, so it fades; under GRH every real character mod q
+has χ(p) = +1 for some p ≤ 2(log q)², capping the seed. The non-fading seed is a Siegel zero (excluded by GRH).
+
+**M4 (a known exact bridge; reformulation).** The functional equation is a mirror s ↔ 1 − s and its sign, the root number,
+is a parity. Helfgott (arXiv:math/0408141, Thm 6.6, read by A14): in a one-parameter family, W(E_t) = g·h·λ(M_E(t)) with
+M_E the product of the multiplicative places; Dokchitser–Dokchitser (Annals 2010, Thm 1.4): the parity of the p^∞-Selmer
+corank equals the root number, for every E/ℚ and p. So a family with M_E = x² − y² makes **Chowla for λ(t² − 1), i.e.
+twin-prime parity, equivalent to equidistribution of p-Selmer parity in progressions** (A14's analysis via Helfgott §7.7;
+Helfgott's thesis is titled "Root numbers and the parity problem"). No one has proved the Selmer side independently: all
+Selmer-parity statistics are for quadratic-twist families (character-like parity); even the average root number over all
+elliptic curves is open (Bhargava–Shankar). **The cleanest statement of where new information could come from:
+arithmetic-geometric control of Selmer parity in one non-isotrivial family.** ★★ as a target, ☆ as a method today.
+
+**M5 (analogy).** Thue–Morse t(n) = (−1)^{s₂(n)} is the parity of *additive* digits, as λ is of *multiplicative* ones.
+Mauduit–Rivat proved t balanced over the primes (Gelfond's problem), via the uniformly small Fourier transform of t. The
+multiplicative analogue needs λ Fourier-small in short intervals at the edge (few prime factors); known only in the bulk. ★.
+
 ---
 
 ## 3. The routes

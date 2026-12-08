@@ -224,4 +224,15 @@ theorem norm_gen_neg_conj (N : ℕ) (z : ℂ) :
   · rw [← map_neg, gen_conj, Complex.norm_conj]
   · rw [neg_neg, gen_conj, Complex.norm_conj]
 
+/-- **M1: Selberg's transform is even in `z`** ("the sieve cannot tell `+0` from `-0`"): its value at `-z` equals its
+value at `z`, so all its odd coefficients, in particular the `z¹` coefficient that counts primes, vanish
+(`selberg_coeff_one`). -/
+theorem selbergGen_even {R : Type*} [CommRing R] (N : ℕ) (z : R) : selbergGen N (-z) = selbergGen N z := by
+  rw [selbergGen_eq, selbergGen_eq, neg_neg, add_comm]
+
+/-- **M1 for twins: the gap-2 fake's transform is odd under the double mirror** `(z, w) ↦ (-z, -w)`. -/
+theorem gap2Gen_odd {R : Type*} [CommRing R] (N : ℕ) (z w : R) :
+    (jointGen N (-z) (-w) - jointGen N (-(-z)) (-(-w))) = -(jointGen N z w - jointGen N (-z) (-w)) := by
+  rw [neg_neg, neg_neg]; ring
+
 end Parity

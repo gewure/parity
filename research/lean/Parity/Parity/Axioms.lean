@@ -33,6 +33,8 @@ import Parity.LocalFactor
 #print axioms Parity.boundary_coeff_two
 #print axioms Parity.gen_conj
 #print axioms Parity.norm_gen_neg_conj
+#print axioms Parity.selbergGen_even
+#print axioms Parity.gap2Gen_odd
 #print axioms Parity.fiWeight_prime
 #print axioms Parity.selberg_ambiguity_negligible
 #print axioms Parity.selberg_ambiguity_dominant

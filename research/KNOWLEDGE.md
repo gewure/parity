@@ -323,6 +323,12 @@ from another conversation, not an assessment of this repository.
     reproduce it); A13: no family structure in h known for Λ, d(n)'s individual-h mechanism needs automorphy, Goldbach
     series has a natural boundary under RH + LI. J2 closed as an exploration; the catalogue §2.18–§2.24 has no live
     direction left.
+  - **Twenty-third block.** Reichardt's mirror / −0 question as inspiration (§2.25): M1 (exact, Lean `selbergGen_even`,
+    `gap2Gen_odd`): the sieve sees only the even part of the generating function near 0, it cannot tell +0 from −0;
+    M2: −1 is a rotation by π in ℂ, the mirror is conjugation, the parity boundary is where they coincide; M3 chirality
+    (dead, quantified); M4: root numbers = parity, Helfgott + Dokchitser make twin parity equivalent to Selmer parity
+    equidistribution in a family with M_E = x² − y² (A14: known bridge, no independent Selmer input; the cleanest target
+    for new information); M5 Thue–Morse analogy. The comprehensive map (research/map/) in progress.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

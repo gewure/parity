@@ -84,6 +84,11 @@ leans on. **No source has been read by a person.**
 | HH | Hoffstein–Hulse, arXiv:1110.4868 | multiple Dirichlet series of shifted convolutions (automorphic) | read (model, A13) | A13 |
 | DT | Drappeau–Topacogullari | correlation results need one factor close to 1, τ or GL₂ | read (model, A13) | A13 |
 | Bh10 | Bhowmik, arXiv:1001.1869 (survey) | Goldbach series: natural boundary Re s = 1 under RH + LI | read (model), result as cited | A13 |
+| He04 | Helfgott, arXiv:math/0408141, Thm 6.6, Props 7.15–7.16 | root numbers in families: W(E_t) = g·h·λ(M_E(t)); equivalence with Chowla for M_E | read (model, A14) | A14 |
+| DD10 | Dokchitser–Dokchitser, Annals 2010, Thm 1.4 | p^∞-Selmer parity = root number for all E/ℚ, all p | read (model, A14) | A14 |
+| CCH | Conrad–Conrad–Helfgott, arXiv:math/0408153 | Pellet in F_q[u] gives constant root numbers (bias) | read (model, A14) | A14 |
+| BS13 | Bhargava–Shankar, arXiv:1312.7859 | average root number over all curves open; >55% equidistributed subfamily | read (model, A14) | A14 |
+| MR10 | Mauduit–Rivat (Annals 2010) | sum of digits of primes; Thue–Morse balanced over primes | memory — unverified | M5 |
 
 "per A·'s report" means: the report gives a status for it; check the report before using the entry.
 
