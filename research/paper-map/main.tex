@@ -227,11 +227,18 @@ compute what can be computed, and sort the known results that get past the wall 
 lists the ideas we tried and why each failed; \S\ref{sec:checklist} turns the map into a checklist. A glossary is in
 Appendix~\ref{app:gloss}.
 
-\paragraph{Labels.} \Lean: a Lean~4/Mathlib theorem that builds without \texttt{sorry} on the standard axioms; whether
-each Lean statement says exactly what our text says has not yet been checked by a second reader. \lit: a published
-result; its source was read by an AI reader, not by a person (status per source in Appendix~\ref{app:bib}). \here: argued
-in this project and read adversarially by AI instances only. \num: a finite computation; it is evidence for nothing
-asymptotic. \heur: a heuristic.
+\begin{takeaway}
+\textbf{How sure is each statement? Five labels.}\\[2pt]
+\Lean{} \emph{Machine-checked proof.} The statement is a theorem in the proof assistant Lean; the computer has verified
+every step. (Still pending: a second reader confirming that the formal statement says exactly what our words say.)\\
+\lit{} \emph{From the published literature.} Someone else proved it; we cite where. Our reading of the source was done
+by an AI reader, not by a person (reading status per source in Appendix~\ref{app:bib}).\\
+\here{} \emph{Argued in this project.} Our own argument, not published and not machine-checked; it has been read only
+by fresh AI instances trying to break it. This is the label that most needs an expert's eye.\\
+\num{} \emph{Computer experiment.} A finite computation, for example counting up to $10^7$. It shows what happens up to
+that size and proves nothing about what happens as $x\to\infty$.\\
+\heur{} \emph{Heuristic.} A plausible argument or a reading of the evidence, not a proof.
+\end{takeaway}
 
 %======================================================================
 \section{Why a parity, and not a trinity?}\label{sec:trinity}
