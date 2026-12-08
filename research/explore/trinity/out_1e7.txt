@@ -1,0 +1,5 @@
+x = 10000000, pi(x) = 664579, x/log x = 620421
+sum lambda(n) = -842;  |sum omega^Omega(n)| = 266188; x (log x)^(-3/2) = 154536
+D =    10: sum_d |R(d)|  parity fake        10359   trinity fake       474523   (pi(x) = 664579)
+D =   100: sum_d |R(d)|  parity fake        39866   trinity fake      1008267   (pi(x) = 664579)
+D =  1000: sum_d |R(d)|  parity fake       133674   trinity fake      1780424   (pi(x) = 664579)

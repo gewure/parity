@@ -350,7 +350,11 @@ from another conversation, not an assessment of this repository.
     A17 (catalogue of every known parity break) started.
   - A17 returned (ROADMAP §2.28): five unconditional sources of Type II information; MAP §3.4 "only two kinds" false (F19,
     corrected in map and page); no known result in the cell (one free variable, two prime conditions); nearest mechanism the
-    dispersion/spectral line, GMPP 2026 (n² + h, almost all h; unrefereed); open question C-Q1 (almost-all dilations).
+    dispersion/spectral line, GMPP 2026 (n² + h, almost all h; cancellation; open question C-Q1 (almost-all dilations).
+  - **Twenty-eighth block.** Reichardt's trinity question (ROADMAP §2.29): the barrier is a parity because −1 is the only root
+    of unity at which 1/Γ vanishes (Lean `inv_Gamma_root_of_unity`); the trinity fake is visible to sieve data (numerics
+    10⁷); the "hidden layer of numbers" is the ring mechanism of Friedlander–Iwaniec, which fails for pairs because norms
+    are multiplicative. A18 (how GMPP's h-average enters their Type II estimate) running.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

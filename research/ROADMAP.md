@@ -1456,6 +1456,32 @@ full sections, ~20 abstract only).*
   the honest frontier is step (a), a single-h version of GMPP for n² + h, which would already be the first prime result
   in the (one variable, degree-2 condition) cell. That is not twin primes, but it is the same cell, and nobody has it.
 
+### 2.29 Parity or trinity? Why the barrier is a ℤ/2 and not a ℤ/3 (8 Dec)
+
+*Reichardt's question: "instead of a parity, a trinity? a hidden layer of numbers we forget to look at?" Explored; it
+has a precise answer.*
+
+- **The question made exact.** A "k-ity" is the weight z^{Ω(n)} with z a k-th root of unity: parity is z = −1, trinity
+  z = ω = e^{2πi/3}. The trinity fake f₃(n) = 1 − cos(2π(Ω(n) − 1)/3) is non-negative, vanishes on every prime (and on
+  Ω ≡ 1 mod 3), and has mean 1 + o(1), just like Selberg's 1 + λ.
+- **Why it is not a fake.** By Selberg–Delange, Σ_{n≤x} z^{Ω(n)} ≈ x(log x)^{z−1}H(z)/Γ(z). The mean of z^Ω is invisible
+  to sieve data (smaller than every power of log x) exactly when 1/Γ(z) = 0, i.e. z ∈ {0, −1, −2, …}. **On the unit circle
+  the only such point is −1** (Lean: `inv_Gamma_eq_zero_of_norm_one`, `inv_Gamma_root_of_unity`: among all k-th roots of
+  unity, 1/Γ vanishes only at −1). At z = ω the mean is ≍ x(log x)^{−3/2}, which sieve axioms (any log-power saving)
+  detect. Numerics (`explore/trinity/`, x = 10⁷, DATA): Σ_{d≤100}|R(d)| is 1.0·10⁶ for the trinity fake against
+  π(x) = 6.6·10⁵, and 4.0·10⁴ for the parity fake. **The barrier is a parity because −1 is the only root of unity at
+  which 1/Γ vanishes**, i.e. the only one sitting on a pole of Γ. A "trinity barrier" does not exist.
+- **Does trinity information help?** For n alone, Ω mod 3 is already known (Selberg–Delange: one-variable information).
+  For pairs, the joint law of ω^{Ω(n)}ω^{Ω(n+2)} is a correlation in the left half-plane (Re ω = −1/2): log-averaged
+  in the bulk it is Tao's theorem (ω^Ω is non-pretentious), at the edge it is as open as parity. No gain.
+- **The "hidden layer of numbers".** This intuition is in fact how parity has been broken: Friedlander–Iwaniec counted
+  primes x² + y⁴ by working in the Gaussian integers ℤ[i] (units ±1, ±i), Heath-Brown x³ + 2y³ in ℤ[∛2]; the Eisenstein
+  integers ℤ[ω] (six units, the natural home of a trinity) are the same kind of layer. For twin primes the layer fails
+  for a structural reason (§2.13): a norm is multiplicative, so in any such ring the pair (p, p + 2) is a product of *two*
+  prime elements, and the count of prime factors is again additive, so the parity comes back. A layer that helps twins
+  would need a structure in which p(p + 2) behaves as *one* prime object; no number ring, quaternion order or matrix ring
+  does (norms and determinants of prime elements are prime powers). Recorded as the precise form of the idea; no route.
+
 ---
 
 ## 3. The routes

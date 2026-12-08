@@ -8,4 +8,5 @@ import Parity.Barrier
 import Parity.LocalFactor
 import Parity.Alternating
 import Parity.LeeYang
+import Parity.Trinity
 import Parity.Axioms

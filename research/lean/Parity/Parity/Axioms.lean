@@ -8,6 +8,7 @@ import Parity.Barrier
 import Parity.LocalFactor
 import Parity.Alternating
 import Parity.LeeYang
+import Parity.Trinity
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -56,3 +57,5 @@ import Parity.LeeYang
 #print axioms Parity.alt_finrank_ker_mod_two'
 #print axioms Parity.selbergGen_imAxis
 #print axioms Parity.selbergGen_zero_of_sign_change
+#print axioms Parity.inv_Gamma_eq_zero_of_norm_one
+#print axioms Parity.inv_Gamma_root_of_unity
