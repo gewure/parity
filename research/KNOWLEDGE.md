@@ -117,6 +117,9 @@ as breaking the barrier, F4; route A is now the goal route):
   not verified by this repository. No "RH is refereed / peer-reviewed" (machine-checked and Lean-FRO-certified, per
   A8; no paper); no "ERH" or GRH beyond Dirichlet L-functions from it; no twin-prime consequence of RH or GRH.
 - No "first formalised parity barrier" as a claim: A8 found none, which is a model search.
+- No "Pellet has no integer analogue" in absolute terms: say "no known formula for λ(n) that avoids factoring"; no
+  crediting the char-p parity break to Deligne or monodromy; no Sawin–Shusterman statement without "p odd, q > 685090p²,
+  q fixed" (A11).
 - No "under GRH, almost all h ≤ (log x)^{6+ε}" for prime pairs (KPP is Goldbach only; Wolke's twin version unlocated);
   no "GRH + pair correlation ⟹ EH" as established (KLM, abstract only).
 - No "the twin prime conjecture is unprovable / independent"; what is proved is impossibility for Type-I-invariant
@@ -295,6 +298,10 @@ from another conversation, not an assessment of this repository.
     families parametrised by the shift), J4 (a dichotomy through inverse theorems, needing an edge inverse theorem)
     recorded as the ones naming a specific missing object or method; J3 reformulation; J5, J6 dead. I6 closed in all
     Galois forms (continuous characters are Frobenian).
+  - A11 returned: Sawin–Shusterman's parity break is Pellet + the derivative trick only (monodromy not in the main chain);
+    Keating–Rudnick's reversal exists additively over ℤ (digit reversal) but not multiplicatively (carries). The integer
+    avatar of the mechanism is the Siegel-zero scenario (λ ≈ real character; Heath-Brown ⟹ twins), which GRH excludes:
+    under the author's assumption the only known integer form of the char-p mechanism cannot occur.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

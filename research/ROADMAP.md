@@ -1091,7 +1091,7 @@ on odd squarefree n.
 n in a non-Frobenian way without encoding the factorisation, for which no candidate is known. Recorded so that the
 characteristic-p analogy is not re-proposed without saying how it escapes Chebotarev.
 
-### 2.21 Ideas from the characteristic-p proof, ingredient by ingredient (8 Dec; table pending A11)
+### 2.21 Ideas from the characteristic-p proof, ingredient by ingredient (8 Dec; table checked by A11, corrections below)
 
 *On Reichardt's "Ideas". Method: list the ingredients of the one setting where a twin-prime theorem is proved
 (F_q[T], Sawin–Shusterman; Keating–Rudnick) and ask, for each, what the integer analogue is. **The table is from
@@ -1103,11 +1103,33 @@ memory and is being checked against the papers (round A11); nothing here is to b
 | f ↦ f + g^p keeps the derivative | a family in which μ is structured | none known |
 | reversal f(T) ↦ Tⁿf(1/T) (Keating–Rudnick) | short intervals / shifts ↔ arithmetic progressions | none: no multiplicative involution of ℤ exchanging additive shifts with progressions |
 | Deligne's RH for varieties over F_q | cancellation in families | RH for ζ and GRH for Dirichlet L-functions (machine-checked, an assumption here): single L-functions and the family of characters, not families varying with the shift |
-| Katz-type big monodromy | uniform cancellation | none (would need a geometry of Spec ℤ: the F₁ programme) |
+| Katz-type big monodromy | (A11: not in the main chain of the parity break) | — |
+
+**Checked against the papers (round A11, `literature-rounds/2026-12-08/A11-char-p-mechanism.md`, model readings with
+page references to arXiv:1808.04001v2 and 1204.0708):**
+- Sawin–Shusterman's twin-prime theorem holds for p odd, q > 685090·p², q fixed, degree → ∞, with a power saving.
+  **The only parity-breaking step is Pellet + the derivative trick**: disc f = ±Res(f, f′), and on each line
+  r + s^p (fixed derivative) μ(r + s^p) is a fixed shifted quadratic character in s (Lemmas 3.1–3.2). Deligne's
+  Weil II then bounds short character sums (Thm 2.1); **big monodromy is not in the main chain** (the only monodromy
+  input is Kℓ₂ in a Fouvry–Michel-type appendix). Correction to the table: row "Katz-type big monodromy" is not an
+  ingredient of the parity break.
+- Keating–Rudnick's f* = T^{deg f}f(1/T) is a multiplicative, Λ-preserving involution mapping short intervals onto
+  progressions **modulo powers of T** (Lemma 4.2). Over ℤ the *additive* half exists: digit reversal in base b maps
+  intervals to residue classes mod b^k; what fails is multiplicativity (carries). J1 sharpened accordingly.
+- K. Conrad ("a non-analogy", 2005, §4) states that the function-field Möbius formula "does not require factoring"
+  and has no integer counterpart; Kowalski (Bourbaki 1193, 2022, §§4–5) names the algebraic Möbius formula and Deligne's
+  RH as the steps that escape the integer–polynomial analogy. Afshar's number-field "Proto-Pellet" is built from the
+  factorisation (tautological).
+- **The Chebotarev argument rules out exact equality only.** λ *approximately* equal to a real character χ on the primes
+  up to x is the Siegel-zero scenario, and Heath-Brown proved that Siegel zeros imply twin primes (the "illusory
+  sieve"). So the integer avatar of Pellet's mechanism exists in exactly one known form, the exceptional character,
+  and **GRH for Dirichlet L-functions (machine-checked; the author's working assumption) excludes it.** Under the
+  assumption, the only known integer form of the mechanism that proves twin primes in characteristic p cannot occur.
 
 **Ideas, filtered.**
 - **J1, an integer "reversal"** (★): a map, multiplicative where it matters, exchanging n + 2 with a progression
-  condition, would turn twins into a progression problem (controlled under GRH). The precise question: which weaker
+  condition, would turn twins into a progression problem (controlled under GRH). Digit reversal in base b already
+  exchanges intervals and residue classes mod b^k; the missing property is multiplicativity, destroyed by carries. The precise question: which weaker
   property (multiplicative on smooth parts? on rough parts? up to a bounded error?) would suffice, and is any such map
   possible. Most candidates are ruled out by multiplicativity plus additivity.
 - **J2, L-function families parametrised by the shift** (★★): the next object after RH/GRH; shifted-convolution

@@ -70,6 +70,11 @@ leans on. **No source has been read by a person.**
 | FR | Fouvry–Radziwiłł | μ in APs to 17/33 with absolute values, saving (log x)^{1−ε} | per A10 | A10 |
 | GT | Grimmelt–Teräväinen, Thm 1.3 | level 3/5 for μ with triply well-factorable weights | per A10 | A10 |
 | FI98-p1046 | Friedlander–Iwaniec 1998, p. 1046 | "we have no idea how to prove … (B)" | per A10 (read) | A10 |
+| SS22 | Sawin–Shusterman, arXiv:1808.04001 (Annals 2022) | twin primes over F_q[T], p odd, q > 685090p², power saving; parity break = Pellet + derivative trick | read (model, A11, pp. 2, 15–16, 30) | A11 |
+| KR14 | Keating–Rudnick, arXiv:1204.0708 | multiplicative Λ-preserving involution f* = T^{deg f}f(1/T): short intervals ↔ progressions mod T^k (Lemma 4.2) | read (model, A11, p. 11) | A11 |
+| Con05 | K. Conrad, "a non-analogy" (2005) | the F_q[T] Möbius formula needs no factoring; no ℤ counterpart | read (model, A11) | A11 |
+| Kow22 | Kowalski, Bourbaki exposé 1193 (2022) | the algebraic Möbius formula and Deligne's RH escape the analogy | read (model, A11) | A11 |
+| HB83 | Heath-Brown, "Prime twins and Siegel zeros" (1983) | Siegel zeros ⟹ infinitely many twin primes | memory (cited by many; not opened here) | A11 context |
 
 "per A·'s report" means: the report gives a status for it; check the report before using the entry.
 
