@@ -1579,6 +1579,14 @@ primes over F_q[T] are elementary for every q ≥ 3 (Hall; Pollack, arXiv:2101.0
 content is the asymptotic. (iii) L2 and AG3 together sharpen the "pattern" of §2.27: any mechanism that computes the sign
 by a short formula is either function-field (Pellet), exceptional (Siegel zero), or excluded by pseudorandomness.
 
+**A20 on E1 (literature, 8 Dec; `literature-rounds/2026-12-08/A20-palm-squeeze.md`).** The lemma is Selberg's (1 − λ)
+example applied to the Selberg majorant (folklore); the corollary is not stated in any source read, but follows in a few
+lines, so no novelty is claimed (rule 12). Constant: total variation exactly 1 − θ (the stated 1/θ − 1 is loose); the
+bound |Σ_p λ(p+2) − Σ A_θ(n)λ(n+2)| ≤ (1/θ − 1 + o(1))π(x) holds (Graham's 2/θ mass, memory). **Its hypothesis (H2),
+Σν(n)λ(n)λ(n+2) = o(x/log x), is open at every level, even θ = 0** (it contains binary Chowla with a log saving). So E1
+is a reformulation of the edge as level plus Chowla-with-saving; it gives no unconditional improvement. Closest
+literature: Murty–Vatwani 2017; Pintz arXiv:1004.1065 (some d ≤ C(θ), never a prescribed d). E1 closed as a route.
+
 **Next, for the goal.** The one instrument worth building is L1 (it turns every future idea's item-1 check into a
 computation); it needs an LP solver. E1 is a candidate for a weaker, still-open statement (Σ_p λ(p + 2) bounds from level),
 pending a literature check that it is not folklore.
