@@ -314,7 +314,9 @@ from another conversation, not an assessment of this repository.
   - J1′ closed (§2.23): strict form impossible (no additive Frobenius on ℤ; Fermat quotients give only characters);
     relaxed form is "λ locally character-like", refuted at accessible scale (T14), its one trace Heegner's 163
     ((p/163) = −1 for p < 41), asymptotically the Siegel-zero scenario that GRH excludes. Last open direction: J2.
-    Fifth reading of the repaired paper proof running.
+    Fifth reading of the repaired paper proof: "proof complete modulo cited standard results"; G1 (Euler product when
+    f_p(0) = 0), G2 (c₀ = c/3) fixed, ERRATA B21. paper-S2 status: theorem with a written proof, read by five AI
+    instances, standard results cited from memory, no human reading; SPECIALIST-SUMMARY.md ready for Reichardt.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -342,7 +344,8 @@ A document may not claim more than this board does.
 **PROVED ON PAPER HERE, UNREAD:** P1(b), P1(c), from Selberg–Delange (ROADMAP §2.3). The closed form of
 the local factor E_p(z, w; h) (ROADMAP §2.4; also checked by T4).
 
-**DERIVED, EXPANSION CONFIRMED BY AN ADVERSARIAL READER, UNPROVED; FALSE FOR |zw| ≥ 2:** the h-average of
+**PROOF WRITTEN (paper-S2 §4A), "complete modulo cited standard results" per the fifth model reading; no human
+reading** (earlier label, kept for the record: DERIVED, EXPANSION CONFIRMED BY AN ADVERSARIAL READER, UNPROVED; FALSE FOR |zw| ≥ 2): the h-average of
 𝔖(z, w; h) = H/2 + a(log H)^κ + b(log H)^{κ−1} + … for |zw| < 2 (§2.7, T7, ERRATA B9); b reproduces the
 classical constant at the origin exactly; non-integer secondary terms of this kind are known in another
 case (David–Devin–Nam–Schlitt, κ = ½).

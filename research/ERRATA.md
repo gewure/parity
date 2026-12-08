@@ -163,3 +163,9 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > J1 is irrelevant to twins. **Replacement:** §2.22. **Found by:** Claude, when developing J1 at Reichardt's request (by
 > computing what the map does to the specific object). **Applied:** yes.
 
+> **B21.** (8 Dec 2026; paper-S2 §4A, commit 437c8eb) Two justifications: the Euler product D = ∏_p F_p was justified by a
+> normalisation that fails when some f_p(0) = 0 (it happens: f₂(0) = 0 at the origin); c₀ = c/2 could put the contour on the
+> edge of the region of the cited log ζ bound. **Replacement:** finite products and dominated convergence on Re s = 2;
+> c₀ = min(c/3, δ log 2/2). Plus expository corrections. **Found by:** fifth adversarial reading
+> (`reviews/2026-12-08-paper-S2-proof-reread-437c8eb.md`; verdict "proof complete modulo cited standard results"). **Applied:** yes.
+
