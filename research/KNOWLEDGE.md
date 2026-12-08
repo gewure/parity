@@ -290,6 +290,11 @@ from another conversation, not an assessment of this repository.
     sets now rest on `hyp_selbergDelange` alone; 39 theorems. (3) Contour argument written by hand (paper §4A); fourth
     reading: no fatal finding, three gaps repaired (ERRATA B19). paper-S2 is now a theorem with a written proof, read
     by AI instances only; next a re-read of the repaired proof, the two cited estimates read in the source, a person.
+  - **Twenty-first block.** Reichardt: "Ideas". ROADMAP §2.21: the characteristic-p proof dissected ingredient by
+    ingredient (table from memory, being checked: round A11); ideas J1 (an integer "reversal" map), J2 (L-function
+    families parametrised by the shift), J4 (a dichotomy through inverse theorems, needing an edge inverse theorem)
+    recorded as the ones naming a specific missing object or method; J3 reformulation; J5, J6 dead. I6 closed in all
+    Galois forms (continuous characters are Frobenian).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

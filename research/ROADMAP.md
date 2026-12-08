@@ -1091,6 +1091,37 @@ on odd squarefree n.
 n in a non-Frobenian way without encoding the factorisation, for which no candidate is known. Recorded so that the
 characteristic-p analogy is not re-proposed without saying how it escapes Chebotarev.
 
+### 2.21 Ideas from the characteristic-p proof, ingredient by ingredient (8 Dec; table pending A11)
+
+*On Reichardt's "Ideas". Method: list the ingredients of the one setting where a twin-prime theorem is proved
+(F_q[T], Sawin–Shusterman; Keating–Rudnick) and ask, for each, what the integer analogue is. **The table is from
+memory and is being checked against the papers (round A11); nothing here is to be quoted before that.***
+
+| ingredient over F_q[T] | role | integer analogue |
+|---|---|---|
+| Pellet: μ(f) = (−1)^{deg f} χ(disc f) | parity becomes a character | none: every continuous character G_Q → {±1} is Frobenian, so by Chebotarev it is +1 on a positive density of primes, while λ = −1 on all primes (closes I6 in every Galois form) |
+| f ↦ f + g^p keeps the derivative | a family in which μ is structured | none known |
+| reversal f(T) ↦ Tⁿf(1/T) (Keating–Rudnick) | short intervals / shifts ↔ arithmetic progressions | none: no multiplicative involution of ℤ exchanging additive shifts with progressions |
+| Deligne's RH for varieties over F_q | cancellation in families | RH for ζ and GRH for Dirichlet L-functions (machine-checked, an assumption here): single L-functions and the family of characters, not families varying with the shift |
+| Katz-type big monodromy | uniform cancellation | none (would need a geometry of Spec ℤ: the F₁ programme) |
+
+**Ideas, filtered.**
+- **J1, an integer "reversal"** (★): a map, multiplicative where it matters, exchanging n + 2 with a progression
+  condition, would turn twins into a progression problem (controlled under GRH). The precise question: which weaker
+  property (multiplicative on smooth parts? on rough parts? up to a bounded error?) would suffice, and is any such map
+  possible. Most candidates are ruled out by multiplicativity plus additivity.
+- **J2, L-function families parametrised by the shift** (★★): the next object after RH/GRH; shifted-convolution
+  Dirichlet series Σ Λ(n)Λ(n+h)n^{−s} have no known family/monodromy structure. I2 seen through the char-p lens.
+- **J3, zero language at fixed h** (reformulation): fixed h needs pair correlation of zeros against test functions of
+  unbounded Fourier support; known for |α| < 1 (Montgomery), the h-average buys α ≥ 1 (Goldston–Montgomery). Not a
+  route; sharpens §2.17.
+- **J4, a dichotomy through inverse theorems** (★★): if twins were finite, Λ would avoid difference 2, forcing structure
+  in λ at the edge; inverse theorems (Tao–Teräväinen; Gowers-norm inverse theorems) are bulk theorems and say nothing at
+  the edge. The one route by which an existing *method* might reach the edge; the missing piece is an edge inverse
+  theorem.
+- **J5, Ax–Kochen transfer** (dead): transfer relates ℚ_p and F_p((t)), not ℤ and F_q[T].
+- **J6, minor-arc equidistribution of |S(α)|² against e(2α)** (dead): circular (§2.8).
+
 ---
 
 ## 3. The routes
