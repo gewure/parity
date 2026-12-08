@@ -1284,6 +1284,43 @@ arithmetic-geometric control of Selmer parity in one non-isotrivial family.** �
 Mauduit–Rivat proved t balanced over the primes (Gelfond's problem), via the uniformly small Fourier transform of t. The
 multiplicative analogue needs λ Fourier-small in short intervals at the edge (few prime factors); known only in the bulk. ★.
 
+### 2.26 The Selmer side of M4, attacked: moments are parity-blind, Markov chains need ω (8 Dec)
+
+*Directed by Reichardt ("if nobody proved Selmer parity is evenly distributed, maybe we can"). The question: can any
+Selmer-theoretic method control Selmer parity in a non-isotrivial family with M_E = t² − 1 (where it is equivalent to
+Chowla for λ(t−1)λ(t+1), §2.25 M4)? The two techniques that produce Selmer statistics at all were tested.*
+
+**S-1 (exact; Lean for the algebra).** In 2-descent the 2-Selmer group of a curve with k bad places is the kernel of a
+matrix of local (Legendre/Hilbert) symbols, and Cassels–Tate makes the relevant form alternating. An alternating form has
+even rank over any field (`alt_finrank_ker_mod_two`, Lean, char 2 included). So the Selmer *parity* is the parity of the
+matrix size, i.e. of the number of places, and none of the symbols (the arithmetic-geometric data) enters it. In the
+family, the places are the primes of t² − 1: Selmer parity is (−1)^{ω(t−1)+ω(t+1)} times local characters, the same
+λ-type quantity (with ω for Ω, a difference absorbed in Helfgott's h).
+
+**S-2 (exact in the model; T15 SUPPORTED).** Moment methods (Heath-Brown's moments of #Sel₂, Bhargava's average sizes)
+determine E[(#Sel)^m]. In the alternating-matrix model (Poonen–Rains; Heath-Brown, Swinnerton-Dyer, Kane), the laws of
+s = dim Sel₂ conditioned on even and on odd parity have the same moments ∏_{i≤m}(1 + 2^i) for every m, while
+E[(−1)^s] = ±1. The reason is the q-binomial theorem: the signed difference of the two laws has generating function
+C·(x; 1/2)_∞, which vanishes at every moment point x = 2^m. **This is the parity barrier in Selmer form**: moment data are
+evaluations at x = 2^m > 0 (the analogue of Type I data in the right half-plane), parity is the evaluation at x = −1, and
+(x; 1/2)_∞ is the fake (the analogue of Selberg's 1 + λ; cf. 1/Γ vanishing at the non-positive integers). Joint moments
+over several p (#Sel₂, #Sel₃, …) are blind for the same reason, since p-parity is the same for all p and each factor is.
+Novelty: presumably known (Heath-Brown needed parity from congruence classes); literature round A15 checks.
+
+**S-3 (known mechanism, A14/A15).** Markov-chain methods (Swinnerton-Dyer, Kane, Klagsbrun–Mazur–Rubin) add one prime
+to the twisting parameter at a time, and each added prime moves the 2-Selmer rank by an amount whose parity is locally
+determined. So they obtain the parity distribution *from* the distribution of ω(n) mod 2 over the parameter. For twists by
+all squarefree n this is one-variable information (the PNT for μ). For n = t² − 1 it is Chowla.
+
+**Verdict.** Both Selmer-statistics techniques reduce exactly to the sieve's two walls: moments are blind
+(right half-plane / even data), and Markov chains need ω mod 2 at polynomial values (the open input). A proof of Selmer
+parity equidistribution in the family would need information that is neither a moment of Selmer sizes nor a
+local-to-global product: there is no such technique in the literature (A14), and the analysis here says why the existing
+ones cannot be extended. M4 stays ★★ as a target, and as a method it is now ☆ with a reason. What remains open in this
+direction: a *signed* global statistic of Selmer groups (something evaluating at x = −1), e.g. a global pairing or
+a cohomological Euler characteristic whose sign is not a product of local signs. None is known; this is the precise
+shape a new idea here would have to take.
+
 ---
 
 ## 3. The routes

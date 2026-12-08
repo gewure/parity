@@ -6,6 +6,7 @@ import Parity.FIConditions
 import Parity.HalfPlane
 import Parity.Barrier
 import Parity.LocalFactor
+import Parity.Alternating
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -50,3 +51,5 @@ import Parity.LocalFactor
 #print axioms Parity.localRatio_eq
 #print axioms Parity.local_mean_one
 #print axioms Parity.twinPrimeConjecture_of_twinAsymp
+#print axioms Parity.alt_finrank_ker_mod_two
+#print axioms Parity.alt_finrank_ker_mod_two'

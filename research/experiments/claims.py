@@ -680,3 +680,79 @@ def t14(full: bool) -> Verdict:
                    "REFUTED here means: the J1' candidate (lambda locally character-like at block scale) is refuted at "
                    "this scale; it is the expected outcome (Matomaki-Radziwill-type cancellation of twisted sums in short "
                    "intervals; such theorems not read here). A finite computation cannot refute J1' in general.")
+
+
+@claim("T15", "[number] Selmer moments are parity-blind in the alternating-matrix model (ROADMAP 2.26). For the uniform "
+              "random alternating k x k matrix over F_q (q = 2, 3), s = dim ker: the moments E[q^{ms}], m = 0..5, of the "
+              "k-even and k-odd laws converge to the same limit prod_{i=1}^m (1 + q^i), while E[(-1)^s] = (-1)^k exactly. "
+              "Equivalently the limiting signed difference has generating function C (x; 1/q)_inf, zero at x = q^m. "
+              "Exact rational arithmetic (MacWilliams' count of alternating matrices of given rank, checked against brute "
+              "force for k <= 6, q = 2).",
+       "Pre-registered error budget: the finite-k moments differ from the limit by at most q^{2m(m+1)} q^{-k} (the first "
+       "omitted rank class); REFUTED if, for k = 60 and 61, any |E_k[q^{ms}] - prod(1 + q^i)| / prod(1+q^i) exceeds "
+       "q^{2m(m+1) - k}, or if E[(-1)^s] != (-1)^k, or if the formula disagrees with brute force (exact).")
+def t15(full: bool) -> Verdict:
+    from fractions import Fraction
+    from itertools import product as iproduct
+
+    def law(k, q):
+        tot = q ** (k * (k - 1) // 2)
+        out = {}
+        for r in range(k // 2 + 1):
+            num = 1
+            for i in range(2 * r):
+                num *= q ** (k - i) - 1
+            den = 1
+            for i in range(1, r + 1):
+                den *= q ** (2 * i) - 1
+            out[k - 2 * r] = Fraction(num * q ** (r * (r - 1)), den * tot)
+        return out
+
+    def brute(k):
+        pairs = [(i, j) for i in range(k) for j in range(i + 1, k)]
+        d = {}
+        for bits in iproduct((0, 1), repeat=len(pairs)):
+            rows = [0] * k
+            for b, (i, j) in zip(bits, pairs):
+                if b:
+                    rows[i] |= 1 << j
+                    rows[j] |= 1 << i
+            r, rs = 0, rows[:]
+            for col in range(k):
+                piv = next((i for i in range(r, k) if rs[i] >> col & 1), None)
+                if piv is None:
+                    continue
+                rs[r], rs[piv] = rs[piv], rs[r]
+                for i in range(k):
+                    if i != r and rs[i] >> col & 1:
+                        rs[i] ^= rs[r]
+                r += 1
+            d[k - r] = d.get(k - r, 0) + 1
+        return {s: Fraction(c, 2 ** len(pairs)) for s, c in d.items()}
+
+    bad = [k for k in range(1, 7) if law(k, 2) != brute(k)]
+    rows, worst = {}, 0.0
+    for q in (2, 3):
+        for k in (60, 61):
+            L = law(k, q)
+            sign = sum(p * (-1) ** s for s, p in L.items())
+            if sign != (-1) ** k:
+                bad.append(("sign", q, k))
+            for m in range(6):
+                lim = 1
+                for i in range(1, m + 1):
+                    lim *= 1 + q ** i
+                mom = sum(p * q ** (m * s) for s, p in L.items())
+                rel = abs(float((mom - lim) / lim))
+                budget = float(q) ** (2 * m * (m + 1) - k)
+                rows[f"q={q},k={k},m={m}"] = {"moment": float(mom), "limit": lim, "rel_dev": rel, "budget": budget}
+                worst = max(worst, rel / budget)
+                if rel > budget:
+                    bad.append((q, k, m))
+    return Verdict(REFUTED if bad else SUPPORTED,
+                   f"formula = brute force for k <= 6; for q = 2, 3 and k = 60, 61 all moments m <= 5 within budget "
+                   f"(worst deviation/budget {worst:.2e}); E[(-1)^s] = (-1)^k exactly" if not bad else f"failures: {bad[:5]}",
+                   {"rows": rows},
+                   "A statement about a random-matrix MODEL of Selmer groups (Poonen-Rains; Heath-Brown, Swinnerton-Dyer, "
+                   "Kane), not about any family of elliptic curves. Its content: a method that determines only moments of "
+                   "Selmer sizes cannot determine the root-number (parity) distribution of a family.")

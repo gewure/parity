@@ -6,4 +6,5 @@ import Parity.FIConditions
 import Parity.HalfPlane
 import Parity.Barrier
 import Parity.LocalFactor
+import Parity.Alternating
 import Parity.Axioms

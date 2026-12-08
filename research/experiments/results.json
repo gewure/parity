@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-08T14:45:05+00:00",
+  "generated": "2026-12-08T17:33:02+00:00",
   "mode": "fast",
-  "revision": "437c8eb+dirty",
+  "revision": "16afa5f+dirty",
   "seed": 20261207,
   "python": "3.14.7",
   "platform": "Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43",
@@ -19,7 +19,7 @@
       "statement": "[harness] The suite can refute: the sieve for Omega(n) and trial division agree on every n in a range, and Omega(n) = 1 exactly for the primes there (Miller-Rabin).",
       "refuted_if": "omega_table and omega_trial differ for any n in the range, or Omega(n) = 1 differs from is_prime(n) for any n (exact).",
       "declared_runtime": "seconds",
-      "seconds": 0.042
+      "seconds": 0.046
     },
     {
       "verdict": "SUPPORTED",
@@ -72,7 +72,7 @@
       "statement": "[number, DATA] The joint prime-factor spectrum of (n, n+2): the table #{n <= N : Omega(n) = a, Omega(n+2) = b} for small a, b. Cell (1,1) is the twin count (Lean: jointCount_one_one), cross-checked here by direct primality tests.",
       "refuted_if": "cell (1,1) differs from #{n <= N : n, n+2 prime} counted by Miller-Rabin (exact). The rest of the table is DATA.",
       "declared_runtime": "seconds",
-      "seconds": 0.044
+      "seconds": 0.046
     },
     {
       "verdict": "SUPPORTED",
@@ -89,7 +89,7 @@
       "statement": "[explore] The phase family is lossless and nothing more: the joint spectrum table is recovered exactly from the transform G_N(z, w) sampled at K x K roots of unity (K > max Omega), with G_N evaluated directly from n, not from the table.",
       "refuted_if": "after rounding, any cell of the reconstructed table differs from the directly counted table. Budget: floating error <= N * K^2 * 1e-15, which is < 0.5 for the sizes used, so rounding is exact.",
       "declared_runtime": "seconds; full about 20 s",
-      "seconds": 0.043
+      "seconds": 0.048
     },
     {
       "verdict": "SUPPORTED",
@@ -169,7 +169,7 @@
       "statement": "[explore + number] The parity half-plane (one variable). On |z| = 1, z = e^{i theta}: (a) |gen(-z)| = |gen(z)| exactly at theta = pi/2 (Lean: norm_gen_neg_of_re_eq_zero); (b) the Selberg ambiguity ratio |gen(-z)|/|gen(z)| is < 1 for |theta| < pi/2 and > 1 for |theta| > pi/2 at the sampled angles; (c) the ratio is compared with the Selberg-Delange leading-term prediction (log x)^{-2 cos theta} |sd(-z)/sd(z)| as DATA.",
       "refuted_if": "(a) fails beyond floating error N * 1e-12; or (b) the sign of log(ratio) is wrong at any sampled angle outside 80..100 degrees. (b) is an asymptotic statement checked at one x; the window 80..100 degrees is excluded in advance because the asymptotic separation there is less than the O(1/log x) relative corrections of Selberg-Delange. (c) gets no verdict.",
       "declared_runtime": "seconds",
-      "seconds": 0.09
+      "seconds": 0.116
     },
     {
       "verdict": "SUPPORTED",
@@ -205,7 +205,7 @@
       "statement": "[number] The spectral singular series S(z, w; h) = prod_p E_p(z,w;h)/(E_p(z)E_p(w)): (a) the closed-form local factor E_p(z, w; h) agrees with enumeration mod p^K within its budget, for |z|, |w| <= 1; (b) the exact densities at (a, b) = (0, 0) are rational and match the closed form at z = w = 0; (c) S(0, 0; h) equals the Hardy-Littlewood singular series computed from its classical closed form (independent route), for h = 2, 4, 6, 30, and S(0, 0; h) = 0 for odd h; (d) S(z, 1; h) = S(1, w; h) = 1.",
       "refuted_if": "(a) |closed - enum| > 4 p^{-K} for any tested (p, h, z, w); (b) any mismatch beyond 1e-12; (c) the two routes for S(0,0;h) differ by more than the sum of their truncation bounds (both truncated at the same P; per-factor agreement is exact, so the bound used is 1e-9 relative); (d) |S - 1| > 1e-9.",
       "declared_runtime": "seconds",
-      "seconds": 0.384
+      "seconds": 0.513
     },
     {
       "verdict": "DATA",
@@ -236,7 +236,7 @@
       "statement": "[explore, DATA] The joint Selberg-Delange law (hyp_jointSelbergDelange) with the conjectured constant F(z,w) = sd(z) sd(w) S(z,w;2): ratios of jointGen_N(z,w) to N (log N)^{z+w-2} F(z,w) at real z, w in {0.25, 0.5, 1, 1.5}.",
       "refuted_if": "No verdict: the conjectured law has relative corrections of order 1/log N (about 7% at N = 2e6) with unknown constants, so no tolerance can be derived. Reported as DATA (leancoop F2). The z = 1 or w = 1 rows are Selberg-Delange itself (S = 1), a calibration of the size of the lower-order terms.",
       "declared_runtime": "seconds",
-      "seconds": 0.281
+      "seconds": 0.36
     },
     {
       "verdict": "DATA",
@@ -357,7 +357,7 @@
       "statement": "[explore, DATA] The phase torus: |C_N(theta, phi)|/N for C_N = jointGen_N(e^{i theta}, e^{i phi}), on a grid, against the modulus (log N)^{cos theta + cos phi - 2} |F| of the conjectured law. Also the logarithmically averaged version sum_n z^Omega(n) w^Omega(n+2) / n.",
       "refuted_if": "No verdict (DATA): see T5 for why no tolerance exists. Recorded for the qualitative picture: where on the torus the correlation is large and where it cancels.",
       "declared_runtime": "seconds",
-      "seconds": 0.707
+      "seconds": 0.984
     },
     {
       "verdict": "SUPPORTED",
@@ -528,7 +528,7 @@
       "statement": "[explore, DATA] Route S2 / route A main term (domain |zw| < 2: ERRATA B9), with TWO predicted coefficients imposed and none fitted. M(H) = sum_{h<=H} (1-h/H) S(z,w;h) = H/2 + a (log H)^k + b (log H)^(k-1) + O((log H)^(k-2)), k = (1-z)(1-w), a = -E(0)/(2 Gamma(1+k)), b = -(E(0)/(2 Gamma(k))) [log 2pi + k gamma - 1 + E'(0)/E(0)] (ROADMAP 2.7). Observable: R(H) (log H)^(2-k) with R = M - H/2 - a L^k - b L^(k-1), at H = 1e3..1e6; it should level off. Null comparison: the same with b replaced by 1.2 b. Also: b at (0,0) equals the published constant (1 - gamma - log 2pi)/2.",
       "refuted_if": "(i) b(0,0) differs from (1 - gamma - log 2 pi)/2 by more than 1e-9 (exact identity, E'(0) = 0 there): REFUTED. (ii) The flatness comparison has no derived budget and is DATA: per point, the spread of R L^(2-k) over the H range against the spread with 1.2 b (KNOWLEDGE F6: never a bare ratio).",
       "declared_runtime": "seconds; full about 1 minute",
-      "seconds": 11.106
+      "seconds": 15.389
     },
     {
       "verdict": "DATA",
@@ -567,7 +567,7 @@
       "statement": "[explore, DATA] Route 3, the circle-method obstruction in the z-plane. Cauchy-Schwarz with Parseval bounds |G_x(z,w;2)| by sqrt(sum |z|^(2 Omega(n)) * sum |w|^(2 Omega(n))) (exact inequality). With Selberg-Delange sizes this bound exceeds the conjectured main term by (log x)^((|z-1|^2 + |w-1|^2)/2). Reported: the measured log(bound/|G|) / log log x against that exponent.",
       "refuted_if": "The inequality itself is exact (checked: bound >= |G| everywhere; a violation would be a code error). The exponent comparison is DATA: log log x = 2.67 at x = 2e6, constants are of the same order.",
       "declared_runtime": "seconds",
-      "seconds": 0.052
+      "seconds": 0.073
     },
     {
       "verdict": "SUPPORTED",
@@ -788,7 +788,7 @@
       "statement": "[explore + DATA] The gap-2 obstruction in the z-plane (ROADMAP 2.9). (a) [z^2] G_N(z, -z) = -#{twins <= N} exactly; (b) on the purely imaginary 2-plane |G(-z,-w)| = |G(z,w)| (Lean norm_jointGen_neg_of_re_eq_zero); (c) on the unit torus, the sign of log|G(-z,-w)/G(z,w)| is the sign of -(Re z + Re w) at every grid point off the hyperplane Re z + Re w = 0.",
       "refuted_if": "(a) any mismatch (exact integer); (b) beyond floating error N * 1e-12; (c) a wrong sign at any grid point with |Re z + Re w| >= 0.1 (a finite-x check of a conditional asymptotic statement; the margin 0.1 is set in advance because (log x)^(0.2) = 1.2 at x = 2e6 is the smallest separation trusted). Values on the hyperplane are DATA.",
       "declared_runtime": "seconds",
-      "seconds": 0.045
+      "seconds": 0.069
     },
     {
       "verdict": "SUPPORTED",
@@ -812,7 +812,7 @@
       "statement": "[explore + DATA] The slice reduction (ROADMAP 2.10, N2): f(w) = sum_{p<=x} w^Omega(p+2) has [w^1] f = twin count exactly, and Selberg's weight on the shifted primes, 1 + lambda(p+2), adds f(-w). So the twin problem is one-variable parity for the sequence {p+2}: |f(-w)/f(w)| should be < 1 for Re w > 0, = 1 at Re w = 0 (real coefficients, exact), > 1 for Re w < 0.",
       "refuted_if": "[w^1] f differs from the twin count (exact); |f(-i)| != |f(i)| beyond N*1e-12 (exact); a wrong sign of log|f(-w)/f(w)| at sampled angles outside 80..100 degrees (finite-x check of an asymptotic statement; window set in advance as in T3).",
       "declared_runtime": "seconds",
-      "seconds": 0.031
+      "seconds": 0.06
     },
     {
       "verdict": "DATA",
@@ -860,7 +860,7 @@
       "statement": "[explore + DATA] The radius trade-off on the boundary line w = -z (ROADMAP 2.10, N1). The signal G(z,-z) has twin size x (log x)^(-2) for every |z| = r, while the trivial bound (mass) is sum r^(Omega(n)+Omega(n+2)) ~ x (log x)^(2r-2). So signal/mass should scale like (log x)^(-2r). Test of the scaling (not of constants): the ratio of signal/mass between N1 = 2e5 and N2 = 2e6, against (log N2/log N1)^(-2r).",
       "refuted_if": "No verdict: constants unknown, log N changes by 19% only. DATA: measured and predicted scaling factors per r. A measured factor on the wrong side of 1 at r >= 0.5 would be a reason to recheck.",
       "declared_runtime": "seconds",
-      "seconds": 0.061
+      "seconds": 0.102
     },
     {
       "verdict": "SUPPORTED",
@@ -899,7 +899,7 @@
       "statement": "[explore, DATA] The shifted-prime slice law and where the twin count lives. (a) S(w) = sum_{p<=x} w^Omega(p+2) against P(w) = x (log x)^(w-2) c(w) S(0,w;2), the [z^1]-coefficient of the joint law, at angles 0..135 deg; (b) the twin count = (1/2pi) integral S(e^{i phi}) e^{-i phi} d phi split into arcs |phi| < 60, 60..120, > 120 deg; (c) Bombieri's one-parameter family of fakes 1 + c lambda(p+2): check exactly that its twin count is (1 - c) * twins and its value at w = -1 is S(-1) + c pi(x).",
       "refuted_if": "(c) is exact algebra on the data (mismatch beyond 1e-6 relative = code error -> REFUTED). (a), (b) are DATA: the law has O(1/log x) corrections and no budget.",
       "declared_runtime": "seconds",
-      "seconds": 0.098
+      "seconds": 0.147
     },
     {
       "verdict": "DATA",
@@ -999,7 +999,7 @@
       "statement": "[explore, DATA] The COMPLETE h-average of the spectral singular series on |z|, |w| < 2, ACCURATE version (8 Dec, after the third reading): R2(H) = sum_{h<=H} (1-h/H)^2 S(z,w;h) = H/3 + P_2(H) + sum_{j<=J} c_{2,j} (log H)^(kappa-j) + remainder, with P_2 summed over p <= |zw|, zw != p, |m| <= 30, and c_{2,j} from Cauchy integrals (J chosen per point: the expansion is asymptotic and diverges early when a pole of E is near 0). Points: (0.5,0.5) J=3 (no poles); (1.5,1.5), (1.2,1.9) J=1 (2-adic pole near 0); (1.8,1.8) J=1 (2- and 3-adic); (sqrt2, -sqrt2) (kappa = -1: every c_j = 0, the remainder is P_2 alone, poles on Re s = 0).",
       "refuted_if": "No verdict (DATA): the remainder has no derived budget. Reported per point: remainder and remainder/|R2 - H/3|, and for (sqrt2, -sqrt2) the size of the oscillation the pole terms must reproduce.",
       "declared_runtime": "about 10 s; full about 3 minutes",
-      "seconds": 14.365
+      "seconds": 16.92
     },
     {
       "verdict": "REFUTED",
@@ -1034,7 +1034,165 @@
       "statement": "[explore] J1' candidates (ROADMAP 2.23). A shift-invariant structure on Z must be scale-like (block index floor(n/B)), so J1' would require lambda to be LOCALLY character-like: on each block of length B, lambda(n) close to a real character chi_q(n) with q depending on the block. C1: the block-wise maximal correlation max_q |sum_{n in block} lambda(n) chi_q(n)| / B over real characters of modulus q <= 200; C4: the same for the twin-parity sequence lambda(k^2 - 1) = lambda(k-1) lambda(k+1). Compared with random +-1 signs.",
       "refuted_if": "Pre-registered: a candidate is REFUTED (as a J1' structure) if the fraction of blocks with max correlation > 0.5 is not above that for random signs (with a margin of 3 standard errors of the random fraction); SUPPORTED as a structure otherwise. (A Siegel-zero-like lambda would give values near 1 on most blocks.)",
       "declared_runtime": "seconds",
-      "seconds": 2.478
+      "seconds": 4.119
+    },
+    {
+      "verdict": "SUPPORTED",
+      "summary": "formula = brute force for k <= 6; for q = 2, 3 and k = 60, 61 all moments m <= 5 within budget (worst deviation/budget 4.17e-02); E[(-1)^s] = (-1)^k exactly",
+      "numbers": {
+        "rows": {
+          "q=2,k=60,m=0": {
+            "moment": 1.0,
+            "limit": 1,
+            "rel_dev": 0.0,
+            "budget": 8.673617379884035e-19
+          },
+          "q=2,k=60,m=1": {
+            "moment": 3.0,
+            "limit": 3,
+            "rel_dev": 5.782411586589357e-19,
+            "budget": 1.3877787807814457e-17
+          },
+          "q=2,k=60,m=2": {
+            "moment": 15.0,
+            "limit": 15,
+            "rel_dev": 1.734723475976807e-18,
+            "budget": 3.552713678800501e-15
+          },
+          "q=2,k=60,m=3": {
+            "moment": 135.0,
+            "limit": 135,
+            "rel_dev": 4.04768811061255e-18,
+            "budget": 1.4551915228366852e-11
+          },
+          "q=2,k=60,m=4": {
+            "moment": 2295.0,
+            "limit": 2295,
+            "rel_dev": 8.673617379884035e-18,
+            "budget": 9.5367431640625e-07
+          },
+          "q=2,k=60,m=5": {
+            "moment": 75735.0,
+            "limit": 75735,
+            "rel_dev": 1.7925475918427008e-17,
+            "budget": 1.0
+          },
+          "q=2,k=61,m=0": {
+            "moment": 1.0,
+            "limit": 1,
+            "rel_dev": 0.0,
+            "budget": 4.336808689942018e-19
+          },
+          "q=2,k=61,m=1": {
+            "moment": 3.0,
+            "limit": 3,
+            "rel_dev": 2.8912057932946783e-19,
+            "budget": 6.938893903907228e-18
+          },
+          "q=2,k=61,m=2": {
+            "moment": 15.0,
+            "limit": 15,
+            "rel_dev": 8.673617379884035e-19,
+            "budget": 1.7763568394002505e-15
+          },
+          "q=2,k=61,m=3": {
+            "moment": 135.0,
+            "limit": 135,
+            "rel_dev": 2.023844055306275e-18,
+            "budget": 7.275957614183426e-12
+          },
+          "q=2,k=61,m=4": {
+            "moment": 2295.0,
+            "limit": 2295,
+            "rel_dev": 4.336808689942018e-18,
+            "budget": 4.76837158203125e-07
+          },
+          "q=2,k=61,m=5": {
+            "moment": 75735.0,
+            "limit": 75735,
+            "rel_dev": 8.962737959213504e-18,
+            "budget": 0.5
+          },
+          "q=3,k=60,m=0": {
+            "moment": 1.0,
+            "limit": 1,
+            "rel_dev": 0.0,
+            "budget": 2.3589824875925728e-29
+          },
+          "q=3,k=60,m=1": {
+            "moment": 4.0,
+            "limit": 4,
+            "rel_dev": 1.7692368656944296e-29,
+            "budget": 1.910775814949984e-27
+          },
+          "q=3,k=60,m=2": {
+            "moment": 40.0,
+            "limit": 40,
+            "rel_dev": 7.076947462777718e-29,
+            "budget": 1.2536600121886846e-23
+          },
+          "q=3,k=60,m=3": {
+            "moment": 1120.0,
+            "limit": 1120,
+            "rel_dev": 2.3000079254027587e-28,
+            "budget": 6.662463305375667e-18
+          },
+          "q=3,k=60,m=4": {
+            "moment": 91840.0,
+            "limit": 91840,
+            "rel_dev": 7.076947462777718e-28,
+            "budget": 2.8679719907924413e-10
+          },
+          "q=3,k=60,m=5": {
+            "moment": 22408960.0,
+            "limit": 22408960,
+            "rel_dev": 2.1407766074902598e-27,
+            "budget": 1.0
+          },
+          "q=3,k=61,m=0": {
+            "moment": 1.0,
+            "limit": 1,
+            "rel_dev": 0.0,
+            "budget": 7.86327495864191e-30
+          },
+          "q=3,k=61,m=1": {
+            "moment": 4.0,
+            "limit": 4,
+            "rel_dev": 5.897456218981432e-30,
+            "budget": 6.369252716499947e-28
+          },
+          "q=3,k=61,m=2": {
+            "moment": 40.0,
+            "limit": 40,
+            "rel_dev": 2.3589824875925728e-29,
+            "budget": 4.178866707295615e-24
+          },
+          "q=3,k=61,m=3": {
+            "moment": 1120.0,
+            "limit": 1120,
+            "rel_dev": 7.666693084675861e-29,
+            "budget": 2.220821101791889e-18
+          },
+          "q=3,k=61,m=4": {
+            "moment": 91840.0,
+            "limit": 91840,
+            "rel_dev": 2.3589824875925727e-28,
+            "budget": 9.559906635974805e-11
+          },
+          "q=3,k=61,m=5": {
+            "moment": 22408960.0,
+            "limit": 22408960,
+            "rel_dev": 7.135922024967533e-28,
+            "budget": 0.3333333333333333
+          }
+        }
+      },
+      "notes": "A statement about a random-matrix MODEL of Selmer groups (Poonen-Rains; Heath-Brown, Swinnerton-Dyer, Kane), not about any family of elliptic curves. Its content: a method that determines only moments of Selmer sizes cannot determine the root-number (parity) distribution of a family.",
+      "key": "T15",
+      "statement": "[number] Selmer moments are parity-blind in the alternating-matrix model (ROADMAP 2.26). For the uniform random alternating k x k matrix over F_q (q = 2, 3), s = dim ker: the moments E[q^{ms}], m = 0..5, of the k-even and k-odd laws converge to the same limit prod_{i=1}^m (1 + q^i), while E[(-1)^s] = (-1)^k exactly. Equivalently the limiting signed difference has generating function C (x; 1/q)_inf, zero at x = q^m. Exact rational arithmetic (MacWilliams' count of alternating matrices of given rank, checked against brute force for k <= 6, q = 2).",
+      "refuted_if": "Pre-registered error budget: the finite-k moments differ from the limit by at most q^{2m(m+1)} q^{-k} (the first omitted rank class); REFUTED if, for k = 60 and 61, any |E_k[q^{ms}] - prod(1 + q^i)| / prod(1+q^i) exceeds q^{2m(m+1) - k}, or if E[(-1)^s] != (-1)^k, or if the formula disagrees with brute force (exact).",
+      "declared_runtime": "seconds",
+      "seconds": 0.186
     }
   ]
 }
