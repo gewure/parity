@@ -1,0 +1,3 @@
+b=10 l=3: E[nu(mn) nu(m)nu(n)] - E E = -0.0008; budget 3/sqrt(N) = 0.0150; independence not refuted
+b=10 l=7: E[nu(mn) nu(m)nu(n)] - E E = +0.0031; budget 3/sqrt(N) = 0.0150; independence not refuted
+b=16 l=5: E[nu(mn) nu(m)nu(n)] - E E = +0.0030; budget 3/sqrt(N) = 0.0150; independence not refuted

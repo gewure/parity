@@ -1549,6 +1549,10 @@ has a precise answer.*
   preserves multiplication (Q4-C).
 - **Open (ours), C-Q3′:** ν_ℓ(mn) is asymptotically independent of ν_ℓ(m)ν_ℓ(n) for random m, n (heuristic; untested). If
   true, ν carries no multiplicative information about n at all, and the digit route closes.
+  **Tested (8 Dec, `explore/digits/multiplicativity.py`, 40 000 random pairs m, n ≤ 10⁶, bases 10 and 16, ℓ ∈ {3, 5, 7},
+  pre-set budget 3/√N = 0.015):** E[ν(mn)ν(m)ν(n)] − E[ν(mn)]E[ν(m)ν(n)] ∈ {−0.0008, +0.0031, +0.0030}: independence not
+  refuted. For λ the same statistic is exactly 1. The digital Möbius forgets multiplication completely: carries erase it.
+  **The digit route is closed at accessible scale** (a finite test cannot close it asymptotically).
 
 ---
 
