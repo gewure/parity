@@ -57,3 +57,9 @@ Verdict: proof complete modulo cited standard results. G1 (Euler-product justifi
 (c₀ = c/3) fixed; expository points applied (in the commit after e4ddd7c, which had recorded B21 before the text was changed:
 KNOWLEDGE F16). Remaining: the cited standard results read in the sources; a human reading.
 
+
+## 2026-12-08 (A12: standard results)
+
+All five cited results read in sources and used within hypotheses (Hardy–Riesz Thm 40; MV Thm 6.6, 6.7; Titchmarsh 1930
+Thm 11; Whittaker–Watson §12.22; Lau–Wu Lemma 5 as quoted). Fixes: c₀ = min(c₁/5, δ log 2/2) in MV's normalisation;
+δ < c₁/log 5 added. main.tex written (table from scripts/table.py), compiled with tectonic.

@@ -317,6 +317,12 @@ from another conversation, not an assessment of this repository.
     Fifth reading of the repaired paper proof: "proof complete modulo cited standard results"; G1 (Euler product when
     f_p(0) = 0), G2 (c₀ = c/3) fixed, ERRATA B21. paper-S2 status: theorem with a written proof, read by five AI
     instances, standard results cited from memory, no human reading; SPECIALIST-SUMMARY.md ready for Reichardt.
+  - **Twenty-second block (8 Dec; "finish the paper and start to explore J2").** Paper: A12 checked all five cited standard
+    results in the sources (used within hypotheses; fixes B22); main.tex written with a script-generated table, compiles.
+    J2: numerics show the sub-Poisson rigidity of pair counts across h is local sieve structure (sieved random models
+    reproduce it); A13: no family structure in h known for Λ, d(n)'s individual-h mechanism needs automorphy, Goldbach
+    series has a natural boundary under RH + LI. J2 closed as an exploration; the catalogue §2.18–§2.24 has no live
+    direction left.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

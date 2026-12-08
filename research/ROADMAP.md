@@ -1217,6 +1217,34 @@ twin primes (Heath-Brown) and why GRH, which excludes them, closes this door.
 and, asymptotically, equivalent to the Siegel-zero scenario. The catalogue's last open direction is J2 (L-function
 families indexed by the shift), without a starting object.
 
+### 2.24 J2 explored: no family structure in the shift, numerically or in the literature
+
+*8 Dec, on Reichardt's "start to explore J2". Numerics in `explore/j2/` (DATA); literature round A13
+(`literature-rounds/2026-12-08/A13-J2-shift-families.md`, model readings).*
+
+**Numerics.** Prime-pair counts C(h) for every even h ≤ 2000, x = 10⁶, 10⁷, 10⁸, against 𝔖(h)·Li₂(x − h): the residuals
+are about half as dispersed as independent Poisson counts (std ratio 0.465, 0.494, 0.526) and show no dependence on
+log h, ω(h) or neighbouring h (|correlations| ≤ 0.07 at x ≥ 10⁷). A random model sieved by the primes ≤ y reproduces the
+effect as y grows (ratio 0.888, 0.757, 0.578 for y = 5, 100, 1000 at x = 10⁷): the rigidity is local sieve structure,
+already encoded in 𝔖(h). **No family structure in h beyond the singular series is visible at this resolution.**
+
+**Literature (A13).** No family structure in h is known for Λ: no study of a double series Z(s, w) built from Λ, no
+continuation of L_h(s) = Σ Λ(n)Λ(n+h)n^{−s} beyond Re s = 1 for any h, no spectral expansion in h, even conjectural.
+For d(n)d(n+h) individual h comes from spectral theory, not averaging: the shifted sum is a Fourier coefficient of a
+product of automorphic forms, expanded over the SL₂(ℤ) spectrum with pointwise bounds on the spectral coefficients
+(Blomer–Harcos; Deshouillers–Iwaniec; Motohashi). It fails for Λ because no automorphic form has coefficients Λ(n), and
+Λ = −μ * log puts μ on the divisors above √x, where the parity barrier sits; every unconditional correlation result needs
+one factor close to 1, τ or a GL₂ coefficient (Drappeau–Topacogullari). Warning sign: the Goldbach series
+Σ_n (Σ_{k+m=n} Λ(k)Λ(m)) n^{−s} has Re s = 1 as a **natural boundary** under RH plus linear independence of the zeros
+(cited in Bhowmik's survey), so double series built from Λ may not continue at all. In function fields an individual
+shift comes from Pellet (Sawin–Shusterman) or a per-shift Galois computation (Bary-Soroker), not from a family over h.
+
+**What a J2 starting object would have to supply** (A13): a function on Γ\G whose Fourier coefficients are the shifted
+sums of Λ, a spectral basis with multiplicative, pointwise-bounded h-coefficients, and uniform bounds on the spectral
+weights; and it would have to handle the μ-twisted divisors above √x. None is known. **J2 is closed as an exploration:
+no starting object, and a natural-boundary warning.** With J1′ closed (§2.23), the catalogue of §2.18–§2.24 has no live
+direction left.
+
 ---
 
 ## 3. The routes

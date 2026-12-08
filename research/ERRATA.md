@@ -169,3 +169,8 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > c₀ = min(c/3, δ log 2/2). Plus expository corrections. **Found by:** fifth adversarial reading
 > (`reviews/2026-12-08-paper-S2-proof-reread-437c8eb.md`; verdict "proof complete modulo cited standard results"). **Applied:** yes.
 
+> **B22.** (8 Dec 2026; paper-S2 §4A (b), (e)) "c₀ = min(c/3, …)" mixed two normalisations of the zero-free-region constant,
+> and "ζ(1 + s) has no zero in |s| < δ by the choice of δ" did not follow from that choice. **Replacement:** c₀ = min(c₁/5,
+> δ log 2/2) with c₁ from Montgomery–Vaughan Thm 6.6, and δ < c₁/log 5. **Found by:** A12 (model reader with the sources,
+> `literature-rounds/2026-12-08/A12-standard-results-S2.md`). **Applied:** yes (main.md, main.tex).
+

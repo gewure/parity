@@ -75,6 +75,15 @@ leans on. **No source has been read by a person.**
 | Con05 | K. Conrad, "a non-analogy" (2005) | the F_q[T] Möbius formula needs no factoring; no ℤ counterpart | read (model, A11) | A11 |
 | Kow22 | Kowalski, Bourbaki exposé 1193 (2022) | the algebraic Möbius formula and Deligne's RH escape the analogy | read (model, A11) | A11 |
 | HB83 | Heath-Brown, "Prime twins and Siegel zeros" (1983) | Siegel zeros ⟹ infinitely many twin primes | memory (cited by many; not opened here) | A11 context |
+| HR15 | Hardy–Riesz, *General Theory of Dirichlet's Series* (1915), Thm 40, Lemma 11 | Riesz-mean Perron formula | read (model, A12, pp. 51–52) | A12 |
+| MV | Montgomery–Vaughan, *Multiplicative Number Theory I*, Thm 6.6 (p. 172), 6.7 (p. 174) | zero-free region; log ζ, 1/ζ bounds inside it | read (model, A12) | A12 |
+| Ti30 | Titchmarsh, *The Zeta-Function of Riemann* (1930), Thm 9, 11 | convexity bounds | read (model, A12) | A12 |
+| WW | Whittaker–Watson §12.22 | Hankel's formula | read (model, A12) | A12 |
+| LW02 | Lau–Wu (2002), Lemma 5 | truncated Hankel | via arXiv:1606.04877 Lemma 17 (model) | A12 |
+| BH | Blomer–Harcos, arXiv:math/0703246 | spectral decomposition of shifted convolutions of automorphic coefficients; individual h | read (model, A13) | A13 |
+| HH | Hoffstein–Hulse, arXiv:1110.4868 | multiple Dirichlet series of shifted convolutions (automorphic) | read (model, A13) | A13 |
+| DT | Drappeau–Topacogullari | correlation results need one factor close to 1, τ or GL₂ | read (model, A13) | A13 |
+| Bh10 | Bhowmik, arXiv:1001.1869 (survey) | Goldbach series: natural boundary Re s = 1 under RH + LI | read (model), result as cited | A13 |
 
 "per A·'s report" means: the report gives a status for it; check the report before using the entry.
 

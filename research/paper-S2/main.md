@@ -150,8 +150,10 @@ never coincide in Re s > −1 (p^{1+s} = q^{1+s} forces Re s = −1), and since 
 since s_{p,m} ≠ 0 and the minimum is attained at small |m|; repair of the fourth reading's F2: without it a pole with
 0 ≤ Re s < δ/2, e.g. s_{3,0} = 0.070 at (1.8, 1.8), could fall inside the Hankel circle and its residue be lost).
 Fix c > 0 such that ζ(σ + it) ≠ 0 for σ ≥ 1 − c/log(|t| + 2), **all** t (classical zero-free region), and put
-c₀ = min(c/3, δ log 2 / 2), with c at most the constant of the zero-free region for which
-|log ζ(1 + s)| ≪ log log(|t| + 3) is proved (fifth reading, G2: with c/2 the curve could sit on the edge of that region) (repair of F3: the first version defined δ from T₀ and T₀ from δ).
+c₀ = min(c₁/5, δ log 2 / 2), c₁ the constant of the zero-free region σ ≥ 1 − c₁/log(|t|+4) (Montgomery–Vaughan Thm 6.6,
+p. 172), so that Γ lies strictly inside the region σ > 1 − c₁/(2 log(|t|+4)) of MV Thm 6.7 (p. 174) for all t, where
+|log ζ| ≤ log log(|t|+4) + O(1) and 1/ζ ≪ log(|t|+4); additionally δ < c₁/log 5, so that ζ(1 + s) ≠ 0 for |s| < δ
+(A12: "c/3" mixed two normalisations, and the non-vanishing of ζ(1+s) near 0 did not follow from the choice of δ) (repair of F3: the first version defined δ from T₀ and T₀ from δ).
 
 **(c) The contour (repaired, F1, F3, F4).** C = Γ ∪ ℋ_H: the curve Γ: s = −c₀/log(|t| + 2) + it, t ∈ ℝ, which passes
 through s₀ = −c₀/log 2 at t = 0; and the Hankel contour ℋ_H around the cut [s₀, 0]: from s₀ along the lower bank to
