@@ -1655,6 +1655,36 @@ i.e. a massive failure of Chowla at the edge. K0 is therefore the smallest state
 parity statement; it is the proposed first target. Literature round A21 checks what is known on each rung (and on the
 Landau analogue λ(n²+1)).
 
+### 2.33 The bridge between the two branches, quantitatively (9 Dec)
+
+*Reasoning by Claude; the Murty–Vatwani statement is as recorded in LITERATURE (MV, read pp. 643–647 by A20); not
+checked by a second reader.*
+
+The ladder forks (§2.32): the **cancellation branch** (K0, K1: the sign of λ or μ at p + 2) and the **twins branch**
+(p + 2 prime). On the cancellation branch the sign is evaluated at p + 2, which is generically in the *bulk* (it has prime
+factors in medium ranges), while the primes enter only through p, whose Λ is decomposed by Vaughan-type identities into
+Type I sums (Bombieri–Vinogradov) and Type II sums Σα_mβ_n μ(mn + 2): μ along shifted products, a bulk object. That is
+why entropy-decrement and divisibility-graph methods can work there (the 2026 claims; A23 checks them), and why every
+twin lies in their exceptional set.
+
+**The bridge is Murty–Vatwani.** Their theorem: if Λ(n)μ(n+2) is equidistributed in progressions (relative to its mean)
+to level x^{1−θ}, and Λ to level x^θ, then there are infinitely many twin primes. At θ = ½ the second hypothesis is
+Bombieri–Vinogradov, a theorem. So *twin primes follow from a Bombieri–Vinogradov theorem for Λ(n)μ(n+2) at level x^{1/2}*,
+a statement on the cancellation branch, uniform over moduli up to √x.
+
+**Why bulk methods cannot cross it (our analysis).** The twins contribute −Σ_{twins} log p ≍ x/log x to
+Σ_{n≤x} Λ(n)μ(n+2), a share (log x)^{−1} of the trivial size x. Equidistribution that sees them must therefore save more
+than (log x)^{−1}. The exceptional set of every bulk method contains all twins and has density at least (log x)^{−1+o(1)};
+its contribution is bounded trivially, so the method's error is at least x(log x)^{−1+o(1)}. **The cancellation branch
+reaches twin primes exactly when its saving beats the density of the edge it cannot see**, which bulk methods cannot do by
+construction. This is the precision budget (map §3.5) and the edge–bulk dichotomy (§2.12) in one inequality, and it
+explains the fork: K1 = o(π(x)) is compatible with any exceptional set of density o(1), twins need one of density
+o((log x)^{−1}) *handled with sign*.
+
+**Consequence for the search.** On the twins branch, a crack needs edge information with sign at a saving beyond
+(log x)^{−1}: for instance a bulk method whose exceptional set has density o((log x)^{−1}) and whose sign information is
+uniform in progressions to level √x. No such method exists; the requirement is now numerical.
+
 ---
 
 ## 3. The routes
