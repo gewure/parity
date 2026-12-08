@@ -126,7 +126,8 @@ costs the same as the precision budget (§3.5).
   information from one of: an Euler product / multiplicative structure of the set; a norm-form (ring) structure
   (Friedlander–Iwaniec x² + y⁴, Heath-Brown x³ + 2y³); additive Fourier structure of the set (digits: Mauduit–Rivat,
   Bourgain, Maynard; Piatetski-Shapiro, Beatty); GL(2) spectral theory after Cauchy–Schwarz (Duke–Friedlander–Iwaniec,
-  Merikoski, Grimmelt–Merikoski–Pandey–Pascadi 2026, unrefereed); or an average over a second free variable (MRT, Green–Sawhney).
+  Merikoski); dispersion with Poisson/Voronoi in a smooth variable plus an average over a shift (Grimmelt–Merikoski–
+  Pandey–Pascadi 2026, unrefereed: their Type II is not spectral, A18); or an average over a second free variable (MRT, Green–Sawhney).
   **None reaches one free variable with two prime conditions, such as (p, p + 2)** **[lit A17; "not found", not proved]**.
   For the ring mechanism and pairs, a prime
   pair is always a product of *two* prime elements in any ring encoding, an even target **[proved here, §2.13]**, and the

@@ -1451,6 +1451,20 @@ full sections, ~20 abstract only).*
   (n₁, n₂). Caution (our analysis, 8 Dec): even a full asymptotic for almost all pairs would not obviously give (B), because
   the main terms Σ γ'(n₁)γ'(n₂)𝔖(n₁, n₂) need not cancel for an arbitrary bounded γ; whether the μ in (B) forces the needed
   cancellation is the first thing to check. Registered as open question C-Q1.
+- **A18 (8 Dec; `literature-rounds/2026-12-08/A18-GMPP-h-average.md`, GMPP §8 read in full, no proof checked).**
+  *Correction to the bullet above:* GMPP's Type II estimate uses no spectral theory (no Kuznetsov, no Kloosterman sums):
+  three Cauchy–Schwarz steps (over m; over (h₁, h₂), which removes the weights and turns the h-sum into a lattice sum; then
+  separating u₁, u₂), Voronoi summation proved by Poisson in the square roots, and the additive large sieve. Spectral
+  input (Selberg's 3/16) enters only their Type I₂ estimate. **Step (a) is closed for this method:** the Type II range is
+  X^{1/2}/s < N < s^{1/2} for s values of h filling their box, so any averaging set needs s > X^{1/3+ε}; a short interval
+  [h₀, h₀ + H′] has the same barrier, a sparse set or a concentrated weight loses its sparsity (h = h₀m² reduces to the
+  norm form x² + h₀y², classical); at a single h the first diagonal needs N > X^{1/2}, the density barrier, where every
+  lemma of their §7 is out of range. The upper end H^{1/2} cannot be moved by a better large sieve (the third step's
+  diagonal ≈ N⁴H exceeds N²H² once N² > H). **C-Q2 (registered, open):** the off-diagonal bound (8.2) of GMPP for
+  N < H^θ with θ > 1/2 would lower the threshold to H > X^{1/(2(1+θ))}, at best X^{1/4} (θ = 1); candidate tools (memory,
+  unverified): Voronoi on both sides plus the delta method, or spectral averaging over the matrices of determinant Δ.
+  It remains an average over h: **no route to a single shift through this method.** Not statable in Lean yet (needs the
+  representation functions and the weights).
 - **What this means for the goal.** The breakthrough cell is (one free variable, two prime conditions), shared with
   Landau's n² + 1. The most recent progress (2026) came from the spectral line and from averaging over a second variable;
   the honest frontier is step (a), a single-h version of GMPP for n² + h, which would already be the first prime result

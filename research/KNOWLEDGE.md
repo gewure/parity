@@ -355,6 +355,9 @@ from another conversation, not an assessment of this repository.
     of unity at which 1/Γ vanishes (Lean `inv_Gamma_root_of_unity`); the trinity fake is visible to sieve data (numerics
     10⁷); the "hidden layer of numbers" is the ring mechanism of Friedlander–Iwaniec, which fails for pairs because norms
     are multiplicative. A18 (how GMPP's h-average enters their Type II estimate) running.
+  - A18 returned (ROADMAP §2.28): GMPP's Type II is Voronoi/Poisson + large sieve after a Cauchy–Schwarz over (h₁, h₂), not
+    spectral (map, page, LITERATURE corrected); any averaging set needs > X^{1/3} shifts; at a single h the method is out of
+    range (density barrier N > X^{1/2}). Step (a) closed for this method; C-Q2 registered (at best X^{1/4}, still an average).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
