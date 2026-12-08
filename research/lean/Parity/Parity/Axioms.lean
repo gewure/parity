@@ -10,6 +10,7 @@ import Parity.Alternating
 import Parity.LeeYang
 import Parity.Trinity
 import Parity.DigitPoly
+import Parity.BarrierDense
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -64,3 +65,8 @@ import Parity.DigitPoly
 #print axioms Parity.digitPoly_add_two
 #print axioms Parity.derivative_digitPoly_add_two
 #print axioms Parity.digitPoly_mul_sub_dvd
+#print axioms Parity.parity_barrier_primes_dense
+#print axioms Parity.parity_barrier_twins_dense
+#print axioms Parity.twin_detector_refutes_dense
+#print axioms Parity.gap2Gen_eq
+#print axioms Parity.gap2Gen_odd'

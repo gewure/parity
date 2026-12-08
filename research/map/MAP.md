@@ -17,7 +17,7 @@ progress on, the twin prime conjecture; this document maps why.*
 **The barrier.** Sieve methods see a sequence only through its distribution in progressions ("Type I data"). Selberg's
 weights 1 + λ(n) (λ = Liouville) have the same Type I data as the constant 1 but vanish on every prime; for pairs, the weights
 1 − λ(n)λ(n+2) vanish on every twin pair (Polymath8b). So no argument that uses only such data can count primes or twins
-**[Lean: `parity_barrier_primes`, `parity_barrier_twins`]**.
+**[Lean: `parity_barrier_primes_dense`, `parity_barrier_twins_dense`; the earlier `parity_barrier_primes/_twins` were trivially true, B28]**.
 
 **The coordinate system.** Encode Ω(n) (number of prime factors with multiplicity) as G(z, w) = Σ_{n≤x} z^{Ω(n)}w^{Ω(n+2)}.
 Twins are the coefficient of zw **[Lean: `jointCount_one_one`]**. In these coordinates every method has a *visible region*,
@@ -62,7 +62,7 @@ and the barrier is a statement about where those regions are.
 | joint transform | G(z, w) = Σ_{a,b} T(a,b) z^a w^b | the phase family e^{iθΩ} carries exactly this information **[num T2]** |
 | one-variable transform | gen(z) = Σ_{n≤x} z^{Ω(n)} | Selberg–Delange: x(log x)^{z−1}H(z)/Γ(z) + O(x(log x)^{Re z−2}), \|z\| ≤ R < 2 **[lit]** |
 | Selberg's fake | Σ(1+λ(n))z^{Ω(n)} = gen(z) + gen(−z) | **even** in z **[Lean: `selbergGen_eq`, `selbergGen_even`]** |
-| gap-2 fake | Σ(1−λ(n)λ(n+2))z^{Ω(n)}w^{Ω(n+2)} = G(z,w) − G(−z,−w) | odd under (z,w) ↦ (−z,−w) **[Lean: `gap2_weight_mul_pow`, `gap2Gen_odd`]** |
+| gap-2 fake | Σ(1−λ(n)λ(n+2))z^{Ω(n)}w^{Ω(n+2)} = G(z,w) − G(−z,−w) | odd under (z,w) ↦ (−z,−w) **[Lean: `gap2_weight_mul_pow`, `gap2Gen_eq`, `gap2Gen_odd'`]** |
 | boundary line | w = −z | [z²]G(z, −z) = −(twin count), exactly **[Lean: `boundary_coeff_two`]** |
 
 **Reading the plane.** z ↦ −z is a *rotation* by π in ℂ, not a mirror (the mirror is z ↦ z̄). Selberg's ambiguity is that

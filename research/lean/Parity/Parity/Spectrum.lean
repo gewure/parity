@@ -230,7 +230,8 @@ value at `z`, so all its odd coefficients, in particular the `z¹` coefficient t
 theorem selbergGen_even {R : Type*} [CommRing R] (N : ℕ) (z : R) : selbergGen N (-z) = selbergGen N z := by
   rw [selbergGen_eq, selbergGen_eq, neg_neg, add_comm]
 
-/-- **M1 for twins: the gap-2 fake's transform is odd under the double mirror** `(z, w) ↦ (-z, -w)`. -/
+/-- WARNING (B28): a tautology about `jointGen`, true for any function; the gap-2 transform itself is `gap2Gen`
+(BarrierDense.lean) and its oddness is `gap2Gen_odd'`. -/
 theorem gap2Gen_odd {R : Type*} [CommRing R] (N : ℕ) (z w : R) :
     (jointGen N (-z) (-w) - jointGen N (-(-z)) (-(-w))) = -(jointGen N z w - jointGen N (-z) (-w)) := by
   rw [neg_neg, neg_neg]; ring

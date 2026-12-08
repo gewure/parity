@@ -251,7 +251,7 @@ from another conversation, not an assessment of this repository.
     information and does not break parity; it sharpens S2's remainder to H^{−1/2+ε} and, via Goldston–Montgomery,
     names the next missing information (pair correlation of zeros for α ≥ 1 ⟺ averaged prime-pair statistics).
     "Cannot be proven": independence from the axioms is not a viable route; impossibility for a class of methods is,
-    and is now a Lean theorem: `parity_barrier_primes` (no Type-I-invariant procedure detects primes, given the PNT
+    and is now a Lean theorem [corrected 8 Dec, B28: these versions are trivially true; see `BarrierDense.lean`]: `parity_barrier_primes` (no Type-I-invariant procedure detects primes, given the PNT
     for λ) and `parity_barrier_twins` / `twin_detector_refutes` (the same for twins, under binary Chowla in
     progressions). Second adversarial reading of the complete S2: B12 (poles on Re s = 0 when |zw| = p), B13, F14;
     α₁ = −κ(p² − zw)/((p−1)²(p − zw)). Round A8 (RH claim, RH consequences, barrier literature) running.

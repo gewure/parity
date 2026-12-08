@@ -212,3 +212,15 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > misstated; "level 1" wording; KNOWLEDGE §0b item 0 said "odd" component where "even" is right. **Found by:** second fresh
 > reading (`reviews/2026-12-08-paper-map-second-e980105.md`). **Applied:** yes. Rule: proof-read the *PDF text*
 > (`pdftotext`), not only the source, after every layout change.
+
+> **B28.** (8 Dec 2026; `Barrier.lean`, `Spectrum.lean`, paper-map, MAP, KNOWLEDGE) The formal parity-barrier theorems
+> `parity_barrier_primes`, `parity_barrier_twins`, `twin_detector_refutes` are true for a trivial reason: "detects" meant
+> unbounded mass, which the sparse weight 1/p on primes achieves with negligible Type-I data, so the λ/Chowla hypotheses
+> do no work (the checker proved the prime version without its hypothesis in Lean). `PairTypeIEquiv` bounded d₁, d₂
+> separately, so `hyp_chowla_typeI θ` is false for θ ≥ 1/2. `gap2Gen_odd` was a tautology about `jointGen`. The paper,
+> MAP and KNOWLEDGE cited them as "the barrier is a Lean theorem". **Replacement:** `BarrierDense.lean` — detection at
+> positive density (x/log x, resp. x/log²x), weights 0 ≤ a ≤ 2, pair moduli d₁d₂ ≤ x^θ; theorems
+> `parity_barrier_primes_dense`, `parity_barrier_twins_dense`, `twin_detector_refutes_dense`; `gap2Gen` defined and
+> `gap2Gen_eq`, `gap2Gen_odd'` proved. That the new hypotheses are *necessary* is not proved. **Found by:** independent
+> Lean statement check (`reviews/2026-12-08-lean-statement-check-1a2910d.md`). **Applied:** yes. Rule: a "barrier"
+> theorem must be checked against the cheapest counterexample class (sparse, degenerate, bounded) before it is cited.

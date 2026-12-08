@@ -9,6 +9,11 @@ import Parity.Spectrum
 `x^θ`, differ by at most `C x (log x)^{-A}` for every `A`. This is the strength of Type-I information
 that sieve theorems consume (Ford's `R(ν)`, Friedlander–Iwaniec's `(R)`).
 
+**WARNING (B28, 8 Dec 2026):** the theorems of this file hold for a *trivial* reason (sparse weights such as `1/p` on
+primes have unbounded prime mass and negligible Type-I data), so their hypotheses do no work; and `PairTypeIEquiv`
+bounds `d₁`, `d₂` separately, so `hyp_chowla_typeI θ` is false for `θ ≥ 1/2`. Kept for the record; the repaired
+statements are in `BarrierDense.lean`.
+
 * `parity_barrier_primes`: no such `P` decides whether a nonnegative sequence puts unbounded weight on
   primes. The only input is `hyp_liouville_typeI` (the prime number theorem for `λ` with arbitrary
   log-power saving, summed over moduli up to `x^θ`, `θ < 1`: a known theorem, not formalised here).

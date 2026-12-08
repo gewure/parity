@@ -10,4 +10,5 @@ import Parity.Alternating
 import Parity.LeeYang
 import Parity.Trinity
 import Parity.DigitPoly
+import Parity.BarrierDense
 import Parity.Axioms

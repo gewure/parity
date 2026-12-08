@@ -198,8 +198,10 @@ reliable on the right; the question lives on the left. \num. Data: \texttt{data/
 and $n+2$ are both prime (Polymath8b \cite{P8b}). They fool a sieve \emph{provided} $\lambda(n)\lambda(n+2)$ cancels on the
 multiples of every $d$ --- binary Chowla's conjecture in progressions, which is believed but not proved. So for twins the
 barrier is a theorem \emph{under Chowla} \LeanH{binary Chowla in progressions}, and nobody expects Chowla to fail. (In
-Lean: \texttt{twin\_detector\_refutes} under Chowla alone; \texttt{parity\_barrier\_twins} additionally assumes the
-conjecture itself, as a barrier statement must.)
+Lean the statement is about \emph{density}: no procedure that sees only sieve data can decide, for weights between $0$
+and $2$, whether a weight puts mass $\gg x/(\log x)^2$ on twin pairs --- assuming Chowla, and assuming twins do have that
+density. An earlier formalisation that asked only for ``unbounded'' mass was true for a trivial reason, and was
+replaced.)
 
 \begin{takeaway}
 \textbf{The wall in one sentence.} Sieve information cannot see whether an integer has an even or an odd number of prime
@@ -842,12 +844,16 @@ each statement against its informal reading by a second reader is pending.
 \item \texttt{twinPrimeConjecture\_iff\_countUnbounded}: the conjecture iff the twin count is unbounded.
 \texttt{twinPrimeConjecture\_of\_twinAsymp} (\texttt{hyp\_twinAsymp}): Hardy--Littlewood with any positive constant implies it.
 \item \texttt{jointCount\_one\_one}: the $(1,1)$ cell is the twin count. \texttt{selbergGen\_eq}, \texttt{selbergGen\_even},
-\texttt{gap2Gen\_odd}: the fakes as rotations. \texttt{boundary\_coeff\_two}: $[z^2]G(z,-z)=-\#$twins.
-\item \texttt{norm\_selbergGen\_sub\_of\_re\_eq\_zero}: Fact~\ref{fact:P1}(a). \texttt{selberg\_ambiguity\_negligible\_compact},
+\texttt{gap2Gen\_eq}, \texttt{gap2Gen\_odd'}: the fakes as rotations
+(\texttt{jointCount\_one\_one} counts the cell exactly; that it is the coefficient of $z^1w^1$ holds by definition). \texttt{boundary\_coeff\_two}: $T(2,0)-T(1,1)+T(0,2)=-\#$twins, which is $[z^2]G(z,-z)$.
+\item \texttt{norm\_gen\_neg\_of\_re\_eq\_zero}: Fact~\ref{fact:P1}(a). \texttt{gen\_coeff\_one}, \texttt{selberg\_coeff\_one}:
+Fact~\ref{fact:P1}(c) (the prime count is the $z^1$ coefficient; the fake's is $0$). \texttt{selberg\_ambiguity\_negligible\_compact},
 \texttt{selberg\_ambiguity\_dominant\_compact} (\texttt{hyp\_selbergDelange}): Fact~\ref{fact:P1}(b).
-\item \texttt{parity\_barrier\_primes} (the prime number theorem for $\lambda$, as a hypothesis): no procedure invariant under
-sieve data detects primes. \texttt{twin\_detector\_refutes} (\texttt{hyp\_chowla\_typeI}, binary Chowla in progressions, open), and
-\texttt{parity\_barrier\_twins} (the same, plus the twin prime conjecture as a hypothesis): the same for twins.
+\item \texttt{parity\_barrier\_primes\_dense} (\texttt{hyp\_liouville\_typeI}: the prime number theorem for $\lambda$ in
+sieve form; \texttt{hyp\_chebyshev}): no procedure invariant under sieve data decides, for weights $0\le a\le2$, whether $a$
+puts mass $\gg x/\log x$ on primes. \texttt{parity\_barrier\_twins\_dense}, \texttt{twin\_detector\_refutes\_dense}
+(\texttt{hyp\_chowla\_typeI'}, binary Chowla in progressions with combined moduli $d_1d_2\le x^\theta$, open; and
+\texttt{hyp\_twinsDense}, twins with density $\gg x/(\log x)^2$, open): the same for twins.
 \item \texttt{selbergGen\_imAxis}, \texttt{selbergGen\_zero\_of\_sign\_change}: the fake is real on the imaginary axis; a
 sign change gives a zero there.
 \item \texttt{inv\_Gamma\_eq\_zero\_of\_norm\_one}, \texttt{inv\_Gamma\_root\_of\_unity}: on the unit circle, $1/\Gamma$

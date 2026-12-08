@@ -38,8 +38,12 @@ The last column stays "pending" until a reader other than the formaliser has don
 | **P1(c)**: the same on {Re z ≤ −σ₀}, roles exchanged | `selberg_ambiguity_dominant` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + explicit bounds | faithful (fresh model reader, 7 Dec; `reviews/2026-12-07-lean-statement-check-pre-a1223cf.md`) |
 | on compact K with Re z ≥ σ₀ > 0: ‖1/Γ(z)‖ ≥ g > 0 and ‖1/Γ(−z)‖ ≤ G | `invGamma_bounds` | `HalfPlane.lean` | PROVED | pending |
 | P1(b) for compact K with only the Euler product H(z) as hypothesis (lower bound at z, upper at −z) | `selberg_ambiguity_negligible_of_eulerH` | `HalfPlane.lean` | PROVED UNDER `hyp_selbergDelange` + bounds on `eulerH` | pending |
-| **Barrier, primes**: no Type-I-invariant property decides unbounded prime mass of nonnegative sequences | `parity_barrier_primes` | `Barrier.lean` | PROVED UNDER `hyp_liouville_typeI` (known theorem) | pending |
-| **Barrier, twins**: under binary Chowla in progressions, if twins exist no pair-Type-I-invariant property detects twin mass | `parity_barrier_twins`, `twin_detector_refutes` | `Barrier.lean` | PROVED UNDER `hyp_chowla_typeI` (open) | pending |
+| **Barrier, primes** (superseded): no Type-I-invariant property decides unbounded prime mass of nonnegative sequences | `parity_barrier_primes` | `Barrier.lean` | PROVED, but TRIVIALLY TRUE (sparse weights; hypothesis idle) — statement check 2026-12-08, B28 | MISMATCH |
+| **Barrier, primes (dense)**: no Type-I-invariant property decides, for 0 ≤ a ≤ 2, prime mass ≫ x/log x | `parity_barrier_primes_dense` | `BarrierDense.lean` | PROVED UNDER `hyp_liouville_typeI`, `hyp_chebyshev` (known theorems) | pending (necessity of the hypotheses not proved) |
+| **Barrier, twins** (superseded) | `parity_barrier_twins`, `twin_detector_refutes` | `Barrier.lean` | PROVED, but trivially true; `hyp_chowla_typeI` false for θ ≥ 1/2 (separate moduli) — B28 | MISMATCH |
+| **Barrier, twins (dense)**: under binary Chowla in progressions (d₁d₂ ≤ x^θ) and twin density ≫ x/log²x, no pair-Type-I-invariant property decides twin mass ≫ x/log²x for 0 ≤ a ≤ 2 | `parity_barrier_twins_dense`, `twin_detector_refutes_dense` | `BarrierDense.lean` | PROVED UNDER `hyp_chowla_typeI'`, `hyp_twinsDense` (open) | pending |
+| gap-2 transform: gap2Gen = G(z,w) − G(−z,−w), odd under (z,w) ↦ (−z,−w) | `gap2Gen_eq`, `gap2Gen_odd'` | `BarrierDense.lean` | PROVED | pending (the earlier `gap2Gen_odd` is a tautology, B28) |
+| selbergGen even | `selbergGen_even` | `Spectrum.lean` | PROVED | checked 2026-12-08 (MATCHES) |
 | twin mass of the constant weight is unbounded ⟺ the twin prime conjecture | `detectsTwins_one_iff` | `Barrier.lean` | PROVED | pending |
 | the local factor of 𝔖: f_p(k) = α₀ + α₁(zwq)^k for all k (rational identity over ℂ, q = 1/p) | `localRatio_eq` | `LocalFactor.lean` | PROVED | pending |
 | local mean value α₀ + α₁(1 − q)/(1 − zwq²) = 1 | `local_mean_one` | `LocalFactor.lean` | PROVED | pending |
