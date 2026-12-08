@@ -1670,7 +1670,7 @@ twin lies in their exceptional set.
 
 **The bridge is Murty–Vatwani.** Their theorem: if Λ(n)μ(n+2) is equidistributed in progressions (relative to its mean)
 to level x^{1−θ}, and Λ to level x^θ, then there are infinitely many twin primes. At θ = ½ the second hypothesis is
-Bombieri–Vinogradov, a theorem. So *twin primes follow from a Bombieri–Vinogradov theorem for Λ(n)μ(n+2) at level x^{1/2}*,
+essentially Bombieri–Vinogradov (strictly, EH for Λ at x^{1/2}(log x)^C, slightly beyond BV's x^{1/2}(log x)^{−B}: B30). So, up to that power of log x, *twin primes follow from a Bombieri–Vinogradov theorem for Λ(n)μ(n+2) at level x^{1/2}*,
 a statement on the cancellation branch, uniform over moduli up to √x.
 
 **Why bulk methods cannot cross it (our analysis).** The twins contribute −Σ_{twins} log p ≍ x/log x to
@@ -1702,9 +1702,22 @@ constants. (v) A second, positivity-type route (OpenAI, "Prime predecessors with
 μ(p−1) = 1 infinitely often, a *fixed* shift, sign-selecting weight built from medium primes) exists; adapting it to K0
 looks straightforward but is unwritten and rests on unproved statements of a companion paper.
 
-**Consequence for the search.** On the twins branch, a crack needs edge information with sign at a saving beyond
-(log x)^{−1}: for instance a bulk method whose exceptional set has density o((log x)^{−1}) and whose sign information is
-uniform in progressions to level √x. No such method exists; the requirement is now numerical.
+**Consequence for the search (corrected 9 Dec, B30).** On the twins branch, a crack needs *sign information on a set of
+density ≍ (log x)^{−1}* — the edge — uniform in progressions to level √x. (An earlier version asked for "an exceptional set
+of density o((log x)^{−1})"; A24 shows no window can achieve that: the exceptional set always contains the twins and the
+rough p + 2, of density ≥ c/log x.)
+
+**A24 (the a → 1 limit, 9 Dec; `literature-rounds/2026-12-09/A24-window-to-a-equals-1.md`, model reading).** (i) The
+window top in Lichtman/LWW comes only from the moment/Hölder graph-expansion step: (log Q)² ≲ log x; a method limit,
+claimed necessary by nobody. The lower end needs only log P ≥ (log log x)^{2+ε}; K costs nothing in exponents.
+(ii) The exceptional density is ≍ log P/log Q ≥ L^{−1/2+o(1)} for these methods (matching Lichtman's exponent ½); the gap
+from ½ to 1 is technical, but **no window can push it beyond 1**: twins and Q-rough p + 2 always remain. (iii) With
+Q = x^δ the remaining sign problem is FI's (B) at power scale (r ≥ 2 part) and FI's level (R3) or MV at √x (r = 1 part,
+containing the twins). (iv) Cofactor-blindness holds in the text (LWW (4.6) pp. 15–16; Lichtman p. 19). **Red flag
+(our inference):** if the dilated-twins asymptotic followed, it would give P⁺(p+2) ≥ p^{1−o(1)} for ≫ x/log²x primes,
+against the refereed record ≈ 0.677 (Baker–Harman, known only from a search snippet). Either the inference fails (most
+likely on the Type I side) or the claim needs scrutiny: a question for a specialist. (v) **Verdict: the a → 1 limit is
+structural** — the parity barrier reappears exactly where the manufactured second variable disappears.
 
 ---
 

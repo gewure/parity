@@ -229,3 +229,10 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > "Ordinary two-point correlations of multiplicative functions"; it is OpenAI's "The Poisson–Dirichlet law for prime
 > predecessors" (their ref. [17]), public at github.com/openai/math. LWW import no unproved lemma from it. **Found by:**
 > A23. **Applied:** recorded here (A16 is not rewritten).
+
+> **B30.** (9 Dec 2026; ROADMAP §2.33) Two statements of the bridge analysis were wrong: (i) "a bulk method whose
+> exceptional set has density o((log x)^{−1})" — no window can achieve this, since the exceptional set always contains the
+> twins and the rough p + 2 (density ≥ c/log x); the requirement is sign information *on* that set; (ii) "at θ = ½ the
+> second Murty–Vatwani hypothesis is Bombieri–Vinogradov" — it is EH for Λ at x^{1/2}(log x)^C, slightly beyond BV. Also
+> "the window top cannot exceed exp((log x)^{1/2})" is a method limit ((log Q)² ≲ log x), not a necessity. **Found by:**
+> A24. **Applied:** yes.
