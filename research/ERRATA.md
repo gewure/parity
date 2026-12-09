@@ -236,3 +236,12 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > second Murty–Vatwani hypothesis is Bombieri–Vinogradov" — it is EH for Λ at x^{1/2}(log x)^C, slightly beyond BV. Also
 > "the window top cannot exceed exp((log x)^{1/2})" is a method limit ((log Q)² ≲ log x), not a necessity. **Found by:**
 > A24. **Applied:** yes.
+
+> **B31.** (9 Dec 2026; paper-joint-barrier/note.md rev. 1, A26 §2.2, paper-joint-barrier/STATUS.md) Rev. 1 presented the
+> "two-scale compensation" (second scale y₂ = exp((log x)^{2/3})) as the essential new step and said the parity defect
+> "hides in (y₂, y₁]". The second scale is unnecessary: compensating with −βλ(n) on all non-y₁-rough n keeps R(ν)
+> (λ has small sums on multiples of d, by the PNT) and cancels the Möbius main term with β = V(y₁)/(6/π² − V(y₁)).
+> The localisation of the defect in (y₂, y₁] was an artefact of the construction. Also: (iii) had the constant 2 where
+> 2 + 4α is right; Σ X_j < 2x, not ≤ x; the FL citation "Opera de Cribro Lemma 6.3 / Cor. 6.10" was unverified and has
+> been dropped. **Found by:** adversarial reading 2026-12-09 (G2, G4, expository items), re-derived in session.
+> **Applied:** yes (note.md rev. 2, one-scale). Not a mathematical error in the theorem: rev. 1's proof was correct.

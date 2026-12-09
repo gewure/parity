@@ -35,3 +35,23 @@ a single fixed sequence, non-negative, with R(ν) over all d ≤ x^ν, A(x) = x,
 answered in the literature checked. `note.md` written: dyadic blocks, α_j = V(y₁)/(V(y₂) − V(y₁)) (independent of
 the position inside the block, so (1.6) holds at every x, not only at block ends), full proof modulo the fundamental
 lemma and the PNT for λ, μ. The per-x proposition above is superseded by the theorem in `note.md` §3.
+
+## 2026-12-09 — adversarial reading and revision 2
+
+A fresh agent (prompts/02) read note.md rev. 1 (`reviews/2026-12-09-joint-barrier-note-adversarial.md`). Its verdict:
+no fatal error; (i)–(iv) were re-derived and hold given FL + PNT; the statement matches Ford's question (A = x,
+g = 1/d, where Ford says the regularity conditions are trivial).
+- **Accepted, re-derived:**
+  - G1: averaging with Ford's Theorem 2 sequence answers the question in its strongest reading (fails (1.3) for
+    every k). Added as a Corollary, which depends on Ford's Theorem 2 and on Bombieri's theorem as Ford states them.
+  - G2: the second scale is unnecessary. Rev. 2 is one-scale (B31).
+  - G3: Hooley's condition fails (≍ xℓ³/log x from prime moduli p ≤ y). Recorded in Remark 2 as a main-term
+    computation.
+  - G4: the FL citation is replaced by Ford's notes Thm 3.6(b) (read).
+  - All expository items.
+- **Rejected:** none.
+
+Status of the theorem: **proved on paper; read by one fresh AI reader (Claude agent, 2026-12-09); not read by a
+human specialist.** Novelty: not claimed (rule 12). The gaps are those of A27: Opera de Cribro ch. on the asymptotic
+sieve, Friedlander 2006 LNM, MathSciNet cited-by, Ramaré 2010. The reviewer also names Bombieri's memoir and Tao's
+2016 notes.
