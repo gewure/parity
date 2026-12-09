@@ -541,6 +541,46 @@ information only at level $x^{1/2}$, provided Type~II estimates are available in
 optimal bounds. For the shifted primes $\{p+2\}$, however, no Type~II estimate is known in any range that these
 frameworks can use; that, not the level, is the gap.
 
+\subsection{M\"obius-twisted sieve information: how far must it reach?}\label{sec:twisted}
+There is a third kind of input between plain sieve information and bilinear estimates: sieve information for the
+sequence \emph{twisted by the M\"obius function}. It asks whether $\mu(n)a_n$ cancels on the multiples of $d$, for each
+modulus $d$ up to some level $D$ (Hooley's condition, as recorded by Ford \cite{Fo05}). This is parity-sensitive
+information. For twins, $a_n=1[n-2\text{ prime}]$, it is the Murty--Vatwani hypothesis on $\mu(p+2)$.
+
+In Bombieri's idealised setting (plain sieve information at every level below $x$, bounded weights), a companion paper
+\cite{RJB} locates the threshold for $D$ between two bounds (Figure~\ref{fig:twisted}):
+\begin{itemize}
+\item \textbf{Global cancellation alone, $D=1$, does not force primes.} A sequence that equals Selberg's
+$1+\lambda(n)$ on integers without small prime factors, with a small correction $-\beta\lambda(n)$ on the others,
+keeps all sieve data, has $\sum a_n\mu(n)$ as small as for the integers, and vanishes on every large prime. This
+answers the case $k=1$ of a question Ford left open in 2005 \here.
+\item \textbf{Moduli up to $x^{1/(7\log\log x)}$ are not enough either.} A two-scale version hides the compensation
+among integers whose least prime factor is just below $x^{1/\log\log x}$ \here.
+\item \textbf{Moduli up to a fixed power $x^{\alpha}$ are enough}, however small $\alpha>0$ is. This is Bombieri's
+parametrisation together with the fundamental lemma, the mechanism of Murty and Vatwani \cite{MV17} \lit.
+\end{itemize}
+The levels in between are open. The lesson for the map is that parity-breaking information of this kind has to see
+moduli of size a fixed power of $x$. A twisted estimate confined to moduli $x^{o(1)}$ can be fooled, exactly as global
+cancellation can.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+\draw[thick,-{Stealth[length=5pt]}] (0,0) -- (12.4,0) node[right] {level $D$ of the twisted information};
+\fill[wall!25] (0,-0.18) rectangle (4.2,0.18);
+\fill[black!10] (4.2,-0.18) rectangle (7.4,0.18);
+\fill[ok!30] (7.4,-0.18) rectangle (12,0.18);
+\foreach \p/\l in {0/{$1$},4.2/{$x^{1/(7\log\log x)}$},7.4/{$x^{\alpha}$},12/{$x$}}{\draw (\p,-0.25)--(\p,0.25); \node[below=4pt] at (\p,-0.2) {\l};}
+\node[align=center,above=6pt] at (2.1,0.2) {no primes forced\\(Theorem A, A$'$ \cite{RJB})};
+\node[align=center,above=6pt] at (5.8,0.2) {open};
+\node[align=center,above=6pt] at (9.7,0.2) {primes forced\\(Bombieri; Murty--Vatwani)};
+\end{tikzpicture}
+\caption{\textbf{How far M\"obius-twisted sieve information must reach}, in Bombieri's setting (plain sieve
+information at every level below $x$). Below $x^{1/(7\log\log x)}$ a fake sequence with no large primes passes every
+test. From a fixed power $x^{\alpha}$ on, it cannot. In between is open. For the shifted primes $p+2$ the right-hand
+side is Murty--Vatwani's route (Figure~\ref{fig:routes}), and it needs the Elliott--Halberstam conjecture.}\label{fig:twisted}
+\end{figure}
+
 \subsection{Function fields, and the missing derivative}\label{sec:ff}
 Over $\mathbb F_q[T]$, for $q$ a power of an odd prime $p$ with $q>685090\,p^2$ ($q$ fixed, degree growing), the twin
 prime conjecture is a theorem, with the Hardy--Littlewood asymptotic (Sawin--Shusterman \cite{SS22}) \lit. The parity-breaking

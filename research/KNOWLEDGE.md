@@ -386,6 +386,7 @@ from another conversation, not an assessment of this repository.
     - Errata B31, B32 and fallacy F21.
     - Lean: `twoScale_moebius_sum`, `moebius_mul_liouville`, `twoScale_eq_one_of_small_prime_dvd`.
     - ROADMAP §2.37.
+    - External: Reichardt sent rev. 6 (871fb91) to K. Ford (confirmed by him in session, 9 Dec).
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.

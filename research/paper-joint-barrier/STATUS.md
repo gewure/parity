@@ -95,3 +95,9 @@ Proposition B. It is now cited, and B is marked as not new. Neither preprint add
 | Proposition B | two fresh AI readers + Gemini; not claimed as new |
 
 Outreach to Ford or another expert is Reichardt's decision. It is not recorded as done (rule 16).
+
+## 2026-12-09 — sent to K. Ford (external action, confirmed by Reichardt)
+
+Reichardt sent the paper (rev. 6, commit 871fb91) to Professor Kevin Ford. He confirmed this in session on
+9 Dec 2026 ("ive sent it to Professor Ford"). Any reply will be archived in `research/reviews/` with the revision it
+assessed.

@@ -164,6 +164,13 @@ proved in the paper) would give (log x)^{−1/2} at w = −1 only **[lit A6; num
 - The 2026 weighted estimates have (B)'s shape and enough saving, but at divisor scale exp((log x)^{0.2}) instead of x^{1/2}
   **[lit A6; §2.15]**.
 
+### 3.7a Möbius-twisted sieve information (Hooley's condition), in Bombieri's setting
+- Global cancellation Σ a_nμ(n) ≪ x(log x)^{−B}, together with sieve data at every level below 1, does not force primes.
+  This answers Ford 2005's open k = 1 case **[here: paper-joint-barrier, Thm A; AI-read only]**.
+- Cancellation on the multiples of every d ≤ x^{1/(7 log log x)} does not force primes either **[here: Thm A′]**.
+- Cancellation at a fixed level x^α forces primes **[lit: Bombieri via Tao 2016, Murty–Vatwani mechanism; Prop. B]**.
+- Open: levels x^{1/u} with u → ∞ and u < 7 log log x.
+
 ### 3.8 Arithmetic geometry (root numbers)
 Root numbers are signs of functional equations (the mirror s ↔ 1 − s). Helfgott: in a one-parameter family,
 W(E_t) = g·h·λ(M_E(t)); Dokchitser–Dokchitser: p^∞-Selmer parity = root number. With M_E = x² − y², binary Chowla for
