@@ -1776,6 +1776,24 @@ factoring. A crack would need a statistic that is **not linear in the weight and
 one. (Nonlinear estimable statistics exist in additive combinatorics — Gowers norms are polynomial in the weight — but
 they are averages over shifts, §2.21 J4.)
 
+### 2.36 ulamnd's open band and GMPP's 1/3 barrier: two different obstructions (9 Dec)
+
+*Reading A25 (`literature-rounds/2026-12-09/A25-ulamnd-third-vs-GMPP.md`; ulamnd read at b65dd36, read-only; GMPP §1,
+§2.3, §2.5, §6 re-read, §8 via A18). Asked by Reichardt.*
+
+In the common family aℓ² + h (root length L, values X = aL²): **ulamnd** (u²ℓ² + |D|, the dilation u averaged) fails at
+u² ≈ Y = H/u on a kernel diagonal from below (Theorem S) and, from above, on Kloosterman fractions e(k r u*/d′) because u
+enters as an inverse (Theorem M side; a six-fold reciprocal energy at m^{1/4} that does not exist). **GMPP** (ℓ² + h, h
+averaged, arbitrary weights) fails in a Type II range X^{1/2}/H < N < H^{1/2} between a density diagonal and a
+large-sieve diagonal; h enters linearly, so completion gives a lattice (Poisson in square roots), not Kloosterman sums.
+**Verdict (our analysis): different obstructions**; they share one input (Grimmelt–Merikoski arXiv:2505.00493: ulamnd's
+Theorem S, GMPP's Type I₂, neither at the barrier) and an exponent coincidence (a coefficient at X^{1/3} in the value
+normalisation, with different root lengths). No transfer in either direction (Theorem S is not Type II information;
+Theorem M acts on Kloosterman fractions absent from GMPP's Type II; GMPP's Cauchy–Schwarz-then-Poisson applied to u
+reproduces paper III's dispersion, stopping at α = 1/2). No bearing on twins: D = 1 (k² − 1) is excluded by both, ulamnd
+gives no prime estimate, GMPP's estimate is an average over shifts. **Connection:** Grimmelt, Merikoski and Pascadi —
+three of GMPP's four authors — are cited in ulamnd paper III and used in paper V; ulamnd at b65dd36 does not cite GMPP.
+
 ---
 
 ## 3. The routes
