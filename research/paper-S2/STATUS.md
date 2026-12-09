@@ -89,3 +89,22 @@ Following Reichardt's disclosure policy (8 Dec, for paper-map), the reading-stat
 > were checked against the sources (Hardy–Riesz, Montgomery–Vaughan, Whittaker–Watson; Lau–Wu only as quoted) by an AI
 > reader. The uniform Stirling bound in step (c) is standard but was not checked in a source. No human specialist has
 > read this text. The check of the Lean statements by an independent reader is pending.
+
+## 2026-12-09 — adversarial reading at 2ce0680, applied
+
+Reading: `reviews/2026-12-09-paper-S2-adversarial-2ce0680.md`, by a fresh AI agent. It found no error that the
+theorem depends on. Accepted and applied:
+- **F1.** The Hankel-truncation constant was 1/(2π)·e^{π|Im z|}, taken from a secondary quotation of Lau–Wu. The exact
+  tail is (sin πz/π)∫t^{−z}e^{−t}, so the constant is 1/π. The conclusion O(e^{−X/2}) is unchanged.
+- **G1.** The singularity statement is now restricted to the region right of the contour. As written, it needed
+  RH-strength input.
+- **G2.** The branch is now defined by continuation from s = 0.
+- **N1, N2.** The table caveats are now stated: pole truncation at |m| ≤ 30 without an error estimate; the
+  Euler-constant accuracy; (1.8,1.8) outside the asymptotic regime; a consistency check only. The reader's own
+  estimates of the omitted terms come from a scratch script. They are not quoted (rule 6).
+- **Expository.** "Main-term constant" became "ratio"; E ≪ log²; C₁ = |κ| named; the e^{π|Im κ|} factor stated.
+
+Still open:
+- a script-backed bound for the pole-series truncation (table.py);
+- reading Hardy–Riesz Thm 40, Montgomery–Vaughan 6.6/6.7 and Lau–Wu Lemma 5 in the original;
+- the Lean statement check of `localRatio_eq` and `local_mean_one`.

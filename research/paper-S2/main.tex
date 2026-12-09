@@ -48,8 +48,8 @@ $J\ge0$, as $H\to\infty$,
 \[\sum_{h\le H}\Big(1-\frac hH\Big)^r\Sg(z,w;h)=\frac{H}{r+1}+P_r(H)+\sum_{j=0}^J c_{r,j}(\log H)^{\kappa-j}
 +O_{J,z,w,r}\big((\log H)^{\operatorname{Re}\kappa-J-1}\big),\]
 where $c_{r,j}=a_{r,j}/\Gamma(\kappa+1-j)$, $a_{r,j}$ the Taylor coefficients at $0$ of
-$\Phi_r(s)=\zeta(s)(s\zeta(s+1))^{\kappa}E(s)\,sK_r(s)$ (principal branch of the power, $s\zeta(s+1)$ being close to $1$ near
-$0$), with $E$ as in Lemma~\ref{lem:euler}; in particular
+$\Phi_r(s)=\zeta(s)(s\zeta(s+1))^{\kappa}E(s)\,sK_r(s)$ (the power taken with the branch of $\log(s\zeta(s+1))$ that vanishes at $s=0$, continued in $|s|<\delta$, where
+$s\zeta(s+1)$ is holomorphic and non-zero), with $E$ as in Lemma~\ref{lem:euler}; in particular
 $c_{r,0}=-E(0)/(2\Gamma(1+\kappa))$,
 $E(0)=\prod_p(1-1/p)^{\kappa-1}(1-z/p)(1-w/p)/(1-zw/p)$; and
 \[P_r(H)=\sum_{\substack{p\in\{2,3\}\\ p\le|zw|,\ zw\ne p}}\ \sum_{m\in\mathbb Z}\frac{\alpha_1(p)}{\log p}\,
@@ -88,7 +88,8 @@ $|f_p(k)|\le C(1+|zw/p|^k)$ with $C$ independent of $p$, $f_p(k)=1+O(p^{-2})$ fo
 $C^{\omega(h)}\ll h^\varepsilon$), so for $c=2$ the Riesz-mean Perron formula \cite[Thm.~40, Lemma~11]{HardyRiesz} gives
 $M_r(H):=\sum_{h\le H}(1-h/H)^r\Sg(h)=\frac1{2\pi i}\int_{(c)}D(s)K_r(s)H^s\,ds$, absolutely convergent.
 
-\emph{(b) Singularities and constants.} In $\operatorname{Re}s>-1/2$, $DK_r$ has the pole $s=1$, the poles $s_{p,m}$ on
+\emph{(b) Singularities and constants.} In the region to the right of the contour $\mathcal C$ of (c), $DK_r$ has
+the pole $s=1$, the poles $s_{p,m}$ on
 $\operatorname{Re}s=\sigma_p:=\log_p|zw|-1$ ($p\le13$), and the branch point of $\zeta(s+1)^\kappa$ at $0$. Poles of
 different primes never coincide there ($p^{1+s}=q^{1+s}$ forces $\operatorname{Re}s=-1$), and none is at $0$ since
 $zw\notin\{2,3\}$. Let $c_1>0$ be the constant of the zero-free region $\zeta(\sigma+it)\ne0$ for
@@ -105,7 +106,8 @@ $s_{p,m}$ with $\sigma_p\ge0$. On $\Gamma$: $|\zeta(s)|\ll(|t|+2)^{1/2}\log(|t|+
 $|\chi(s)|\asymp(|t|+2)^{1/2-\operatorname{Re}s}$ (Stirling's formula, uniform for $\operatorname{Re}s$ in a bounded
 interval), $(|t|+2)^{-\operatorname{Re}s}\le e^{c_0}$ on $\Gamma$, and $|\zeta(1-s)|\ll\log(|t|+2)$ near $\operatorname{Re}=1$
 \cite[Thm.~6.7]{MV};
-$|\zeta(1+s)^\kappa|\ll(\log(|t|+3))^{C_1}$ for the branch continued from $\operatorname{Re}s>0$; $E(s)\ll\log(|t|+2)$,
+$|\zeta(1+s)^\kappa|\ll(\log(|t|+3))^{C_1}$ with $C_1=|\kappa|$, for the branch continued from $\operatorname{Re}s>0$;
+$E(s)\ll\log^2(|t|+2)$,
 because the product over $p>13$ converges uniformly and each small-prime factor satisfies
 $|1-(zw/p)p^{-s}|\ge\big||zw/p|p^{-\operatorname{Re}s}-1\big|$, which is $\ge1-p^{-\delta/2}$ if $\sigma_p<0$ (as
 $c_0/\log2\le\delta/2$) and $\gg1/\log(|t|+2)$ if $\sigma_p\ge0$;
@@ -125,9 +127,11 @@ $|D^{(p)}(s_{p,m})|\ll|m|^{(1-\sigma_p)/2+\varepsilon}$ and $K_r\ll|m|^{-1-r}$.
 \emph{(e) The loop.} $\Phi_r$ is holomorphic in $|s|<\delta$, since $s\zeta(1+s)$ is holomorphic and non-zero there. With
 $\Phi_r(s)=\sum_{j\le J}a_{r,j}s^j+R_J(s)$, $|R_J(s)|\le M'|s|^{J+1}$ on $|s|\le\delta/2$, the substitution $s=u/\log H$ and
 Hankel's formula $\frac1{2\pi i}\int u^{-z}e^u\,du=1/\Gamma(z)$ \cite[\S12.22]{WW}, truncated at
-$u=s_0\log H$ with error $\le\frac{e^{\pi|\operatorname{Im}z|}}{2\pi}\int_X^\infty t^{-\operatorname{Re}z}e^{-t}dt
-=O(e^{-X/2})$, $X=|s_0|\log H$ \cite[Lemma~5]{LauWu}, give $\sum_{j\le J}a_{r,j}(\log H)^{\kappa-j}/\Gamma(\kappa+1-j)$; and
-$\int_{\mathcal H_H}|s|^{J-\operatorname{Re}\kappa}H^{\operatorname{Re}s}|ds|\ll(\log H)^{\operatorname{Re}\kappa-J-1}$.
+$u=s_0\log H$: the two truncated rays contribute exactly $\frac{\sin\pi z}{\pi}\int_X^\infty t^{-z}e^{-t}\,dt$, of
+absolute value $\le\frac{e^{\pi|\operatorname{Im}z|}}{\pi}\int_X^\infty t^{-\operatorname{Re}z}e^{-t}dt=O(e^{-X/2})$,
+$X=|s_0|\log H$ (cf.\ \cite[Lemma~5]{LauWu}), give $\sum_{j\le J}a_{r,j}(\log H)^{\kappa-j}/\Gamma(\kappa+1-j)$; and
+$\int_{\mathcal H_H}|s|^{J-\operatorname{Re}\kappa}H^{\operatorname{Re}s}|ds|\ll_\kappa(\log H)^{\operatorname{Re}\kappa-J-1}$
+(the implied constant includes the factor $e^{\pi|\operatorname{Im}\kappa|}$ from the argument of $s^{-\kappa}$ on the loop).
 
 \emph{(f) The rest of $\Gamma$.} Splitting at $|t|=\exp(\sqrt{\log H})$, the integrand bound of (c) gives
 $O(\exp(-c'\sqrt{\log H}))$. \qed
@@ -139,7 +143,16 @@ vanishes: the prediction is $P_2$ alone, with poles on $\operatorname{Re}s=0$. W
 ($(1.5,1.5)$, $(1.2,1.9)$, and nearest, at distance about $0.07$, $(1.8,1.8)$) the asymptotic expansion cannot be pushed
 beyond $J=1$ and the remainder decreases only slowly. The Euler product is computed over $p\le10^6$ with the tail
 $\prod_{p>10^6}f_p(0)$ completed through $\sum_{p>10^6}p^{-2}$, evaluated exactly from the prime zeta function. The
-remainders are data: the $O$-constant of the theorem is not explicit, so no error budget is attached to them.
+remainders are data: the $O$-constant of the theorem is not explicit, so no error budget is attached to them. The
+table is a consistency check, not a test of the error exponent. Three sources of error are not included in the
+remainder column:
+\begin{itemize}
+\item the truncation of the pole series at $|m|\le30$, whose error grows like $H^{\sigma_p}$ and is largest for
+$(1.8,1.8)$;
+\item the accuracy of the Euler-product constant;
+\item the fact that the row $(1.8,1.8)$ is outside the asymptotic regime, since its pole near $0$ requires
+$\log H\gg14$.
+\end{itemize}
 \begin{table}[h]\small
 \caption{$M_2(H)-H/3$ and the remainder after the prediction, for $H=10^4,10^5,10^6$
 (script \texttt{scripts/table.py}, output \texttt{data/table.tex}).}\label{tab}
@@ -151,7 +164,8 @@ $(z,w)$ & $\kappa$ & $J$ & \multicolumn{2}{c|}{$H=10^4$} & \multicolumn{2}{c|}{$
 \end{table}
 
 \section{Context}
-$\Sg(z,w;h)$ is the main-term constant one would conjecture for $\sum_{n\le x}z^{\Omega(n)}w^{\Omega(n+h)}$; the theorem
+$\Sg(z,w;h)$ is the conjectured ratio of $\sum_{n\le x}z^{\Omega(n)}w^{\Omega(n+h)}$ to the product of the two
+single means; the theorem
 describes its average over the shift. Nothing here bears on prime pairs or on the parity problem.
 
 \section{Formal verification}

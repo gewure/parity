@@ -297,3 +297,9 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 >
 > **Found by:** adversarial reading of the window subsection (I1, W1, P1, P2, H1–H3), re-derived in session.
 > **Applied:** yes, rev. 8.
+
+> **B35.** (9 Dec 2026; paper-S2/main.tex step (e)) The Hankel truncation bound carried the constant 1/(2π)·e^{π|Im z|}.
+> It came from a secondary quotation of Lau–Wu Lemma 5 that was never checked against the exact tail
+> (sin πz/π)∫_X^∞ t^{−z}e^{−t}dt; the correct constant is 1/π. The conclusion O(e^{−X/2}) is unaffected. Also: step
+> (b) stated the singularities in Re s > −1/2, which would need RH-strength input; it is now restricted to the region
+> right of the contour. **Found by:** adversarial reading 2026-12-09 (F1, G1). **Applied:** yes.
