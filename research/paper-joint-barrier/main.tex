@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremAp}{Theorem A$'$}
+\newtheorem*{propB}{Proposition B}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\rough}{\mathcal R}
+\DeclareMathOperator{\Li}{Li}
+
+\title[Global M\"obius cancellation and parity]{Global M\"obius cancellation does not break parity;\\ M\"obius cancellation at level $x^{\alpha}$ does}
+\author{Jasper Reichardt}
+\date{Draft, 9 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Ford (2005) asked whether a non-negative sequence with level of distribution $x^{\nu}$ and strong global M\"obius
+cancellation, $\sum_{n\le x}a_n\mu(n)\ll_B x(\log x)^{-B}$, must have the expected number of primes. He settled the
+analogous question for the generalised von Mangoldt sums $\Lambda_k$, $k\ge 2$, and left the case of primes ($k=1$)
+open. We give a sequence $0\le a_n\le 2$ that has level of distribution $x^{\nu}$ for every $\nu<1$ and the global
+M\"obius cancellation, and that vanishes on every large prime. A two-scale variant keeps M\"obius cancellation in all
+progressions $0 \bmod d$ with $d\le x^{1/(6(\log\log x)^2)}$. In the other direction we note that, in Bombieri's regime,
+M\"obius cancellation in the progressions $0\bmod d$ for $d\le x^{\alpha}$, with any fixed $\alpha>0$, forces the
+prime number theorem for the sequence. This is a transfer of a mechanism of Murty and Vatwani. So the threshold for the level of
+the M\"obius information lies between $x^{1/(6(\log\log x)^2)}$ and $x^{\alpha}$.
+\end{abstract}
+
+\maketitle
+
+\section{The question}
+
+Let $(a_n)$ be non-negative reals and $A_d(x)=\sum_{n\le x,\,d\mid n}a_n$. We work in the normalisation $A(x)=x$,
+$g(d)=1/d$, in which the regularity conditions of Bombieri's asymptotic sieve are trivially satisfied \cite[p.~2]{Fo05}.
+Following Ford \cite{Fo05} we consider:
+\begin{itemize}
+\item[$R(\nu)$:] $\displaystyle\sum_{d\le x^{\nu}}\Bigl|A_d(x)-\frac{x}{d}\Bigr|\ll_{\nu,B}\frac{x}{(\log x)^{B}}$ for every $B>0$, the sum running over all $d\le x^\nu$;
+\item[(1.6):] $\displaystyle P(x):=\sum_{n\le x}a_n\mu(n)\ll_B \frac{x}{(\log x)^{B}}$ for every $B>0$;
+\item[(1.3):] $S_k(x):=\sum_{n\le x}a_n\Lambda_k(n)\sim kx(\log x)^{k-1}$, where $\Lambda_k=\mu*\log^k$. For $k=1$ this is $S_1(x)\sim x$.
+\end{itemize}
+Ford asked whether, for each $\nu<1$, there are sequences satisfying $R(\nu)$ and (1.6) but failing (1.3)
+\cite[p.~3]{Fo05}. He constructed such sequences failing (1.3) for every $k\ge 2$ \cite[Thm.~2]{Fo05}, noted that
+``these sequences do satisfy (1.3) for $k=1$'', and wrote: ``We cannot as yet answer this question entirely.''
+
+\begin{theoremA}
+There is a sequence $(a_n)$ such that:
+\begin{enumerate}
+\item[(i)] $0\le a_n\le 2$ for all $n$;
+\item[(ii)] $a_p=0$ for every sufficiently large prime $p$; hence $S_1(x)\ll\sqrt x$;
+\item[(iii)] $R(\nu)$ holds for every $\nu<1$;
+\item[(iv)] $P(x)\ll_B x(\log x)^{-B}$ for every $B>0$.
+\end{enumerate}
+\end{theoremA}
+
+So $R(\nu)$ for every $\nu<1$ together with (1.6) does not imply (1.3) for $k=1$, even for bounded sequences.
+
+\begin{corollary}\label{cor:all-k}
+For each $\nu<1$ there is a sequence $0\le c_n\le 2$ satisfying $R(\nu)$ and (1.6) and failing (1.3) for every $k\ge1$.
+\end{corollary}
+
+\begin{proof}
+Let $(b_n)$ be Ford's sequence from \cite[Thm.~2]{Fo05}. As stated there, it satisfies $R(\nu)$, (1.6) and
+$0\le b_n\le 2$, it fails (1.3) for every $k\ge2$, and it satisfies (1.3) for $k=1$. Let $(a_n)$ be as in Theorem~A and
+put $c_n=(a_n+b_n)/2$.
+\begin{itemize}
+\item $R(\nu)$, (1.6) and the bounds pass to averages.
+\item For $k=1$: $S_1^c(x)\sim x/2$.
+\item For $k\ge2$: $(a_n)$ satisfies $R(\nu)$ for every $\nu<1$, so Bombieri's theorem, in the form quoted in
+\cite[pp.~1--2]{Fo05}, gives (1.3) for $S_k^a$. Since $S_k^b$ fails (1.3), so does $S_k^c$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Notation and construction}
+
+Throughout:
+\begin{itemize}
+\item $p$ denotes a prime; $\lambda$ is Liouville's function and $\mu$ is M\"obius' function;
+\item $L(v)=\sum_{k\le v}\lambda(k)$ and $M(v)=\sum_{k\le v}\mu(k)$;
+\item for $y\ge2$, $n$ is \emph{$y$-rough} if all its prime factors exceed $y$ (so $1$ is $y$-rough);
+\item $V(y)=\prod_{p\le y}(1-1/p)$;
+\item $\Phi(t,y)$ is the number of $y$-rough $n\le t$, and $\Phi_\lambda(t,y)=\sum_{n\le t,\ n\ y\text{-rough}}\lambda(n)$;
+\item $Q(t,y)$ is the number of squarefree $y$-rough $n\le t$, and $Q(t)$ the number of squarefree $n\le t$.
+\end{itemize}
+
+For $j\ge1$ let $X_j=2^j$, $I_j=(X_j,2X_j]$, $L_j=\log X_j$, $\ell_j=\log\log X_j$, and
+\[
+y_j=\exp(L_j/\ell_j^2),\qquad \beta_j=\frac{V(y_j)}{6/\pi^2-V(y_j)}.
+\]
+Fix $j_0$ such that, for $j\ge j_0$: $\ell_j>1$ (so $y_j<X_j$), $y_j\ge2$, $V(y_j)\le 3/\pi^2$ (so $0<\beta_j\le1$), and
+$\ell_j^2$ exceeds the constant $2\sigma_0$ of Lemma~\ref{lem:rough}. Put $a_n=1$ for $n\le X_{j_0}$, and for $n\in I_j$
+with $j\ge j_0$
+\begin{equation}\label{eq:def}
+a_n=1+\lambda(n)\bigl(\mathbf 1[n\text{ is }y_j\text{-rough}]-\beta_j\,\mathbf 1[n\text{ is not }y_j\text{-rough}]\bigr).
+\end{equation}
+In words, on integers without small prime factors $a_n$ is Selberg's example $1+\lambda(n)$. On the others a small
+multiple of $\lambda$ is subtracted. The constant $\beta_j$ is chosen so that the two contributions to
+$\sum a_n\mu(n)$ cancel. The construction is purely asymptotic.
+
+\section{Tools}
+
+\paragraph{(FL) Fundamental lemma, dimension one.}
+Let $(b_m)_{m\le t}$ be non-negative with $\sum_{m\le t,\,d\mid m}b_m=Y/d+r_d$. Let $2\le y\le D^{1/2}$,
+$s=\log D/\log y\ge s_0$, and $P(y)=\prod_{p\le y}p$. Then
+\[
+\sum_{\substack{m\le t\\ m\ y\text{-rough}}}b_m=Y\,V(y)\bigl(1+O(e^{-s})\bigr)+O\Bigl(\sum_{d\le D,\ d\mid P(y)}|r_d|\Bigr),
+\]
+with absolute constants. See \cite[Thm.~3.6(b)]{FoN}, which has the stronger error $e^{-s\log s+O(s\log\log s)}$. More
+precisely, there are weights $\lambda_e^\pm$, supported on $e\mid P(y)$ with $e\le D$ and satisfying
+$|\lambda^\pm_e|\le1$, such that $S^\pm(n):=\sum_{e\mid (n,P(y))}\lambda^\pm_e$ satisfy
+$S^-(n)\le\mathbf 1[(n,P(y))=1]\le S^+(n)$ and $\sum_e\lambda_e^\pm/e=V(y)(1+O(e^{-s}))$.
+
+\paragraph{(PNT)} $L(v)\ll v\exp(-c\sqrt{\log v})$ and $M(v)\ll v\exp(-c\sqrt{\log v})$.
+
+\begin{lemma}\label{lem:mult}
+Let $d\ge1$, $t>0$, $y\ge2$. If $d$ is $y$-rough, then
+$\sum_{n\le t,\ d\mid n,\ n\ y\text{-rough}}\lambda(n)=\lambda(d)\Phi_\lambda(t/d,y)$. Otherwise the sum is $0$.
+\end{lemma}
+
+\begin{proof}
+Write $n=dm$. Then $n$ is $y$-rough if and only if both $d$ and $m$ are, and $\lambda(dm)=\lambda(d)\lambda(m)$.
+\end{proof}
+
+\begin{lemma}\label{lem:rough}
+There are absolute constants $\sigma_0,c>0$ such that, for $t\ge2$, $y\ge2$ and $\sigma:=\log t/(2\log y)\ge\sigma_0$:
+\begin{enumerate}
+\item[(a)] $\Phi(t,y)=tV(y)(1+O(e^{-\sigma}))+O(\sqrt t)$;
+\item[(b)] $Q(t,y)=\Phi(t,y)+O(t/y)$;
+\item[(c)] $\Phi_\lambda(t,y)\ll t e^{-\sigma}+t\exp(-c\sqrt{\log t})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply (FL) to $b_m=1$, with $Y=t$, $r_d=O(1)$ and $D=\sqrt t$.
+
+(b) A non-squarefree $y$-rough $n\le t$ is divisible by $p^2$ for some $p>y$. There are at most
+$\sum_{p>y}t/p^2\ll t/y$ of them.
+
+(c) Apply (FL) to the non-negative sequences $b^\pm_m=(1\pm\lambda(m))/2$. By complete multiplicativity,
+$\sum_{m\le t,\,d\mid m}b^\pm_m=\lfloor t/d\rfloor/2\pm\lambda(d)L(t/d)/2$, so $Y=t/2$ and $r_d\ll1+|L(t/d)|$. With
+$D=\sqrt t$ and (PNT),
+\[
+\sum_{d\le\sqrt t}|r_d|\ll\sqrt t+t\log t\,\exp\bigl(-c\sqrt{\tfrac12\log t}\bigr).
+\]
+Now $\Phi_\lambda$ is the difference of the two sifted sums, and their main terms cancel. Finally use $V(y)\le1$ and
+shrink $c$.
+\end{proof}
+
+\section{Proof of Theorem A}
+
+For $j\ge j_0$ write $\rough=\rough(j)$ for the set of $y_j$-rough integers and $\beta=\beta_j$. On $I_j$,
+\eqref{eq:def} reads
+\begin{equation}\label{eq:dev}
+a_n-1=\lambda(n)\bigl((1+\beta)\mathbf 1_{\rough}(n)-\beta\bigr).
+\end{equation}
+
+\emph{(i)} We have $a_n\in\{1,\,1\pm1,\,1\mp\beta\}\subset[0,2]$.
+
+\emph{(ii)} If $p\in I_j$ with $j\ge j_0$, then $p>X_j>y_j$, so $p\in\rough$ and $a_p=1+\lambda(p)=0$. Hence
+$S_1(x)\le 2\sum_{p\le X_{j_0}}\log p+2\sum_{p^k\le x,\,k\ge2}\log p\ll\sqrt x$.
+
+\emph{(iii)} Fix $0<\nu<1$, put $\varepsilon=(1-\nu)/2$, and let $x$ be large. Write
+$A_d(x)-x/d=(\lfloor x/d\rfloor-x/d)+\sum_{n\le x,\,d\mid n}(a_n-1)$.
+\begin{itemize}
+\item The first term contributes at most $x^\nu$ in total.
+\item In the second sum, the terms with $n\le X_{j_0}$ vanish. The rest splits into blocks
+$E_{j,d}=\sum_{n\in I_j,\,n\le x,\,d\mid n}(a_n-1)$.
+\item Blocks with $2X_j\le x^{\nu+\varepsilon}$ contribute at most $x^{\nu+\varepsilon}/d$ for each $d$, hence
+$\ll x^{1-\varepsilon}\log x$ in total.
+\end{itemize}
+For the remaining blocks put $t_j=\min(2X_j,x)$. By \eqref{eq:dev} and Lemma~\ref{lem:mult},
+\[
+E_{j,d}=\lambda(d)\Bigl[(1+\beta)\mathbf 1[d\in\rough]\bigl(\Phi_\lambda(\tfrac{t_j}{d},y_j)-\Phi_\lambda(\tfrac{X_j}{d},y_j)\bigr)
+-\beta\bigl(L(\tfrac{t_j}{d})-L(\tfrac{X_j}{d})\bigr)\Bigr].
+\]
+Both arguments $T$ satisfy $x^\varepsilon/2<T\le2X_j/d$. Moreover $\log y_j\le\log x/\ell_j^2$ and
+$\ell_j\ge\log\log x+O_\nu(1)$. Hence $\sigma=\log T/(2\log y_j)\ge(\varepsilon/3)(\log\log x)^2$, and
+Lemma~\ref{lem:rough}(c) with (PNT) gives
+\[
+|\Phi_\lambda(T,y_j)|+|L(T)|\ll T\bigl(e^{-(\varepsilon/3)(\log\log x)^2}+e^{-c\sqrt{\varepsilon\log x/2}}\bigr)\ll_{\nu,B}T(\log x)^{-B-1}.
+\]
+Summing over the blocks (using $\sum_{X_j<x}X_j<2x$) and then over $d\le x^\nu$ gives $\ll x(\log x)^{-B}$.
+
+\emph{(iv)} Since $\mu\lambda=\mu^2$, \eqref{eq:dev} gives
+\[
+P(x)=M(x)+\sum_{j\ge j_0,\ X_j<x}\bigl(F_j(t_j)-F_j(X_j)\bigr),\qquad F_j(t):=(1+\beta)Q(t,y_j)-\beta Q(t).
+\]
+For $t\in[X_j,2X_j]$ we have $\sigma\ge\ell_j^2/2$. Lemma~\ref{lem:rough}(a),(b) and $Q(t)=6t/\pi^2+O(\sqrt t)$
+then give
+\[
+F_j(t)=t\Bigl[(1+\beta)V(y_j)-\frac{6\beta}{\pi^2}\Bigr]+O\bigl(te^{-\ell_j^2/2}+\sqrt t+t/y_j\bigr).
+\]
+The bracket vanishes by the choice of $\beta$. So $|F_j(t)|\ll X_j(e^{-\ell_j^2/2}+X_j^{-1/2}+e^{-L_j/\ell_j^2})$.
+\begin{itemize}
+\item Blocks with $X_j\le\sqrt x$ contribute $\ll\sqrt x$.
+\item For the others, $\ell_j\ge\log\log x-1$, so the bracket is $\ll_B(\log x)^{-B}$.
+\end{itemize}
+Together with $M(x)\ll_B x(\log x)^{-B}$ this proves (iv). \qed
+
+\section{M\"obius cancellation in progressions: two bounds on the threshold}
+
+Right after his question Ford proposes a stronger hypothesis, suggested by Hooley: the parity bias should be small in
+arithmetic progressions on average \cite[pp.~3--4]{Fo05}. For a level $D=D(x)$ and an error $\eta(x)$ we write
+\[
+H(D,\eta):\qquad \sum_{d\le D}\Bigl|\sum_{n\le x,\ d\mid n}\mu(n)a_n\Bigr|\le\eta(x)\quad\text{for all large }x.
+\]
+This is Hooley's condition as printed in \cite{Fo05}, with $D=x^\alpha$ and $\eta=O_B(x(\log x)^{-B})$. The term
+$d=1$ is (1.6).
+
+Ford remarks that his Theorem~1 sequences, which satisfy $R(\nu)$ for one fixed $\nu$, satisfy Hooley's condition for
+every fixed $\alpha<1-\nu$. He also writes that ``the case $\alpha+\nu>1$ remains open'' \cite[p.~4]{Fo05}.
+
+The sequence of Theorem~A fails $H(D,\cdot)$ already at $D=2$. In a block $I_j$ every even $n$ is non-rough, so
+$a_n=1-\beta_j\lambda(n)$ there. The inner sum for $d=2$ is therefore $\asymp\sum_j\beta_jX_j\asymp x(\log\log x)^2/\log x$.
+The following two results bound the threshold for the level $D$ from both sides.
+
+\subsection{A lower bound: no primes with Hooley's condition up to $x^{1/(6(\log\log x)^2)}$}
+
+Modify the construction of \S2 by adding a second scale. For $j\ge j_0$ let
+\[
+y_1(j)=X_j^{1/\ell_j^2},\qquad y_2(j)=X_j^{1/(3\ell_j^2)},\qquad \alpha_j=\frac{V(y_1)}{V(y_2)-V(y_1)}.
+\]
+On $I_j$ put
+\[
+a'_n=1+\lambda(n)\bigl(\mathbf 1_{\rough_1}(n)-\alpha_j\mathbf 1_{\rough_2\setminus\rough_1}(n)\bigr),
+\]
+where $\rough_i$ is the set of $y_i(j)$-rough integers, and put $a'_n=1$ for $n\le X_{j_0}$. By Mertens' theorem $V(y_2)/V(y_1)\to3$. We choose $j_0$ so that this ratio is at
+least $2$, which gives $0<\alpha_j\le1$.
+
+\begin{theoremAp}
+The sequence $(a'_n)$ satisfies (i)--(iv) of Theorem~A. It also satisfies
+\[H\bigl(x^{1/(6(\log\log x)^2)},\,O_B(x(\log x)^{-B})\bigr)\quad\text{for every }B>0.\]
+\end{theoremAp}
+
+\begin{proof}
+(i) and (ii) hold as before, because the two indicators are disjoint.
+
+For (iii), replace \eqref{eq:dev} by
+\[
+a'_n-1=\lambda(n)\bigl((1+\alpha_j)\mathbf 1_{\rough_1}-\alpha_j\mathbf 1_{\rough_2}\bigr).
+\]
+Lemma~\ref{lem:mult} applies to both scales. For $y_2$ the parameter $\sigma$ is three times larger than for $y_1$.
+
+For (iv), take $F_j(t)=(1+\alpha_j)Q(t,y_1)-\alpha_jQ(t,y_2)$. Its main term is
+$t[(1+\alpha_j)V(y_1)-\alpha_jV(y_2)]=0$. The errors are
+$\ll t\bigl(V(y_1)e^{-\sigma_1}+\alpha_jV(y_2)e^{-\sigma_2}\bigr)+\sqrt t+t/y_2$. Here $\alpha_jV(y_2)\le2V(y_1)\le 2$, so
+the errors are $\ll_B X_j(\log x)^{-B}$ when $X_j>\sqrt x$.
+
+Hooley's condition. Let $D=x^{1/(6(\log\log x)^2)}$, $1<d\le D$, and let $q$ be a prime factor of $d$.
+\begin{itemize}
+\item Consider a block with $X_j>\sqrt x$, including the partial last block. There $\ell_j\le\log\log x$, so
+$y_2(j)>x^{1/(6(\log\log x)^2)}=D\ge q$.
+\item Hence no multiple of $d$ in such a block is $y_2(j)$-rough, and $a'_n=1$ on all of them. (This step is
+formalised; see the appendix.)
+\item The blocks with $X_j\le\sqrt x$ lie below $2\sqrt x$. Therefore
+\[
+\sum_{n\le x,\,d\mid n}\mu(n)a'_n=\mu(d)\sum_{m\le x/d,\,(m,d)=1}\mu(m)+O(\sqrt x/d).
+\]
+\item The Dirichlet series identity $\sum_{(m,d)=1}\mu(m)m^{-s}=\zeta(s)^{-1}\sum_{k\mid d^\infty}k^{-s}$ applies. Split
+at $k=\sqrt{x/d}$ and use (PNT) for $k\le\sqrt{x/d}$ and Rankin's trick for $k>\sqrt{x/d}$. The inner sum is then
+$\ll(x/d)e^{-c\sqrt{\log x}}\log\log(3d)+(x/d)^{3/4}e^{O(\omega(d))}$.
+\item Sum over $d\le D=x^{o(1)}$ and include $d=1$, which is (iv). The total is $\ll_B x(\log x)^{-B}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{An upper bound in Bombieri's regime: level $x^\alpha$ forces primes}
+
+\begin{propB}
+Let $0\le a_n\le2$ satisfy $R(\nu)$ for every $\nu<1$. Suppose that for some fixed $\alpha\in(0,1)$ the condition
+$H(x^\alpha,\eta)$ holds with $\eta(x)=o(x/\log x)$. Then $S_1(x)\sim x$.
+\end{propB}
+
+\begin{proof}
+\emph{Step 1: Bombieri's parametrisation.} Under these hypotheses Tao's axioms (i)--(iv) \cite[\S2]{Ta16} hold with
+$C=1$ and $g\equiv1$.
+
+We use Tao's notation. $\Delta_r$ is the ordered simplex
+$\{t_1+\dots+t_r=1,\ 0\le t_1\le\dots\le t_r\}$, with the measure $dt_1\cdots dt_{r-1}/(t_1\cdots t_r)$. The variable
+$\delta_x$ is defined by $S_1(x)=(\delta_x+o(1))x$.
+
+Tao shows \cite[\S2, after Theorem~1]{Ta16} that, for each fixed $r\ge1$ and each continuous $g_r$ compactly supported
+in the interior of $\Delta_r$,
+\[
+\sum_{\substack{n=p_1\cdots p_r\le x\\ p_1<\dots<p_r}}a_n\,g_r\Bigl(\frac{\log p_1}{\log n},\dots,\frac{\log p_r}{\log n}\Bigr)
+=\bigl(c_r(\delta_x)+o(1)\bigr)\int_{\Delta_r}g_r\ \frac{x}{\log x},
+\]
+where $c_r=\delta_x$ for odd $r$ and $c_r=2-\delta_x$ for even $r$. For $a_n\equiv1$ the same holds with $c_r=1$.
+
+\emph{Step 2: from $H$ to M\"obius sums over rough numbers.} Fix $s\ge s_0$ and put $y=x^{\alpha/s}$. Let
+$\lambda^\pm_e$ and $S^\pm$ be the fundamental-lemma weights at level $x^\alpha$ from \S3. Since
+$|\mu(n)a_n|\le a_n$ and $S^-\le\mathbf 1_{(n,P(y))=1}\le S^+$,
+\[
+\Bigl|\sum_{\substack{n\le x\\ n\ y\text{-rough}}}\mu(n)a_n-\sum_e\lambda^+_e\sum_{n\le x,\,e\mid n}\mu(n)a_n\Bigr|
+\le\sum_{n\le x}a_n\bigl(S^+(n)-S^-(n)\bigr).
+\]
+By $R(\alpha)$ and (FL), the right-hand side is $\ll xV(y)e^{-s}+o(x/\log x)$. The subtracted sum is at most $\eta(x)$,
+because $|\lambda^+_e|\le1$. Hence
+\begin{equation}\label{eq:H-rough}
+\sum_{\substack{n\le x\\ n\ y\text{-rough}}}\mu(n)a_n\ll\frac{x\,s\,e^{-s}}{\alpha\log x}+o\Bigl(\frac{x}{\log x}\Bigr).
+\end{equation}
+The sequence $a_n\equiv1$ satisfies $H(x^\alpha,\,O(xe^{-c\sqrt{\log x}}))$. This is the computation in the proof of
+Theorem~A$'$, which applies for $d\le x^\alpha$ because $\alpha<1$. So \eqref{eq:H-rough} holds for it as well.
+
+\emph{Step 3: comparison.} Put $u=s/\alpha$. Up to $O(x/y)$ non-squarefree terms, the $y$-rough $n\le x$ are the
+products $p_1<\dots<p_r$ of $r<u$ primes, all exceeding $x^{1/u}$, and $\mu(n)=(-1)^r$. The terms with
+$n\le x^{1-\eta'}$ contribute $O(x^{1-\eta'})$. For the remaining $n$, the condition $p_i>x^{1/u}$ lies within
+$O(\eta')$ of the condition $t_i>1/u$.
+
+Approximate the indicator of $\{t_1>1/u\}\cap\Delta_r$ by a continuous function $g_r$ that is compactly supported in
+the interior and agrees with the indicator outside a layer of measure $\le\eta'$. The layer contains the faces
+$t_i=t_{i+1}$. Since $0\le a_n\le2$, the $n$ in the layer contribute $O(\eta'x/\log x)$ for $a$ and for $1$, by the
+trivial bound and Mertens' theorem. Applying Step~1 to $a$ and to $1$ and letting $\eta'\to0$,
+\[
+\sum_{\substack{n\le x\\ n\ y\text{-rough}}}\mu(n)(a_n-1)=\sum_{r<u}(-1)^r\bigl(c_r(\delta_x)-1\bigr)I_r(u)\frac{x}{\log x}+o_u\Bigl(\frac{x}{\log x}\Bigr),
+\]
+where $I_r(u)$ is the measure of $\{t_1>1/u\}\cap\Delta_r$. Now $(-1)^r(c_r-1)=1-\delta_x$ for every $r$. The sum
+$\Theta(u)=\sum_{r<u}I_r(u)$ is the normalised count of $x^{1/u}$-rough numbers, so $\Theta(u)\asymp u$. With
+\eqref{eq:H-rough} for $a$ and for $1$ this gives
+\[
+|1-\delta_x|\,u\ll u\,e^{-\alpha u}+o_u(1).
+\]
+Letting $x\to\infty$ and then $u\to\infty$ gives $\delta_x\to1$.
+\end{proof}
+
+\begin{remark}[Status and credit]
+Step~1 is Bombieri's theorem, here taken from Tao's exposition. Steps~2 and~3 are a routine transfer. The mechanism is
+that of Murty and Vatwani \cite[p.~646]{MV17}: under the full Elliott--Halberstam conjecture, M\"obius-twisted
+equidistribution at level $x^\varepsilon$ reduces the twin prime asymptotic to one global sum. We do not claim
+Proposition~B as new.
+
+Proposition~B settles one special case of the case $\alpha+\nu>1$ that Ford leaves open: $R(\nu)$ for every
+$\nu<1$, the prime sum $k=1$, and error $o(x/\log x)$. With $R(\nu)$ for one fixed $\nu$ only, Bombieri's
+parametrisation is not available \cite[Remark~4]{Ta16}, and the question remains open.
+
+The correct form of the ``rough-M\"obius'' criterion compares with $a\equiv1$:
+$S_1(x)\sim x$ if and only if $\sum_{n\le x,\,n\ y\text{-rough}}\mu(n)(a_n-1)=o(x/\log x)$, for $y=x^{1/u}$ with $u$
+fixed and large, up to an error $O(e^{-\alpha u})$. Without the subtraction the criterion is false. Take $a\equiv1$ and
+$u<2$: the sum is $1-\pi(x)+\pi(x^{1/u})\sim-x/\log x$.
+\end{remark}
+
+\subsection{What is and is not settled}
+
+Assume $0\le a_n\le2$ and $R(\nu)$ for every $\nu<1$. The table summarises the results.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+M\"obius information & primes forced?\\
+\midrule
+global only, (1.6) & no (Theorem A)\\
+progressions $0\bmod d$, $d\le x^{1/(6(\log\log x)^2)}$, error $x(\log x)^{-B}$ & no (Theorem A$'$)\\
+progressions $0\bmod d$, $d\le x^{\alpha}$, fixed $\alpha>0$, error $o(x/\log x)$ & yes (Proposition B)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The levels between $x^{1/(6(\log\log x)^2)}$ and $x^{\alpha}$ are not settled. Proposition~B needs a fixed $\alpha$,
+because Bombieri's parametrisation is for a bounded number of prime factors. Theorem~A$'$ needs the
+fundamental-lemma error to beat every power of $\log x$.
+
+For twin primes ($a_n=\Lambda(n-2)$, which is unbounded and has local densities other than $1/d$) we have not proved
+the analogues of the two ``no'' rows. The ``yes'' row has an analogue there: Murty and Vatwani's theorem, under the
+full Elliott--Halberstam conjecture.
+
+\section{Remarks}
+
+\begin{remark}[Where the parity defect sits]
+In Theorem~A the compensation lives on integers that have a prime factor $\le y_j$. In Theorem~A$'$ it is moved to
+integers whose least prime factor lies in $(y_2,y_1]$. This is what hides it from moduli below $y_2$. A single scale
+suffices for Theorem~A. The second scale is what Theorem~A$'$ needs.
+\end{remark}
+
+\begin{remark}[What is new]
+The ingredients are standard:
+\begin{itemize}
+\item Selberg's example $1+\lambda(n)$;
+\item its localisation to rough numbers, with the fundamental lemma for the Type~I data (used as a heuristic step in
+\cite[\S6.3]{FM24});
+\item Bombieri's parametrisation.
+\end{itemize}
+The new steps are the compensation by $-\beta\lambda(n)$ on non-rough integers, which answers Ford's $k=1$ question,
+and its two-scale form. Both are elementary once seen.
+\end{remark}
+
+\appendix
+\section{Formalisation}
+The exact identities behind the constructions are proved in Lean~4 with Mathlib, with no \texttt{sorry} and only the
+standard axioms. They are: (i) and (ii) of Theorem~A; the identity
+$\sum_{n\le x}w(n)\mu(n)=\sum_{n\le x}\mu(n)+Q_1-\alpha(Q_2-Q_1)$; $\mu\lambda=\mu^2$; Lemma~\ref{lem:mult}; and the
+fact that $a'_n=1$ on multiples of a prime $q\le y_2$. The one-scale weight is the special case $y_2=0$ of the
+two-scale weight. The fundamental lemma and the prime number theorem are not formalised.
+
+
+\section*{Disclosure of AI use}
+The constructions, proofs and literature searches in this note were developed with AI assistance (Claude, Anthropic).
+The exact identities behind the constructions are formally verified in Lean~4/Mathlib. The analytic inputs (the
+fundamental lemma of the sieve and the prime number theorem with classical error term) are not formalised.
+
+\begin{thebibliography}{9}
+\bibitem{Fo05} K. Ford, On Bombieri's asymptotic sieve, Trans.\ Amer.\ Math.\ Soc.\ 357 (2005), 1663--1674; arXiv:math/0401215.
+\bibitem{FoN} K. Ford, Sieve methods, lecture notes, University of Illinois, 2023.
+\bibitem{FM24} K. Ford, J. Maynard, On the theory of prime producing sieves, arXiv:2407.14368 (2024).
+\bibitem{MV17} M. R. Murty, A. Vatwani, Twin primes and the parity problem, J.\ Number Theory 180 (2017), 643--659.
+\bibitem{Ta16} T. Tao, Notes on the Bombieri asymptotic sieve, blog post, 17 July 2016, \url{https://terrytao.wordpress.com/2016/07/17/notes-on-the-bombieri-asymptotic-sieve/}.
+\end{thebibliography}
+\end{document}

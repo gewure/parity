@@ -1,9 +1,9 @@
 # Global Möbius cancellation does not break parity; Möbius cancellation at level x^α does
 
-*Draft, 2026-12-09, revision 3. Revision 2 applied the adversarial reading in
-`research/reviews/2026-12-09-joint-barrier-note-adversarial-ec6f7d7.md`. Revision 3 adds §6: the threshold for
-Möbius cancellation in progressions (Theorem A′, Proposition B), and replaces an ill-posed remark (§7.1). §6 has not
-been read by anyone else.*
+**SUPERSEDED by `main.tex` (revision 4, 2026-12-09)**, which applies the second adversarial reading
+(`research/reviews/2026-12-09-joint-barrier-note-s6-adversarial-5735b5b.md`, erratum B32). This file is kept as the
+record of revisions 1–3. Do not cite it. In particular, its §6.2 credit paragraph quotes a false equivalence, and its
+§6.3 overstates the threshold.
 
 ## 1. The question
 

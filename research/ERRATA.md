@@ -245,3 +245,23 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > 2 + 4α is right; Σ X_j < 2x, not ≤ x; the FL citation "Opera de Cribro Lemma 6.3 / Cor. 6.10" was unverified and has
 > been dropped. **Found by:** adversarial reading 2026-12-09 (G2, G4, expository items), re-derived in session.
 > **Applied:** yes (note.md rev. 2, one-scale). Not a mathematical error in the theorem: rev. 1's proof was correct.
+
+> **B32.** (9 Dec 2026; paper-joint-barrier/note.md rev. 3, §6.2–§7) Several errors in rev. 3:
+> 1. The credit paragraph quoted "S₁ ∼ x ⟺ Σ μ1_R a_n = o(x/log x)" for x^α-rough R. This is false: for a ≡ 1 and
+>    α > ½ the sum is ∼ −x/log x. The correct form compares with a ≡ 1. Tao's blog sentence has the same shape for
+>    Λ(n+2) and should not be quoted without the subtraction.
+> 2. §6.3 said the parity information "has to reach moduli x^α" and "below x^{o(1)} it is invisible". Only the two
+>    bounds x^{1/(6(log log x)²)} (no) and fixed x^α (yes) are proved; the window between them is open.
+> 3. §6.3 claimed, without proof, that the construction can be "pushed toward x^{c logloglog x/loglog x}". With
+>    fixed c this saves only a fixed power of log x.
+> 4. §6.3 carried the rows over to a_n = Λ(n−2) without proof, which changes the object (rule 9).
+> 5. Ford's own p. 4 remark (Hooley's condition holds for his Theorem 1 sequences for α < 1 − ν; the case α + ν > 1 is
+>    open) was missing.
+> 6. §7.1 said rev. 2's rough-cancellation question "restates S₁ ∼ x". Read as plain cancellation, it actually forces
+>    S₁ = o(x).
+>
+> Also fixed: the upper sandwich in Step 3 at the faces of Tao's ordered simplex (repaired by a trivial bound on the
+> boundary layer, using a_n ≤ 2); citing an unverifiable text [A] (dropped); and expository items.
+>
+> **Found by:** second adversarial reading, 2026-12-09, re-derived in session. **Applied:** yes, in main.tex rev. 4.
+> note.md is marked superseded.

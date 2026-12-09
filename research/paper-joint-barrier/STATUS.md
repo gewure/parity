@@ -55,3 +55,20 @@ Status of the theorem: **proved on paper; read by one fresh AI reader (Claude ag
 human specialist.** Novelty: not claimed (rule 12). The gaps are those of A27: Opera de Cribro ch. on the asymptotic
 sieve, Friedlander 2006 LNM, MathSciNet cited-by, Ramaré 2010. The reviewer also names Bombieri's memoir and Tao's
 2016 notes.
+
+## 2026-12-09 — rev. 3 (§6 threshold), second adversarial reading, rev. 4 = main.tex
+
+- **Rev. 3** added the Hooley threshold: Theorem A′ (two scales; Hooley's condition up to x^{1/(6(log log x)²)},
+  no primes) and Proposition B (Hooley at a fixed level x^α forces primes in Bombieri's regime).
+- **Second reading** (`reviews/2026-12-09-joint-barrier-note-s6-adversarial-5735b5b.md`). Verdict: A′ correct; B
+  correct in substance; a false quoted equivalence, overclaims, and Ford's p. 4 remark missing. All findings were
+  accepted after re-derivation (B32). None was rejected.
+- **`main.tex`** (amsart, 7 pp.) is now canonical, and `note.md` is superseded.
+
+| statement | status |
+|---|---|
+| Theorem A, Corollary 1 (averaging with Ford Thm 2; uses Bombieri's theorem as Ford states it) | proved on paper, read by two fresh AI readers; not read by a human specialist |
+| Theorem A′ | proved on paper, read by one fresh AI reader; not read by a human specialist |
+| Proposition B | consequence of Bombieri's theorem, read here only in Tao's exposition, transferred by a routine argument; Step 3 sandwich written out in rev. 4 but not yet re-read; credited to the Murty–Vatwani mechanism; **not claimed as new** |
+| novelty of A, A′ | not claimed (rule 12); A27's gaps remain open |
+| Murty–Vatwani p. 646 attribution | from A7 (read by a model from an archived PDF); the second reader could not access the PDF |
