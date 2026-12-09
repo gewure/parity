@@ -125,6 +125,8 @@ as breaking the barrier, F4; route A is now the goal route):
 - No "the twin prime conjecture is unprovable / independent"; what is proved is impossibility for Type-I-invariant
   procedures (`Barrier.lean`), the twin version conditional on binary Chowla in progressions.
 - No number copied from ulamnd, lnd4, leancoop, an input or a sub-agent report into a document.
+- No "ulamnd's band u ≈ H^{1/3} and GMPP's X^{1/3} barrier are one obstruction" (A25: different sums and failing
+  inequalities; shared Grimmelt–Merikoski input and an exponent coincidence only).
 
 ## 0c. OUTSIDE ASSESSMENTS (record)
 
@@ -134,8 +136,6 @@ as breaking the barrier, F4; route A is now the goal route):
   First outside reading of anything here; it is a model, not a person.
 
 - **7 Dec 2026, adversarial reading of P1 and S2** (fresh model reader, standalone extract,
-- No "ulamnd's band u ≈ H^{1/3} and GMPP's X^{1/3} barrier are one obstruction" (A25: different sums and failing
-  inequalities; shared Grimmelt–Merikoski input and an exponent coincidence only).
   `reviews/2026-12-07-P1-S2-adversarial-pre-a1223cf.md`): one fatal error in S2 (false for |zw| ≥ 2, ERRATA B9),
   one fatal-as-printed (multiplicative error terms, B5), three gaps (half-plane overclaim B6, Bombieri
   translation B7, S2 "standard" only for |zw| < 2), expository points (B8, B10), a novelty correction (B11).
