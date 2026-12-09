@@ -230,6 +230,20 @@ shift, and say how it reaches the single shift h = 2.
 | nature's ways to compute a ℤ/2 (topological index, SUSY localization, bootstrap, diffraction, Hückel, BEC, RG; N2–N10) | dead or interpretation | each maps to an Euler product, a continuous family / Frobenius (function fields only), or positivity | §2.27 |
 | Lee–Yang zeros (N1) | reformulation, closed | a zero-free strip forces twins within the one-parameter family, but proving it costs the precision budget; the only product (Asano-contractible) structure is the CRT part, i.e. Type I, and parity sits in one global site (the large prime factors) | §2.27 |
 
+**A pattern across the tested ideas [heur] (ROADMAP §2.34–§2.35, added 9 Dec with Reichardt's approval).** Every
+statistic tried is either *aggregated and linear in the weight* (sums, moments, correlations, sieve counts) — then some
+fake shares it and checklist item 1 fails — or *exact per element* (Fermat's test (p+2) | 2^{p+1} − 1, Wilson, the divisor
+threshold σ(m) − m − 1 < √m) — then the fake fails it, but nothing about it can be estimated without factoring. A crack
+needs a statistic that is **nonlinear in the weight and still estimable** at a fixed shift. The only estimable nonlinear
+statistics known (Gowers norms) average over shifts.
+
+Further rows for the table above: Fermat detector at the shift (passes item 1; inestimable: modulus moves with p);
+divisor-sum detectors (atom invisible to moments); Chen switching (gains level, not parity); quaternion encoding of twins
+(three variables, fake survives by L-fibre); spectral expansion over GL(2) families (even GRH loses the family's ℓ²
+size; needs a smooth variable); inclusion–exclusion over the 2026 medium factor (reintroduces the parity of the large
+prime factors). The sharpest form of the missing estimate (§2.35): a Type II bound for μ(mk+2) on integers without small
+prime factors, both variables rough and balanced near √x, saving beyond 1/log x — equal in strength to FI's (B).
+
 ## 7. Formal content (Lean 4 / Mathlib, `research/lean/Parity`, 41 theorems on the standard axioms)
 
 - The goal and its equivalent forms; Hardy–Littlewood ⟹ twin primes.

@@ -853,10 +853,20 @@ Lee--Yang zeros & reformulation & the only product structure available is the si
 a trinity instead of a parity & answered & only $-1$ lands on a pole of $\Gamma$ \\
 physical analogies (topological indices, supersymmetry, diffraction) & no method & each reduces to an Euler product, a continuous family (function fields only), or positivity \\
 digit polynomials & closed at tested scale & the derivative exists, but in our tests carries left no multiplicative information \num \\
+Fermat's test at the shift, $(p+2)\mid2^{p+1}-1$ & no estimate & the fake fails it, but no method handles $2^{p+1}$ mod $p+2$ without factoring \\
+Chen's switching & gains level & not parity: the remaining gap is the bilinear condition again \\
+spectral expansion over GL(2) & no saving & even GRH for every $L$-function loses the size of the family; a smooth variable is needed \\
 \bottomrule
 \end{tabularx}
 \caption{Ideas tested, with the wall each one met. Details are in the accompanying repository.}\label{tab:tried}
 \end{table}
+
+\paragraph{A pattern} \heur. Every statistic we tried was one of two kinds. Either it is \emph{aggregated and linear in the
+weights} --- a sum, a moment, a correlation, a sieve count --- and then some fake shares it; or it is \emph{exact for each
+integer} --- Fermat's or Wilson's test, or the divisor threshold $\sigma(m)-m-1<\sqrt m$ that characterises primes --- and
+then the fake fails it, but nothing about it can be estimated without factoring. A crack would need a statistic that is
+\emph{nonlinear in the weights and still estimable} at a fixed shift. The only estimable nonlinear statistics we know,
+the Gowers norms, average over shifts.
 
 
 
