@@ -83,5 +83,6 @@ import Parity.TwoScale
 #print axioms Parity.twoScale_bounds
 #print axioms Parity.twoScale_prime
 #print axioms Parity.twoScale_sign_sum
+#print axioms Parity.twoScale_moebius_sum
 #print axioms Parity.sum_rough_multiples_of_not_rough
 #print axioms Parity.sum_rough_multiples_of_rough

@@ -16,7 +16,7 @@ Proved here: `0 ≤ w ≤ 2`; `w p = 0` for primes `p > y₁`; the global sign i
 namespace Parity
 
 open ArithmeticFunction
-open scoped ArithmeticFunction.Omega
+open scoped ArithmeticFunction.Omega ArithmeticFunction.Moebius
 
 def rough (y n : ℕ) : Prop := ∀ p ∈ n.primeFactors, y < p
 
@@ -148,5 +148,67 @@ theorem sum_rough_multiples_of_rough {y d x : ℕ} (hd0 : 0 < d) (hd : rough y d
     have hr : rough y (d * m) ↔ rough y m := by
       rw [rough_mul hd0.ne' hm0]; exact ⟨fun h => h.2, fun h => ⟨hd, h⟩⟩
     by_cases hrm : rough y m <;> simp [hrm, hr]
+
+/-- `μ(n)·λ(n)` is the indicator of the squarefree integers. -/
+lemma moebius_mul_liouville (n : ℕ) :
+    (μ n : ℝ) * (liouville n : ℝ) = if Squarefree n then 1 else 0 := by
+  by_cases h : Squarefree n
+  · have hn0 : n ≠ 0 := h.ne_zero
+    rw [if_pos h, moebius_apply_of_squarefree h, liouville_apply hn0]; push_cast
+    rw [← pow_add, ← two_mul, pow_mul]; norm_num
+  · rw [if_neg h, moebius_eq_zero_of_not_squarefree h]; simp
+
+/-- The Möbius identity behind Ford's (1.6): against `μ`, the two-scale weight adds the squarefree `y₁`-rough count and
+subtracts `α` times the squarefree count with least prime factor in `(y₂, y₁]`. -/
+theorem twoScale_moebius_sum {y₁ y₂ : ℕ} (hy : y₂ ≤ y₁) (α : ℝ) (x : ℕ) :
+    ∑ n ∈ Finset.Icc 1 x, twoScale y₁ y₂ α n * (μ n : ℝ) =
+      ∑ n ∈ Finset.Icc 1 x, (μ n : ℝ)
+      + ((Finset.Icc 1 x).filter (fun n => Squarefree n ∧ rough y₁ n)).card
+      - α * (((Finset.Icc 1 x).filter (fun n => Squarefree n ∧ rough y₂ n)).card
+              - ((Finset.Icc 1 x).filter (fun n => Squarefree n ∧ rough y₁ n)).card) := by
+  have hsplit : ((Finset.Icc 1 x).filter (fun n => Squarefree n ∧ rough y₂ n)).card =
+      ((Finset.Icc 1 x).filter (fun n => Squarefree n ∧ rough y₁ n)).card +
+      ((Finset.Icc 1 x).filter (fun n => Squarefree n ∧ (rough y₂ n ∧ ¬ rough y₁ n))).card := by
+    rw [← Finset.card_union_of_disjoint]
+    · congr 1; ext n; simp only [Finset.mem_filter, Finset.mem_union]
+      constructor
+      · rintro ⟨h1, hs, h2⟩; by_cases h : rough y₁ n
+        · exact Or.inl ⟨h1, hs, h⟩
+        · exact Or.inr ⟨h1, hs, h2, h⟩
+      · rintro (⟨h1, hs, h⟩ | ⟨h1, hs, h2, _⟩)
+        · exact ⟨h1, hs, rough_mono hy h⟩
+        · exact ⟨h1, hs, h2⟩
+    · rw [Finset.disjoint_filter]; intro n _ h1 h2; exact h2.2.2 h1.2
+  have key : ∀ n ∈ Finset.Icc 1 x, twoScale y₁ y₂ α n * (μ n : ℝ) =
+      (μ n : ℝ) + (if Squarefree n ∧ rough y₁ n then 1 else 0)
+        - α * (if Squarefree n ∧ (rough y₂ n ∧ ¬ rough y₁ n) then 1 else 0) := by
+    intro n _
+    have h := moebius_mul_liouville n
+    unfold twoScale
+    have hsq : (μ n : ℝ) * (liouville n : ℝ) = 1 ∨ ((μ n : ℝ) = 0 ∧ ¬ Squarefree n) := by
+      by_cases hs : Squarefree n
+      · left; rw [h, if_pos hs]
+      · right; exact ⟨by rw [moebius_eq_zero_of_not_squarefree hs]; simp, hs⟩
+    rcases hsq with h' | ⟨h0, hs⟩
+    · have hs : Squarefree n := by by_contra hs; rw [h, if_neg hs] at h'; norm_num at h'
+      have hs' : (Squarefree n) = True := eq_true hs
+      by_cases h1 : rough y₁ n
+      · have e1 : (rough y₁ n) = True := eq_true h1
+        simp only [e1, hs', not_true_eq_false, and_false, true_and, if_true, if_false, ite_true, ite_false]
+        linear_combination h'
+      · have e1 : (rough y₁ n) = False := eq_false h1
+        by_cases h2 : rough y₂ n
+        · have e2 : (rough y₂ n) = True := eq_true h2
+          simp only [e1, e2, hs', not_false_eq_true, and_true, true_and, and_false, if_true, if_false,
+            ite_true, ite_false]
+          linear_combination (-α) * h'
+        · have e2 : (rough y₂ n) = False := eq_false h2
+          simp only [e1, e2, hs', false_and, and_false, if_false, ite_false]
+          ring
+    · simp [hs, h0]
+  rw [Finset.sum_congr rfl key, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+    Finset.sum_boole, Finset.sum_boole]
+  push_cast [hsplit]
+  ring
 
 end Parity

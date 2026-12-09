@@ -23,6 +23,15 @@ on a rough-shifted-prime Chowla hypothesis; it is broken by Murty–Vatwani's hy
 | α_x asymptotics, (iv) | elementary (Buchstab / Φ(x,y) ~ x ω(s)/log y); to be written |
 | shifted-prime version; Murty–Vatwani discrepancy on (y₂, y₁] | outside reader's computation; to be checked (A26) |
 | numerics | impossible at computable x: y₂ < y₁ needs (log x)^{1/3} > (log log x)², i.e. log x in the tens of thousands |
-| novelty | presumed folklore until A26 (rough-number Selberg examples are standard; the two-scale compensation may be new as packaging) |
+| novelty | A27 (2026-12-09): Ford 2005 posed the k = 1 case as open; no answer found in the checked citing literature (gaps: Opera de Cribro asymptotic-sieve chapter, Friedlander 2006 LNM notes, MathSciNet cited-by, Ramaré 2010 full text). No novelty claim (rule 12) until those are closed. |
+| glued sequence answering Ford's k = 1 question (R(ν) ∀ν<1, (1.6), a_p = 0) | **proved on paper, read by nobody yet** — `note.md`; adversarial reading by a fresh agent commissioned 2026-12-09 |
 
 ## 2026-12-09 — created
+
+## 2026-12-09 — A27 and the glued theorem
+
+A27 (`literature-rounds/2026-12-09/A27-ford-question-citations.md`): Ford's question (arXiv:math/0401215 p. 3) is for
+a single fixed sequence, non-negative, with R(ν) over all d ≤ x^ν, A(x) = x, g = 1/d; k = 1 left open by Ford. Not
+answered in the literature checked. `note.md` written: dyadic blocks, α_j = V(y₁)/(V(y₂) − V(y₁)) (independent of
+the position inside the block, so (1.6) holds at every x, not only at block ends), full proof modulo the fundamental
+lemma and the PNT for λ, μ. The per-x proposition above is superseded by the theorem in `note.md` §3.
