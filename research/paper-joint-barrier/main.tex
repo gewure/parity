@@ -27,10 +27,10 @@ cancellation, $\sum_{n\le x}a_n\mu(n)\ll_B x(\log x)^{-B}$, must have the expect
 analogous question for the generalised von Mangoldt sums $\Lambda_k$, $k\ge 2$, and left the case of primes ($k=1$)
 open. We give a sequence $0\le a_n\le 2$ that has level of distribution $x^{\nu}$ for every $\nu<1$ and the global
 M\"obius cancellation, and that vanishes on every large prime. A two-scale variant keeps M\"obius cancellation in all
-progressions $0 \bmod d$ with $d\le x^{1/(6(\log\log x)^2)}$. In the other direction we note that, in Bombieri's regime,
+progressions $0 \bmod d$ with $d\le x^{1/(7\log\log x)}$. In the other direction we note that, in Bombieri's regime,
 M\"obius cancellation in the progressions $0\bmod d$ for $d\le x^{\alpha}$, with any fixed $\alpha>0$, forces the
 prime number theorem for the sequence. This is a transfer of a mechanism of Murty and Vatwani. So the threshold for the level of
-the M\"obius information lies between $x^{1/(6(\log\log x)^2)}$ and $x^{\alpha}$.
+the M\"obius information lies between $x^{1/(7\log\log x)}$ and $x^{\alpha}$.
 \end{abstract}
 
 \maketitle
@@ -111,7 +111,9 @@ $s=\log D/\log y\ge s_0$, and $P(y)=\prod_{p\le y}p$. Then
 \[
 \sum_{\substack{m\le t\\ m\ y\text{-rough}}}b_m=Y\,V(y)\bigl(1+O(e^{-s})\bigr)+O\Bigl(\sum_{d\le D,\ d\mid P(y)}|r_d|\Bigr),
 \]
-with absolute constants. See \cite[Thm.~3.6(b)]{FoN}, which has the stronger error $e^{-s\log s+O(s\log\log s)}$. More
+with absolute constants. In fact \cite[Thm.~3.6(b)]{FoN} gives the stronger relative error
+\[E(s):=\exp\bigl(-s\log s+O(s\log\log 3s)\bigr)\]
+in place of $e^{-s}$. Theorem~A only needs $e^{-s}$; Theorem~A$'$ uses $E(s)$. More
 precisely, there are weights $\lambda_e^\pm$, supported on $e\mid P(y)$ with $e\le D$ and satisfying
 $|\lambda^\pm_e|\le1$, such that $S^\pm(n):=\sum_{e\mid (n,P(y))}\lambda^\pm_e$ satisfy
 $S^-(n)\le\mathbf 1[(n,P(y))=1]\le S^+(n)$ and $\sum_e\lambda_e^\pm/e=V(y)(1+O(e^{-s}))$.
@@ -150,6 +152,9 @@ $D=\sqrt t$ and (PNT),
 \]
 Now $\Phi_\lambda$ is the difference of the two sifted sums, and their main terms cancel. Finally use $V(y)\le1$ and
 shrink $c$.
+
+With the error $E(s)$ of \cite[Thm.~3.6(b)]{FoN} the same proof gives (a) and (c) with $e^{-\sigma}$ replaced by
+$E(\sigma)$.
 \end{proof}
 
 \section{Proof of Theorem A}
@@ -220,11 +225,11 @@ The sequence of Theorem~A fails $H(D,\cdot)$ already at $D=2$. In a block $I_j$ 
 $a_n=1-\beta_j\lambda(n)$ there. The inner sum for $d=2$ is therefore $\asymp\sum_j\beta_jX_j\asymp x(\log\log x)^2/\log x$.
 The following two results bound the threshold for the level $D$ from both sides.
 
-\subsection{A lower bound: no primes with Hooley's condition up to $x^{1/(6(\log\log x)^2)}$}
+\subsection{A lower bound: no primes with Hooley's condition up to $x^{1/(7\log\log x)}$}
 
 Modify the construction of \S2 by adding a second scale. For $j\ge j_0$ let
 \[
-y_1(j)=X_j^{1/\ell_j^2},\qquad y_2(j)=X_j^{1/(3\ell_j^2)},\qquad \alpha_j=\frac{V(y_1)}{V(y_2)-V(y_1)}.
+y_1(j)=X_j^{1/\ell_j},\qquad y_2(j)=X_j^{1/(3\ell_j)},\qquad \alpha_j=\frac{V(y_1)}{V(y_2)-V(y_1)}.
 \]
 On $I_j$ put
 \[
@@ -235,7 +240,7 @@ least $2$, which gives $0<\alpha_j\le1$.
 
 \begin{theoremAp}
 The sequence $(a'_n)$ satisfies (i)--(iv) of Theorem~A. It also satisfies
-\[H\bigl(x^{1/(6(\log\log x)^2)},\,O_B(x(\log x)^{-B})\bigr)\quad\text{for every }B>0.\]
+\[H\bigl(x^{1/(7\log\log x)},\,O_B(x(\log x)^{-B})\bigr)\quad\text{for every }B>0.\]
 \end{theoremAp}
 
 \begin{proof}
@@ -245,17 +250,27 @@ For (iii), replace \eqref{eq:dev} by
 \[
 a'_n-1=\lambda(n)\bigl((1+\alpha_j)\mathbf 1_{\rough_1}-\alpha_j\mathbf 1_{\rough_2}\bigr).
 \]
-Lemma~\ref{lem:mult} applies to both scales. For $y_2$ the parameter $\sigma$ is three times larger than for $y_1$.
+Lemma~\ref{lem:mult} applies to both scales. The argument of \S4 goes through with one change. Now
+$\log y_1(j)\le\log x/\ell_j$, so for the large blocks
+\[
+\sigma=\frac{\log T}{2\log y_1(j)}\ge\frac{\varepsilon}{3}\log\log x.
+\]
+Lemma~\ref{lem:rough}(c) with the error $E(\sigma)$ then gives
+\[
+|\Phi_\lambda(T,y_1)|\ll T(\log x)^{-(\varepsilon/3)\log\log\log x\,(1+o(1))}+T e^{-c\sqrt{\varepsilon\log x/2}}\ll_{\nu,B}T(\log x)^{-B-1}.
+\]
+For $y_2$ the parameter $\sigma$ is three times larger.
 
 For (iv), take $F_j(t)=(1+\alpha_j)Q(t,y_1)-\alpha_jQ(t,y_2)$. Its main term is
 $t[(1+\alpha_j)V(y_1)-\alpha_jV(y_2)]=0$. The errors are
-$\ll t\bigl(V(y_1)e^{-\sigma_1}+\alpha_jV(y_2)e^{-\sigma_2}\bigr)+\sqrt t+t/y_2$. Here $\alpha_jV(y_2)\le2V(y_1)\le 2$, so
+$\ll t\bigl(V(y_1)E(\sigma_1)+\alpha_jV(y_2)E(\sigma_2)\bigr)+\sqrt t+t/y_2$, with $\sigma_1\ge\ell_j/2$ and
+$\sigma_2\ge3\ell_j/2$. Here $\alpha_jV(y_2)\le2V(y_1)\le 2$ and $E(\ell_j/2)=(\log X_j)^{-(1/2)\log\ell_j(1+o(1))}$, so
 the errors are $\ll_B X_j(\log x)^{-B}$ when $X_j>\sqrt x$.
 
-Hooley's condition. Let $D=x^{1/(6(\log\log x)^2)}$, $1<d\le D$, and let $q$ be a prime factor of $d$.
+Hooley's condition. Let $D=x^{1/(7\log\log x)}$, $1<d\le D$, and let $q$ be a prime factor of $d$.
 \begin{itemize}
 \item Consider a block with $X_j>\sqrt x$, including the partial last block. There $\ell_j\le\log\log x$, so
-$y_2(j)>x^{1/(6(\log\log x)^2)}=D\ge q$.
+$y_2(j)=X_j^{1/(3\ell_j)}>x^{1/(6\log\log x)}>D\ge q$.
 \item Hence no multiple of $d$ in such a block is $y_2(j)$-rough, and $a'_n=1$ on all of them. (This step is
 formalised; see the appendix.)
 \item The blocks with $X_j\le\sqrt x$ lie below $2\sqrt x$. Therefore
@@ -354,15 +369,27 @@ Assume $0\le a_n\le2$ and $R(\nu)$ for every $\nu<1$. The table summarises the r
 M\"obius information & primes forced?\\
 \midrule
 global only, (1.6) & no (Theorem A)\\
-progressions $0\bmod d$, $d\le x^{1/(6(\log\log x)^2)}$, error $x(\log x)^{-B}$ & no (Theorem A$'$)\\
+progressions $0\bmod d$, $d\le x^{1/(7\log\log x)}$, error $x(\log x)^{-B}$ & no (Theorem A$'$)\\
 progressions $0\bmod d$, $d\le x^{\alpha}$, fixed $\alpha>0$, error $o(x/\log x)$ & yes (Proposition B)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The levels between $x^{1/(6(\log\log x)^2)}$ and $x^{\alpha}$ are not settled. Proposition~B needs a fixed $\alpha$,
-because Bombieri's parametrisation is for a bounded number of prime factors. Theorem~A$'$ needs the
-fundamental-lemma error to beat every power of $\log x$.
+Write the level as $D=x^{1/u}$.
+\begin{itemize}
+\item If $u$ is bounded, primes are forced (Proposition~B).
+\item If $u=7\log\log x$, they are not (Theorem~A$'$). The same proof, with $y_1(j)=X_j^{1/u_j}$, appears to need only
+$u\log u/\log\log x\to\infty$; we have not written this out.
+\item The range $1\ll u\ll\log\log x/\log\log\log x$ is not settled.
+\end{itemize}
+The two methods meet two different limits:
+\begin{itemize}
+\item Proposition~B needs a bounded number of prime factors, because Bombieri's parametrisation has $o(1)$ errors for
+each fixed $r$ with no uniformity in $r$ \cite[Remark~4]{Ta16}.
+\item Theorem~A$'$ needs the fundamental-lemma error $E(\sigma)$ at $\sigma\asymp u$ to beat every power of $\log x$.
+\end{itemize}
+Closing the window from above would need a version of Bombieri's theorem that is uniform in the number of prime
+factors.
 
 For twin primes ($a_n=\Lambda(n-2)$, which is unbounded and has local densities other than $1/d$) we have not proved
 the analogues of the two ``no'' rows. The ``yes'' row has an analogue there: Murty and Vatwani's theorem, under the
