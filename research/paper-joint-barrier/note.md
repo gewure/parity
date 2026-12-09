@@ -1,9 +1,9 @@
-# Möbius cancellation and level of distribution 1 − ε do not force primes
+# Global Möbius cancellation does not break parity; Möbius cancellation at level x^α does
 
-*Draft, 2026-12-09, revision 2. This revision applies the adversarial reading in
-`research/reviews/2026-12-09-joint-barrier-note-adversarial-ec6f7d7.md`, whose findings G1–G4 and expository items were
-re-derived before being applied. Revision 1 used two scales y₂ < y₁. The second scale is unnecessary (G2), and the
-one-scale sequence below replaces it.*
+*Draft, 2026-12-09, revision 3. Revision 2 applied the adversarial reading in
+`research/reviews/2026-12-09-joint-barrier-note-adversarial-ec6f7d7.md`. Revision 3 adds §6: the threshold for
+Möbius cancellation in progressions (Theorem A′, Proposition B), and replaces an ill-posed remark (§7.1). §6 has not
+been read by anyone else.*
 
 ## 1. The question
 
@@ -183,42 +183,155 @@ Now sum over the blocks with X_j < x:
 
 The total is therefore ≪_B x(log x)^{−B}. Finally, M(x) ≪_B x(log x)^{−B} by (PNT). ∎
 
-## 6. Remarks
+## 6. Möbius cancellation in progressions: a threshold
 
-1. **Where the parity defect sits.** Restricted to x^δ-rough integers, for any fixed δ > 0, the sequence is
-   Selberg's example. For large n in such a set, n ∈ R and a_n = 1 + λ(n). So the Möbius sum over x^δ-rough integers
-   is Σ (μ(n) + μ(n)²), the full parity bias. The compensation −β_jλ(n) lives on the integers that have a prime
-   factor ≤ y_j = X_j^{1/ℓ_j²}. This suggests a refined question:
+After his question, Ford [F, pp. 3–4] proposes a stronger hypothesis, attributed to Hooley, that the parity bias should
+be small in arithmetic progressions on average. We use it in the following form, with absolute values inside, for a
+level D = D(x) and an error bound η(x):
 
-   > Does R(ν) for all ν < 1, together with Möbius cancellation on x^δ-rough integers for every fixed δ > 0, force
-   > (1.3) for k = 1?
+  **H(D, η)**: Σ_{d≤D} | Σ_{n≤x, d|n} μ(n) a_n | ≤ η(x) for all large x.
 
-   This is not attempted here and is a heuristic only.
-2. **Hooley's condition.** Right after his question, Ford [F, pp. 3–4] states a stronger condition:
-   Σ_{d≤x^α} |Σ_{n≤x, d|n} μ(n)a_n| ≪ x(log x)^{−B}. The sequence here **fails** it for every fixed α > 0. Take a
-   prime modulus p ≤ y (with y = y_j at scale x). Every multiple of p is non-rough, so a_n = 1 − βλ(n) on multiples
-   of p, and the inner sum is Σ_{n≤x, p|n} μ(n) − β·#{n ≤ x squarefree : p | n}. This is ≈ −β(6/π²)·x/(p+1).
-   Summing over p ≤ y gives ≍ β·x·log log y ≍ x(log log x)³/log x, which is ≫ x/log x. (This is a main-term
-   computation, done by the adversarial reader and re-done in the session, and not written out in full. Errors are
-   uniform within each block.) The
-   refined question in Remark 1 and Hooley's condition are two ways of asking Möbius cancellation to see more than
-   the global sum.
-3. **What is new.** The ingredients are standard:
-   - Selberg's example 1 + λ(n);
-   - its localisation to rough numbers, with the fundamental lemma for the Type I data (Ford–Maynard,
-     arXiv:2407.14368, §6.3, as a heuristic step).
+(In the text extraction of [F] the absolute values are not visible. The reading with absolute values is the one under
+which Ford's later remark about his Theorem 1 sequences is contested in the unrefereed text [A]. Here everything is
+stated for the version with absolute values, which is the stronger one. For d = 1, H includes (1.6).)
 
-   The added step is to compensate on the non-rough integers with −βλ(n). This keeps the Type I data, because λ has
-   small sums in progressions 0 mod d, and it cancels the Möbius main term exactly. (Compensating with −μ instead
-   would restore the primes.) The step is elementary once seen.
+The sequence of §2 fails H(D, ·) already at D = 2. The multiples of 2 are all non-rough, so for d = 2 the inner sum
+is ≈ −β(6/π²)x/3, which is ≍ x(log log x)²/log x. The next two results locate the threshold.
+
+### 6.1 Theorem A′: no primes even with Hooley's condition up to x^{1/(6 (log log x)²)}
+
+Modify §2 by adding a second scale. For j ≥ j₀ put:
+- y₁(j) = X_j^{1/ℓ_j²} and y₂(j) = X_j^{1/(3ℓ_j²)};
+- α_j = V(y₁)/(V(y₂) − V(y₁)).
+
+On I_j, set
+
+  a′_n = 1 + λ(n)·( 1[n is y₁-rough] − α_j·1[n is y₂-rough but not y₁-rough] ),
+
+and a′_n = 1 for n ≤ X_{j₀}. By Mertens, V(y₂)/V(y₁) → 3. Choose j₀ so that this ratio is ≥ 2, which gives
+0 < α_j ≤ 1.
+
+**Theorem A′.** (a′_n) satisfies (i)–(iv) of §3, and also H(D, x(log x)^{−B}) for every B, with
+D(x) = x^{1/(6(log log x)²)}.
+
+*Proof.*
+
+(i), (ii): as in §5. The two indicators are disjoint, and a′_p = 0 for p > X_{j₀}.
+
+(iii): as in §5, with (5.1) replaced by a′_n − 1 = λ(n)((1+α_j)1_{R₁} − α_j 1_{R₂}). Lemma 1 applies to both R₁ and
+R₂. For y₂, Lemma 2(c) needs σ = log T/(2 log y₂(j)) ≥ (ε/3)·3(log log x)², which is even larger than in §5.
+
+(iv): as in §5, with F_j(t) = (1+α_j)Q(t,y₁) − α_jQ(t,y₂). Its main term is t[(1+α_j)V₁ − α_jV₂] = 0. The errors are
+≪ t(e^{−σ₁} + α_jV₂e^{−σ₂}) + √t + t/y₂, and these are ≪_B X_j(log x)^{−B} for X_j > √x. This is revision 1's
+computation.
+
+Hooley's condition. Let 1 < d ≤ D, and let q ≤ d be a prime factor of d.
+- Take a block with X_j > √x. Then ℓ_j ≤ log log x, so y₂(j) = X_j^{1/(3ℓ_j²)} > x^{1/(6(log log x)²)} = D ≥ q.
+- Every multiple n of d is therefore not y₂(j)-rough. Since the two indicators vanish, a′_n = 1 on every multiple of d
+  in every such block.
+- Hence Σ_{n≤x, d|n} μ(n)a′_n = Σ_{n≤x, d|n} μ(n) + O(#{n ≤ √x : d | n}).
+- The first sum is μ(d)·Σ_{m≤x/d, (m,d)=1} μ(m). Use the identity Σ_{(m,d)=1} μ(m)m^{−s} = ζ(s)^{−1}·Σ_{k|d^∞} k^{−s}
+  and split at k = √(x/d). Then (PNT) and Rankin's trick give ≪ (x/d)·exp(−c√log x)·(log log 3d) + (x/d)^{3/4}·e^{O(ω(d))}.
+- Summing over d ≤ D ≤ x^{o(1)}, and adding the O(√x log x) from the small blocks, gives ≪_B x(log x)^{−B}.
+
+For d = 1 the claim is (iv). ∎
+
+### 6.2 Proposition B: Hooley's condition at a fixed level x^α forces primes (Bombieri regime)
+
+**Proposition B.** Let 0 ≤ a_n ≤ 2 satisfy:
+- Σ_{n≤x} a_n ∼ x;
+- R(ν) for every ν < 1 (A(x) = x, g(d) = 1/d);
+- for some fixed α > 0, H(x^α, η) with η(x) = o(x/log x).
+
+Then S₁(x) ∼ x.
+
+*Proof.*
+
+*Step 1 (Bombieri's parametrisation).* Bombieri's asymptotic sieve applies under these hypotheses. We use it in the
+form written out by Tao [T, §2, after Theorem 1], whose axioms (i)–(iv) hold here with C = 1, g ≡ 1. Define δ_x by
+S₁(x) = (δ_x + o(1))x. Then for each fixed r ≥ 1 and each continuous g_r compactly supported in the interior of the
+simplex Δ_r,
+
+  Σ_{n=p₁⋯p_r≤x} a_n g_r(log p₁/log n, …) = (c_r(δ_x)·∫_{Δ_r} g_r + o(1))·x/log x,
+
+where c_r = δ_x for r odd and c_r = 2 − δ_x for r even. For the sequence a_n ≡ 1 the same holds with c_r = 1.
+
+*Step 2 (from H to Möbius on rough numbers).* Let s ≥ s₀ be fixed, put y = x^{α/s}, and let λ^±_e (e | P(y),
+e ≤ x^α) be the dimension-1 fundamental-lemma weights at level x^α. Write S^±(n) = Σ_{e|(n,P(y))} λ^±_e, so that
+S^− ≤ 1_{(n,P(y))=1} ≤ S^+. Since a_n ≥ 0 and |μ| ≤ 1,
+
+  | Σ_{n≤x, y-rough} μ(n)a_n − Σ_e λ^+_e Σ_{n≤x, e|n} μ(n)a_n | ≤ Σ_n a_n(S^+(n) − S^−(n)).
+
+By R(α) and (FL), the right-hand side is x(V^+ − V^−) + o(x/log x) ≪ x·V(y)·e^{−s} + o(x/log x). Since |λ^+_e| ≤ 1,
+the subtracted term is at most η(x). Hence
+
+  Σ_{n≤x, y-rough} μ(n)a_n ≪ x·(s/(α log x))·e^{−s} + o(x/log x).   (6.1)
+
+The sequence a_n ≡ 1 satisfies the hypotheses: its H-sum is ≪ x exp(−c√log x), by the computation in 6.1. So (6.1)
+also holds for a_n ≡ 1.
+
+*Step 3.* Put u = s/α. Up to O(x/y) from non-squarefree n, the y-rough n ≤ x are the products p₁⋯p_r with r < u and
+all p_i > x^{1/u}, and μ(n) = (−1)^r. Apply Step 1 to a and to 1, sandwiching the indicator of {all p_i > x^{1/u}}
+between continuous functions (legitimate because a_n ≥ 0 and 1 ≥ 0). The contribution of n ≤ x^{1−η′} is
+O(x^{1−η′}). Then
+
+  Σ_{n≤x, y-rough} μ(n)(a_n − 1) = Σ_{r<u} (−1)^r (c_r(δ_x) − 1)·I_r(u)·x/log x + o_u(x/log x)
+                                 = (1 − δ_x)·Θ(u)·x/log x + o_u(x/log x),
+
+where I_r(u) = ∫_{Δ_r ∩ {t_i > 1/u}} and Θ(u) = Σ_r I_r(u) ≍ u. Here (−1)^r(c_r − 1) = 1 − δ_x for every r.
+
+Combining this with (6.1) for a and for 1 gives |1 − δ_x|·u ≪ u·e^{−αu} + o_u(1). Let x → ∞ and then u → ∞:
+δ_x → 1, that is, S₁(x) ∼ x. ∎
+
+**Status and credit.** Step 1 is Bombieri's theorem, which has been read here only in Tao's exposition [T]. Steps 2 and
+3 are a routine transfer, and the mechanism is that of Murty–Vatwani [MV, p. 646]: under full EH, a Möbius-twisted
+equidistribution hypothesis at level x^ε reduces the twin prime asymptotic to one global sum. Tao [T] states the
+equivalence "S₁ asymptotic ⟺ Σ μ1_R(n)a_n = o(x/log x)" for x^α-rough R. **Proposition B is presented as a
+consequence of known results, not as new.** The sandwich step in Step 3 is sketched, not written out.
+
+### 6.3 The threshold
+
+With R(ν) for all ν < 1 and 0 ≤ a_n ≤ 2:
+
+| Möbius information | primes forced? |
+|---|---|
+| global only, (1.6) | **no** (Theorem, §3) |
+| in progressions 0 mod d, d ≤ x^{1/(6(log log x)²)} | **no** (Theorem A′) |
+| in progressions 0 mod d, d ≤ x^α, any fixed α > 0, error o(x/log x) | **yes** (Proposition B) |
+
+The parity information has to reach moduli of size x^α. Below x^{o(1)} it is invisible. The window between
+x^{1/(log log x)^{2}} and x^{α} is not settled here. The construction of A′ can be pushed toward
+x^{c log log log x/log log x} using the stronger fundamental-lemma error. Proposition B needs a fixed α because
+Bombieri's parametrisation is for a bounded number of prime factors.
+
+For the twin problem (a_n = Λ(n − 2)), the "yes" row is Murty–Vatwani's hypothesis and needs full EH. The "no" rows
+say that Möbius information on shifted primes that is global, or confined to moduli x^{o(1)}, cannot be enough by
+sieve-theoretic reasoning alone, even together with level 1 − ε.
+
+## 7. Remarks
+
+1. **Where the parity defect sits.** In §2 the compensation lives on integers with a prime factor ≤ y_j. In A′ it is
+   pushed up to integers with least prime factor in (y₂, y₁], which is what makes it invisible to moduli below y₂.
+   Revision 2 of this note called the second scale unnecessary. That is true for §3. It is exactly what buys
+   Theorem A′. A "refined question" in revision 2 (Möbius cancellation on x^δ-rough integers) was ill-posed: for
+   δ > 1/2 the x^δ-rough integers up to x are 1 and the primes, so the condition restates S₁(x) ∼ x. It is replaced by
+   §6.
+2. **What is new.** The ingredients are standard: Selberg's example, rough localisation with the fundamental lemma
+   (Ford–Maynard, arXiv:2407.14368, §6.3, as a heuristic step), and Bombieri's parametrisation.
+   - The compensation by −βλ(n) on non-rough integers answers Ford's k = 1 question.
+   - Its two-scale version gives the lower side of the threshold in §6.3.
+   - Both steps are elementary once seen.
 
 ## Formalisation
 
 The exact identities behind (i), (ii), (5.1) and the Möbius block identity are proved in Lean 4 / Mathlib in
 `research/lean/Parity/Parity/TwoScale.lean`. The one-scale weight here is `twoScale y 0 β`, because every n ≥ 1 is
 0-rough. The relevant results are `twoScale_bounds`, `twoScale_prime`, `twoScale_moebius_sum`,
-`moebius_mul_liouville` and the two `sum_rough_multiples_*`. The analytic inputs (FL) and (PNT) are not formalised.
+`moebius_mul_liouville`, `twoScale_eq_one_of_small_prime_dvd` (the Hooley step of Theorem A′) and the two `sum_rough_multiples_*`. The analytic inputs (FL) and (PNT) are not formalised.
 
 ## References
 
+[A] W. Aquila, *Hooley's twisted cancellation below level 4/15 does not force primes*, hexagonmath.org (2026); unrefereed.
 [F] K. Ford, *On Bombieri's asymptotic sieve*, Trans. Amer. Math. Soc. 357 (2005), 1663–1674; arXiv:math/0401215.
+[MV] M. R. Murty, A. Vatwani, *Twin primes and the parity problem*, J. Number Theory 180 (2017), 643–659.
+[T] T. Tao, *Notes on the Bombieri asymptotic sieve*, blog post, 17 July 2016.

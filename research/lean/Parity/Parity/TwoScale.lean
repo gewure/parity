@@ -211,4 +211,14 @@ theorem twoScale_moebius_sum {y₁ y₂ : ℕ} (hy : y₂ ≤ y₁) (α : ℝ) (
   push_cast [hsplit]
   ring
 
+/-- Hooley's condition below `y₂` (paper-joint-barrier note, Theorem A′): on a multiple of a prime `q ≤ y₂` the two-scale
+weight is exactly `1`, provided `y₂ ≤ y₁`. -/
+theorem twoScale_eq_one_of_small_prime_dvd {y₁ y₂ : ℕ} (hy : y₂ ≤ y₁) (α : ℝ) {q n : ℕ} (hq : q.Prime)
+    (hqy : q ≤ y₂) (hqn : q ∣ n) (hn : n ≠ 0) : twoScale y₁ y₂ α n = 1 := by
+  have hmem : q ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hq, hqn, hn⟩
+  have h2 : ¬ rough y₂ n := fun h => absurd (h q hmem) (not_lt.mpr hqy)
+  have h1 : ¬ rough y₁ n := fun h => h2 (rough_mono hy h)
+  unfold twoScale
+  simp [h1, h2]
+
 end Parity
