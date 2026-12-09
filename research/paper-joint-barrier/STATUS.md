@@ -38,7 +38,7 @@ lemma and the PNT for λ, μ. The per-x proposition above is superseded by the t
 
 ## 2026-12-09 — adversarial reading and revision 2
 
-A fresh agent (prompts/02) read note.md rev. 1 (`reviews/2026-12-09-joint-barrier-note-adversarial.md`). Its verdict:
+A fresh agent (prompts/02) read note.md rev. 1 (`reviews/2026-12-09-joint-barrier-note-adversarial-ec6f7d7.md`). Its verdict:
 no fatal error; (i)–(iv) were re-derived and hold given FL + PNT; the statement matches Ford's question (A = x,
 g = 1/d, where Ford says the regularity conditions are trivial).
 - **Accepted, re-derived:**

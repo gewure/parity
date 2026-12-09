@@ -1,7 +1,7 @@
 # Möbius cancellation and level of distribution 1 − ε do not force primes
 
 *Draft, 2026-12-09, revision 2. This revision applies the adversarial reading in
-`research/reviews/2026-12-09-joint-barrier-note-adversarial.md`, whose findings G1–G4 and expository items were
+`research/reviews/2026-12-09-joint-barrier-note-adversarial-ec6f7d7.md`, whose findings G1–G4 and expository items were
 re-derived before being applied. Revision 1 used two scales y₂ < y₁. The second scale is unnecessary (G2), and the
 one-scale sequence below replaces it.*
 
