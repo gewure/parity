@@ -101,3 +101,12 @@ Outreach to Ford or another expert is Reichardt's decision. It is not recorded a
 Reichardt sent the paper (rev. 6, commit 871fb91) to Professor Kevin Ford. He confirmed this in session on
 9 Dec 2026 ("ive sent it to Professor Ford"). Any reply will be archived in `research/reviews/` with the revision it
 assessed.
+
+## 2026-12-09 — rev. 7 (window) and its adversarial reading → rev. 8
+
+- Rev. 7 added Theorem A″ (Hooley level x^{1/(7u)}, u regular with u log u/log log x → ∞) and Proposition B′
+  (a sequence-dependent u_a → ∞).
+- Reading (`reviews/2026-12-09-joint-barrier-window-adversarial-2ce0680.md`): A″ correct as stated, every hypothesis
+  on u used and sufficient; B′ correct after the repairs P1 and P2; two unproved interpretive claims (B34). All
+  findings were accepted; none was rejected. Rev. 8 applies them.
+- Ford received rev. 6. Rev. 7–8 add the window results; they change nothing in Theorems A, A′, Proposition B.

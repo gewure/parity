@@ -283,3 +283,17 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 >
 > **Found by:** third adversarial reading (G1–G8, E1–E7) and an outside review by Gemini (checked in session; its
 > "Θ ≥ u" and "missing X" points referred to older builds). **Applied:** yes, rev. 6.
+
+> **B34.** (9 Dec 2026; paper-joint-barrier/main.tex rev. 7) Corrections:
+> - **(i) Window framing.** The paper said the window "is only well posed once the errors in R(ν) are quantified" and
+>   that "R(ν) in its qualitative form cannot give" a sequence-independent threshold. Neither is proved. The obstacle
+>   for the construction is that R(ν) demands every power of log x, quantified or not.
+> - **(ii) "This construction cannot go further."** The claim rested on an example with σ < 1, which says nothing at
+>   σ ≍ u → ∞. No lower bound for the Type I errors is proved.
+> - **(iii) Proposition B′, monotonisation.** The proof took a maximum over a continuum of U′; it now uses integer U.
+> - **(iv) Proposition B′, the "bounded u" case.** An oscillating u was not covered; this is now handled by the
+>   monotonicity of H in D.
+> - **(v) Heuristic remark.** It was worded more strongly than the evidence and is now posed as a question.
+>
+> **Found by:** adversarial reading of the window subsection (I1, W1, P1, P2, H1–H3), re-derived in session.
+> **Applied:** yes, rev. 8.

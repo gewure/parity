@@ -1809,8 +1809,11 @@ information** must be added to level x^{1−ε} (every ν < 1) for the sieve to 
   It uses two scales, with the compensation on least prime factors in (y₂, y₁].
 - **Cancellation at a fixed level x^α is enough** (Proposition B). This is Bombieri's parametrisation plus the
   fundamental lemma, and is not new: it is the Murty–Vatwani mechanism.
-- **Open window:** levels x^{1/u} with 1 ≪ u ≪ log log x/log log log x. Closing it from above needs a Bombieri theorem
-  that is uniform in the number of prime factors. From below, a new construction would be needed.
+- **Open window (rev. 7–8):** levels x^{1/u} with u → ∞ and u log u = O(log log x) along a subsequence.
+  - Theorem A″: no primes forced for regular u with u log u/log log x → ∞.
+  - Proposition B′: for each sequence there is u_a → ∞ below which primes are forced, but u_a depends on the sequence.
+  - Whether a sequence-independent threshold exists is open. So is a version of Bombieri's theorem effective in the
+    number of prime factors.
 
 For the map: in this setting the parity information that sieve reasoning can use has to come from μ-twisted Type I
 sums at levels x^{1/u} with u not too large. For twins this is Murty–Vatwani's hypothesis, which needs EH; the "no"

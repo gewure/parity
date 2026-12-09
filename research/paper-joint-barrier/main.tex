@@ -7,6 +7,8 @@
 \newtheorem*{theoremA}{Theorem A}
 \newtheorem*{theoremAp}{Theorem A$'$}
 \newtheorem*{propB}{Proposition B}
+\newtheorem*{theoremApp}{Theorem A$''$}
+\newtheorem*{propBp}{Proposition B$'$}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
 \newtheorem{proposition}{Proposition}
@@ -398,30 +400,28 @@ M\"obius information & primes forced?\\
 \midrule
 global only, (1.6) & no (Theorem A)\\
 progressions $0\bmod d$, $d\le x^{1/(7\log\log x)}$, error $x(\log x)^{-B}$ & no (Theorem A$'$)\\
-progressions $0\bmod d$, $d\le x^{1/(7u)}$, $u\log u/\log\log x\to\infty$ & no (Theorem~\ref{thm:App})\\
+progressions $0\bmod d$, $d\le x^{1/(7u)}$, $u$ regular with $u\log u/\log\log x\to\infty$ & no (Theorem A$''$)\\
 progressions $0\bmod d$, $d\le x^{\alpha}$, fixed $\alpha>0$, error $o(x/\log x)$ & yes (Proposition B)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 Write the level as $D=x^{1/u}$. The two results above give: $u$ bounded forces primes, and $u=7\log\log x$ does
-not. The next two statements sharpen both sides, and show that the window between them is only well posed once the
-errors in $R(\nu)$ are quantified.
+not. The next two statements sharpen both sides.
 
-\begin{theorem}[Theorem~A$'$ at smaller levels]\label{thm:App}
+\begin{theoremApp}[Theorem~A$'$ at smaller levels]\label{thm:App}
 Let $u(x)$ be non-decreasing, with $u(x)\le(\log\log x)^2$, $u(x^{1/4})\ge u(x)/2$ for large $x$, and
 \[
 \frac{u(x)\log u(x)}{\log\log x}\to\infty.
 \]
 Build $(a'_n)$ as in Theorem~A$'$, with $y_1(j)=X_j^{1/u(X_j)}$ and $y_2(j)=X_j^{1/(3u(X_j))}$. Then $(a'_n)$ satisfies
 (i)--(iv) of Theorem~A and $H\bigl(x^{1/(7u(x))},O_B(x(\log x)^{-B})\bigr)$ for every $B$.
-\end{theorem}
+\end{theoremApp}
 
 \begin{proof}
 Follow the proof of Theorem~A$'$ with $\ell_j$ replaced by $u_j=u(X_j)$.
 \begin{itemize}
-\item In (iii), for large blocks $X_j\ge x^{\nu+\varepsilon}/2\ge x^{1/4}$ for large $x$ (when $\nu+\varepsilon\ge1/2$;
-otherwise enlarge $\nu$). So $u_j\ge u(x)/2$ and $\sigma\ge(\varepsilon/3)u_j\ge(\varepsilon/6)u(x)$. Hence
+\item In (iii), large blocks have $X_j\ge x^{\nu+\varepsilon}/2\ge x^{1/4}$, since $\nu+\varepsilon=(1+\nu)/2>1/2$. So $u_j\ge u(x)/2$ and $\sigma\ge(\varepsilon/3)u_j\ge(\varepsilon/6)u(x)$. Hence
 $E(\sigma)=\exp(-(\varepsilon/6)u\log u\,(1+o(1)))$, which is $\ll_B(\log x)^{-B-1}$ because $u\log u/\log\log x\to\infty$.
 \item In (iv), $\sigma_1\ge u_j/2$ and the same conclusion holds.
 \item The bound $u\le(\log\log x)^2$ keeps $t/y_2\le t\exp(-\log X_j/(3(\log\log x)^2))$ negligible.
@@ -430,44 +430,43 @@ $E(\sigma)=\exp(-(\varepsilon/6)u\log u\,(1+o(1)))$, which is $\ll_B(\log x)^{-B
 \end{itemize}
 \end{proof}
 
-So $u$ may be as small as $(\log\log x)/(\log\log\log x)^{1-\epsilon}$ for any fixed $\epsilon>0$. This construction
-cannot go further. The Type~I data of $\lambda\mathbf 1_{y\text{-rough}}$ really have the size $E(\sigma)$, as the
-example $y>T^{1/2}$ shows: there $\Phi_\lambda(T,y)$ is minus the number of primes in $(y,T]$. So the Type~I errors
-must beat every power of $\log x$ at $\sigma\asymp u$.
+So $u$ may be as small as $(\log\log x)/(\log\log\log x)^{1-\kappa}$ for any fixed $\kappa>0$. Our estimates for this
+construction need $E(\sigma)$ at $\sigma\asymp u$ to beat every power of $\log x$, which is what forces
+$u\log u\gg\log\log x$. We have not proved a matching lower bound for the Type~I errors of
+$\lambda\mathbf 1_{y\text{-rough}}$ at large $\sigma$, so we do not claim that the construction cannot go further.
 
-\begin{proposition}[Proposition~B at slowly shrinking levels]\label{prop:Bp}
+\begin{propBp}[Proposition~B at slowly shrinking levels]\label{prop:Bp}
 Let $(a_n)$ be as in Proposition~B, but without the condition $H$. There is a function $u_a(x)\to\infty$, depending
 on $(a_n)$, with the following property. If $H\bigl(x^{1/u(x)},o(x/\log x)\bigr)$ holds for some $u(x)\le u_a(x)$, then
 $S_1(x)\sim x$.
-\end{proposition}
+\end{propBp}
 
 \begin{proof}
-Run Steps~2 and~3 of Proposition~B with level $D=x^{1/u}$ and $y=D^{1/s}=x^{1/U}$, where $U=us$. They give
+Since $H(D,\eta)$ for a level $D$ implies $H(D',\eta)$ for every $D'\le D$, it suffices to treat $u=u_a$. For an
+integer $U\ge2$ let $\varepsilon_U(x)$ be the supremum, over $1\le r<U$, of the absolute errors (in units of
+$x/\log x$) in Step~1 and in the layer approximation of Step~3, for $a$ and for $1$, with $y=x^{1/U}$. For each fixed $U$,
+$\varepsilon_U(x)\to0$. Put $\bar\varepsilon_U=\max_{2\le U'\le U}\varepsilon_{U'}$, a maximum over finitely many
+integers, which is non-decreasing in $U$ and still tends to $0$ for each fixed $U$. By a diagonal choice there is an
+integer-valued $U_a(x)\to\infty$, with $U_a(x)\le\log x$, such that $\bar\varepsilon_{U_a(x)}(x)\to0$. Let $u_a$ satisfy
+$u_a\cdot\lceil2\log u_a\rceil\le U_a$ and $u_a\to\infty$, and put $s=\lceil 2\log u_a\rceil$ and $U=u_as$.
+
+Run Steps~2 and~3 of Proposition~B with level $D=x^{1/u_a}$ and $y=D^{1/s}=x^{1/U}$. Step~2 uses (FL) at level
+$x^{1/u_a}$ with $s\to\infty$, and $R(1/2)$ for its remainder. This gives
 \[
-|1-\delta_x|\ll U e^{-s}+\varepsilon_U(x)+\frac{\eta(x)\log x}{x},
+|1-\delta_x|\ll U e^{-s}+\bar\varepsilon_{U_a}(x)+\frac{\eta(x)\log x}{x}\ll\frac{\log u_a}{u_a}+o(1)\to0.
 \]
-where $\varepsilon_U(x)$ collects the $o_U(1)$ terms of Step~3 for the finitely many $r<U$. For each fixed $U$,
-$\varepsilon_U(x)\to0$. Replace $\varepsilon_U$ by $\max_{U'\le U}\varepsilon_{U'}$, which is non-decreasing in $U$.
-Then there is $U_a(x)\to\infty$ with $\varepsilon_{U_a(x)}(x)\to0$. Take $s=2\log u$ and let $u_a(x)$ satisfy
-$u_a\cdot2\log u_a\le U_a(x)$. For $u\le u_a$ we then have $U\le U_a$, $Ue^{-s}=2\log u/u\to0$ and
-$\varepsilon_U(x)\le\varepsilon_{U_a(x)}(x)\to0$. (If $u$ stays bounded, Proposition~B applies directly.)
 \end{proof}
 
-Proposition~\ref{prop:Bp} depends on the sequence: $u_a$ is governed by the rate at which the $o(1)$ terms of
-Bombieri's theorem decay for $(a_n)$, and therefore by the constants in $R(\nu)$ as $\nu\to1$. For the sequences of
-Theorem~\ref{thm:App}, $u_a$ is necessarily smaller than $7u$. So Proposition~\ref{prop:Bp} gives no
-sequence-independent threshold, and $R(\nu)$ in its qualitative form cannot give one. A meaningful threshold needs
-quantified Type~I data:
-say $R(1-\varepsilon)$ with a saving $(\log x)^{-B}$ whose constant depends on $\varepsilon$ in a prescribed way.
+Proposition~B$'$ depends on the sequence. Heuristically, $u_a$ is governed by the rate at which the $o(1)$ terms of
+Bombieri's theorem decay for $(a_n)$, and so by the rates in $R(\nu)$, in $\nu$ and in $B$. For the sequences of
+Theorem~A$''$, $u_a<7u$ infinitely often. So Proposition~B$'$ gives no sequence-independent threshold. We do not know
+whether one exists.
 
-\begin{remark}[A heuristic threshold]\heur
-Under a uniform version of $R(\nu)$, the two sides plausibly meet near $u\asymp\log\log x/\log\log\log x$:
-\begin{itemize}
-\item Theorem~\ref{thm:App} reaches this from below.
-\item A version of Bombieri's theorem that is effective in the number $r\le U$ of prime factors, with errors like
-$E(\varepsilon U)$ from the fundamental lemma, would reach it from above.
-\end{itemize}
-We have not proved such an effective version.
+\begin{remark}[A question]\heur
+Theorem~A$''$ reaches $u\approx\log\log x/(\log\log\log x)^{1-\kappa}$ from below. From above, one would need a version
+of Bombieri's theorem that is effective in the number $r\le U$ of prime factors, for sequences satisfying $R(\nu)$
+with explicit rates. We have not proved one, and we do not know where it would land. A rough count suggests a value
+of $u$ within a power of $\log\log\log x$ of the lower side. Whether the two sides meet is open.
 \end{remark}
 
 For twin primes ($a_n=\Lambda(n-2)$, which is unbounded and has local densities other than $1/d$) we have not proved
