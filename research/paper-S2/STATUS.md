@@ -71,3 +71,21 @@ regenerated; S2–S3 references corrected (DDNS title; Goldston 1990 as cited in
 marked "as reported in" Goldston–Suriajaya); S4 cover note rewritten; M1–M7 and E1–E3 applied (Titchmarsh citation replaced
 by an inline functional-equation argument; the uniform Stirling bound is flagged as not checked in a source). Remaining
 before sending: Reichardt reads the cover note and the paper; the Lean statement check of `localRatio_eq`/`local_mean_one`.
+
+## 2026-12-09 — Gemini review (outside, informal) applied
+
+Gemini reviewed a compiled PDF (an earlier build). Its "missing factor X in Lemma 4" was already fixed in the source
+(line 81), so no change. Applied after checking:
+- Step (d): the bound holds uniformly in Re s on the horizontal segments, and the other small-prime factors are
+  bounded at s_{p,m} uniformly in m (|zw| > 1, q ≠ p);
+- a_j → a_{r,j};
+- step (f) wording.
+
+Following Reichardt's disclosure policy (8 Dec, for paper-map), the reading-status sentences were removed from the PDF
+(date line; §"Status of the argument" became "Formal verification"). They are kept here:
+
+> The rest has been read by six independent AI instances in adversarial mode, which found and led to the correction of
+> ten errors in earlier versions. The standard results used in (a)–(f) are cited, not re-proved; their statements
+> were checked against the sources (Hardy–Riesz, Montgomery–Vaughan, Whittaker–Watson; Lau–Wu only as quoted) by an AI
+> reader. The uniform Stirling bound in step (c) is standard but was not checked in a source. No human specialist has
+> read this text. The check of the Lean statements by an independent reader is pending.

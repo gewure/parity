@@ -8,7 +8,7 @@
 \newcommand{\Sg}{\mathfrak S}
 \title{Averages over the shift of a two-parameter singular series}
 \author{Jasper Reichardt}
-\date{Draft, 8 December 2026. Not refereed; read by AI instances only (see \S7).}
+\date{Draft, 9 December 2026}
 \emergencystretch=2em
 \begin{document}
 \begin{abstract}
@@ -47,7 +47,7 @@ Let $|z|,|w|<2$, $zw\notin\{2,3\}$, $\kappa=(1-z)(1-w)$, $r\in\{1,2\}$, $K_r(s)=
 $J\ge0$, as $H\to\infty$,
 \[\sum_{h\le H}\Big(1-\frac hH\Big)^r\Sg(z,w;h)=\frac{H}{r+1}+P_r(H)+\sum_{j=0}^J c_{r,j}(\log H)^{\kappa-j}
 +O_{J,z,w,r}\big((\log H)^{\operatorname{Re}\kappa-J-1}\big),\]
-where $c_{r,j}=a_j/\Gamma(\kappa+1-j)$, $a_j$ the Taylor coefficients at $0$ of
+where $c_{r,j}=a_{r,j}/\Gamma(\kappa+1-j)$, $a_{r,j}$ the Taylor coefficients at $0$ of
 $\Phi_r(s)=\zeta(s)(s\zeta(s+1))^{\kappa}E(s)\,sK_r(s)$ (principal branch of the power, $s\zeta(s+1)$ being close to $1$ near
 $0$), with $E$ as in Lemma~\ref{lem:euler}; in particular
 $c_{r,0}=-E(0)/(2\Gamma(1+\kappa))$,
@@ -113,20 +113,24 @@ and $K_r(s)\ll|t|^{-1-r}$; the integrand is $\ll H^{\operatorname{Re}s}(|t|+2)^{
 
 \emph{(d) Residues.} Shift the line of integration to $\mathcal C$ along horizontal segments at heights $T_j\to\infty$ at
 which every small-prime factor satisfies $|1-(zw/p)p^{-s}|\ge\eta$ (each prime's bad set of heights has density
-$O(\eta)$). At $s=1$ the residue is $\prod_p(1-1/p)F_p(1)\cdot K_r(1)H=H/(r+1)$, because each factor
+$O(\eta)$). This bound holds uniformly in $\operatorname{Re}s$ on the whole segment: if $\arg(zw)-T_j\log p$ has
+distance $\ge2\eta$ from $2\pi\mathbb Z$, then $|1-(zw/p)p^{-\sigma-iT_j}|\ge|\sin 2\eta|\gg\eta$ for every real
+$\sigma$. At $s=1$ the residue is $\prod_p(1-1/p)F_p(1)\cdot K_r(1)H=H/(r+1)$, because each factor
 $(1-1/p)F_p(1)=\alpha_0+\alpha_1(1-q)/(1-zwq^2)$ equals $1$ (Lemma~\ref{lem:local}). At $s_{p,m}$ only the $p$-factor is
-singular, with residue $\alpha_1/\log p$; this gives $P_r(H)$, absolutely convergent since
+singular, with residue $\alpha_1/\log p$. The other factors are bounded uniformly in $m$: for $q\ne p$,
+$|(zw/q)q^{-s_{p,m}}|=|zw|q^{-\log_p|zw|}\ne1$, because $|zw|>1$; so $|1-(zw/q)q^{-s_{p,m}}|\ge\bigl|1-|zw|q^{-\log_p|zw|}\bigr|>0$
+independently of $m$. The residues give $P_r(H)$, absolutely convergent since
 $|D^{(p)}(s_{p,m})|\ll|m|^{(1-\sigma_p)/2+\varepsilon}$ and $K_r\ll|m|^{-1-r}$.
 
 \emph{(e) The loop.} $\Phi_r$ is holomorphic in $|s|<\delta$, since $s\zeta(1+s)$ is holomorphic and non-zero there. With
-$\Phi_r(s)=\sum_{j\le J}a_js^j+R_J(s)$, $|R_J(s)|\le M'|s|^{J+1}$ on $|s|\le\delta/2$, the substitution $s=u/\log H$ and
+$\Phi_r(s)=\sum_{j\le J}a_{r,j}s^j+R_J(s)$, $|R_J(s)|\le M'|s|^{J+1}$ on $|s|\le\delta/2$, the substitution $s=u/\log H$ and
 Hankel's formula $\frac1{2\pi i}\int u^{-z}e^u\,du=1/\Gamma(z)$ \cite[\S12.22]{WW}, truncated at
 $u=s_0\log H$ with error $\le\frac{e^{\pi|\operatorname{Im}z|}}{2\pi}\int_X^\infty t^{-\operatorname{Re}z}e^{-t}dt
-=O(e^{-X/2})$, $X=|s_0|\log H$ \cite[Lemma~5]{LauWu}, give $\sum_{j\le J}a_j(\log H)^{\kappa-j}/\Gamma(\kappa+1-j)$; and
+=O(e^{-X/2})$, $X=|s_0|\log H$ \cite[Lemma~5]{LauWu}, give $\sum_{j\le J}a_{r,j}(\log H)^{\kappa-j}/\Gamma(\kappa+1-j)$; and
 $\int_{\mathcal H_H}|s|^{J-\operatorname{Re}\kappa}H^{\operatorname{Re}s}|ds|\ll(\log H)^{\operatorname{Re}\kappa-J-1}$.
 
 \emph{(f) The rest of $\Gamma$.} Splitting at $|t|=\exp(\sqrt{\log H})$, the integrand bound of (c) gives
-$O(\exp(-c'\sqrt{\log H}))$; the part with bounded $|t|$ is a power saving. \qed
+$O(\exp(-c'\sqrt{\log H}))$. \qed
 
 \section{Numerical check}
 Table~\ref{tab} compares $M_2(H)-H/3$ with $P_2(H)+\sum_{j\le J}c_{2,j}(\log H)^{\kappa-j}$ (pole series truncated at
@@ -150,21 +154,13 @@ $(z,w)$ & $\kappa$ & $J$ & \multicolumn{2}{c|}{$H=10^4$} & \multicolumn{2}{c|}{$
 $\Sg(z,w;h)$ is the main-term constant one would conjecture for $\sum_{n\le x}z^{\Omega(n)}w^{\Omega(n+h)}$; the theorem
 describes its average over the shift. Nothing here bears on prime pairs or on the parity problem.
 
-\section{Status of the argument}
-The two rational-function identities of Lemma~\ref{lem:local} are formally verified in Lean (a check of the Lean
-statements against the lemma by an independent reader is pending; that the closed form is the local density is
-derived above, not formalised). The rest has been read by six independent AI instances
-in adversarial mode, which found and led to the correction of ten errors in earlier versions (a domain error for
-$|zw|\ge2$, missing poles on $\operatorname{Re}s=0$, and gaps in the contour argument; the sixth found a bias in the
-numerical tail and wrong references, corrected here). The standard results used in
-(a)--(f) are cited, not re-proved; their statements were checked against the sources (Hardy--Riesz, Montgomery--Vaughan,
-Whittaker--Watson; Lau--Wu only as quoted) by an AI reader; the uniform Stirling bound in step (c) is standard but was
-not checked in a source. No human specialist has read this text.
+\section{Formal verification}
+The two rational-function identities of Lemma~\ref{lem:local} are formally verified in Lean~4/Mathlib. That the
+closed form is the local density is derived above and is not formalised.
 
 \section{Disclosure}
 This work was produced with extensive use of AI systems (Anthropic Claude): the derivations, the code, the numerics and
-the drafting. The author directed the work and is responsible for it; the verification described in \S6 is the
-verification that has been done.
+the drafting. The author directed the work and is responsible for it.
 
 \begin{thebibliography}{9}
 \bibitem{CK} B.~Conrey, J.~P.~Keating, \emph{Moments of zeta and correlations of divisor-sums: III}, Indag. Math. (2015), arXiv:1506.06844.
