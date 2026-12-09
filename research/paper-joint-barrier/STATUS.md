@@ -72,3 +72,26 @@ sieve, Friedlander 2006 LNM, MathSciNet cited-by, Ramaré 2010. The reviewer als
 | Proposition B | consequence of Bombieri's theorem, read here only in Tao's exposition, transferred by a routine argument; Step 3 sandwich written out in rev. 4 but not yet re-read; credited to the Murty–Vatwani mechanism; **not claimed as new** |
 | novelty of A, A′ | not claimed (rule 12); A27's gaps remain open |
 | Murty–Vatwani p. 646 attribution | from A7 (read by a model from an archived PDF); the second reader could not access the PDF |
+
+## 2026-12-09 — third adversarial reading, Gemini review, Aquila preprints → rev. 6
+
+Third reading (`reviews/2026-12-09-joint-barrier-paper-adversarial-7513f3e.md`): no fatal error. Theorem A, A′ and
+Proposition B (including Step 3 and the order of limits) were re-derived. Gaps G1–G8 and E1–E7 were accepted (B33);
+none was rejected.
+
+Gemini's outside review (pasted by Reichardt, 9 Dec) was checked point by point:
+- Ford (2.3) does cover Theorem 2 (bound 0 ≤ b_n ≤ 2);
+- the polish items were applied;
+- its "Θ ≥ u" referred to a misreading;
+- its suggestion to strengthen Theorem A′ had already been made in rev. 5.
+
+A28: Aquila's second preprint claims (Thm 6) a stronger statement at a fixed ordinary level that implies a variant of
+Proposition B. It is now cited, and B is marked as not new. Neither preprint addresses Theorem A or Theorem A′.
+
+| statement | readers |
+|---|---|
+| Theorem A, Corollary 1 | three fresh AI readers + Gemini; no human |
+| Theorem A′ (x^{1/(7 log log x)}) | one fresh AI reader for this version (two for the earlier x^{1/(6ℓ²)} version) + Gemini; no human |
+| Proposition B | two fresh AI readers + Gemini; not claimed as new |
+
+Outreach to Ford or another expert is Reichardt's decision. It is not recorded as done (rule 16).

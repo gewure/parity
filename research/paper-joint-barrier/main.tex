@@ -15,7 +15,7 @@
 \newcommand{\rough}{\mathcal R}
 \DeclareMathOperator{\Li}{Li}
 
-\title[Global M\"obius cancellation and parity]{Global M\"obius cancellation does not break parity;\\ M\"obius cancellation at level $x^{\alpha}$ does}
+\title[M\"obius cancellation in Bombieri's asymptotic sieve]{M\"obius cancellation in Bombieri's asymptotic sieve:\\ global cancellation does not force primes, cancellation at level $x^{\alpha}$ does}
 \author{Jasper Reichardt}
 \date{Draft, 9 December 2026}
 
@@ -66,8 +66,9 @@ For each $\nu<1$ there is a sequence $0\le c_n\le 2$ satisfying $R(\nu)$ and (1.
 \end{corollary}
 
 \begin{proof}
-Let $(b_n)$ be Ford's sequence from \cite[Thm.~2]{Fo05}. As stated there, it satisfies $R(\nu)$, (1.6) and
-$0\le b_n\le 2$, it fails (1.3) for every $k\ge2$, and it satisfies (1.3) for $k=1$. Let $(a_n)$ be as in Theorem~A and
+Let $(b_n)$ be Ford's sequence from \cite[Thm.~2]{Fo05}. It satisfies $R(\nu)$ and (1.6) and fails (1.3) for every
+$k\ge2$ (Theorem~2), and it satisfies (1.3) for $k=1$ \cite[p.~3]{Fo05}. By the construction in \cite[\S2]{Fo05},
+(2.3)--(2.4), it has $0\le b_n\le 2$ and is normalised by $A(x)=x$, $g(d)=1/d$. Let $(a_n)$ be as in Theorem~A and
 put $c_n=(a_n+b_n)/2$.
 \begin{itemize}
 \item $R(\nu)$, (1.6) and the bounds pass to averages.
@@ -111,9 +112,10 @@ $s=\log D/\log y\ge s_0$, and $P(y)=\prod_{p\le y}p$. Then
 \[
 \sum_{\substack{m\le t\\ m\ y\text{-rough}}}b_m=Y\,V(y)\bigl(1+O(e^{-s})\bigr)+O\Bigl(\sum_{d\le D,\ d\mid P(y)}|r_d|\Bigr),
 \]
-with absolute constants. In fact \cite[Thm.~3.6(b)]{FoN} gives the stronger relative error
+with absolute constants. In fact \cite[Thm.~3.6]{FoN} gives the relative error
+$\exp(-s\log s+s\log\log\log s+O(s))$ (for $s\ge100$), which implies the error
 \[E(s):=\exp\bigl(-s\log s+O(s\log\log 3s)\bigr)\]
-in place of $e^{-s}$. Theorem~A only needs $e^{-s}$; Theorem~A$'$ uses $E(s)$. More
+in place of $e^{-s}$; the weights below are those of \cite[Thm.~3.6(a)]{FoN}. Theorem~A only needs $e^{-s}$; Theorem~A$'$ uses $E(s)$. More
 precisely, there are weights $\lambda_e^\pm$, supported on $e\mid P(y)$ with $e\le D$ and satisfying
 $|\lambda^\pm_e|\le1$, such that $S^\pm(n):=\sum_{e\mid (n,P(y))}\lambda^\pm_e$ satisfy
 $S^-(n)\le\mathbf 1[(n,P(y))=1]\le S^+(n)$ and $\sum_e\lambda_e^\pm/e=V(y)(1+O(e^{-s}))$.
@@ -153,7 +155,7 @@ $D=\sqrt t$ and (PNT),
 Now $\Phi_\lambda$ is the difference of the two sifted sums, and their main terms cancel. Finally use $V(y)\le1$ and
 shrink $c$.
 
-With the error $E(s)$ of \cite[Thm.~3.6(b)]{FoN} the same proof gives (a) and (c) with $e^{-\sigma}$ replaced by
+With the error $E(s)$ of \cite[Thm.~3.6]{FoN} the same proof gives (a) and (c) with $e^{-\sigma}$ replaced by
 $E(\sigma)$.
 \end{proof}
 
@@ -219,10 +221,22 @@ This is Hooley's condition as printed in \cite{Fo05}, with $D=x^\alpha$ and $\et
 $d=1$ is (1.6).
 
 Ford remarks that his Theorem~1 sequences, which satisfy $R(\nu)$ for one fixed $\nu$, satisfy Hooley's condition for
-every fixed $\alpha<1-\nu$. He also writes that ``the case $\alpha+\nu>1$ remains open'' \cite[p.~4]{Fo05}.
+every fixed $\alpha<1-\nu$, and that ``the case $\alpha+\nu>1$ remains open'' \cite[p.~4]{Fo05}. As printed, the remark
+cannot include the term $d=1$: Ford also says that these sequences have a large global parity bias (1.5). This is
+noted in \cite{Aq1}. We do not use the remark.
+
+Two recent unrefereed preprints by Aquila treat neighbouring questions.
+\begin{itemize}
+\item \cite{Aq1} works in Ford and Maynard's framework, with Type~I level $1/2$ and Type~II information added.
+\item \cite{Aq2} claims, for a fixed ordinary level $\gamma<1$, that signed data below $1-\gamma$ force the prime
+asymptotic. Its hypotheses are interval-maximal and divisor-weighted forms of $R$ and $H$.
+\end{itemize}
+Neither addresses Theorem~A or Theorem~A$'$. If \cite[Thm.~6]{Aq2} is correct, it implies a variant of
+Proposition~B below under those stronger hypotheses.
 
 The sequence of Theorem~A fails $H(D,\cdot)$ already at $D=2$. In a block $I_j$ every even $n$ is non-rough, so
-$a_n=1-\beta_j\lambda(n)$ there. The inner sum for $d=2$ is therefore $\asymp\sum_j\beta_jX_j\asymp x(\log\log x)^2/\log x$.
+$a_n=1-\beta_j\lambda(n)$ there. The inner sum for $d=2$ is therefore $\asymp\sum_j\beta_jX_j\asymp x(\log\log x)^2/\log x$. This is
+$\gg x/\log x$, so Theorem~A also fails the weaker condition of Proposition~B.
 The following two results bound the threshold for the level $D$ from both sides.
 
 \subsection{A lower bound: no primes with Hooley's condition up to $x^{1/(7\log\log x)}$}
@@ -236,7 +250,7 @@ On $I_j$ put
 a'_n=1+\lambda(n)\bigl(\mathbf 1_{\rough_1}(n)-\alpha_j\mathbf 1_{\rough_2\setminus\rough_1}(n)\bigr),
 \]
 where $\rough_i$ is the set of $y_i(j)$-rough integers, and put $a'_n=1$ for $n\le X_{j_0}$. By Mertens' theorem $V(y_2)/V(y_1)\to3$. We choose $j_0$ so that this ratio is at
-least $2$, which gives $0<\alpha_j\le1$.
+least $2$, which gives $0<\alpha_j\le1$, and so that $\ell_j\ge\max(2\sigma_0,4)$.
 
 \begin{theoremAp}
 The sequence $(a'_n)$ satisfies (i)--(iv) of Theorem~A. It also satisfies
@@ -305,7 +319,12 @@ in the interior of $\Delta_r$,
 \sum_{\substack{n=p_1\cdots p_r\le x\\ p_1<\dots<p_r}}a_n\,g_r\Bigl(\frac{\log p_1}{\log n},\dots,\frac{\log p_r}{\log n}\Bigr)
 =\bigl(c_r(\delta_x)+o(1)\bigr)\int_{\Delta_r}g_r\ \frac{x}{\log x},
 \]
-where $c_r=\delta_x$ for odd $r$ and $c_r=2-\delta_x$ for even $r$. For $a_n\equiv1$ the same holds with $c_r=1$.
+where $c_r=\delta_x$ for odd $r$ and $c_r=2-\delta_x$ for even $r$, and, after an $o(1)$ adjustment, $0\le\delta_x\le2$.
+For $a_n\equiv1$ the same holds with $c_r=1$. In fact, for $a\equiv1$ the prime number theorem and induction on $r$
+give the asymptotic with $\int_\Omega$ for the indicator of every Jordan-measurable $\Omega\subset\Delta_r$.
+For $r=1$ ($\Delta_1$ is a point with unit mass), the statement is
+$\sum_{p\le x}a_p=(\delta_x+o(1))x/\log x$. This follows from $S_1(t)=(\delta_t+o(1))t$, by partial summation and
+the bound $S_1(t)\le 2t$.
 
 \emph{Step 2: from $H$ to M\"obius sums over rough numbers.} Fix $s\ge s_0$ and put $y=x^{\alpha/s}$. Let
 $\lambda^\pm_e$ and $S^\pm$ be the fundamental-lemma weights at level $x^\alpha$ from \S3. Since
@@ -317,45 +336,52 @@ $|\mu(n)a_n|\le a_n$ and $S^-\le\mathbf 1_{(n,P(y))=1}\le S^+$,
 By $R(\alpha)$ and (FL), the right-hand side is $\ll xV(y)e^{-s}+o(x/\log x)$. The subtracted sum is at most $\eta(x)$,
 because $|\lambda^+_e|\le1$. Hence
 \begin{equation}\label{eq:H-rough}
-\sum_{\substack{n\le x\\ n\ y\text{-rough}}}\mu(n)a_n\ll\frac{x\,s\,e^{-s}}{\alpha\log x}+o\Bigl(\frac{x}{\log x}\Bigr).
+\Bigl|\sum_{\substack{n\le x\\ n\ y\text{-rough}}}\mu(n)a_n\Bigr|\ll\frac{x\,s\,e^{-s}}{\alpha\log x}+o\Bigl(\frac{x}{\log x}\Bigr).
 \end{equation}
-The sequence $a_n\equiv1$ satisfies $H(x^\alpha,\,O(xe^{-c\sqrt{\log x}}))$. This is the computation in the proof of
-Theorem~A$'$, which applies for $d\le x^\alpha$ because $\alpha<1$. So \eqref{eq:H-rough} holds for it as well.
+The sequence $a_n\equiv1$ satisfies $H(x^\alpha,\,O(xe^{-c_\alpha\sqrt{\log x}}))$ with $c_\alpha>0$ depending on
+$\alpha$. This is the computation in the proof of Theorem~A$'$, which applies for $d\le x^\alpha$ because $x/d\ge x^{1-\alpha}$
+and the Rankin tail is $\ll x^{(3+\alpha)/4+\varepsilon}$. So \eqref{eq:H-rough} holds for it as well.
 
-\emph{Step 3: comparison.} Put $u=s/\alpha$. Up to $O(x/y)$ non-squarefree terms, the $y$-rough $n\le x$ are the
-products $p_1<\dots<p_r$ of $r<u$ primes, all exceeding $x^{1/u}$, and $\mu(n)=(-1)^r$. The terms with
+\emph{Step 3: comparison.} Put $u=s/\alpha$. Since $\mu$ vanishes on non-squarefree $n$, the relevant $y$-rough
+$n\le x$ are the products $p_1<\dots<p_r$ of $r<u$ primes, all exceeding $x^{1/u}$, and $\mu(n)=(-1)^r$. The terms with
 $n\le x^{1-\eta'}$ contribute $O(x^{1-\eta'})$. For the remaining $n$, the condition $p_i>x^{1/u}$ lies within
 $O(\eta')$ of the condition $t_i>1/u$.
 
-Approximate the indicator of $\{t_1>1/u\}\cap\Delta_r$ by a continuous function $g_r$ that is compactly supported in
-the interior and agrees with the indicator outside a layer of measure $\le\eta'$. The layer contains the faces
-$t_i=t_{i+1}$. Since $0\le a_n\le2$, the $n$ in the layer contribute $O(\eta'x/\log x)$ for $a$ and for $1$, by the
-trivial bound and Mertens' theorem. Applying Step~1 to $a$ and to $1$ and letting $\eta'\to0$,
+For $r\ge2$, approximate the indicator of $\{t_1>1/u\}\cap\Delta_r$ by a continuous function $g_r$ that is compactly
+supported in the interior and agrees with the indicator outside a layer $\Omega_r$. This layer contains:
+\begin{itemize}
+\item a neighbourhood of the faces $t_i=t_{i+1}$;
+\item the set $1/u<t_1\le1/(u(1-\eta'))$, where the conditions $p_1>x^{1/u}$ and $t_1>1/u$ can disagree;
+\end{itemize}
+and it has measure $O_u(\eta')$. The $n$ with shape in $\Omega_r$ contribute $O_u(\eta'x/\log x)$, for $a$ and for
+$1$, by the bound $a_n\le2$ and the asymptotic for $a\equiv1$ on Jordan-measurable sets. Applying Step~1 to $a$ and to $1$ and letting $\eta'\to0$,
 \[
 \sum_{\substack{n\le x\\ n\ y\text{-rough}}}\mu(n)(a_n-1)=\sum_{r<u}(-1)^r\bigl(c_r(\delta_x)-1\bigr)I_r(u)\frac{x}{\log x}+o_u\Bigl(\frac{x}{\log x}\Bigr),
 \]
-where $I_r(u)$ is the measure of $\{t_1>1/u\}\cap\Delta_r$. Now $(-1)^r(c_r-1)=1-\delta_x$ for every $r$. The sum
-$\Theta(u)=\sum_{r<u}I_r(u)$ is the normalised count of $x^{1/u}$-rough numbers, so $\Theta(u)\asymp u$. With
+where $I_r(u)$ is the measure of $\{t_1>1/u\}\cap\Delta_r$, and $I_1=1$. Now $(-1)^r(c_r-1)=1-\delta_x$ for every $r$,
+so the right-hand side is $(1-\delta_x)\Theta(u)x/\log x$ with $\Theta(u)=\sum_{r<u}I_r(u)\ge I_1=1$. (In fact
+$\Theta(u)=u\,\omega(u)$, with $\omega$ Buchstab's function, but $\Theta\ge1$ is all that is used.) With
 \eqref{eq:H-rough} for $a$ and for $1$ this gives
 \[
-|1-\delta_x|\,u\ll u\,e^{-\alpha u}+o_u(1).
+|1-\delta_x|\ll u\,e^{-\alpha u}+o_u(1).
 \]
 Letting $x\to\infty$ and then $u\to\infty$ gives $\delta_x\to1$.
 \end{proof}
 
 \begin{remark}[Status and credit]
 Step~1 is Bombieri's theorem, here taken from Tao's exposition. Steps~2 and~3 are a routine transfer. The mechanism is
-that of Murty and Vatwani \cite[p.~646]{MV17}: under the full Elliott--Halberstam conjecture, M\"obius-twisted
-equidistribution at level $x^\varepsilon$ reduces the twin prime asymptotic to one global sum. We do not claim
-Proposition~B as new.
+that of Murty and Vatwani \cite[Thm.~1.1 and p.~646]{MV17}. They assume Elliott--Halberstam for primes at level
+$x^\theta$ and a M\"obius-twisted analogue for $\Lambda(n)\mu(n+h)$ at level $x^{1-\theta}$; with $\theta$ close to $1$
+the twisted level is $x^\varepsilon$, and the twin prime asymptotic reduces to one global sum. A stronger statement at
+a fixed ordinary level is claimed in \cite[Thm.~6]{Aq2}. We do not claim Proposition~B as new.
 
 Proposition~B settles one special case of the case $\alpha+\nu>1$ that Ford leaves open: $R(\nu)$ for every
 $\nu<1$, the prime sum $k=1$, and error $o(x/\log x)$. With $R(\nu)$ for one fixed $\nu$ only, Bombieri's
 parametrisation is not available \cite[Remark~4]{Ta16}, and the question remains open.
 
-The correct form of the ``rough-M\"obius'' criterion compares with $a\equiv1$:
-$S_1(x)\sim x$ if and only if $\sum_{n\le x,\,n\ y\text{-rough}}\mu(n)(a_n-1)=o(x/\log x)$, for $y=x^{1/u}$ with $u$
-fixed and large, up to an error $O(e^{-\alpha u})$. Without the subtraction the criterion is false. Take $a\equiv1$ and
+Step~3 also gives the correct form of the ``rough-M\"obius'' criterion, which compares with $a\equiv1$. Under $R(\nu)$
+for every $\nu<1$ and $0\le a_n\le2$, for any one fixed $u>1$, we have $S_1(x)\sim x$ if and only if
+$\sum_{n\le x,\ x^{1/u}\text{-rough}}\mu(n)(a_n-1)=o(x/\log x)$. Without the subtraction the criterion is false. Take $a\equiv1$ and
 $u<2$: the sum is $1-\pi(x)+\pi(x^{1/u})\sim-x/\log x$.
 \end{remark}
 
@@ -378,18 +404,17 @@ progressions $0\bmod d$, $d\le x^{\alpha}$, fixed $\alpha>0$, error $o(x/\log x)
 Write the level as $D=x^{1/u}$.
 \begin{itemize}
 \item If $u$ is bounded, primes are forced (Proposition~B).
-\item If $u=7\log\log x$, they are not (Theorem~A$'$). The same proof, with $y_1(j)=X_j^{1/u_j}$, appears to need only
-$u\log u/\log\log x\to\infty$; we have not written this out.
-\item The range $1\ll u\ll\log\log x/\log\log\log x$ is not settled.
+\item If $u=7\log\log x$, they are not (Theorem~A$'$).
+\item The range $u\to\infty$, $u<7\log\log x$ is not settled. A heuristic: the proof of Theorem~A$'$ with
+$y_1(j)=X_j^{1/u_j}$ seems to need only $u\log u/\log\log x\to\infty$. We have not written this out.
 \end{itemize}
 The two methods meet two different limits:
 \begin{itemize}
-\item Proposition~B needs a bounded number of prime factors, because Bombieri's parametrisation has $o(1)$ errors for
-each fixed $r$ with no uniformity in $r$ \cite[Remark~4]{Ta16}.
+\item Proposition~B uses Bombieri's parametrisation for each fixed number $r$ of prime factors, as in \cite{Ta16}. We
+do not know a version that is uniform in $r$.
 \item Theorem~A$'$ needs the fundamental-lemma error $E(\sigma)$ at $\sigma\asymp u$ to beat every power of $\log x$.
 \end{itemize}
-Closing the window from above would need a version of Bombieri's theorem that is uniform in the number of prime
-factors.
+A version uniform in $r$ is the natural tool for closing the window from above.
 
 For twin primes ($a_n=\Lambda(n-2)$, which is unbounded and has local densities other than $1/d$) we have not proved
 the analogues of the two ``no'' rows. The ``yes'' row has an analogue there: Murty and Vatwani's theorem, under the
@@ -411,17 +436,25 @@ The ingredients are standard:
 \cite[\S6.3]{FM24});
 \item Bombieri's parametrisation.
 \end{itemize}
-The new steps are the compensation by $-\beta\lambda(n)$ on non-rough integers, which answers Ford's $k=1$ question,
-and its two-scale form. Both are elementary once seen.
+The new steps are the compensation by $-\beta\lambda(n)$ on non-rough integers and its two-scale form. The first
+answers Ford's $k=1$ question; we have not found an earlier answer in the literature citing \cite{Fo05}. Both are elementary once seen.
 \end{remark}
 
 \appendix
 \section{Formalisation}
 The exact identities behind the constructions are proved in Lean~4 with Mathlib, with no \texttt{sorry} and only the
-standard axioms. They are: (i) and (ii) of Theorem~A; the identity
-$\sum_{n\le x}w(n)\mu(n)=\sum_{n\le x}\mu(n)+Q_1-\alpha(Q_2-Q_1)$; $\mu\lambda=\mu^2$; Lemma~\ref{lem:mult}; and the
-fact that $a'_n=1$ on multiples of a prime $q\le y_2$. The one-scale weight is the special case $y_2=0$ of the
-two-scale weight. The fundamental lemma and the prime number theorem are not formalised.
+standard axioms. The Lean weight is $w(n)=1+\lambda(n)\mathbf 1_{\rough_1}(n)-\alpha\lambda(n)\mathbf 1_{\rough_2\setminus\rough_1}(n)$
+for thresholds $y_2\le y_1$ in $\mathbb N$ and real $\alpha$. With $y_2=0$ every $n\ge1$ is $0$-rough, and $w$ is the
+one-scale weight \eqref{eq:def}. The theorems are:
+\begin{itemize}
+\item \texttt{twoScale\_bounds}: $0\le w\le2$ for $0\le\alpha\le1$;
+\item \texttt{twoScale\_prime}: $w(p)=0$ for primes $p>y_1$;
+\item \texttt{twoScale\_moebius\_sum}: $\sum_{n\le x}w(n)\mu(n)=\sum_{n\le x}\mu(n)+Q_1-\alpha(Q_2-Q_1)$, where $Q_i$ counts
+the squarefree $y_i$-rough $n\le x$;
+\item \texttt{moebius\_mul\_liouville}: $\mu\lambda=\mu^2$;
+\item \texttt{sum\_rough\_multiples\_of\_rough} and \texttt{sum\_rough\_multiples\_of\_not\_rough}: Lemma~\ref{lem:mult};
+\item \texttt{twoScale\_eq\_one\_of\_small\_prime\_dvd}: $w=1$ on multiples of a prime $q\le y_2$.
+\end{itemize} The fundamental lemma and the prime number theorem are not formalised.
 
 
 \section*{Disclosure of AI use}
@@ -429,7 +462,9 @@ The constructions, proofs and literature searches in this note were developed wi
 The exact identities behind the constructions are formally verified in Lean~4/Mathlib. The analytic inputs (the
 fundamental lemma of the sieve and the prime number theorem with classical error term) are not formalised.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{Aq1} W. Aquila, Hooley's twisted cancellation below level $4/15$ does not force primes, hexagonmath.org, hexagon:2611.00798v1 (2026), unrefereed preprint.
+\bibitem{Aq2} W. Aquila, The least cap for removing primes below the square-root twisted level, hexagonmath.org, hexagon:2611.01251v1 (2026), unrefereed preprint.
 \bibitem{Fo05} K. Ford, On Bombieri's asymptotic sieve, Trans.\ Amer.\ Math.\ Soc.\ 357 (2005), 1663--1674; arXiv:math/0401215.
 \bibitem{FoN} K. Ford, Sieve methods, lecture notes, University of Illinois, 2023.
 \bibitem{FM24} K. Ford, J. Maynard, On the theory of prime producing sieves, arXiv:2407.14368 (2024).

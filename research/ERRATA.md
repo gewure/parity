@@ -265,3 +265,21 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 >
 > **Found by:** second adversarial reading, 2026-12-09, re-derived in session. **Applied:** yes, in main.tex rev. 4.
 > note.md is marked superseded.
+
+> **B33.** (9 Dec 2026; paper-joint-barrier/main.tex rev. 5) Corrections:
+> - (i) The window was stated as "1 ≪ u ≪ log log x/log log log x". That relied on an extension of Theorem A′ which
+>   has not been written out; the proved window is u → ∞ with u < 7 log log x.
+> - (ii) Tao's Remark 4 was cited for "no uniformity in r"; it says something else (fixed level 1 − c), and the
+>   "would need" claim was unproved.
+> - (iii) Corollary 1 cited Ford's Theorem 2 for the bound 0 ≤ b_n ≤ 2 and the normalisation; both come from his §2,
+>   (2.3)–(2.4).
+> - (iv) Ford's p. 4 remark was relayed without noting that, as printed, it conflicts with (1.5) at d = 1.
+>
+> Gaps closed:
+> - Step 3: the layer bound now uses the a ≡ 1 asymptotic on Jordan-measurable sets, and the mismatch set lies in the
+>   layer; the case r = 1 is handled by partial summation; Θ ≥ 1 suffices.
+> - The j₀ conditions for Theorem A′.
+> - The title, which now names Bombieri's regime.
+>
+> **Found by:** third adversarial reading (G1–G8, E1–E7) and an outside review by Gemini (checked in session; its
+> "Θ ≥ u" and "missing X" points referred to older builds). **Applied:** yes, rev. 6.
