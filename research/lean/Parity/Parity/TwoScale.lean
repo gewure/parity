@@ -1,0 +1,152 @@
+import Parity.Multiples
+
+/-!
+# The two-scale rough fake: the exact (non-analytic) skeleton (paper-joint-barrier)
+
+`rough y n` : every prime factor of `n` exceeds `y` (so `1` is rough). For thresholds `y₂ ≤ y₁` and `α ∈ [0,1]`,
+`w n = 1 + λ(n)·[rough y₁ n] − α·λ(n)·[rough y₂ n ∧ ¬ rough y₁ n]`.
+
+Proved here: `0 ≤ w ≤ 2`; `w p = 0` for primes `p > y₁`; the global sign identity
+`Σ_{n ≤ x} w(n)λ(n) = Σ λ(n) + R₁ − α(R₂ − R₁)` (`R_y` = number of `y`-rough `n ≤ x`), hence exact preservation of
+`Σ λ` for `α = R₁/(R₂ − R₁)`; and the reduction of sieve data: the sum of `λ·[rough y]` over multiples of `d` is `0` if
+`d` has a prime factor `≤ y`, and `λ(d)·Σ_{m ≤ x/d} λ(m)[rough y m]` otherwise. The analytic decay of the latter sum
+(Buchstab-type) is NOT proved here.
+-/
+
+namespace Parity
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.Omega
+
+def rough (y n : ℕ) : Prop := ∀ p ∈ n.primeFactors, y < p
+
+instance (y n : ℕ) : Decidable (rough y n) := by unfold rough; infer_instance
+
+lemma rough_mono {y₂ y₁ n : ℕ} (h : y₂ ≤ y₁) (hn : rough y₁ n) : rough y₂ n :=
+  fun p hp => lt_of_le_of_lt h (hn p hp)
+
+lemma rough_mul {y a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) : rough y (a * b) ↔ rough y a ∧ rough y b := by
+  unfold rough
+  rw [Nat.primeFactors_mul ha hb]
+  constructor
+  · intro h; exact ⟨fun p hp => h p (Finset.mem_union_left _ hp), fun p hp => h p (Finset.mem_union_right _ hp)⟩
+  · rintro ⟨h1, h2⟩ p hp
+    rcases Finset.mem_union.mp hp with hp | hp
+    · exact h1 p hp
+    · exact h2 p hp
+
+noncomputable def twoScale (y₁ y₂ : ℕ) (α : ℝ) (n : ℕ) : ℝ :=
+  1 + (liouville n : ℝ) * (if rough y₁ n then 1 else 0)
+    - α * (liouville n : ℝ) * (if rough y₂ n ∧ ¬ rough y₁ n then 1 else 0)
+
+lemma liouville_real_abs_le (n : ℕ) : |(liouville n : ℝ)| ≤ 1 := by
+  by_cases hn : n = 0
+  · subst hn; simp
+  rw [liouville_apply hn]
+  rcases neg_one_pow_eq_or ℤ (Ω n) with h | h <;> rw [h] <;> norm_num
+
+theorem twoScale_bounds (y₁ y₂ : ℕ) {α : ℝ} (h0 : 0 ≤ α) (h1 : α ≤ 1) (n : ℕ) :
+    0 ≤ twoScale y₁ y₂ α n ∧ twoScale y₁ y₂ α n ≤ 2 := by
+  unfold twoScale
+  have hl := liouville_real_abs_le n
+  rw [abs_le] at hl
+  by_cases hr : rough y₁ n
+  · simp only [hr, if_true, not_true_eq_false, and_false, if_false]
+    constructor <;> nlinarith [hl.1, hl.2]
+  · simp only [hr, if_false, not_false_eq_true, and_true]
+    split_ifs <;> constructor <;> nlinarith [hl.1, hl.2]
+
+theorem twoScale_prime {y₁ y₂ : ℕ} (α : ℝ) {p : ℕ} (hp : p.Prime) (hy : y₁ < p) :
+    twoScale y₁ y₂ α p = 0 := by
+  have hr : rough y₁ p := by
+    intro q hq
+    rw [Nat.Prime.primeFactors hp, Finset.mem_singleton] at hq
+    rw [hq]; exact hy
+  have hl : (liouville p : ℝ) = -1 := by
+    rw [liouville_apply hp.ne_zero, cardFactors_apply_prime hp]; norm_num
+  unfold twoScale
+  simp [hr, hl]
+
+/-- The global sign identity. -/
+theorem twoScale_sign_sum {y₁ y₂ : ℕ} (hy : y₂ ≤ y₁) (α : ℝ) (x : ℕ) :
+    ∑ n ∈ Finset.Icc 1 x, twoScale y₁ y₂ α n * (liouville n : ℝ) =
+      ∑ n ∈ Finset.Icc 1 x, (liouville n : ℝ)
+      + ((Finset.Icc 1 x).filter (rough y₁)).card
+      - α * (((Finset.Icc 1 x).filter (rough y₂)).card - ((Finset.Icc 1 x).filter (rough y₁)).card) := by
+  have hsq : ∀ n ∈ Finset.Icc 1 x, (liouville n : ℝ) * (liouville n : ℝ) = 1 := by
+    intro n hn
+    have hn0 : n ≠ 0 := by simp only [Finset.mem_Icc] at hn; omega
+    rw [liouville_apply hn0]; push_cast
+    rw [← pow_add, ← two_mul, pow_mul]; norm_num
+  have hsplit : ((Finset.Icc 1 x).filter (rough y₂)).card =
+      ((Finset.Icc 1 x).filter (rough y₁)).card +
+      ((Finset.Icc 1 x).filter (fun n => rough y₂ n ∧ ¬ rough y₁ n)).card := by
+    rw [← Finset.card_union_of_disjoint]
+    · congr 1; ext n; simp only [Finset.mem_filter, Finset.mem_union]
+      constructor
+      · rintro ⟨h1, h2⟩; by_cases h : rough y₁ n
+        · exact Or.inl ⟨h1, h⟩
+        · exact Or.inr ⟨h1, h2, h⟩
+      · rintro (⟨h1, h⟩ | ⟨h1, h2, _⟩)
+        · exact ⟨h1, rough_mono hy h⟩
+        · exact ⟨h1, h2⟩
+    · rw [Finset.disjoint_filter]; intro n _ h1 h2; exact h2.2 h1
+  have key : ∀ n ∈ Finset.Icc 1 x, twoScale y₁ y₂ α n * (liouville n : ℝ) =
+      (liouville n : ℝ) + (if rough y₁ n then 1 else 0)
+        - α * (if rough y₂ n ∧ ¬ rough y₁ n then 1 else 0) := by
+    intro n hn
+    have h := hsq n hn
+    unfold twoScale
+    split_ifs with h1 h2 h2 <;>
+      first | (exfalso; exact h2.2 h1) | linear_combination h | linear_combination (-α) * h | ring
+  rw [Finset.sum_congr rfl key, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+    Finset.sum_boole, Finset.sum_boole]
+  push_cast [hsplit]
+  ring
+
+/-- Sieve data of `λ·[rough y]`, part 1: a modulus with a small prime factor sees nothing. -/
+theorem sum_rough_multiples_of_not_rough {y d x : ℕ} (hd : ¬ rough y d) :
+    ∑ n ∈ (Finset.Icc 1 x).filter (d ∣ ·), (liouville n : ℝ) * (if rough y n then 1 else 0) = 0 := by
+  refine Finset.sum_eq_zero fun n hn => ?_
+  simp only [Finset.mem_filter, Finset.mem_Icc] at hn
+  have hn0 : n ≠ 0 := by omega
+  have : ¬ rough y n := by
+    intro hr; apply hd; intro p hp
+    exact hr p (Nat.primeFactors_mono hn.2 hn0 hp)
+  simp [this]
+
+/-- Sieve data of `λ·[rough y]`, part 2: for a `y`-rough modulus `d`, the multiples of `d` give `λ(d)` times the same sum
+up to `x/d`. -/
+theorem sum_rough_multiples_of_rough {y d x : ℕ} (hd0 : 0 < d) (hd : rough y d) :
+    ∑ n ∈ (Finset.Icc 1 x).filter (d ∣ ·), (liouville n : ℝ) * (if rough y n then 1 else 0) =
+      (liouville d : ℝ) * ∑ m ∈ Finset.Icc 1 (x / d), (liouville m : ℝ) * (if rough y m then 1 else 0) := by
+  rw [Finset.mul_sum]
+  symm
+  refine Finset.sum_nbij' (fun m => d * m) (fun n => n / d) ?_ ?_ ?_ ?_ ?_
+  · intro m hm
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hm ⊢
+    refine ⟨⟨by nlinarith [hm.1], ?_⟩, dvd_mul_right d m⟩
+    calc d * m ≤ d * (x / d) := Nat.mul_le_mul_left d hm.2
+      _ ≤ x := Nat.mul_div_le x d
+  · intro n hn
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hn ⊢
+    obtain ⟨⟨h1, h2⟩, k, rfl⟩ := hn
+    have hk : 0 < k := by
+      rcases Nat.eq_zero_or_pos k with h | h
+      · subst h; simp at h1
+      · exact h
+    rw [Nat.mul_div_cancel_left k hd0]
+    exact ⟨hk, Nat.le_div_iff_mul_le hd0 |>.mpr (by rw [mul_comm]; exact h2)⟩
+  · intro m _; simp [Nat.mul_div_cancel_left m hd0]
+  · intro n hn
+    simp only [Finset.mem_filter] at hn
+    exact Nat.mul_div_cancel' hn.2
+  · intro m hm
+    simp only [Finset.mem_Icc] at hm
+    have hm0 : m ≠ 0 := by omega
+    rw [liouville_mul hd0.ne' hm0]
+    have hr : rough y (d * m) ↔ rough y m := by
+      rw [rough_mul hd0.ne' hm0]; exact ⟨fun h => h.2, fun h => ⟨hd, h⟩⟩
+    by_cases hrm : rough y m <;> simp [hrm, hr]
+
+end Parity
