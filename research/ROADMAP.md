@@ -1796,6 +1796,27 @@ three of GMPP's four authors — are cited in ulamnd paper III and used in paper
 
 ---
 
+### 2.37 The joint barrier: global and progression Möbius information (9 Dec)
+
+*`paper-joint-barrier/main.tex` (rev. 5); A26, A27; three adversarial readings in `reviews/`. Directed by Reichardt.*
+
+Setting: Ford's abstract asymptotic sieve with A(x) = x and g = 1/d. The question is which **Möbius-twisted Type I
+information** must be added to level x^{1−ε} (every ν < 1) for the sieve to produce primes.
+
+- **Global Möbius cancellation is not enough** (Theorem A, which answers Ford 2005's open k = 1 case). The sequence is
+  Selberg's 1 + λ on x^{1/ℓ²}-rough integers, with a −βλ compensation on the rest.
+- **Cancellation in the progressions 0 mod d, for d up to x^{1/(7 log log x)}, is not enough either** (Theorem A′).
+  It uses two scales, with the compensation on least prime factors in (y₂, y₁].
+- **Cancellation at a fixed level x^α is enough** (Proposition B). This is Bombieri's parametrisation plus the
+  fundamental lemma, and is not new: it is the Murty–Vatwani mechanism.
+- **Open window:** levels x^{1/u} with 1 ≪ u ≪ log log x/log log log x. Closing it from above needs a Bombieri theorem
+  that is uniform in the number of prime factors. From below, a new construction would be needed.
+
+For the map: in this setting the parity information that sieve reasoning can use has to come from μ-twisted Type I
+sums at levels x^{1/u} with u not too large. For twins this is Murty–Vatwani's hypothesis, which needs EH; the "no"
+rows have not been proved for Λ(n − 2). A source of μ(p + 2) equidistribution in progressions at a fixed level x^α
+would be a crack, but only together with EH.
+
 ## 3. The routes
 
 Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.

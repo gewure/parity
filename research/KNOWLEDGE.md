@@ -117,6 +117,10 @@ as breaking the barrier, F4; route A is now the goal route):
   not verified by this repository. No "RH is refereed / peer-reviewed" (machine-checked and Lean-FRO-certified, per
   A8; no paper); no "ERH" or GRH beyond Dirichlet L-functions from it; no twin-prime consequence of RH or GRH.
 - No "first formalised parity barrier" as a claim: A8 found none, which is a model search.
+- No novelty claim for Theorem A / A′ of paper-joint-barrier until A27's gaps are closed: Opera de Cribro's chapter on
+  the asymptotic sieve, Friedlander 2006 (LNM 1891), a MathSciNet cited-by list, Ramaré 2010. No "sharp threshold" for
+  Hooley's level: only x^{1/(7 log log x)} (no) and fixed x^α (yes) are proved. No transfer of the "no" rows to
+  a_n = Λ(n − 2) (unbounded, other local densities).
 - No "Pellet has no integer analogue" in absolute terms: say "no known formula for λ(n) that avoids factoring"; no
   crediting the char-p parity break to Deligne or monodromy; no Sawin–Shusterman statement without "p odd, q > 685090p²,
   q fixed" (A11).
@@ -371,6 +375,17 @@ from another conversation, not an assessment of this repository.
   - **Thirty-first block.** paper-map revised after the didactic review (4 FATAL fixed; B25; 17 pp., 17 figures). Candidate
     round with three fresh lenses (ROADMAP §2.31): 15 ideas, none for twins; by-products: fake-finder LP (L1, needs a solver),
     pseudorandomness no-go for formula-type mechanisms (L2), q → 1 no-go (AG3), Palm squeeze (E1, conditional, weaker target).
+  - **Joint-barrier block, 9 Dec** (Reichardt: Gemini's two-scale proposal goes in a new paper; "close to folklore does
+    not sound good"; "yes" to writing it up and to attacking the sharper question).
+    - A26, A27: Ford 2005 posed the k = 1 case as open; no answer was found in the checked literature.
+    - `paper-joint-barrier/main.tex` (8 pp.), revisions 1–5, read by three fresh AI referees:
+      - **Theorem A** answers Ford's k = 1 question;
+      - **Theorem A′**: no primes even with Hooley's condition up to x^{1/(7 log log x)};
+      - **Proposition B**: Hooley at a fixed level x^α forces primes, in Bombieri's regime; credited to Bombieri/Tao
+        and the Murty–Vatwani mechanism; not claimed as new.
+    - Errata B31, B32 and fallacy F21.
+    - Lean: `twoScale_moebius_sum`, `moebius_mul_liouville`, `twoScale_eq_one_of_small_prime_dvd`.
+    - ROADMAP §2.37.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
@@ -599,6 +614,13 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > lower bound against the twin upper bound". It does not: the best lower bound for #{p : Ω(p+2) ≤ 2} (1.104·Π(x), Wu) is
 > smaller than the best twin upper bound (3.3996·Π(x)), and both signs are open (Pintz; GGPY). Found by A21. **RULE:** a
 > claim "X follows from known bounds" needs the two constants side by side before it is written. `[transferable]`
+
+> **F21.** (9 Dec) The note on the joint barrier (rev. 3) quoted "S₁ ∼ x ⟺ Σ_{n x^α-rough} μ(n)a_n = o(x/log x)",
+> taking the shape of a sentence in Tao's 2016 notes. It is false: for a ≡ 1 and α > ½ the sum is ∼ −x/log x. The
+> correct criterion compares with the model sequence, Σ μ(n)(a_n − 1). The same session also posed a "refined
+> question" (Möbius cancellation on x^δ-rough integers) which, for δ > ½, is a statement about primes alone. Found by
+> the second adversarial reader (B32) and by the session. **RULE:** a parity criterion is always a comparison with the
+> model sequence (1 or the expected density). Before writing one, evaluate it on a ≡ 1. `[transferable]`
 
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
