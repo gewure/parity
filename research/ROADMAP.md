@@ -1740,6 +1740,42 @@ structural** — the parity barrier reappears exactly where the manufactured sec
 All three land on the same point: at the edge the only parity-sensitive quantity is the parity of the number of large
 prime factors, and every reformulation either computes something parity-even or reintroduces that parity.
 
+### 2.35 Two fresh candidate rounds on the edge-sign requirement (9 Dec)
+
+*Two idea generators without session context, given only the requirement of §2.33/§2.34 and the closed list
+(`explore/candidates/specialist-edge-sign.md`, `creative-edge-sign.md`; script `explore/candidates/scripts/edge_tests.py`).
+10 ideas, none survives. Unread by a second reader; lemmas below are the generators' own, unchecked.*
+
+**Specialist round.** (i) Two closure lemmas. *L-index*: factorising the index (p, k = p + 1, a smooth part) adds prime
+conditions under dispersion and never removes one, because the shift destroys factorisations of the values. *L-fibre*:
+any encoding in which both primes are images of one integer under a fixed map is a one-variable problem with weights
+r(n), so the gap-2 fake survives (folklore status unchecked, rule 12). (ii) **The sharpest form of what is missing:**
+with the edge cut-off ρ_δ = 1[P⁻ > x^δ] made explicit, twins would follow from E(M, K):
+Σα_mβ_k μ(mk+2)ρ_δ(mk+2) ≪ MK(log x)^{−1−ε} in the balanced window M ∈ [x^{1/2−η}, x^{1/2}], plus Type I level 1/2 + η at
+the residue −2 for μ(·+2)ρ_δ(·+2): E kills the fake (α = β = λ gives binary Chowla at the edge) but equals (B) and
+Murty–Vatwani in strength. (iii) Dead with reasons: Chen switching (gains level, not parity; route Q); the smooth middle
+p + 1 (factorisation on the index; needs a Type II bound for the twin indicator itself, stronger than twins); a quaternion
+norm encoding (twins ⇔ α in a rank-3 lattice with N(α) = a² + b² + 2c² and N(α + j + k) = N(α) + 2 both prime: three
+variables, but L-fibre keeps the fake). (iv) **Spectral budget:** writing twins as Σ_f ω_f A(f)B̄(f) over a family of
+conductor ≍ x, even GRH for every L(s, f) gives only x^{1+o(1)} after Cauchy–Schwarz against x/log²x needed: the square-root
+saving is cancelled by the family's ℓ² size, which is why every spectral parity break needs a smooth variable.
+
+**Unconstrained round.** (i) **Fermat detector at the shift**: twins ⇔ (p+2) | 2^{p+1} − 1 up to base-2 pseudoprimes, whose
+count is negligible at twin precision (Pomerance, memory). The fake *fails* this identity (its Fermat count is
+o(x/log²x)), so checklist item 1 passes — but the twin count sits in the nonzero frequencies of e(h·2^{p+1}/(p+2)), an
+exponential with a modulus that moves with p; no method handles 2^{m−1} mod m without factoring m. DATA (0.9 s): p ≤ 10⁶:
+Fermat count 8237 against 8169 twins (68 pseudoprimes). (ii) Pell orbits (λ(k²−1) constant on them: a re-identification;
+orbits nearly trivial, 464 of 99 999 k ≤ 10⁵ share a class); Zagier's parity-of-count primality criterion (the phase
+z = −1, T2; permutation signs are Jacobi symbols, needing a universal non-residue); digit transfer (one-way, §2.30);
+algorithmic information (primes are computable): dead.
+
+**The common pattern (both rounds; a candidate for MAP §6, needs Reichardt's approval).** Every statistic tried is either
+*aggregated and linear in the weight* — then some fake shares it (checklist item 1 fails) — or *exact per element*
+(Fermat, Wilson, σ-threshold detectors) — then the fake fails it, but nothing about it can be estimated without
+factoring. A crack would need a statistic that is **not linear in the weight and still estimable**. Neither round found
+one. (Nonlinear estimable statistics exist in additive combinatorics — Gowers norms are polynomial in the weight — but
+they are averages over shifts, §2.21 J4.)
+
 ---
 
 ## 3. The routes
