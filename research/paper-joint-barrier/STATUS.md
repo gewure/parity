@@ -110,3 +110,11 @@ assessed.
   on u used and sufficient; B′ correct after the repairs P1 and P2; two unproved interpretive claims (B34). All
   findings were accepted; none was rejected. Rev. 8 applies them.
 - Ford received rev. 6. Rev. 7–8 add the window results; they change nothing in Theorems A, A′, Proposition B.
+
+## 2026-12-10 — published on Zenodo (external action, confirmed by Reichardt)
+
+Reichardt reports that the paper is deposited on Zenodo ("the ford-paper is published on zenodo"). The DOI and the
+deposited revision are not yet recorded here: ask him. From now on the paper is **frozen**, in maintenance only. It is
+reopened only for a fatal proof issue, a substantial gap, a novelty problem or a material problem with the published
+claims (Reichardt, and Astra's ticket `inputs/2026-12-10-astra-map-ticket.md`). Revisions 7–8 (Theorem A″,
+Proposition B′) are in the repository. Whether they are in the deposit depends on the revision deposited.

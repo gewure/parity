@@ -387,6 +387,9 @@ from another conversation, not an assessment of this repository.
     - Lean: `twoScale_moebius_sum`, `moebius_mul_liouville`, `twoScale_eq_one_of_small_prime_dvd`.
     - ROADMAP §2.37.
     - External: Reichardt sent rev. 6 (871fb91) to K. Ford (confirmed by him in session, 9 Dec).
+    - External (10 Dec): the paper is published on Zenodo (Reichardt). It is frozen: maintenance only.
+      Astra's ticket on the map paper is archived in `inputs/2026-12-10-astra-map-ticket.md`; Reichardt says it holds
+      suggestions only, and the goal of breaking parity stands.
   - A2 returned: nothing in print reaches the joint law's main term at any (z, w) ≠ (1, 1); Tao's theorem
     for e^{iθΩ} is plausible but not in print; best log-averaged Chowla rate (log x)^{1−c} (Pilatte).
     Roadmap §2.4–2.5 updated.
