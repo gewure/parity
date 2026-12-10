@@ -90,3 +90,27 @@ reader.
   specifically.
 - **For the map.** The map currently says the "simplest shadow" of Murty–Vatwani's hypothesis is the cancellation of
   Σ_{p≤x} μ(p+2). This note would sharpen that: the shadow is necessary for the route, not sufficient.
+
+## Addendum (2026-12-10): the λ-version, and both at once
+
+**λ-version.** Choose β from λ-densities instead of μ-densities. Since λ(n)² = 1 for every n,
+
+  Σ_{n∈I_j} λ(n)(a_n − b_n) = (1+β)·B(R; ·) − β·B(all; ·),
+
+where B(S; t) = Σ_{n≤t, n∈S, n odd} b_n now runs over *all* odd n, squarefree or not. As before,
+- B(R; t) = t·E_R(y) + small, with E_R(y) = V(y)·(1 + O(1/y))·Σ_{m∈R} h(m)/m-type factor (no squarefree restriction);
+- B(all; t) = t·E_tot + O(t^{1/2+ε}).
+
+With β = E_R/(E_tot − E_R) the main terms cancel. The unweighted part Σ b_nλ(n) is small, by the Type I computation
+with d = 1. So the sequence has Σ a_nλ(n) ≪ x(log x)^{−B}, the model form of K1 (Σ_p λ(p+2) = o(π(x))). It keeps the
+Type I data and a_p = 0. Hence **K1 alone, even with EH-level Type I data, does not give twins by sieve reasoning.**
+
+**Both sums at once.** To cancel the μ-sum and the λ-sum together, use two compensation parameters on two disjoint
+non-rough pieces. For example, put β₁ on the n with P⁻(n) ≤ y′ and β₂ on the n with y′ < P⁻(n) ≤ y. This gives two
+linear equations in (β₁, β₂). Their matrix is the 2 × 2 matrix of μ²-weighted and unweighted b-densities of the two
+pieces. It is non-singular when the squarefree proportions of the two pieces differ, which holds for fixed small y′
+(e.g. y′ = 3, where P⁻(n) ≤ 3 forces 3 | n since n is odd). Bounds 0 ≤ a_n ≤ 2b_n need |β_i| ≤ 1. **Status:** sketch;
+the sizes of β₁, β₂ are not checked.
+
+Status of the addendum: the λ-version is a one-line change of the proof above (a level as the main note). The
+"both at once" paragraph is a sketch. Neither has been read by anyone else.
