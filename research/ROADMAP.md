@@ -1820,6 +1820,23 @@ sums at levels x^{1/u} with u not too large. For twins this is Murty–Vatwani's
 rows have not been proved for Λ(n − 2). A source of μ(p + 2) equidistribution in progressions at a fixed level x^α
 would be a crack, but only together with EH.
 
+### 2.38 The twin shadow: global cancellation of μ(p + 2) is not enough (10 Dec)
+
+*`explore/twin-shadow/note.md` rev. 2; read by one fresh AI referee (`reviews/2026-12-10-twin-shadow-adversarial-aa755fb.md`).*
+
+Theorem A transfers to the twin setting. Take a pseudo-twin model b_n with the local densities of Λ(n − 2) (g(d) =
+1/φ(d) for odd d, 0 for even d) and Bombieri's predicted prime sum x. Put Selberg's weight on its rough part and a
+compensation −βλ on the rest. The resulting a_n:
+- has the Type I data that EH predicts for p + 2, at every level below 1;
+- has Σ a_nμ(n) ≪ x(log x)^{−B}, a strong form of Σ_p μ(p+2)log p = o(x);
+- vanishes on every large prime n, i.e. contains no "twins".
+
+So by sieve reasoning alone the global shadow of the Murty–Vatwani hypothesis does not give twins. Its twisted part
+(equidistribution in progressions) is essential. The model fails the twisted condition already at d = 3, by about
+x(log log x)²/log x. **For the crack search:** a result controlling only the global sum Σ_p μ(p+2) — the "smallest
+crack" K1 of §2.32 is of this kind — cannot by itself be turned into twins by sieve methods. It has to come with
+progression information to a fixed power level, or with an argument that is not sieve-theoretic.
+
 ## 3. The routes
 
 Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.

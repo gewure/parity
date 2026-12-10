@@ -1,23 +1,32 @@
 # The global shadow Σ_p μ(p+2) is not enough: an abstract twin analogue of Theorem A
 
-*Exploration note, 2026-12-10. Written by the session agent (Claude) and read by nobody else. Proof on paper, sketch
-level, to be refereed before it enters any document. Context: ROADMAP §2.37; paper-joint-barrier (frozen) Theorem A.*
+*Exploration note, 2026-12-10, revision 2. Written by the session agent (Claude). The proof is on paper and is a direct
+transfer of Theorem A of the companion paper. Read by one fresh AI referee
+(`reviews/2026-12-10-twin-shadow-adversarial-aa755fb.md`), whose findings are applied here. Context: ROADMAP §2.37; paper-joint-barrier (frozen) Theorem A.*
 
 ## Claim
 
 There is a non-negative sequence (a_n) with the following properties.
 - **Sieve data.** It has the Type I data of the shifted primes {p + 2} at every level x^ν, ν < 1. Concretely,
   A_d(x) = g(d)·X + r_d with Σ_{d≤x^ν}|r_d| ≪_B X(log x)^{−B}, where g(d) = 1/φ(d) for odd squarefree d, g(d) = 0
-  for even d, and X ≍ x. Up to the normalisation X = li(x) versus x, this is the local density of p + 2.
-- **Global Möbius cancellation.** Σ_{n≤x} a_nμ(n) ≪_B X(log x)^{−B}. This is the analogue of Σ_{p≤x} μ(p+2) = o(π(x)).
+  for even d (all odd d, not only squarefree ones), and X = x/(2C₂) with C₂ the twin prime constant. This is the
+  Type I data that the Elliott–Halberstam conjecture *predicts* for the log-weighted sequence Λ(n − 2) (not known
+  for it). With this normalisation b_n is a pseudo-twin model: Bombieri's prediction for its prime sum is x.
+- **Global Möbius cancellation.** Σ_{n≤x} a_nμ(n) ≪_B X(log x)^{−B}. In the model this is a strong form of Σ_{p≤x} μ(p+2)log p = o(x), with a power-of-log saving. It is stronger than
+  that global statement, so the claim applies a fortiori to it.
 - **No primes.** a_n = 0 for every sufficiently large prime n. In the model, "n prime" stands for "p + 2 prime".
 - **Size.** a_n ≪ log log n.
 
 So, by sieve-theoretic reasoning (Type I data at every level < 1, plus the global Möbius sum), the cancellation of
 Σ_p μ(p + 2) does not imply twin primes. Murty–Vatwani need μ-twisted *equidistribution in progressions*, and the
-threshold result (paper-joint-barrier §5) says that it must reach a fixed level x^α.
+companion paper (for g = 1/d and bounded sequences only) shows that level x^α suffices, that x^{1/(7 log log x)}
+does not, and that no fixed threshold is known. The twin versions of those statements are not proved. Note also that
+Murty–Vatwani's twisted hypothesis is over residue classes of the prime, as recorded in A7, and may be stronger than
+the 0 mod d form. Their Thm 1.1 has not been read in the original here (the PDF link is dead).
 
 ## Construction
+
+Start: a_n = b_n for n ≤ X_{j₀}, with j₀ as in Theorem A (ℓ_j > 1, β_j ≤ 1, ℓ_j² ≥ 2σ₀).
 
 1. **Model of the local densities.** Let h be multiplicative, supported on odd squarefree m, with h(p) = 1/(p − 2) for
    p ≥ 3; so h(3) = 1. Put b_n = Σ_{m|n} h(m) for odd n, and b_n = 0 for even n.
@@ -42,12 +51,13 @@ threshold result (paper-joint-barrier §5) says that it must reach a fixed level
   - Sums of b_nλ(n) over multiples of d:
     Σ_{n≤x, d|n} b_nλ(n) = Σ_m h(m)·Σ_{n≤x odd, [d,m]|n} λ(n).
     For odd [d,m], the inner sum is λ([d,m])·(L(x/[d,m]) − L(x/(2[d,m]))·λ(2)), by splitting off the even n. By (PNT)
-    it is ≪ (x/[d,m])·exp(−c√log(x/[d,m])). Use this for m ≤ √x and the trivial bound for m > √x
-    (Σ_{m>√x} h(m)x/m ≪ x^{1/2+ε}). Summing over d ≤ x^ν with Σ_m h(m)(d,m)/m ≪ τ(d)-type factors gives
+    it is ≪ (x/[d,m])·exp(−c√log(x/[d,m])). Use this for m ≤ x^{(1−ν)/4}, where x/[d,m] ≥ x^{(1−ν)/4}. Bound the tail m > x^{(1−ν)/4} trivially: its contribution
+    to Σ_{d≤x^ν} is ≪ x·Σ_{m>x^{(1−ν)/4}} h(m)τ(m)/m·log x, which is ≪ x^{1−c(ν)} because Σ h(m)τ(m)m^{−1+δ} < ∞ for
+    small δ (this replaces the cut at √x, which fails for ν ≥ 1/2 and in the lower blocks). Summing over d ≤ x^ν with Σ_m h(m)(d,m)/m ≪ τ(d)-type factors gives
     ≪ x·exp(−c′√log x).
   - Sums of b_nλ(n)1_R(n) over multiples of d:
     Σ_m h(m)·Σ_{[d,m]|n, n∈R} λ(n) = Σ_{m rough} h(m)·λ([d,m])·Φ_λ^{odd}(x/[d,m], y).
-    Here Φ_λ^{odd} counts odd y-rough m′; for y ≥ 2 rough already means odd. So Lemma 2(c) of the Ford paper applies,
+    Here Φ_λ^{odd} counts odd y-rough m′; for y ≥ 2 rough already means odd. With the same cut m ≤ x^{(1−ν)/4} the argument T = x/[d,m] is ≥ x^{(1−ν)/4}, so Lemma 2(c) of the Ford paper applies,
     unchanged.
 - **Möbius sum.** μ(n)a_n = μ(n)b_n + μ(n)²b_n·((1+β)1_R − β).
   - *Unweighted part.* Σ_{n≤x} μ(n)b_n = Σ_m h(m)·Σ_{n≤x odd, m|n} μ(n). For each m (odd) this is
@@ -58,7 +68,7 @@ threshold result (paper-joint-barrier §5) says that it must reach a fixed level
     Q_b(S; t) := Σ_{n≤t, n∈S, μ(n)²=1, n odd} b_n = Σ_{m∈S} h(m)·N_S(t/m; m),
     where N_S(T; m) counts squarefree odd k ≤ T in S with (k, m) = 1. For S = R, the fundamental lemma (sifting by the
     primes ≤ y, at level √T) and the standard squarefree correction give
-    N_R(T; m) = T·V(y)·c_y·Π_{p|m} p/(p+1)·(1 + O(e^{−σ})) + O(T/y + √T),
+    N_R(T; m) = T·V(y)·c_y·Π_{p|m} p/(p+1)·(1 + O(e^{−σ})) + O(T ℓ²/y + √T),
     with c_y = Π_{p>y}(1 − p^{−2}) and σ = log T/(2 log y). For m ≤ √t, T = t/m ≥ √t keeps σ ≥ ℓ²/4. The terms
     m > √t contribute ≪ t^{1/2+ε}. So
     Q_b(R; t) = t·D_R(y)·(1 + O(e^{−ℓ²/4})) + O(t/y + t^{1/2+ε}),
