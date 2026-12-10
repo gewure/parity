@@ -1,9 +1,14 @@
 # Theorem C: ordinary level + twisted level > 1 forces primes (fixed ν, no Bombieri)
 
-*Exploration note, 2026-12-11. The argument was proposed by Gemini (Google) in a discussion with Reichardt, pasted
-on 11 Dec (input archived in `research/inputs/2026-12-11-gemini-theoremC.md`). It was re-derived and written out
-here by the session agent (Claude). Proved on paper; read by nobody yet; to be refereed (rule 15). It is not in any
-document until then.*
+*Exploration note, 2026-12-11, revision 2.*
+
+- **Origin.** The argument was proposed by Gemini (Google) in a discussion with Reichardt, pasted on 11 Dec (input
+  archived in `research/inputs/2026-12-11-gemini-theoremC.md`). It was re-derived and written out by the session agent
+  (Claude).
+- **Reading.** Read by one fresh AI referee (`reviews/2026-12-11-theoremC-adversarial-a46f3fb.md`), whose findings are
+  applied here.
+- **Status.** Proved on paper, read by one AI referee, not by a human.
+- **Novelty.** Not claimed: the literature check (rule 12) is still owed.
 
 ## Statement
 
@@ -43,20 +48,25 @@ The second term uses step 1: μ²(n)μ(d) = μ(m)μ(n) for d = n/m. Note that m 
 log d = log(n/m).
 
 **3. F (small d) by R(ν).** Expand μ²(n) = Σ_{k²|n} μ(k) and truncate at K = (log x)⁶.
-- *Tail k > K.* Bounded by C·log x·Σ_{k>K} Σ_{n≤x, k²|n} τ(n) ≪ x(log x)²·Σ_{k>K} τ(k²)/k² ≪ x(log x)^{O(1)}/K. With
-  the divisor-sum bound Σ_{n≤x, k²|n} τ(n) ≪ (x/k²)τ(k²)log x this is ≪ x(log x)^{−1}. [To check: the exponent; if
-  needed take K = (log x)^{10}.]
-- *Head k ≤ K.* The inner sum is Σ_{n≤x, q|n} a_n with q = lcm(d, k²) ≤ UK² < x^ν for large x. Each q arises from at
-  most K² pairs (d, k), with d squarefree. R(ν) replaces a_n by 1 at a cost of
-  ≪ log x·K²·Σ_{q≤x^ν} |A_q(x) − x/q| ≪ x(log x)^{13−B}.
-- So F(a) = F(1) + o(x), provided R(ν) holds with B > 13 (or B > 13 for the chosen K; Ford's R(ν) holds for all B).
+- *Tail k > K.* Bounded by C·log x·Σ_{d≤U}·#{n ≤ x : d | n, k² | n} summed over k > K, which is
+  ≤ C·log x·Σ_{k>K} Σ_{n≤x, k²|n} τ(n) ≪ x(log x)²·Σ_{k>K} τ(k²)/k² ≪ x(log x)^{O(1)}/K = O(x/log x) for K = (log x)^6.
+  (Checked by the reader.)
+- *Head k ≤ K.* The inner sum is Σ_{n≤x, q|n} a_n with q = lcm(d, k²) ≤ UK² < x^ν for large x.
+  - Multiplicity. Given q and a squarefree k with k² | q, the squarefree d with lcm(d, k²) = q is determined up to the
+    factors of k. So each q arises from at most Σ_{k≤K} 2^{ω(k)} ≪ K log K pairs (d, k), not K² (correction from the
+    reading).
+  - R(ν) replaces a_n by 1 at a cost of ≪ log x·K log K·Σ_{q≤x^ν} |A_q(x) − x/q| ≪ x(log x)^{8−B+o(1)}.
+- For a ≡ 1 the inner count is ⌊x/q⌋, not x/q. Passing between them costs O(UK log x) = o(x) in total.
+- So F(a) = F(1) + o(x) as soon as R(ν) saves more than (log x)^{8} (K = (log x)^6). A smaller K gives a smaller
+  requirement; any saving better than (log x)^{−3} can be reached by optimising K.
 
 **4. G (large d) by H.** Put M_m(t) = Σ_{n≤t, m|n} a_nμ(n). Partial summation gives, for each m,
 
   Σ_{mU<n≤x, m|n} a_nμ(n)log(n/m) = log(x/m)·M_m(x) − log U·M_m(mU) − ∫_{mU}^x M_m(t) dt/t.
 
 - *(i) Endpoint term.* m < x/U = x^{1−θ} < x^α, so Σ_m log(x/m)|M_m(x)| ≤ log x·η(x).
-- *(ii) Integral term.* Exchange the sum and the integral: ∫_U^x (Σ_{m<t/U} μ(m)M_m(t)) dt/t. For t ∈ [U, x],
+- *(ii) Integral term.* (Here and in (iii), any saving η(t) ≪ t(log t)^{−2−ε} suffices; the reader checked this.)
+-  Exchange the sum and the integral: ∫_U^x (Σ_{m<t/U} μ(m)M_m(t)) dt/t. For t ∈ [U, x],
   t/U ≤ t^α, because t^{1−α} ≤ x^{1−α} < x^θ = U. So the integrand is ≤ η(t)/t, and the integral is
   ≪ ∫_U^x (log t)^{−5} dt ≪ x(log x)^{−5}.
 - *(iii) Boundary term.* log U·Σ_{m<x/U} |M_m(mU)|.
@@ -71,7 +81,7 @@ log d = log(n/m).
 **5. Conclusion.** The sequence a ≡ 1 satisfies H(x^α, x·exp(−c√log x)) (μ in progressions 0 mod m, m ≤ x^α < x,
 from the PNT with Rankin, as in the Zenodo paper, Theorem A′). So G(1) = o(x) as well. Hence
 
-  S₁(a) = −F(a) − G(a) + O(√x log x) = −F(1) + o(x) = S₁(1) + G(1) + o(x) = θ(x) + o(x) ∼ x. ∎
+  S₁(a) = −F(a) − G(a) + O(√x log x) = −F(1) + o(x) = S₁(1) + G(1) + o(x) = ψ(x) + o(x) ∼ x. ∎
 
 ## Points to check
 
@@ -79,8 +89,10 @@ from the PNT with Rankin, as in the Zenodo paper, Theorem A′). So G(1) = o(x) 
   including non-squarefree ones; that is needed, because q = lcm(d, k²) is not squarefree.
 - (4iii) The block inequality m ≤ T^α, written out with exponents.
 - The level of the H-hypothesis needed (η ≪ t(log t)^{−5}) versus Ford's (log x)^{−B} for all B.
-- Whether the argument extends to k ≥ 2. Λ_k is supported on non-squarefree n with positive weight, so step 0 fails
-  as written.
+- k ≥ 2. The reader sketches an extension: split Λ_k = Σ μ(d) log^k(n/d) at d ≤ U. Our own estimate of the
+  non-squarefree n with Ω(n) ≤ k, weighted by Λ_k, is of the size of the main term up to log log factors, not
+  O(x(log x)^{k−2}) as the reader suggests. So the extension needs a different treatment of non-squarefree n. Open;
+  not claimed.
 
 ## Consequences (if it survives refereeing)
 
@@ -93,3 +105,17 @@ from the PNT with Rankin, as in the Zenodo paper, Theorem A′). So G(1) = o(x) 
   project (ROADMAP §2.39).
 - Novelty: very likely known to experts or easy for them. It is the standard hyperbola method; Aquila's Thm 6
   [preprint] claims a quantitative form. Ford, however, wrote "remains open". No claim without a literature check.
+
+## Revision 2 notes (2026-12-11)
+
+Applied from the reading:
+- the multiplicity K log K (not K²), so the stated (log x)^{−8} saving suffices;
+- the ⌊x/q⌋ step;
+- ψ for θ;
+- the tail written out;
+- the Hooley saving needed is better than (log t)^{−2}.
+
+Not applied:
+- the reader's claim that k ≥ 2 follows with O(x(log x)^{k−2}) loss. We doubt it (see "Points to check").
+
+Unused hypothesis: a_n ≥ 0. Boundedness, 0 ≤ a_n ≤ C, is used; Ford's question does not require it.

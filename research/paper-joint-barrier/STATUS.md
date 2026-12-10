@@ -139,3 +139,17 @@ ever a v2.
 Record: https://zenodo.org/records/25068922 ; DOI: https://doi.org/10.5281/zenodo.25068921 (as given; 25068921 is
 presumably the concept DOI and 25068922 the version record). Entered in CITATION.cff, the README and the map paper's
 bibliography.
+
+## 2026-12-11 — MATERIAL: one published sentence superseded (Theorem C)
+
+Theorem C (`explore/complementary-level/theoremC.md` rev. 2; read by one fresh AI referee, no fatal error): bounded
+sequences with R(ν) and Hooley's condition at x^α, with ν + α > 1 and fixed ν, satisfy S₁ ∼ x. The argument was
+suggested by Gemini, written out and checked here.
+
+Consequences for the published paper (Zenodo v1):
+- The "Status and credit" remark says that "with R(ν) for one fixed ν only, Bombieri's parametrisation is not
+  available, and the question remains open". That is now superseded for k = 1.
+- Theorems A, A′ and Proposition B are unaffected. Proposition B is contained in Theorem C, up to Theorem C's
+  stronger error assumption (log-power savings against Proposition B's o(x/log x)).
+
+Reported to Reichardt, who decides on a Zenodo v2.

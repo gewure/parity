@@ -1853,6 +1853,11 @@ forced when the ordinary level and the twisted level sum to 1 (Murty–Vatwani, 
 Aquila's claim). Unconditionally the primes have level ≈ ½, so a twisted estimate for μ(p+2) must reach about √x,
 which is Type II strength.
 
+**Update (11 Dec): the sufficiency side is a theorem.** Theorem C (`explore/complementary-level/theoremC.md`;
+argument by Gemini; one AI referee) says: for bounded a_n, fixed ν, R(ν) + H(x^α) with ν + α > 1 imply S₁ ∼ x. The
+proof is the hyperbola method. It answers Ford's open α + ν > 1 case for k = 1; k ≥ 2 is open, because of the
+non-squarefree n.
+
 **Scouting of the converse** (fixed ν < 1, α < 1 − ν: R(ν) + H(x^α) + no primes?), our analysis, sketch:
 - The prime deficit lies on the fibre m = 1 of n = p·m.
 - It must be compensated on n = p·m with m < x^{1−ν}. For ν > ½ every such m is itself a modulus d ≤ x^ν.

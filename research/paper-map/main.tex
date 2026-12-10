@@ -680,13 +680,17 @@ among integers whose least prime factor is just below $x^{1/\log\log x}$ \here.
 \item \textbf{Moduli up to a fixed power $x^{\alpha}$ are enough}, however small $\alpha>0$ is. This is Bombieri's
 parametrisation together with the fundamental lemma, following the mechanism of Murty and Vatwani \cite{MV17} \here.
 \end{itemize}
-A pattern runs through all known results here \heur: primes are forced when the ordinary level and the twisted level
-together reach $1$. Murty--Vatwani pair $x^{\theta}$ with $x^{1-\theta}$; the result above pairs every level below $1$
-with a fixed $x^\alpha$; Ford's open case is $\alpha+\nu>1$ \cite{Fo05}; and a 2026 preprint claims a quantitative
-form near the line $\alpha+\nu=1$ \cite{Aq26} \pre. For twin primes, with the primes known only to level about
-$\sqrt x$, the twisted level would have to be about $\sqrt x$ as well, which is of Type~II strength. Extending the
-known global cancellation of $\mu(p+2)$ to small moduli therefore climbs the ladder of \S\ref{sec:crack} but cannot by
-itself reach twins.
+Beyond Bombieri's setting the same holds at every fixed level: if $0\le a_n\le C$ has sieve data to level $x^\nu$
+and M\"obius cancellation in progressions up to $x^\alpha$ (both with a log-power saving), and $\nu+\alpha>1$, then the
+sequence has the expected primes \here. The proof is the hyperbola method: split $\Lambda=\mu*\log$ at a divisor of size
+$x^\theta$ with $1-\alpha<\theta<\nu$; the sieve data handle the small divisors and the twisted data the long M\"obius
+range. The argument was suggested by Gemini (Google) in a discussion with the author and checked here; it answers the
+prime case of the case $\alpha+\nu>1$ that Ford left open \cite{Fo05}, and it is very likely known to experts. Murty and
+Vatwani's theorem has the same shape for twins, with $x^{\theta}$ for the primes and $x^{1-\theta}$ for the twisted
+part. The converse --- a prime-free sequence with $\nu+\alpha<1$ at a fixed $\nu$ --- is open (\S\ref{sec:frontier}). For
+twin primes, with the primes known only to level about $\sqrt x$, the twisted level would have to be about $\sqrt x$ as
+well, which is of Type~II strength. Extending the known global cancellation of $\mu(p+2)$ to small moduli therefore
+climbs the ladder of \S\ref{sec:crack} but cannot by itself reach twins.
 
 The levels in between are open. The lesson for the map is that a twisted estimate confined to moduli up to
 $x^{1/(7\log\log x)}$ can be fooled, exactly as global cancellation can, while one reaching a fixed power of $x$ cannot
@@ -1050,7 +1054,8 @@ substitute of another kind (not a map $\mathbb Z\to\mathbb Z$; e.g.\ from $\Lamb
 identity for $\mu$?
 \item \textbf{The complementary-level converse.} For fixed $\nu<1$ and $\alpha<1-\nu$, is there a sequence
 $0\le a_n\le2$ with sieve data to level $x^\nu$, M\"obius cancellation in progressions up to $x^\alpha$ (including the
-global sum), and no primes? This is one side of Ford's open question.
+global sum), and no primes? (The case $\nu+\alpha>1$ forces primes, \S\ref{sec:twisted}.) And does the hyperbola
+argument extend from primes ($k=1$) to Bombieri's $\Lambda_k$, $k\ge2$?
 \item \textbf{The joint law at the origin.} Would a uniform joint Selberg--Delange law for $(\Omega(n),\Omega(n+2))$ near
 $(0,0)$ force $\partial_z\partial_wF(0,0)>0$ (Figure~\ref{fig:routes})?
 \end{enumerate}
