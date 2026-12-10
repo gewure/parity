@@ -1833,8 +1833,9 @@ compensation −βλ on the rest. The resulting a_n:
 
 So by sieve reasoning alone the global shadow of the Murty–Vatwani hypothesis does not give twins. Its twisted part
 (equidistribution in progressions) is essential. The model fails the twisted condition already at d = 3, by about
-x(log log x)²/log x. **For the crack search:** a result controlling only the global sum Σ_p μ(p+2) — the "smallest
-crack" K1 of §2.32 is of this kind — cannot by itself be turned into twins by sieve methods. It has to come with
+x(log log x)²/log x. **For the crack search:** a result controlling only the global sum Σ_p μ(p+2) cannot by itself be
+turned into twins by sieve methods. The λ-version (K1 of §2.32, Σ_p λ(p+2) = o(π(x))) presumably behaves the same way
+(choose β to cancel the λ-sum instead), but this is not written out. It has to come with
 progression information to a fixed power level, or with an argument that is not sieve-theoretic.
 
 ## 3. The routes
