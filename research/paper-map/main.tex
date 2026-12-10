@@ -341,7 +341,7 @@ two have the same size (Figure~\ref{fig:plane}).
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=8.6cm,height=8.6cm,view={0}{90},axis equal image,xmin=-1.9,xmax=1.9,ymin=-1.9,ymax=1.9,
-  xlabel={$\operatorname{Re} z$},ylabel={$\operatorname{Im} z$},colorbar,colorbar style={ylabel={$\log_{10}|\mathrm{gen}(-z)|/|\mathrm{gen}(z)|$},ylabel style={font=\scriptsize}},
+  xlabel={$\operatorname{Re} z$},ylabel={$\operatorname{Im} z$},colorbar,colorbar style={ylabel={$\log_{10}\bigl(|\mathrm{gen}(-z)|/|\mathrm{gen}(z)|\bigr)$},ylabel style={font=\scriptsize}},
   colormap={div}{color=(plus) color=(white) color=(minus)},point meta min=-3,point meta max=3,unbounded coords=jump]
 \addplot3[surf,shader=flat corner,mesh/ordering=y varies] table[x=x,y=y,z=c,meta=c]{data/ratio.dat};
 \draw[very thick,black] (axis cs:0,-1.85) -- (axis cs:0,1.85);
@@ -508,7 +508,8 @@ are ``a polynomial ring with carries''.
   6/{dispersion (divisor-type weights)}/1/0/1,
   7/{Type II for $p+2$ (+ level $\ge x^{1/2}$)}/2/2/2,
   8/{function fields $\mathbb F_q[T]$}/1/1/1,
-  9/{a Siegel zero}/2/2/2} {
+  9/{a Siegel zero}/2/2/2,
+  10/{M\"obius-twisted sieve data}/2/2/2} {
   \node[anchor=east,align=right] at (2.05,-\r) {\m};
   \foreach \v [count=\c] in {\a,\b,\cc} {
     \ifnum\v=1 \fill[ok!55] (\c+1.1,-\r-0.42) rectangle (\c+2.0,-\r+0.42); \node at (\c+1.55,-\r) {\checkmark};\fi
@@ -517,6 +518,7 @@ are ``a polynomial ring with carries''.
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-6.9) {would suffice; level $\tfrac12$ is\\Bombieri--Vinogradov, Type II unknown};
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-8.05) {holds there; no known\\integer analogue};
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-9.15) {would suffice; excluded by GRH,\\claimed excluded (2026) \pre};
+\node[anchor=west,font=\scriptsize,align=left] at (5.1,-10.15) {would suffice when ordinary +\\twisted level reach $1$ (\S\ref{sec:twisted})};
 \end{tikzpicture}
 \caption{\textbf{The requirement matrix.} Twin primes need all three columns at once: information about integers with
 few prime factors (the \emph{edge}), about the parity of their number (the \emph{sign}), at one \emph{fixed} shift.
@@ -859,7 +861,7 @@ equals the root number \cite{DD10} \lit. So twin-prime parity questions can be r
 curve even or odd''. Two cautions. Balance over the \emph{whole} family is binary Chowla, believed true and assumed by the
 twin barrier; only a version over a prime-indexed subfamily would break parity. And the two tools for statistics of
 Selmer groups are themselves parity-blind: moments of Selmer sizes cannot see parity (Figure~\ref{fig:selmer}), and
-Markov-chain methods (Swinnerton-Dyer, Kane, Klagsbrun--Mazur--Rubin) obtain parity by counting
+Markov-chain methods for Selmer ranks obtain parity by counting
 prime factors mod $2$. Underneath both, in the random-matrix model (and in 2-descent via the Cassels--Tate pairing), Selmer
 parity is the size of an alternating matrix mod $2$, and alternating forms have even rank in every characteristic \Lean.
 
@@ -918,7 +920,8 @@ particle number). Where are their zeros? We use the physics only as a guide; no 
 \addplot[scatter,only marks,mark=*,mark size=1.4pt,point meta=\thisrow{d}] table[x=re,y=im]{data/traj.dat};
 \end{axis}
 \end{tikzpicture}
-\caption{\textbf{The zeros.} Left: zeros of $\mathrm{gen}_x$ (blue): one at $-1/\pi(x)$ (invisible at this scale), one
+\caption{\textbf{The zeros} (left and middle panels at $x=10^7$, right panel at $x=10^6$, the largest size at which
+the trajectory computation stays light). Left: zeros of $\mathrm{gen}_x$ (blue): one at $-1/\pi(x)$ (invisible at this scale), one
 near $-1$ (its distance from $-1$ reflects $\sum\lambda(n)$), the rest at $1.6\lesssim|z|\lesssim2.2$, first in the left half-plane, where the gas ``condenses''
 into its cheapest particle, the prime $2$. Inside $|z|<1.95$ all \fakeInner{} zeros of the fake (orange) lie on the imaginary axis at $x=10^7$ \num; the others
 sit on the ring near $|z|=2$ with the true zeros. On the axis the fake is a real function, so every sign change is a zero
@@ -965,8 +968,10 @@ M\"obius-twisted level dial & primes once the ordinary and twisted levels sum to
 \end{table}
 
 \paragraph{Neutrality against external fields is known; the barrier is the sequence's own shift} \heur. The Liouville
-function does not pretend to be any $\chi(n)n^{it}$; this is unconditional, from the prime number theorem for Dirichlet
-$L$-functions, and a Siegel zero would make $\lambda$ pretend to be $\chi$ only in a finite range \lit. It is orthogonal to
+function does not pretend to be any \emph{fixed} $\chi(n)n^{it}$; this is unconditional, from the prime number theorem
+for Dirichlet $L$-functions \lit. What GRH (or the claimed exclusion of Siegel zeros) rules out is different: a
+\emph{moving} sequence of real characters $\chi_q$, $q=q(x)\to\infty$, with $\chi_q(p)=-1$ for almost all $p\le x$ ---
+the scenario in which Heath-Brown's twin-prime theorem applies \lit. It is orthogonal to
 $e(\alpha n)$ (Davenport) and to nilsequences (Green--Tao) \lit, and in general (Sarnak's conjecture) believed orthogonal to
 every low-complexity sequence. None of this is what twin primes need. They need $\lambda$ tested against its \emph{own}
 shift on the primes, $\Lambda(n)\lambda(n+2)$: a self-coupling on a sparse set, which is exactly Murty--Vatwani's
@@ -984,26 +989,27 @@ each one marks a place where the wall is.
 \toprule
 idea & verdict & why, in plain words \\
 \midrule
-keep all of $\Omega$, not just its parity & dead & the complex phases $e^{i\theta\Omega}$ contain exactly the table of Fig.~\ref{fig:checker}; no new information \\
-continue analytically from where the sieve sees & dead & truth and fake agree there and differ only in the coefficient we want \\
-add finitely many extra sign facts & dead & below full level the set of sequences a sieve can't tell from the primes is infinite-dimensional (Ford--Maynard) \\
-shrink the averaging window under GRH & dead & these arguments fail below about $\log x$; about $\sqrt H$ exceptional shifts remain \\
-dilations, tilted entropy decrement & dead & each dilation costs a factor $|zw|$ at the twin corner \\
-a ``hidden layer'': number rings & dead for pairs & sizes (norms) multiply, so a prime pair is always two prime objects \\
-a symmetry flipping $\lambda$ that commutes with $+2$ & impossible & it would force $\lambda(n+c)=-\lambda(n)$ for all $n$ and some fixed shift $c$ \\
+keep all of $\Omega$, not just its parity & dead \Lean & the complex phases $e^{i\theta\Omega}$ contain exactly the table of Fig.~\ref{fig:checker}; no new information \\
+continue analytically from where the sieve sees & dead \here & truth and fake agree there and differ only in the coefficient we want \\
+add finitely many extra sign facts & dead \lit & below full level the set of sequences a sieve can't tell from the primes is infinite-dimensional (Ford--Maynard) \\
+shrink the averaging window under GRH & dead \lit & these arguments fail below about $\log x$; about $\sqrt H$ exceptional shifts remain \\
+dilations, tilted entropy decrement & dead \here & each dilation costs a factor $|zw|$ at the twin corner \\
+a ``hidden layer'': number rings & dead for pairs \here & sizes (norms) multiply, so a prime pair is always two prime objects \\
+a symmetry flipping $\lambda$ that commutes with $+2$ & impossible \here & it would force $\lambda(n+c)=-\lambda(n)$ for all $n$ and some fixed shift $c$ \\
 $\lambda$ locally like a character & refuted \num & $\lambda$ looked like the character mod $163$ on smooth numbers below $2000$, a coincidence of the field $\mathbb Q(\sqrt{-163})$; it fades \\
-L-functions indexed by the shift & no object & no family of L-functions whose members are indexed by $h$ is known \\
-Selmer statistics & dead & moments are parity-blind; Markov chains count primes mod $2$ \\
-Lee--Yang zeros & reformulation & the only product structure available is the sieve's own \\
-a trinity instead of a parity & answered & only $-1$ lands on a pole of $\Gamma$ \\
-physical analogies (topological indices, supersymmetry, diffraction) & no method & each reduces to an Euler product, a continuous family (function fields only), or positivity \\
+L-functions indexed by the shift & no object \heur & no family of L-functions whose members are indexed by $h$ is known \\
+Selmer statistics & dead \lit & moments are parity-blind; Markov chains count primes mod $2$ \\
+Lee--Yang zeros & reformulation \here & the only product structure available is the sieve's own \\
+a trinity instead of a parity & answered \Lean & only $-1$ lands on a pole of $\Gamma$ \\
+physical analogies (topological indices, supersymmetry, diffraction) & no method \heur & each reduces to an Euler product, a continuous family (function fields only), or positivity \\
 digit polynomials & closed at tested scale & the derivative exists, but in our tests carries left no multiplicative information \num \\
-Fermat's test at the shift, $(p+2)\mid2^{p+1}-1$ & no estimate & the fake fails it, but no method handles $2^{p+1}$ mod $p+2$ without factoring \\
-Chen's switching & gains level & not parity: the remaining gap is the bilinear condition again \\
-spectral expansion over GL(2) & no saving & even GRH for every $L$-function loses the size of the family; a smooth variable is needed \\
+Fermat's test at the shift, $(p+2)\mid2^{p+1}-1$ & no estimate \heur & the fake fails it, but no method handles $2^{p+1}$ mod $p+2$ without factoring \\
+Chen's switching & gains level \heur & not parity: the remaining gap is the bilinear condition again \\
+spectral expansion over GL(2) & no saving \heur & even GRH for every $L$-function loses the size of the family; a smooth variable is needed \\
 \bottomrule
 \end{tabularx}
-\caption{Ideas tested, with the wall each one met. Details are in the accompanying repository.}\label{tab:tried}
+\caption{Ideas tested, with the wall each one met, and the status of each verdict. Details are in the accompanying
+repository.}\label{tab:tried}
 \end{table}
 
 \paragraph{What the failures have in common} \heur. Every statistic we tried was of one of three kinds.
