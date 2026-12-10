@@ -80,6 +80,28 @@ $(p,p+h)$ occur with the predicted frequency for almost all $h$ in long enough r
 the fixed gap $2$ \lit.
 \end{takeaway}
 
+\paragraph{What this paper is, and its limits.} It is a map; it proves nothing about twin primes. After the mechanism
+(\S\ref{sec:wall}--\S\ref{sec:plane}, with a coordinate system in which the barrier becomes visible), it surveys what is
+known (\S\ref{sec:cell}), records for each kind of information where it stops (\S\ref{sec:kinds}), collects what would
+suffice (\S\ref{sec:suffice}), reports what we tested and why it failed (\S\ref{sec:testedall}), and ends with the open
+questions and a checklist (\S\ref{sec:frontier}). We prove some exact statements behind the pictures in the proof
+assistant Lean and compute what can be computed. A glossary is in
+Appendix~\ref{app:gloss}.
+
+\begin{takeaway}
+\textbf{How sure is each statement? Six labels.}\\[2pt]
+\Lean{} \emph{Machine-checked proof.} The statement is a theorem in the proof assistant Lean; the computer has verified
+every step. Where the Lean theorem takes an unproved hypothesis, the label names it.\\
+\lit{} \emph{From the published literature.} Someone else proved it, in a refereed publication or a long-standing
+standard reference; we cite where.\\
+\pre{} \emph{Claimed in a recent preprint.} Unrefereed (most from 2026, several AI-generated or AI-assisted); stated as
+a claim, never used as a theorem.\\
+\here{} \emph{Argued here.} Our own argument, given in outline; not published elsewhere and not machine-checked.\\
+\num{} \emph{Computer experiment.} A finite computation, for example counting up to $10^7$. It shows what happens up to
+that size and proves nothing about what happens as $x\to\infty$.\\
+\heur{} \emph{Heuristic.} A plausible argument or a reading of the evidence, not a proof.
+\end{takeaway}
+
 \paragraph{What a sieve sees.} The best tools for problems like this are \emph{sieves}. A sieve starts from a set of
 integers and removes those divisible by $2$, by $3$, by $5$, \dots{}; what survives is, roughly, the primes
 (Figure~\ref{fig:sieve}, left). To do this a sieve uses one kind of input: for each modulus $d$, the number $A_d$ of
@@ -236,27 +258,7 @@ is infinite-dimensional, and under EH (level $x^{1-\varepsilon}$) it shrinks to 
 More level is valuable, but it does not by itself break parity.}\label{fig:ruler}
 \end{figure}
 
-\paragraph{What this paper is, and its limits.} It is a map; it proves nothing about twin primes. After the mechanism
-(\S\ref{sec:wall}--\S\ref{sec:plane}, with a coordinate system in which the barrier becomes visible), it surveys what is
-known (\S\ref{sec:cell}), records for each kind of information where it stops (\S\ref{sec:kinds}), collects what would
-suffice (\S\ref{sec:suffice}), reports what we tested and why it failed (\S\ref{sec:testedall}), and ends with the open
-questions and a checklist (\S\ref{sec:frontier}). We prove some exact statements behind the pictures in the proof
-assistant Lean and compute what can be computed. A glossary is in
-Appendix~\ref{app:gloss}.
 
-\begin{takeaway}
-\textbf{How sure is each statement? Six labels.}\\[2pt]
-\Lean{} \emph{Machine-checked proof.} The statement is a theorem in the proof assistant Lean; the computer has verified
-every step. Where the Lean theorem takes an unproved hypothesis, the label names it.\\
-\lit{} \emph{From the published literature.} Someone else proved it, in a refereed publication or a long-standing
-standard reference; we cite where.\\
-\pre{} \emph{Claimed in a recent preprint.} Unrefereed (most from 2026, several AI-generated or AI-assisted); stated as
-a claim, never used as a theorem.\\
-\here{} \emph{Argued here.} Our own argument, given in outline; not published elsewhere and not machine-checked.\\
-\num{} \emph{Computer experiment.} A finite computation, for example counting up to $10^7$. It shows what happens up to
-that size and proves nothing about what happens as $x\to\infty$.\\
-\heur{} \emph{Heuristic.} A plausible argument or a reading of the evidence, not a proof.
-\end{takeaway}
 
 %======================================================================
 \section{Why a parity, and not a trinity?}\label{sec:trinity}
@@ -841,8 +843,7 @@ $1+\lambda(n)$ on its integers without small prime factors and a small compensat
 Elliott--Halberstam predicts for $p+2$, at every level below $x$; it has $\sum a_n\mu(n)\ll x(\log x)^{-B}$, stronger than
 any of the 2026 rates; and it vanishes on every large prime --- in the model, no twins \here. So a cancellation statement for
 $\mu(p+2)$ must come with equidistribution in progressions (Murty--Vatwani), or with a non-sieve argument, before it can
-reach twins. In the companion setting of \cite{RJB}, progressions up to a fixed power $x^\alpha$ suffice and progressions up to
-$x^{1/(7\log\log x)}$ do not.
+reach twins; how far the progressions must reach is the subject of \S\ref{sec:twisted}.
 
 %======================================================================
 \section{What we tested}\label{sec:testedall}
