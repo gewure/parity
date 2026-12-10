@@ -394,6 +394,12 @@ from another conversation, not an assessment of this repository.
     - Lean: `twoScale_moebius_sum`, `moebius_mul_liouville`, `twoScale_eq_one_of_small_prime_dvd`.
     - ROADMAP §2.37.
     - External: Reichardt sent rev. 6 (871fb91) to K. Ford (confirmed by him in session, 9 Dec).
+    - Publication prep (10 Dec, directed by Reichardt):
+      - LICENSE (MIT for code and Lean, CC BY 4.0 for text), CITATION.cff with the DOIs still to fill, a new README;
+      - absolute local paths redacted;
+      - author identity rewritten on all commits to Jasper Reichardt <gewure@users.noreply.github.com>; the
+        old→new hash table is in `HISTORY-REWRITE.md`, and documents keep citing old hashes;
+      - planned hosting: GitHub with Zenodo release DOIs.
     - External (10 Dec): the paper is published on Zenodo (Reichardt). It is frozen: maintenance only.
       Astra's ticket on the map paper is archived in `inputs/2026-12-10-astra-map-ticket.md`; Reichardt says it holds
       suggestions only, and the goal of breaking parity stands.

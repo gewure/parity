@@ -57,6 +57,8 @@ The labels and the error record are deliberate. They are the method.
   added as they arrive.
 - **Literature.** `research/LITERATURE.md` and `research/literature-rounds/` list what was read, at what depth, and
   by whom.
+- **Commit hashes.** Documents cite commits by their hashes from before a one-time author-identity rewrite (10 Dec 2026).
+  `research/HISTORY-REWRITE.md` maps old hashes to new ones.
 - **State.** `research/KNOWLEDGE.md` §0b gives where things stand and the do-not-claim list. `research/ROADMAP.md`
   holds the mathematics and the routes.
 
