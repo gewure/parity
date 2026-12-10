@@ -113,3 +113,27 @@ small; Chen's theorem added as the disjunction K0 ∨ K0′ (new Lean theorem `c
 claim box; matrix row 7 annotation (level ½ is Bombieri–Vinogradov, Type II unknown); Murty–Vatwani level stated as
 x^{1−θ} with primes at x^θ; Lichtman's rate marked "without proof in the current version"; θ ≥ ½ explained (rough
 composites; a semantic guard, unused in the proof); duplicate appendix paragraph merged.
+
+## 2026-12-10 — assessment, literature currency, step 1 of the revision
+
+Inputs:
+- Astra's ticket (`inputs/2026-12-10-astra-map-ticket.md`; suggestions only, per Reichardt);
+- a fresh critical assessment (`reviews/2026-12-10-paper-map-assessment.md`);
+- the literature round A29 (`literature-rounds/2026-12-10/A29-map-literature-currency.md`).
+
+Step 1 (correctness, B36) is done:
+- the [preprint] label;
+- the routes figure: Selmer → K1, not twins; Siegel zeros marked "claimed excluded"; Murty–Vatwani with levels;
+- "the core" replaced by "two formulations of the missing input", with cautions;
+- §7: the 2026 wave, a corrected Murty–Vatwani statement, and "why global cancellation is not enough" (the
+  twin-shadow result, [here]);
+- the pattern paragraph rewritten;
+- glossary and bibliography updated.
+
+Still to do:
+- step 2 (literature): Matomäki–Radziwiłł(–Tao), Tao–Teräväinen, Lichtman–Teräväinen, Merikoski / Pascadi /
+  Grimmelt–Merikoski, Granville–Soundararajan / the illusory sieve, Heath-Brown on almost-prime tuples; split [lit]
+  by reading level; check FI98's 2/3 and the quote's page, KPP's √H, Pintz's 16, Sawin–Shusterman's constant;
+- step 3 (structure): the narrative problem → mechanism → landscape → boundary → routes → tested → frontier; the
+  empty cell redone on two axes, with both empty cells shown; Fig. cell invariant; requirement-matrix fixes; Table 1
+  cleanup.

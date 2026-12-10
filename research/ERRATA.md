@@ -303,3 +303,30 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > (sin πz/π)∫_X^∞ t^{−z}e^{−t}dt; the correct constant is 1/π. The conclusion O(e^{−X/2}) is unaffected. Also: step
 > (b) stated the singularities in Re s > −1/2, which would need RH-strength input; it is now restricted to the region
 > right of the contour. **Found by:** adversarial reading 2026-12-09 (F1, G1). **Applied:** yes.
+
+> **B36.** (10 Dec 2026; paper-map, after the assessment `reviews/2026-12-10-paper-map-assessment.md` and the literature
+> round A29) Statements in the map paper that were wrong or overstated:
+> 1. **Fig. "routes".** It drew an arrow from balanced Selmer parity over E_{p+1} to twin primes. That statement is
+>    cancellation of Σλ(p+2) and gives only K1, hence K0 and K0′.
+> 2. **"The core, under three names".** Item 3 (λ along k² − 1 at the edge) was the twin problem restated, not a
+>    formulation of a missing input. "Equivalently, Selmer…" was unfounded. The section now gives two formulations,
+>    (B) and Murty–Vatwani, without claiming any implication between them.
+> 3. **Murty–Vatwani's hypotheses were stated inconsistently.** "EH" in the figures versus "with Bombieri–Vinogradov
+>    this asks for level slightly above √x". The correct form is primes to level x^θ plus Λμ(·+2) to level x^{1−θ};
+>    at θ = ½ the primes are needed slightly beyond BV.
+> 4. **"A pattern".** It said every aggregated linear statistic is shared by a fake and that the only estimable
+>    nonlinear statistics are Gowers norms. Type II bounds over arbitrary coefficients distinguish fakes and break
+>    parity, so the paragraph is rewritten.
+> 5. **"Theorem under Chowla".** The hypothesis is Chowla *in progressions* to level √x, an EH-type strengthening.
+>
+> Out of date:
+> - Ordinary two-point Chowla, μ(p − 1) = +1 i.o., and the exclusion of Landau–Siegel zeros are now claimed (OpenAI
+>   manuscripts 2026; Banks, Kerr). They are added with the new [preprint] label.
+> - Pintz 2010 → Indag. Math. 2015; GGPY → IMRN; GS24 accepted in Acta Math.
+>
+> **Rejected finding:** the assessor's claim that `hyp_liouville_typeI` at θ > ½ is "EH for λ". The definition uses
+> multiples of d only (residue 0). There Σ_{d|n} λ(n) = λ(d)L(x/d), and the PNT gives every level θ < 1
+> unconditionally.
+>
+> **Found by:** assessment and A29, both re-checked in session (OpenAI collection CONTENTS.md, sha256 360b1182…; arXiv
+> abstracts of Banks and Kerr). **Applied:** paper-map, step 1.
