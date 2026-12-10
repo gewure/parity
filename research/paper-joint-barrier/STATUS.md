@@ -125,3 +125,11 @@ github.com/openai/math CONTENTS.md (sha256 360b1182…, 373 result-family header
 "Bombieri", "Ford", "Hooley", "parity problem", "sieve" and "Möbius cancellation". No family addresses Ford's
 question, Hooley's condition or Bombieri's asymptotic sieve. Nearest are family 007 (ordinary two-point Chowla) and
 family 011 (μ(p − 1) = 1 i.o.), which do not touch it. No change to the published paper.
+
+## 2026-12-10 — maintenance note (not material)
+
+A30 (Murty–Vatwani read in the JNT version via the Wayback copy of Murty's PDF): their Thm 1.1 assumes EH for the
+primes at level x^θ(log x)^C, and the twisted hypothesis is equidistribution relative to the mean, over classes a
+coprime to q. The paper's Remark "Status and credit" says "at level x^θ" and "a Möbius-twisted analogue". That is
+imprecise, but it does not affect any statement of the paper. No change to the published version. Fix it if there is
+ever a v2.
