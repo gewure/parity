@@ -74,7 +74,7 @@ list never ends. It is open.
 
 \begin{takeaway}
 \textbf{What is known about twin primes.} Chen (1973) \cite{Chen73}: infinitely many primes $p$ with $p+2$ a product of at most two
-primes. Zhang, Maynard, Tao and Polymath (2013--14) \cite{Zhang14,Maynard15,P8b}: infinitely many pairs of primes at distance at most $246$; for every sufficiently large $k$ (e.g.\ $k=50$, which
+primes. Zhang, Maynard, Tao and Polymath (2013--14) \cite{Zhang14,Maynard15,P8b}: infinitely many pairs of primes at distance at most $246$; for every $k\ge50$ (and $k=50$
 gives $246$), among any admissible $k$ shifts at least two give primes infinitely often --- but which two is not known. Matomäki--Radziwi\l\l--Tao (2019) \cite{MRT19}: prime pairs
 $(p,p+h)$ occur with the predicted frequency for almost all $h$ in long enough ranges. Every one of these stops short of
 the fixed gap $2$ \lit.
@@ -531,9 +531,10 @@ Goldston--Montgomery, under RH) relate zeros to \emph{averaged} pair statistics 
 \subsection{Averages over the shift: seeing the landscape, not the bar}
 Prime pairs $(p,p+h)$ have the predicted frequency for almost all $h\le H$ once $H\ge x^{8/33+\varepsilon}$
 (Matomäki--Radziwi\l\l--Tao \cite{MRT19}) \lit. For the analogous Goldbach problem, under GRH, windows of length
-$(\log N)^{6+\varepsilon}$ suffice (Kaczorowski--Perelli--Pintz \cite{KPP93}) \lit. The parity-sensitive version exists
+$(\log N)^{6+\varepsilon}$ suffice, with $O(H^{1/2}(\log N)^3)$ exceptions in a window of length $H$
+(Kaczorowski--Perelli--Pintz \cite{KPP93}) \lit. The parity-sensitive version exists
 as well: $\Lambda(n)\mu(n+h)$, the quantity in Murty--Vatwani's hypothesis, cancels for almost all $h\le H$ once $H$ is a
-suitable power of $\log x$ (Lichtman--Teräväinen \cite{LT22}) \lit. Behind all of these stand the
+$H\ge(\log x)^{1+\varepsilon}$ (Lichtman--Teräväinen \cite{LT22}) \lit. Behind all of these stand the
 Matomäki--Radziwi\l\l{} theorem on multiplicative functions in short intervals and its averaged Chowla corollary
 \cite{MR16,MRT15} \lit. Figure~\ref{fig:bars} shows what that means: these methods see the landscape of bars, not a
 single bar.
@@ -631,7 +632,8 @@ intermediate statements at the shift~$2$.
 What would suffice is known precisely. Friedlander and Iwaniec's asymptotic sieve finds primes in a sequence $(a_k)$ if
 two things hold: sieve information to a level beyond $x^{2/3}$, and one \emph{bilinear} (``Type~II'') estimate, their
 condition (B) \cite{FI98} \lit. Roughly, (B) asks that the sequence, twisted by the Möbius function, show no correlation
-with any product structure $mn$ whose factor $n$ lies in a window around $\sqrt x$. For $a_k=1[k-2\text{ prime}]$, both
+with any product structure $mn$ whose factor $n$ lies in a range from about $x^{1/3}$ to just below
+$\sqrt x$. For $a_k=1[k-2\text{ prime}]$, both
 conditions together (with their side conditions) would give infinitely many twin primes. Neither is known: the level is
 beyond what even GRH gives, and of (B) the authors write ``we have no idea how to prove \dots{} (B)''. Decomposing $p$
 with Heath-Brown's identity \cite{HB82} turns (B) into sums over the quadric $ab-mn=-2$; the part that stays open has no smooth
@@ -648,7 +650,9 @@ frameworks can use; that, not the level, is the gap.
 There is a third kind of input between plain sieve information and bilinear estimates: sieve information for the
 sequence \emph{twisted by the M\"obius function}. It asks whether $\mu(n)a_n$ cancels on the multiples of $d$, for each
 modulus $d$ up to some level $D$ (Hooley's condition, as recorded by Ford \cite{Fo05}). This is parity-sensitive
-information. For twins, $a_n=1[n-2\text{ prime}]$, it is the Murty--Vatwani hypothesis on $\mu(p+2)$.
+information. For twins, $a_n=1[n-2\text{ prime}]$, the corresponding hypothesis --- $\mu(n)a_n$ equidistributed over
+the progressions relative to its total --- is Murty--Vatwani's on $\Lambda(n)\mu(n+2)$, restricted to one residue class
+per modulus, which suffices by their remark \cite[p.~647]{MV17} \lit.
 
 In Bombieri's idealised setting (plain sieve information at every level below $x$, bounded weights), a companion paper
 \cite{RJB} locates the threshold for $D$ between two bounds (Figure~\ref{fig:twisted}):
@@ -732,7 +736,7 @@ $mn$, $n$ near $\sqrt x$; via Heath-Brown's identity, correlations over the quad
 \lit.
 \item \textbf{Distributional:} Murty--Vatwani's hypothesis \cite{MV17}: $\Lambda(n)\mu(n+2)$ is equidistributed in
 arithmetic progressions relative to its mean, to level $x^{1-\theta}$, together with equidistribution of the primes to level
-$x^{\theta}$ \lit.
+$x^{\theta}(\log x)^{C}$ \lit.
 \end{enumerate}
 We do not know whether either implies the other; we believe they are faces of one difficulty \heur. Two cautions.
 First, the global part of (2) is not enough: a model sequence with the Type~I data that Elliott--Halberstam predicts
@@ -804,7 +808,7 @@ makes a bilinear (Type~II) estimate possible.
 disappears. No choice of window helps: the integers $p+2$ with no prime factor in the window always include the twins,
 and they have density at least of order $1/\log x$. Murty and Vatwani's theorem \cite{MV17} shows what would cross:
 equidistribution of $\Lambda(n)\mu(n+2)$ in progressions to level $x^{1-\theta}$, together with equidistribution of the
-primes to level $x^{\theta}$ \lit. At $\theta=\tfrac12$ this asks for the primes slightly beyond Bombieri--Vinogradov and
+primes to level $x^{\theta}(\log x)^{C}$ \lit. At $\theta=\tfrac12$ this asks for the primes slightly beyond Bombieri--Vinogradov and
 for $\Lambda(n)\mu(n+2)$ to level $\sqrt x$; more level for the primes lowers the second level. Since the twins contribute a share $1/\log x$ of that sum, such a statement must carry sign
 information \emph{on} a set of density $1/\log x$ --- the edge \here. The smallest crack lives on the cancellation
 branch; the twins branch begins exactly where the manufactured variable ends.
@@ -939,7 +943,7 @@ idea & verdict & why, in plain words \\
 keep all of $\Omega$, not just its parity & dead & the complex phases $e^{i\theta\Omega}$ contain exactly the table of Fig.~\ref{fig:checker}; no new information \\
 continue analytically from where the sieve sees & dead & truth and fake agree there and differ only in the coefficient we want \\
 add finitely many extra sign facts & dead & below full level the set of sequences a sieve can't tell from the primes is infinite-dimensional (Ford--Maynard) \\
-shrink the averaging window under GRH & dead & floor near $\log x$; about $\sqrt H$ exceptional shifts remain \\
+shrink the averaging window under GRH & dead & these arguments fail below about $\log x$; about $\sqrt H$ exceptional shifts remain \\
 dilations, tilted entropy decrement & dead & each dilation costs a factor $|zw|$ at the twin corner \\
 a ``hidden layer'': number rings & dead for pairs & sizes (norms) multiply, so a prime pair is always two prime objects \\
 a symmetry flipping $\lambda$ that commutes with $+2$ & impossible & it would force $\lambda(n+c)=-\lambda(n)$ for all $n$ and some fixed shift $c$ \\
@@ -1041,7 +1045,8 @@ in Fig.~\ref{fig:bars}.
 \cite{Tao16}; ordinary two-point form claimed in 2026 \cite{OAI007,Lic26} \pre. Its version in progressions (needed by
 the barrier for twins) is open.
 \item[RH, GRH, Siegel zero.] The Riemann hypothesis; its generalisation to Dirichlet $L$-functions; a hypothetical real zero
-very close to $1$ that GRH excludes (an infinite sequence of such zeros would imply twin primes, Heath-Brown \cite{HB83}).
+very close to $1$ that GRH excludes (an infinite sequence of such zeros --- real primitive characters $\chi\bmod q$ with
+a real zero $\beta$ of $L(s,\chi)$ and $(1-\beta)\log q\to0$ --- would imply twin primes, Heath-Brown \cite{HB83}).
 Modern refinements of the Siegel-zero route are \cite{TT22,MM23} \lit. Unconditional exclusion of such zeros is claimed in a 2026 AI-generated manuscript \cite{OAILS}, with detailed independent
 accounts \cite{Ban26,Ker26} \pre; if it stands, this route to twin primes is empty.
 \item[Gowers norms, $U^2$.] Measures of how a function correlates with itself over all shifts; the engine behind results on
