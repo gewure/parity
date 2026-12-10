@@ -187,3 +187,18 @@ Not yet done:
 
 The repository was pushed to https://github.com/gewure/parity.git (branch master, head ec4aa6a), as Reichardt
 requested ("please push"). Zenodo release DOIs are still to come.
+
+## 2026-12-10 — Gemini physics vectors assessed and folded in
+
+Assessment: `explore/candidates/physics-vectors.md`; input: `inputs/2026-12-10-gemini-physics-vectors.md`.
+- New §4.1 text: the derivation no-go triangle [Lean, `Derivations.lean`].
+- New §6.2 paragraph: the complementary-level pattern [heur].
+- New §7.1 "Non-sieve observables": a four-row table, plus the paragraph "neutrality against external fields is
+  known; the barrier is the self-coupling".
+- Frontier: derivative item sharpened; new item "complementary-level converse".
+
+Corrections to the brief, recorded in the assessment:
+- "MV at x^{1/2+ε} unconditionally" is wrong;
+- "automorphy rigidity" overstates the case (Deshouillers–Iwaniec / BFI allow arbitrary coefficients in some
+  variables);
+- multiplicative neutrality is unconditional, not GRH.

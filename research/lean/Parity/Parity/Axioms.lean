@@ -14,6 +14,7 @@ import Parity.BarrierDense
 import Parity.Cracks
 import Parity.Multiples
 import Parity.TwoScale
+import Parity.Derivations
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -89,3 +90,7 @@ import Parity.TwoScale
 #print axioms Parity.twoScale_eq_one_of_small_prime_dvd
 #print axioms Parity.sum_rough_multiples_of_not_rough
 #print axioms Parity.sum_rough_multiples_of_rough
+#print axioms Parity.leibniz_additive_eq_zero
+#print axioms Parity.buium_product
+#print axioms Parity.buium_add
+#print axioms Parity.buium_two_shift
