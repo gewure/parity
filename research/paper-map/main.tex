@@ -674,34 +674,34 @@ dispersion (Duke--Friedlander--Iwaniec, Merikoski \cite{DFI95,Mer25}); and avera
 
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[x=5.0cm,y=2.0cm,font=\scriptsize]
-\foreach \i/\t in {1/{one free variable},2/{two or more free variables}} {\node[font=\small\bfseries] at (\i,3.75) {\t};}
-\foreach \j/\t in {1/{one prime condition},2/{two prime conditions},3/{three or more}} {\node[font=\small\bfseries,anchor=east,align=right,text width=2.2cm] at (0.48,\j) {\t};}
-\foreach \i in {1,2} {\foreach \j in {1,2,3} {\draw[black!25,fill=soft] (\i-0.47,\j-0.45) rectangle (\i+0.47,\j+0.45);}}
-\node[align=center] at (1,1) {primes themselves (PNT);\\restricted digits (Maynard);\\$\lfloor n^c\rfloor$ (Piatetski-Shapiro)};
-\node[align=center] at (2,1) {$x^2+y^4$ (Friedlander--Iwaniec);\\$x^3+2y^3$ (Heath-Brown);\\$n^2+h$, $h$ averaged$^\dagger$};
-\node[align=center] at (2,2) {$(p,p+h)$, $h$ averaged (MRT);\\$a^2+p^4$ (Heath-Brown--Li);\\$x^2+y^2$, $x$ prime (Fouvry--Iwaniec)};
-\node[align=center] at (2,3) {primes in arithmetic progressions\\(Green--Tao); ternary Goldbach;\\$p^2+nq^2$, $p,q$ prime (Green--Sawhney)};
-\node[align=center] at (1,3) {---};
-\draw[wall,very thick,fill=wall!10] (1-0.47,2-0.45) rectangle (1+0.47,2+0.45);
-\node[align=center,wall] at (1,2.15) {\textbf{empty}\\twins $(p,p+2)$; Goldbach;\\Sophie Germain};
-\node[align=center,black!55,font=\tiny] at (1,1.72) {nearest: Chen; Maynard--Tao};
-\node[wall,align=center] at (1,0.32) {the same wall: one free variable, total degree $2$ --- also Landau's $n^2+1$};
+\begin{tikzpicture}[x=5.6cm,y=2.4cm,font=\scriptsize,every node/.append style={text width=5.0cm}]
+\foreach \i/\t in {1/{one free variable},2/{two or more free variables}} {\node[font=\small\bfseries,align=center] at (\i,2.72) {\t};}
+\foreach \j/\t in {1/{total degree $1$},2/{total degree $\ge2$}} {\node[font=\small\bfseries,anchor=east,align=right,text width=1.5cm] at (0.5,\j) {\t};}
+\foreach \i in {1,2} {\foreach \j in {1,2} {\draw[black!25,fill=soft] (\i-0.48,\j-0.45) rectangle (\i+0.48,\j+0.45);}}
+\node[align=center] at (1,1) {primes themselves (PNT), in short intervals; $\lfloor n^c\rfloor$ (Piatetski-Shapiro); restricted digits (Maynard)};
+\node[align=center,black!55] at (2,1) {classical (one linear form in several variables)};
+\node[align=center,font=\scriptsize] at (2,2) {$x^2+y^4$ (FI); $x^3+2y^3$ (HB); norm forms (Maynard); $X^2+(Y^2+1)^2$ (Merikoski); $a^2+p^4$ (HB--Li); $(p,p+h)$, $h$ averaged (MRT); $n^2+h$, $h$ averaged$^\dagger$; progressions (Green--Tao); $p^2+nq^2$ (Green--Sawhney)};
+\draw[wall,very thick,fill=wall!10] (1-0.48,2-0.45) rectangle (1+0.48,2+0.45);
+\node[align=center,wall] at (1,2) {\textbf{empty}: twins $n(n+2)$; Goldbach $p(N-p)$; Sophie Germain $n(2n+1)$; $n^2+1$; $n^3+2$\\[3pt]{\color{black!60}\tiny nearest: Chen, Iwaniec ($P_2$); Maynard--Tao; $P^+(n^2+1)>n^{1.3}$}};
 \end{tikzpicture}
-\caption{\textbf{Where the known results sit.} Each cell is a shape of problem: how many free integer variables, how
-many simultaneous \emph{prescribed} prime conditions. Every unconditional result we collected has either one prime condition on a
-structured set, or a second free variable to average over or to factor with. The cell ``one free variable, two prime
-conditions'' is empty --- and twin primes, Goldbach and Sophie Germain primes all live there. What unites them with
-Landau's $n^2+1$ is that the product of the prime conditions, $n(n+2)$, $p(N-p)$, $p(2p+1)$, $n^2+1$, has total degree two
-in a single free variable, leaving no second variable for a bilinear decomposition. Its nearest neighbours
-fall short: Chen gets $p+2$ with at most two prime factors, Maynard--Tao get two primes among $k$ shifts ($k$ large) without saying which. Only Siegel zeros \cite{HB83} (an infinite sequence; excluded by GRH, and claimed excluded unconditionally in 2026
-\cite{OAILS,Ban26} \pre) or the function-field setting reach the cell. $^\dagger$Claimed in an
-unrefereed 2026 preprint \cite{GMPP26}. Sources: \cite{PS53,May19,FI98a,HB01,MRT19,HBL,FIw97,GT08,GS24,Chen73,Maynard15,May20,Mer23b}.
-On Landau's $n^2+1$ the record for the largest prime factor is $n^{1.3}$ \cite{Pas26}, improving \cite{Mer23} \lit. This is ``not found among 43 results'', not a theorem \lit.}\label{fig:cell}
+\caption{\textbf{Where the known results sit.} A problem asks that some integer forms take prime values. Its shape is
+the number of free integer variables and the total degree of the product of those forms. In one free variable, no
+statement of total degree $\ge2$ is known --- neither twin primes $n(n+2)$, Goldbach $p(N-p)$, Sophie Germain $n(2n+1)$
+nor Landau's $n^2+1$ or $n^3+2$. This is the one-variable case of Schinzel's Hypothesis~H, a classical observation
+\lit. What the map adds is the sorting of the parity-breaking results in the right-hand column by their source of
+bilinear structure (text) \here. Their nearest neighbours in the empty cell fall short: Chen and Iwaniec get at most two prime factors;
+Maynard--Tao get two primes among $k$ shifts without saying which; for $n^2+1$, only the largest prime factor is
+controlled. Only Siegel zeros \cite{HB83} (an infinite sequence; excluded by GRH, and claimed excluded unconditionally in 2026
+\cite{OAILS,Ban26} \pre) or the function-field setting reach the cell. $^\dagger$Claimed in an unrefereed 2026 preprint
+\cite{GMPP26}. Sources: \cite{PS53,May19,FI98a,HB01,May20,Mer23b,HBL,MRT19,GT08,GS24,Chen73,Maynard15,Pas26}. The sorting
+is ``not found among the 43 results we collected'', not a theorem.}\label{fig:cell}
 \end{figure}
 
-Sorting the results by the shape of the problem (Figure~\ref{fig:cell}) gives the most concrete statement of where a
-breakthrough has to happen. The closest recent work, an unrefereed 2026 preprint on primes of the form $n^2+h$ for almost
+Sorting the results by the shape of the problem (Figure~\ref{fig:cell}) is a classical observation; the finer point is
+in the right-hand column. Each of those results uses its second variable to build the bilinear structure that Type~II
+estimates need, from one of the five sources above. In the empty cell there is no second variable to use. The 2026
+claims of \S\ref{sec:crack} manufacture one, by restricting to integers with a factor from a window, and so reach
+statements about $\lambda(p+2)$ but not twins \here. The closest recent work, an unrefereed 2026 preprint on primes of the form $n^2+h$ for almost
 all $h$ \cite{GMPP26}, uses the average over $h$ inside its key estimate; a reading of its proof shows that the
 method needs at least $X^{1/3}$ values of $h$ and gives nothing at a single $h$ \here.
 
