@@ -340,3 +340,21 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > or function fields reach the cell" (it ignored the open hypotheses); inconsistent labels for the companion-paper
 > results; σ(m) − m − 1 < √m failing at m = 1; and several heuristics written as necessities. **Found by:** fresh
 > referee of paper-map at 18f6b19 (`reviews/2026-12-10-paper-map-referee-18f6b19.md`). **Applied:** yes.
+
+> **B38.** (11 Dec 2026; paper-map at 754e8b3) The final pre-release referee found overstatements, all fixed:
+> - (a) "known global cancellation of μ(p+2)": it is only claimed, in 2026 preprints;
+> - (b) necessity claims "the twisted level would have to be ≈ √x", "cannot reach twins" and "needed unconditionally",
+>   where only sufficiency (ν + α > 1) is argued;
+> - (c) the twin-barrier label listed twin density as a hypothesis, where the prose describes its refutation;
+> - (d) "behind all of these stand MR16" included a 1993 result;
+> - (e) "no map respects addition and multiplication": the identity does;
+> - (f) a garbled H-range;
+> - (g) Ford–Maynard and Helfgott labels inconsistent;
+> - (h) the twisted criterion labelled [heur] / "sum to 1" in the tables, but [here] / "exceeds 1" in the text;
+> - (i) the Chen label lacked its hypothesis;
+> - (j) the AI disclosure did not name Gemini's argument;
+> - (k) the [here] definition contradicted the Zenodo companion paper.
+>
+> Uncited bibliography entries were removed (FIw97) or cited again (Mer23). Mirsky, Davenport, Green–Tao and Buium
+> were added, verified via Crossref. **Found by:** `reviews/2026-12-11-paper-map-final-754e8b3.md`. **Applied:** yes;
+> map version 1.

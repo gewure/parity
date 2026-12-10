@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: >-
   If you use this repository, please cite it as below. The paper answering Ford's question is cited
   separately (see "references"). The DOIs are filled in from the Zenodo records.
-title: "parity: a research programme on the parity barrier of sieve theory"
+title: "parity: a research programme on the parity barrier of sieve theory (with the map paper \"Where the parity barrier sits\")"
+version: map-v1
 type: software
 authors:
   - family-names: Reichardt
@@ -10,8 +11,9 @@ authors:
 license:
   - MIT
   - CC-BY-4.0
-date-released: 2026-12-10
-# doi: 10.5281/zenodo.XXXXXXX   # TODO: concept DOI of the repository on Zenodo
+date-released: 2026-12-11
+repository-code: "https://github.com/gewure/parity"
+# doi: TODO, the concept DOI of the repository, minted by Zenodo at the first GitHub release
 keywords:
   - parity barrier
   - sieve theory

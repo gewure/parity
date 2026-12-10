@@ -38,9 +38,9 @@
 \input{data/numbers.tex}
 
 \title{Where the parity barrier sits\\[4pt]\large A map of what each kind of information can see,\\ drawn around the twin prime conjecture}
-\author{Jasper Reichardt\thanks{Prepared with extensive use of an AI system (Anthropic Claude) for derivations, code,
+\author{Jasper Reichardt\thanks{Prepared with extensive use of AI systems (chiefly Anthropic Claude; outside reviews and one argument from Google Gemini) for derivations, code,
 numerics, formal proofs and drafting; see \S\ref{sec:how}.}}
-\date{Draft, 10 December 2026}
+\date{Version 1, 11 December 2026}
 
 \begin{document}
 \maketitle
@@ -96,7 +96,8 @@ every step. Where the Lean theorem takes an unproved hypothesis, the label names
 standard reference; we cite where.\\
 \pre{} \emph{Claimed in a recent preprint.} Unrefereed (most from 2026, several AI-generated or AI-assisted); stated as
 a claim, never used as a theorem.\\
-\here{} \emph{Argued here.} Our own argument, given in outline; not published elsewhere and not machine-checked.\\
+\here{} \emph{Argued here.} Our own argument (here or in the author's companion preprint), not refereed and not
+machine-checked.\\
 \num{} \emph{Computer experiment.} A finite computation, for example counting up to $10^7$. It shows what happens up to
 that size and proves nothing about what happens as $x\to\infty$.\\
 \heur{} \emph{Heuristic.} A plausible argument or a reading of the evidence, not a proof.
@@ -229,7 +230,7 @@ statement for $\lambda(n)\lambda(n+2)$ that is much stronger than Chowla's conje
 ordinary two-point Chowla conjecture at a fixed shift is claimed in 2026 manuscripts \cite{OAI007,Lic26} \pre; those
 claims give no uniformity in the moduli.) So for twins the barrier is a theorem \emph{under that hypothesis}: a procedure that sees only sieve data and recognised twin pairs at their true
 density would, assuming binary Chowla in progressions, refute the quantitative twin prime conjecture
-\LeanH{binary Chowla in progressions and twin density $\gg x/(\log x)^2$, sieve level at least $\sqrt x$}. Nobody
+\LeanH{binary Chowla in progressions, sieve level at least $\sqrt x$}. Nobody
 expects either hypothesis to fail.
 
 \begin{takeaway}
@@ -248,7 +249,7 @@ remains \cite{Fo05,FM24,Bom76}.
 \draw[plus!50,very thick,dashed] (0.5,0.35) -- (0.995,0.35) node[midway,above,align=center] {Elliott--Halberstam (conjecture)};
 \draw[amber,thick,{Stealth}-] (0.6667,0.95) -- (0.6667,1.5) node[above,align=center] {Friedlander--Iwaniec's asymptotic sieve:\\more than $\tfrac23$ and Type II (Harman: lower bounds from $\tfrac12$)};
 \fill[wall!20] (0,-0.75) rectangle (0.995,-1.25);
-\node[wall,align=center] at (0.5,-1.0) {parity barrier: a whole function space of fakes (Ford--Maynard)};
+\node[wall,align=center] at (0.5,-1.0) {parity barrier: a whole function space of fakes (Ford; Ford--Maynard)};
 \fill[wall] (1,-1.0) circle (3pt) node[right=3pt,align=left] {one parameter under EH\\(Bombieri)};
 \end{tikzpicture}
 \caption{\textbf{Level and parity are different axes.} The level of distribution (top) measures how far the sieve data
@@ -434,7 +435,7 @@ Maynard--Tao get two primes among $k$ shifts without saying which; for $n^2+1$, 
 controlled. Apart from the open hypotheses of \S\ref{sec:routes}, only Siegel zeros \cite{HB83} (an infinite sequence; excluded by
 GRH, and claimed excluded unconditionally in 2026 \cite{OAILS,Ban26} \pre) or a different ring (function fields) reach the
 cell. $^\dagger$Claimed in an unrefereed 2026 preprint
-\cite{GMPP26}. Sources: \cite{PS53,May19,FI98a,HB01,May20,Mer23b,HBL,MRT19,GT08,GS24,Chen73,Maynard15,Pas26}. The sorting
+\cite{GMPP26}. Sources: \cite{PS53,May19,FI98a,HB01,May20,Mer23b,HBL,MRT19,GT08,GS24,Chen73,Maynard15,Pas26,Mer23}. The sorting
 is ``not found among the 43 results we collected'', not a theorem.}\label{fig:cell}
 \end{figure}
 
@@ -454,14 +455,14 @@ the derivative $f'$. Since $(f+2)'=f'$, the derivative does not see the shift, a
 to the \emph{same} modulus. Over the integers no such derivative exists: every additive map $\mathbb Z\to\mathbb Z$
 obeying the Leibniz rule is zero \Lean. The two halves of the derivative survive separately, but not together.
 \begin{itemize}
-\item Buium's $p$-derivation $\delta_p(x)=(x-x^p)/p$ obeys the exact product rule
+\item Buium's $p$-derivation \cite{Bui97} $\delta_p(x)=(x-x^p)/p$ obeys the exact product rule
 $\delta_p(mn)=m^p\delta_p(n)+n^p\delta_p(m)+p\,\delta_p(m)\delta_p(n)$, but it is not additive: the defect is the carry
 polynomial $((a+b)^p-a^p-b^p)/p$, and for $p=2$ the shift by $2$ changes $\delta_2$ by $-2n-1$ \Lean.
 \item Digit polynomials (below) are additive without carries but break multiplication.
 \end{itemize}
 So over $\mathbb Z$ a ``derivative'' can respect multiplication or addition exactly, not both; the function-field step
 needs both \here. Nor is any continuous $\pm1$-valued character of $\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)$ equal to $-1$
-on all primes (Chebotarev) \here.
+on all unramified primes (Chebotarev) \here.
 
 \begin{figure}[!htbp]
 \centering
@@ -520,7 +521,7 @@ are ``a polynomial ring with carries''.
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-6.9) {would suffice; level $\tfrac12$ is\\Bombieri--Vinogradov, Type II unknown};
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-8.05) {holds there; no known\\integer analogue};
 \node[anchor=west,font=\scriptsize,align=left] at (5.1,-9.15) {would suffice; excluded by GRH,\\claimed excluded (2026) \pre};
-\node[anchor=west,font=\scriptsize,align=left] at (5.1,-10.15) {would suffice when ordinary +\\twisted level reach $1$ (\S\ref{sec:twisted})};
+\node[anchor=west,font=\scriptsize,align=left] at (5.1,-10.15) {would suffice when ordinary +\\twisted level exceed $1$ (\S\ref{sec:twisted})};
 \end{tikzpicture}
 \caption{\textbf{The requirement matrix.} Twin primes need all three columns at once: information about integers with
 few prime factors (the \emph{edge}), about the parity of their number (the \emph{sign}), at one \emph{fixed} shift.
@@ -546,9 +547,9 @@ Prime pairs $(p,p+h)$ have the predicted frequency for almost all $h\le H$ once 
 (Matomäki--Radziwi\l\l--Tao \cite{MRT19}) \lit. For the analogous Goldbach problem, under GRH, windows of length
 $(\log N)^{6+\varepsilon}$ suffice, with $O(H^{1/2}(\log N)^3)$ exceptions in a window of length $H$
 (Kaczorowski--Perelli--Pintz \cite{KPP93}) \lit. The parity-sensitive version exists
-as well: $\Lambda(n)\mu(n+h)$, the quantity in Murty--Vatwani's hypothesis, cancels for almost all $h\le H$ once $H$ is a
-$H\ge(\log x)^{1+\varepsilon}$ (Lichtman--Teräväinen \cite{LT22}) \lit. Behind all of these stand the
-Matomäki--Radziwi\l\l{} theorem on multiplicative functions in short intervals and its averaged Chowla corollary
+as well: $\Lambda(n)\mu(n+h)$, the quantity in Murty--Vatwani's hypothesis, cancels for almost all $h\le H$ once
+$H\ge(\log x)^{1+\varepsilon}$ (Lichtman--Teräväinen \cite{LT22}) \lit. Behind the unconditional results of this
+kind stand the Matomäki--Radziwi\l\l{} theorem on multiplicative functions in short intervals and its averaged Chowla corollary
 \cite{MR16,MRT15} \lit. Figure~\ref{fig:bars} shows what that means: these methods see the landscape of bars, not a
 single bar.
 
@@ -671,7 +672,7 @@ In Bombieri's idealised setting (plain sieve information at every level below $x
 \cite{RJB} locates the threshold for $D$ between two bounds (Figure~\ref{fig:twisted}):
 \begin{itemize}
 \item \textbf{Global cancellation alone, $D=1$, does not force primes.} A sequence that equals Selberg's
-$1+\lambda(n)$ on integers without small prime factors, with a small correction $-\beta\lambda(n)$ on the others,
+$1+\lambda(n)$ on integers without small prime factors, with weight $1-\beta\lambda(n)$ on the others,
 keeps all sieve data, has $\sum a_n\mu(n)$ as small as for the integers, and vanishes on every large prime. This
 answers the case $k=1$ (the prime sum $\sum a_n\Lambda(n)$) of a question Ford left open in 2005 \cite{Fo05}; we found
 no earlier answer in the literature citing Ford's paper \here.
@@ -681,16 +682,19 @@ among integers whose least prime factor is just below $x^{1/\log\log x}$ \here.
 parametrisation together with the fundamental lemma, following the mechanism of Murty and Vatwani \cite{MV17} \here.
 \end{itemize}
 Beyond Bombieri's setting the same holds at every fixed level: if $0\le a_n\le C$ has sieve data to level $x^\nu$
-and M\"obius cancellation in progressions up to $x^\alpha$ (both with a log-power saving), and $\nu+\alpha>1$, then the
-sequence has the expected primes \here. The proof is the hyperbola method: split $\Lambda=\mu*\log$ at a divisor of size
-$x^\theta$ with $1-\alpha<\theta<\nu$; the sieve data handle the small divisors and the twisted data the long M\"obius
-range. The argument was suggested by Gemini (Google) in a discussion with the author and checked here; it answers the
-prime case of the case $\alpha+\nu>1$ that Ford left open \cite{Fo05}, and it is very likely known to experts. Murty and
-Vatwani's theorem has the same shape for twins, with $x^{\theta}$ for the primes and $x^{1-\theta}$ for the twisted
-part. The converse --- a prime-free sequence with $\nu+\alpha<1$ at a fixed $\nu$ --- is open (\S\ref{sec:frontier}). For
-twin primes, with the primes known only to level about $\sqrt x$, the twisted level would have to be about $\sqrt x$ as
-well, which is of Type~II strength. Extending the known global cancellation of $\mu(p+2)$ to small moduli therefore
-climbs the ladder of \S\ref{sec:crack} but cannot by itself reach twins.
+and M\"obius cancellation of $\mu(n)a_n$ in progressions up to $x^\alpha$ (both with a log-power saving, at every scale),
+and $\nu+\alpha>1$, then the sequence has the expected primes \here. The proof, written out in the accompanying
+repository, is the hyperbola method: restrict to squarefree $n$ (prime powers are negligible), split $\Lambda=\mu*\log$
+at a divisor of size $x^\theta$ with $1-\alpha<\theta<\nu$, let the sieve data handle the small divisors, and on
+squarefree $n$ write $\mu(n/m)=\mu(m)\mu(n)$ so that the twisted data handle the long M\"obius range. The argument
+was suggested by Gemini (Google) in a discussion with the author and checked here; it would answer the prime case of
+the case $\alpha+\nu>1$ that Ford left open \cite{Fo05}, and an expert may well regard it as standard. It also contains
+the third bullet above. A 2026 preprint claims a quantitative form near the line $\nu+\alpha=1$ and a partial converse
+\cite{Aq26} \pre. The converse --- a prime-free sequence with $\nu+\alpha<1$ at a fixed $\nu$ --- is open
+(\S\ref{sec:frontier}). For twin primes, with the primes known only to level about $\sqrt x$, the known argument (Murty
+and Vatwani's) needs the twisted level beyond about $\sqrt x$, which is of Type~II strength; whether less suffices is
+open. Extending the global cancellation of $\mu(p+2)$, claimed in 2026 \pre, to small moduli would climb the ladder of
+\S\ref{sec:crack} but is not known to reach twins.
 
 The levels in between are open. The lesson for the map is that a twisted estimate confined to moduli up to
 $x^{1/(7\log\log x)}$ can be fooled, exactly as global cancellation can, while one reaching a fixed power of $x$ cannot
@@ -744,8 +748,8 @@ the parity-breaking content sits in the hypothesis itself.
 \node[status,anchor=north,align=center,yshift=-3pt] at (JL.south) {our formulation; implies HL if $\partial_z\partial_wF(0,0)>0$};
 
 \end{tikzpicture}
-\caption{\textbf{Routes that would work.} Every solid arrow is a theorem (\lit{}, or \Lean{} where marked); every box is
-open. Dashed arrows are not proved here: in the joint-law route $F$ includes the $\Gamma$ factors, so the twin coefficient
+\caption{\textbf{Routes that would work.} Every solid arrow is a theorem (\lit{}, or \Lean{} where marked); every
+hypothesis box is open. Dashed arrows are not proved here: in the joint-law route $F$ includes the $\Gamma$ factors, so the twin coefficient
 is $\partial_z\partial_wF(0,0)$; passing from a uniform asymptotic to that coefficient is a routine Cauchy-integral
 argument (not formalised), and the open point is that $\partial_z\partial_wF(0,0)>0$ is not forced by the hypothesis.
 The Selmer box does \emph{not} lead to twins: by Helfgott's formula and Dokchitser--Dokchitser (\S\ref{sec:testedall}),
@@ -785,7 +789,7 @@ K0, since a prime has one prime factor. In the refereed literature both signs ar
 shift $-1$ the sign $\mu(p-1)=+1$ infinitely often is claimed in a 2026 AI-generated manuscript \cite{OAIpm1} \pre. (That K0 \emph{or} K0$'$ holds is trivial: there are infinitely many primes, and each
 gives one of the two signs \Lean.) What is known goes further in two directions. Chen's theorem gives $\Omega(p+2)\le2$ for
 infinitely many $p$: infinitely often $p+2$ is prime, or infinitely often it is a product of two primes, and which is
-open \cite{Chen73} \lit\ \Lean. For the shift, Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$
+open \cite{Chen73} \lit\ \LeanH{Chen's theorem}. For the shift, Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$
 \cite{Pin10} \lit. His positivity argument knows how often a tuple member is prime and how often $\lambda=-1$ at an extra
 position, but only separately; it concludes that \emph{some} member works. Prescribing the member \emph{within this argument} would need a
 sieve level above $1$, beyond even Elliott--Halberstam \here.
@@ -827,7 +831,7 @@ rate for $\sum_{p\le x}\mu(p+2)$.
 \end{itemize}
 Both papers carry AI-assistance statements. Since $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$, either claim would give K0
 and K0$'$ (Figure~\ref{fig:ladder}); for Lichtman's rate this also uses that $p+2$ is squarefree for a positive
-proportion of $p$ (Mirsky). We treat them as claims. Their mechanism fits the map (\S\ref{sec:cell}): restrict to
+proportion of $p$ (Mirsky \cite{Mir49}). We treat them as claims. Their mechanism fits the map (\S\ref{sec:cell}): restrict to
 $p+2$ with a few prime factors in a medium window, and the forced factor $a$ acts as a \emph{second variable}, which
 makes a bilinear (Type~II) estimate possible.
 
@@ -843,7 +847,7 @@ branch; the twins branch begins exactly where the manufactured variable ends.
 \paragraph{Why global cancellation is not enough.} Even the full cancellation branch, granted, does not give twins by
 sieve reasoning. Take a model sequence $b_n$ with the local densities of $\Lambda(n-2)$ and put Selberg's weight
 $1+\lambda(n)$ on its integers without small prime factors and a small compensation $-\beta\lambda(n)$ on the others
-(the construction of \cite{RJB}, transferred to the twin densities). The result has the Type~I data that
+(the construction of \cite{RJB}, transferred to the twin densities; written out in the accompanying repository). The result has the Type~I data that
 Elliott--Halberstam predicts for $p+2$, at every level below $x$; it has $\sum a_n\mu(n)\ll x(\log x)^{-B}$, stronger than
 any of the 2026 rates; and it vanishes on every large prime --- in the model, no twins \here. So a cancellation statement for
 $\mu(p+2)$ must come with equidistribution in progressions (Murty--Vatwani), or with a non-sieve argument, before it can
@@ -957,18 +961,19 @@ cost as much as the original problem \heur. The picture is exact; it is not yet 
 
 \subsection{Non-sieve observables}\label{sec:nonsieve}
 Some ideas do not reweight divisibility data but bring in a new observable. Table~\ref{tab:nonsieve} lists four, each
-with what it can detect and where it stops. None of them separates $\Omega(p+2)=1$ from $\Omega(p+2)=3,5,\dots$; at best
-they reach a rung of the ladder (\S\ref{sec:crack}).
+with what it can detect and where it stops. The first two do not separate $\Omega(p+2)=1$ from $\Omega(p+2)=3,5,\dots$
+and reach at best a rung of the ladder (\S\ref{sec:crack}); the last two would reach twins only if their obstruction
+were overcome.
 
 \begin{table}[!htbp]\small
 \caption{\textbf{Four non-sieve observables} (from an outside discussion; assessed here). ``Furthest rung'' assumes
 the obstruction were overcome.}\label{tab:nonsieve}
-\begin{tabular}{p{2.9cm}p{3.6cm}p{4.3cm}p{2.0cm}}\toprule
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.0cm}}\toprule
 observable & what it detects & obstruction & furthest rung\\\midrule
-central values $L(E_{p+1},\tfrac12)$, $M_E(t)=t^2-1$ & vanish when the root number is $-1$, i.e.\ a sign of $\lambda(p+2)$ up to local factors \lit & conductor $\gg p^2$ for a family of about $x/\log x$ members; no smooth variable \heur & K0 or K0$'$\\
+central values $L(E_{p+1},\tfrac12)$, $M_E(t)=t^2-1$ & vanish when the root number is $-1$, i.e.\ a sign of $\lambda(p+2)$ up to local factors (Helfgott \pre; Dokchitser--Dokchitser \lit) & conductor $\gg p^2$ for a family of about $x/\log x$ members; no smooth variable \heur & K0 or K0$'$\\
 $p$-derivations, $\Lambda$-rings & exact product rule \Lean & not additive, so the shift $+2$ is not invisible \Lean; each $\delta_p$ sees one prime \heur & none known\\
 higher-rank spectral methods into Harman / Ford--Maynard & bilinear sums with smooth or well-factorable variables \lit & the critical piece of (B) has no smooth variable (\S\ref{sec:typeII}) & twins (via Type~II)\\
-M\"obius-twisted level dial & primes once the ordinary and twisted levels sum to $1$ \heur & twisted level about $\sqrt x$ needed unconditionally & twins (with Type~II strength)\\
+M\"obius-twisted level dial & primes once the ordinary and twisted levels exceed $1$ \here & the known route needs twisted level beyond about $\sqrt x$ unconditionally & twins (with Type~II strength)\\
 \bottomrule\end{tabular}
 \end{table}
 
@@ -977,9 +982,9 @@ function does not pretend to be any \emph{fixed} $\chi(n)n^{it}$; this is uncond
 for Dirichlet $L$-functions \lit. What GRH (or the claimed exclusion of Siegel zeros) rules out is different: a
 \emph{moving} sequence of real characters $\chi_q$, $q=q(x)\to\infty$, with $\chi_q(p)=-1$ for almost all $p\le x$ ---
 the scenario in which Heath-Brown's twin-prime theorem applies \lit. It is orthogonal to
-$e(\alpha n)$ (Davenport) and to nilsequences (Green--Tao) \lit, and in general (Sarnak's conjecture) believed orthogonal to
+$e(\alpha n)$ (Davenport \cite{Dav37}) and to nilsequences (Green--Tao \cite{GT12}) \lit, and in general (Sarnak's conjecture) believed orthogonal to
 every low-complexity sequence. None of this is what twin primes need. They need $\lambda$ tested against its \emph{own}
-shift on the primes, $\Lambda(n)\lambda(n+2)$: a self-coupling on a sparse set, which is exactly Murty--Vatwani's
+shift on the primes, $\Lambda(n)\lambda(n+2)$: a self-coupling on a sparse set, which (with $\mu$ in place of $\lambda$) is Murty--Vatwani's
 hypothesis in its progression-uniform form.
 
 \subsection{Other ideas, and what the failures have in common}\label{sec:tried}
@@ -994,9 +999,9 @@ each one marks a place where the wall is.
 \toprule
 idea & verdict & why, in plain words \\
 \midrule
-keep all of $\Omega$, not just its parity & dead \Lean & the complex phases $e^{i\theta\Omega}$ contain exactly the table of Fig.~\ref{fig:checker}; no new information \\
+keep all of $\Omega$, not just its parity & dead \Lean\ \here & the complex phases $e^{i\theta\Omega}$ contain exactly the table of Fig.~\ref{fig:checker}; no new information \\
 continue analytically from where the sieve sees & dead \here & truth and fake agree there and differ only in the coefficient we want \\
-add finitely many extra sign facts & dead \lit & below full level the set of sequences a sieve can't tell from the primes is infinite-dimensional (Ford--Maynard) \\
+add finitely many extra sign facts & dead \lit & below full level the set of sequences a sieve can't tell from the primes is infinite-dimensional (Ford 2005; Ford--Maynard, preprint) \\
 shrink the averaging window under GRH & dead \lit & these arguments fail below about $\log x$; about $\sqrt H$ exceptional shifts remain \\
 dilations, tilted entropy decrement & dead \here & each dilation costs a factor $|zw|$ at the twin corner \\
 a ``hidden layer'': number rings & dead for pairs \here & sizes (norms) multiply, so a prime pair is always two prime objects \\
@@ -1005,7 +1010,7 @@ $\lambda$ locally like a character & refuted \num & $\lambda$ looked like the ch
 L-functions indexed by the shift & no object \heur & no family of L-functions whose members are indexed by $h$ is known \\
 Selmer statistics & dead \lit & moments are parity-blind; Markov chains count primes mod $2$ \\
 Lee--Yang zeros & reformulation \here & the only product structure available is the sieve's own \\
-a trinity instead of a parity & answered \Lean & only $-1$ lands on a pole of $\Gamma$ \\
+a trinity instead of a parity & answered \Lean\ \here & only $-1$ lands on a pole of $\Gamma$ \\
 physical analogies (topological indices, supersymmetry, diffraction) & no method \heur & each reduces to an Euler product, a continuous family (function fields only), or positivity \\
 digit polynomials & closed at tested scale & the derivative exists, but in our tests carries left no multiplicative information \num \\
 Fermat's test at the shift, $(p+2)\mid2^{p+1}-1$ & no estimate \heur & the fake fails it, but no method handles $2^{p+1}$ mod $p+2$ without factoring \\
@@ -1049,7 +1054,7 @@ argument that converts it into twins, or a proof that none exists in a precise m
 suffices and at level $x^{1/(7\log\log x)}$ does not \cite{RJB}. Where between these does the threshold lie
 (\S\ref{sec:twisted})?
 \item \textbf{A derivative over $\mathbb Z$.} Over $\mathbb F_q[T]$ the parity-breaking step is a shift-invariant
-derivative (\S\ref{sec:ff}). Over $\mathbb Z$ no map respects both addition and multiplication exactly. Is there a
+derivative (\S\ref{sec:ff}). Over $\mathbb Z$ no nonzero additive map obeys the Leibniz rule. Is there a
 substitute of another kind (not a map $\mathbb Z\to\mathbb Z$; e.g.\ from $\Lambda$-rings) that gives a fixed-shift
 identity for $\mu$?
 \item \textbf{The complementary-level converse.} For fixed $\nu<1$ and $\alpha<1-\nu$, is there a sequence
@@ -1079,8 +1084,9 @@ the wall.
 \section{Disclosure of AI use}\label{sec:how}
 %======================================================================
 
-This paper was prepared with extensive use of an AI system (Anthropic Claude) for derivations, code, numerics, formal
-proofs and drafting, under the author's direction. Every number comes from a script, every formal statement is a Lean
+This paper was prepared with extensive use of AI systems (chiefly Anthropic Claude) for derivations, code, numerics,
+formal proofs and drafting, under the author's direction. Outside reviews came from Google Gemini and OpenAI systems;
+the hyperbola argument of \S\ref{sec:twisted} was suggested by Gemini. Every number comes from a script, every formal statement is a Lean
 theorem on the standard axioms, and the code, data and Lean sources are in the accompanying repository. We did not need
 RH or GRH anywhere; where they appear, the statement is the classical conditional one. The paper proves nothing about twin
 primes; its aim is to locate each wall precisely and to record what was tried.
@@ -1117,7 +1123,8 @@ prescribed ranges (the bulk), and the integers without one form the exceptional 
 \item[Pellet's formula, derivation.] Over $\mathbb F_q[T]$, $\mu(f)$ is a character of the discriminant of $f$; a
 derivation is a map obeying the product rule, like $d/dT$.
 \item[Root number, Selmer group.] The sign in the functional equation of an elliptic curve's $L$-function; a computable group
-whose rank bounds the number of independent rational points, with the same parity as the root number.
+whose rank bounds the number of independent rational points; for the $2^\infty$-Selmer rank, its parity equals the root
+number (Dokchitser--Dokchitser).
 \item[Lee--Yang zeros, fugacity.] Complex zeros of a partition function; the fugacity is the weight per particle, here $z$.
 \end{description}}
 

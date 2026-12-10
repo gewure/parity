@@ -202,3 +202,15 @@ Corrections to the brief, recorded in the assessment:
 - "automorphy rigidity" overstates the case (Deshouillers–Iwaniec / BFI allow arbitrary coefficients in some
   variables);
 - multiplicative neutrality is unconditional, not GRH.
+
+## 2026-12-11 — final referee applied; version 1
+
+Fixes from the final referee: B38. Date line: "Version 1, 11 December 2026"; 30 pages.
+
+Not applied (expository; deferred to v2):
+- the larger cuts (zeros section to one paragraph, merging Figs. 2–3, the Selmer figure to one sentence);
+- stating Murty–Vatwani once only;
+- the sources-check items of GAP 8. These were checked in A30 on 10 Dec, except KPP's exception count, which A30
+  confirmed (Corollary, p. 276).
+
+Tag `map-v1` follows.
