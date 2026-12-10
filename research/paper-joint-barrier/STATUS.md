@@ -153,3 +153,11 @@ Consequences for the published paper (Zenodo v1):
   stronger error assumption (log-power savings against Proposition B's o(x/log x)).
 
 Reported to Reichardt, who decides on a Zenodo v2.
+
+## 2026-12-11 — decision: no v2 (Reichardt)
+
+Reichardt: leave the paper alone; material corrections only. The remark "remains open" describes the state of the
+literature and is still accurate: Theorem C is unpublished and has been read only by an AI referee. So no correction
+is needed. Theorem C stays in the repository and the map. Its natural home is a sequel paper, together with the
+converse (ROADMAP §2.39), if that work succeeds. Revisit only if an expert asks for it, or if the remark is shown to
+mislead.
