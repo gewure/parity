@@ -1838,6 +1838,34 @@ turned into twins by sieve methods. The λ-version (K1 of §2.32, Σ_p λ(p+2) =
 (choose β to cancel the λ-sum instead), but this is not written out. It has to come with
 progression information to a fixed power level, or with an argument that is not sieve-theoretic.
 
+### 2.39 Outside vectors and the complementary-level converse (10 Dec)
+
+*`explore/candidates/physics-vectors.md`; Gemini brief in `inputs/`. Directed by Reichardt.*
+
+Four "physical" vectors were assessed:
+- central L-values, which reach at most a K-rung;
+- p-derivations, which hit an exact no-go triangle [Lean `Derivations.lean`];
+- spectral methods, which are the Type II row;
+- the twisted-level dial, which is ours.
+
+None is a twin route. The organising frame that survives is the **complementary-level pattern** [heur]: primes are
+forced when the ordinary level and the twisted level sum to 1 (Murty–Vatwani, Proposition B, Ford's open case,
+Aquila's claim). Unconditionally the primes have level ≈ ½, so a twisted estimate for μ(p+2) must reach about √x,
+which is Type II strength.
+
+**Scouting of the converse** (fixed ν < 1, α < 1 − ν: R(ν) + H(x^α) + no primes?), our analysis, sketch:
+- The prime deficit lies on the fibre m = 1 of n = p·m.
+- It must be compensated on n = p·m with m < x^{1−ν}. For ν > ½ every such m is itself a modulus d ≤ x^ν.
+- Möbius inversion then forces the compensation F(m) to satisfy Σ_d τ(d)|S(d)| ≥ π(x), while Σ_d|S(d)| ≪ x(log x)^{−B}.
+  So the compensation must sit on m with many divisors. This is possible in principle (Ford's Theorem 1 does
+  something of the kind) but delicate.
+- Our rough-Selberg counterweight does not work at a fixed level. Φ_λ(T, T^{1/v}) has size about T·e^{−v log v} with
+  v fixed, which does not beat every power of log x.
+
+So the converse needs a new construction. This is open, it is the natural sequel to the Zenodo paper, and it is not
+started. Ford's own remark (Theorem 1 sequences satisfy Hooley's condition for α < 1 − ν) would give it if it held
+at d = 1. It does not, as printed (A27/A28). Repairing that remark is the first thing to try.
+
 ## 3. The routes
 
 Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.
