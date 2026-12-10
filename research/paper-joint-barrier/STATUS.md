@@ -118,3 +118,10 @@ deposited revision are not yet recorded here: ask him. From now on the paper is 
 reopened only for a fatal proof issue, a substantial gap, a novelty problem or a material problem with the published
 claims (Reichardt, and Astra's ticket `inputs/2026-12-10-astra-map-ticket.md`). Revisions 7–8 (Theorem A″,
 Proposition B′) are in the repository. Whether they are in the deposit depends on the revision deposited.
+
+## 2026-12-10 — novelty spot-check against the OpenAI manuscript collection (maintenance)
+
+github.com/openai/math CONTENTS.md (sha256 360b1182…, 373 result-family headers) was searched for "asymptotic sieve",
+"Bombieri", "Ford", "Hooley", "parity problem", "sieve" and "Möbius cancellation". No family addresses Ford's
+question, Hooley's condition or Bombieri's asymptotic sieve. Nearest are family 007 (ordinary two-point Chowla) and
+family 011 (μ(p − 1) = 1 i.o.), which do not touch it. No change to the published paper.

@@ -117,6 +117,13 @@ as breaking the barrier, F4; route A is now the goal route):
   not verified by this repository. No "RH is refereed / peer-reviewed" (machine-checked and Lean-FRO-certified, per
   A8; no paper); no "ERH" or GRH beyond Dirichlet L-functions from it; no twin-prime consequence of RH or GRH.
 - No "first formalised parity barrier" as a claim: A8 found none, which is a model search.
+- The 2026 OpenAI manuscripts (github.com/openai/math) are unrefereed AI output, and are cited only as [preprint]:
+  - ordinary two-point Chowla (family 007);
+  - μ(p − 1) = 1 i.o. (011);
+  - uniform exclusion of Landau–Siegel zeros, with human accounts by Banks arXiv:2610.15483 and Kerr arXiv:2610.21099;
+  - a zero-free half-plane Re s > 11/12.
+  Never "known". None claims twins, Goldbach or a parity break at the fixed shift 2 (A29, and the session's search of
+  CONTENTS.md, 10 Dec). If the Siegel-zero claim stands, Heath-Brown's route to twins is empty.
 - No novelty claim for Theorem A / A′ of paper-joint-barrier until A27's gaps are closed: Opera de Cribro's chapter on
   the asymptotic sieve, Friedlander 2006 (LNM 1891), a MathSciNet cited-by list, Ramaré 2010. No "sharp threshold" for
   Hooley's level: only x^{1/(7 log log x)} (no) and fixed x^α (yes) are proved. No transfer of the "no" rows to
