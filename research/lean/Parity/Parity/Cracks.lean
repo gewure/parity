@@ -136,8 +136,8 @@ open scoped ArithmeticFunction.Omega
 not formalised, taken as a hypothesis). -/
 def hyp_chen : Prop := Set.Infinite {p : ℕ | p.Prime ∧ Ω (p + 2) ≤ 2}
 
-/-- **Chen gives the disjunction K0 ∨ K0′**: `p + 2` is a prime (`λ = −1`) or has exactly two prime factors (`λ = +1`)
-infinitely often; deciding *which* is the open part. -/
+/-- `hyp_chen ⇒ K0 ∨ K0′`. WARNING (B37): the conclusion is TRIVIAL, see `K0_or_K0'` below (no hypothesis needed).
+Kept for the record; the content of Chen's theorem is `chen_imp_prime_or_semiprime`. -/
 theorem chen_imp_K0_or_K0' (h : hyp_chen) : K0 ∨ K0' := by
   by_contra hne
   push Not at hne
@@ -154,5 +154,38 @@ theorem chen_imp_K0_or_K0' (h : hyp_chen) : K0 ∨ K0' := by
     · left; exact ⟨hpP, by rw [hl]; norm_num⟩
     · right; exact ⟨hpP, by rw [hl]; norm_num⟩
   exact h ((Set.not_infinite.mp h0).union (Set.not_infinite.mp h1) |>.subset hsub)
+
+/-- **`K0 ∨ K0′` is trivial** (B37): there are infinitely many primes, and `λ(p+2) = ±1` for each, so one sign
+occurs infinitely often. No sieve input is involved. -/
+theorem K0_or_K0' : K0 ∨ K0' := by
+  by_contra hne
+  push Not at hne
+  obtain ⟨h0, h1⟩ := hne
+  have hsub : {p : ℕ | p.Prime} ⊆
+      {p : ℕ | p.Prime ∧ liouville (p + 2) = -1} ∪ {p : ℕ | p.Prime ∧ liouville (p + 2) = 1} := by
+    intro p hp
+    have hl : liouville (p + 2) = (-1) ^ Ω (p + 2) := liouville_apply (by omega)
+    rcases neg_one_pow_eq_or ℤ (Ω (p + 2)) with h | h
+    · right; exact ⟨hp, by rw [hl, h]⟩
+    · left; exact ⟨hp, by rw [hl, h]⟩
+  exact Nat.infinite_setOf_prime ((Set.not_infinite.mp h0).union (Set.not_infinite.mp h1) |>.subset hsub)
+
+/-- **What Chen's theorem actually gives**: infinitely often `p + 2` is prime, or infinitely often it is a product of
+exactly two primes (counted with multiplicity); which alternative holds is open. -/
+theorem chen_imp_prime_or_semiprime (h : hyp_chen) :
+    Set.Infinite {p : ℕ | p.Prime ∧ Ω (p + 2) = 1} ∨ Set.Infinite {p : ℕ | p.Prime ∧ Ω (p + 2) = 2} := by
+  by_contra hne
+  push Not at hne
+  obtain ⟨h0, h1⟩ := hne
+  have hsub : {p : ℕ | p.Prime ∧ Ω (p + 2) ≤ 2} ⊆
+      {p : ℕ | p.Prime ∧ Ω (p + 2) = 1} ∪ {p : ℕ | p.Prime ∧ Ω (p + 2) = 2} := by
+    intro p hp
+    obtain ⟨hpP, hΩ⟩ := hp
+    have hpos : Ω (p + 2) ≠ 0 := by
+      rw [Ne, cardFactors_eq_zero_iff_eq_zero_or_one]; omega
+    rcases (show Ω (p + 2) = 1 ∨ Ω (p + 2) = 2 by omega) with hk | hk
+    · left; exact ⟨hpP, hk⟩
+    · right; exact ⟨hpP, hk⟩
+  exact h ((h0.union h1).subset hsub)
 
 end Parity

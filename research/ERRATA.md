@@ -330,3 +330,13 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 >
 > **Found by:** assessment and A29, both re-checked in session (OpenAI collection CONTENTS.md, sha256 360b1182…; arXiv
 > abstracts of Banks and Kerr). **Applied:** paper-map, step 1.
+
+> **B37.** (10 Dec 2026; paper-map §6.4 and Fig. ladder, App. B; lean/STATUS; Cracks.lean docstring; since 8 Dec)
+> The text said "Chen's theorem gives Ω(p+2) ≤ 2 i.o., so K0 or K0′ holds, without deciding which". The disjunction
+> K0 ∨ K0′ is **trivial**: there are infinitely many primes and λ(p+2) = ±1 for each, so one sign occurs i.o. The Lean
+> theorem `chen_imp_K0_or_K0'` is true but its hypothesis is idle. What Chen actually gives is "twins i.o. or
+> p+2 = q₁q₂ i.o.". New Lean theorems: `K0_or_K0'` (no hypothesis) and `chen_imp_prime_or_semiprime`. The same
+> referee also found: a solid Selmer → K1 arrow (now dashed, an outline, with the family defined); "only Siegel zeros
+> or function fields reach the cell" (it ignored the open hypotheses); inconsistent labels for the companion-paper
+> results; σ(m) − m − 1 < √m failing at m = 1; and several heuristics written as necessities. **Found by:** fresh
+> referee of paper-map at 18f6b19 (`reviews/2026-12-10-paper-map-referee-18f6b19.md`). **Applied:** yes.

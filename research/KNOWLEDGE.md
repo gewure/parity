@@ -640,6 +640,13 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > (the paper's theorem and threshold table), never from memory or a chat summary. Then grep the target for the known
 > overclaim phrasing ("must reach", "has to see", "only", "cannot go further"). `[transferable]`
 
+> **F23.** (10 Dec; standing since 8 Dec) "Chen gives K0 or K0′" was presented as a nontrivial known result, in the
+> ladder figure, in a Lean theorem and in the frontier list. It is trivial: infinitely many primes, each with
+> λ(p+2) = ±1. Three AI readers and a Lean statement check passed over it, because the Lean statement matched the
+> informal one. Both were vacuous in content. Found by a fresh referee on 10 Dec. **RULE:** for every implication
+> "known theorem ⇒ statement", first ask whether the statement follows with the hypothesis deleted. A statement check
+> must ask "is the hypothesis used?" as well as "does it match?". `[transferable]`
+
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
 budget before the run; no verdict where no budget exists; never `pkill -f` a pattern in the issuing

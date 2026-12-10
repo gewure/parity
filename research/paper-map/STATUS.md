@@ -149,3 +149,36 @@ Still to do:
 - **Assessor item 6 declined** (splitting [lit] by reading level inside the PDF). Reichardt asked on 8 Dec that the PDF
   carry no reading-status disclosures. Reading levels stay in `data/refs-verification.md`. Instead, the precise
   constants are being checked at their sources (A30).
+
+## 2026-12-10 — referee at 18f6b19 applied
+
+Fatal findings fixed:
+- F1: Chen disjunction trivial (B37, F23); Lean `K0_or_K0'`, `chen_imp_prime_or_semiprime`.
+- F2: Selmer arrow is now dashed, an outline, with the family defined.
+- F3: the cell caption now covers the conditional routes.
+- F4: the companion-paper results carry one label, [here], citing [RJB].
+- F5: σ-test m ≥ 2.
+
+Gaps applied:
+- the abstract is hedged ("proved on paper, not yet refereed");
+- frontier item 3 downgraded to "expected";
+- Ford's k defined, with a novelty sentence;
+- FM24 and Helfgott 2004 marked [preprint];
+- quadric-reduction label made consistent;
+- "where it stops" heuristics labelled [heur];
+- Pintz necessity restricted to his argument;
+- Lichtman + Mirsky;
+- Lean label at the twin barrier lists both hypotheses;
+- Pellet and Jentzsch–Szegő marked [heur];
+- "EH-type" changed to "BV-type";
+- the "Two cautions" duplication cut;
+- date updated.
+
+Not yet done:
+- the remaining repetition cuts (MV, threshold);
+- moving the label legend and roadmap before §1's figures;
+- moving digits to §7;
+- a matrix row for twisted information;
+- Table 1 status labels;
+- citations for Swinnerton-Dyer, Kane, KMR, Hooley, Titchmarsh;
+- Fig. 18's x mismatch and Fig. 7's colorbar.

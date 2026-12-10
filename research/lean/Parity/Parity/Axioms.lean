@@ -80,6 +80,8 @@ import Parity.TwoScale
 #print axioms Parity.K1_imp_K0_and_K0'
 #print axioms Parity.sum_liouville_multiples
 #print axioms Parity.chen_imp_K0_or_K0'
+#print axioms Parity.K0_or_K0'
+#print axioms Parity.chen_imp_prime_or_semiprime
 #print axioms Parity.twoScale_bounds
 #print axioms Parity.twoScale_prime
 #print axioms Parity.twoScale_sign_sum
