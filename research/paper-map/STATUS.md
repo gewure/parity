@@ -137,3 +137,15 @@ Still to do:
 - step 3 (structure): the narrative problem → mechanism → landscape → boundary → routes → tested → frontier; the
   empty cell redone on two axes, with both empty cells shown; Fig. cell invariant; requirement-matrix fixes; Table 1
   cleanup.
+
+## 2026-12-10 — steps 3a–3b
+
+- Empty-cell figure: the axes are now free variables × total degree. The one-variable case of Schinzel's H is marked
+  classical [lit]; the sorting by source of bilinear structure is [here].
+- Restructure: problem → mechanism (§1–3) → what is known (§4, with function fields) → kinds of information (§5) →
+  what would suffice (§6: Type II, twisted, routes, ladder) → what we tested (§7: Selmer, zeros, other ideas) → open
+  frontier (§8: six numbered questions + checklist). New abstract.
+- F22: "must reach x^α" overclaims had crept back in and are removed.
+- **Assessor item 6 declined** (splitting [lit] by reading level inside the PDF). Reichardt asked on 8 Dec that the PDF
+  carry no reading-status disclosures. Reading levels stay in `data/refs-verification.md`. Instead, the precise
+  constants are being checked at their sources (A30).

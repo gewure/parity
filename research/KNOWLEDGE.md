@@ -633,6 +633,13 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > the second adversarial reader (B32) and by the session. **RULE:** a parity criterion is always a comparison with the
 > model sequence (1 or the expected density). Before writing one, evaluate it on a ≡ 1. `[transferable]`
 
+> **F22.** (10 Dec) The sentence "Möbius-twisted information must reach a fixed power of x" was removed from the Ford
+> paper on 9 Dec (B34). It came back the next day in the map paper's new abstract, its §twisted, a figure title and
+> §crack. It had been copied from the session's own summary, not from the corrected paper. Found by the session on
+> re-reading. **RULE:** when a result is carried into another document, copy its statement from the corrected source
+> (the paper's theorem and threshold table), never from memory or a chat summary. Then grep the target for the known
+> overclaim phrasing ("must reach", "has to see", "only", "cannot go further"). `[transferable]`
+
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
 budget before the run; no verdict where no budget exists; never `pkill -f` a pattern in the issuing
