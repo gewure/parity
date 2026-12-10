@@ -1867,7 +1867,14 @@ non-squarefree n.
 - Our rough-Selberg counterweight does not work at a fixed level. Φ_λ(T, T^{1/v}) has size about T·e^{−v log v} with
   v fixed, which does not beat every power of log x.
 
-So the converse needs a new construction. This is open, it is the natural sequel to the Zenodo paper, and it is not
+**Update (11 Dec): converse closed for us** (`explore/complementary-level/converse.md`):
+- The single-prime ansatz a = 1 + λ(1 − M) removes all primes at height 2 iff a knapsack LP has value ≥ 1. This holds
+  whenever ν + α ≤ ½. Near the line it removes only a fraction.
+- An unrefereed preprint [Aq26] claims stronger constructions (height < 2 for α < 0.13 at ν = ½) and the impossibility
+  of complete removal near the line at bounded height.
+- Nothing of ours is new here; no paper.
+
+Earlier scouting (kept): so the converse needs a new construction. This is open, it is the natural sequel to the Zenodo paper, and it is not
 started. Ford's own remark (Theorem 1 sequences satisfy Hooley's condition for α < 1 − ν) would give it if it held
 at d = 1. It does not, as printed (A27/A28). Repairing that remark is the first thing to try.
 
