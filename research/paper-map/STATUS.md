@@ -182,3 +182,8 @@ Not yet done:
 - Table 1 status labels;
 - citations for Swinnerton-Dyer, Kane, KMR, Hooley, Titchmarsh;
 - Fig. 18's x mismatch and Fig. 7's colorbar.
+
+## 2026-12-10 — repository pushed (external action, requested by Reichardt)
+
+The repository was pushed to https://github.com/gewure/parity.git (branch master, head ec4aa6a), as Reichardt
+requested ("please push"). Zenodo release DOIs are still to come.
