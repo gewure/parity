@@ -13,7 +13,7 @@ checked, including every error that was made.
 
 | result | where | status |
 |---|---|---|
-| **Ford's 2005 question, case k = 1.** A non-negative sequence with sieve data at every level below 1 and strong global Möbius cancellation can contain no primes. A two-scale version also passes Hooley's condition up to x^{1/(7 log log x)}. At a fixed level x^α, the condition forces primes (Bombieri regime). | `research/paper-joint-barrier/` | published on Zenodo (see `CITATION.cff`); proofs on paper; the exact identities in Lean |
+| **Ford's 2005 question, case k = 1.** A non-negative sequence with sieve data at every level below 1 and strong global Möbius cancellation can contain no primes. A two-scale version also passes Hooley's condition up to x^{1/(7 log log x)}. At a fixed level x^α, the condition forces primes (Bombieri regime). | `research/paper-joint-barrier/` | published on Zenodo, [doi:10.5281/zenodo.25068921](https://doi.org/10.5281/zenodo.25068921); proofs on paper; the exact identities in Lean |
 | **A map of the parity barrier.** The mechanism; what is known; where each kind of information stops; what would suffice, including the unrefereed 2026 claims, which are labelled as such; what we tested; open questions. | `research/paper-map/` (paper), `research/map/` (Markdown map and web page) | draft, revised after several referee readings; versioned |
 | **Averages over the shift of a two-parameter singular series.** | `research/paper-S2/` | draft note |
 | **An abstract twin analogue.** Global cancellation of μ(p+2), even with sieve data at every level, does not give twins by sieve reasoning. | `research/explore/twin-shadow/` | proved on paper; read by one AI referee |

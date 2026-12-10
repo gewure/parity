@@ -133,3 +133,9 @@ primes at level x^θ(log x)^C, and the twisted hypothesis is equidistribution re
 coprime to q. The paper's Remark "Status and credit" says "at level x^θ" and "a Möbius-twisted analogue". That is
 imprecise, but it does not affect any statement of the paper. No change to the published version. Fix it if there is
 ever a v2.
+
+## 2026-12-11 — Zenodo identifiers (from Reichardt)
+
+Record: https://zenodo.org/records/25068922 ; DOI: https://doi.org/10.5281/zenodo.25068921 (as given; 25068921 is
+presumably the concept DOI and 25068922 the version record). Entered in CITATION.cff, the README and the map paper's
+bibliography.

@@ -29,4 +29,5 @@ references:
     year: 2026
     publisher:
       name: Zenodo
-    # doi: 10.5281/zenodo.XXXXXXX   # TODO: DOI of the published paper
+    doi: 10.5281/zenodo.25068921
+    url: "https://zenodo.org/records/25068922"
