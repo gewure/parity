@@ -221,4 +221,21 @@ theorem twoScale_eq_one_of_small_prime_dvd {y₁ y₂ : ℕ} (hy : y₂ ≤ y₁
   unfold twoScale
   simp [h1, h2]
 
+/-- Theorem C, step 1 (explore/complementary-level): for `m ∣ n`, `μ(n)² μ(n/m) = μ(m) μ(n)`. -/
+theorem moebius_sq_mul_div {m n : ℕ} (hmn : m ∣ n) (hn : n ≠ 0) :
+    (μ n : ℤ) ^ 2 * μ (n / m) = μ m * μ n := by
+  obtain ⟨k, rfl⟩ := hmn
+  have hm : m ≠ 0 := by rintro rfl; simp at hn
+  have hk : k ≠ 0 := by rintro rfl; simp at hn
+  rw [Nat.mul_div_cancel_left k (Nat.pos_of_ne_zero hm)]
+  by_cases hsq : Squarefree (m * k)
+  · have hcop : Nat.Coprime m k := Nat.coprime_of_squarefree_mul hsq
+    rw [ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hcop]
+    have hmsq : Squarefree m := hsq.of_mul_left
+    have hksq : Squarefree k := hsq.of_mul_right
+    have hk1 : (μ k : ℤ) ^ 2 = 1 := by
+      rw [moebius_apply_of_squarefree hksq, ← pow_mul, mul_comm, pow_mul]; norm_num
+    linear_combination ((μ m : ℤ) ^ 2 * (μ k : ℤ)) * hk1
+  · rw [moebius_eq_zero_of_not_squarefree hsq]; ring
+
 end Parity
