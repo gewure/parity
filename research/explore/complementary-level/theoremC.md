@@ -119,3 +119,15 @@ Not applied:
 - the reader's claim that k ≥ 2 follows with O(x(log x)^{k−2}) loss. We doubt it (see "Points to check").
 
 Unused hypothesis: a_n ≥ 0. Boundedness, 0 ≤ a_n ≤ C, is used; Ford's question does not require it.
+
+## Novelty (2026-12-11, A31)
+
+There are earlier theorems of the same "two levels sum to more than 1" shape, for specific sequences:
+- Pan, Chinese Ann. Math. 3 (1982) 555–560, for Goldbach (title only);
+- Murty–Vatwani 2017, for twins: EH for primes at x^θ plus twisted equidistribution at x^{1−θ};
+- Huang–Li, arXiv:2005.03811, for Goldbach.
+
+Theorem C is the version for general bounded sequences in Ford's abstract setting, with one fixed ν. It generalises
+their mechanism; it is not independent of it. Together with "probably easy for an expert" (the first reading), this
+settles the status: a clean observation, not a new idea. Theorem C may be cited only as "the abstract form of the
+Pan/Murty–Vatwani/Huang–Li mechanism".

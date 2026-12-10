@@ -1878,6 +1878,24 @@ Earlier scouting (kept): so the converse needs a new construction. This is open,
 started. Ford's own remark (Theorem 1 sequences satisfy Hooley's condition for α < 1 − ν) would give it if it held
 at d = 1. It does not, as printed (A27/A28). Repairing that remark is the first thing to try.
 
+### 2.40 The 2026 methods do not shorten the Murty–Vatwani route (11 Dec)
+
+*A31 (`literature-rounds/2026-12-11/A31-2026-methods-level-in-progressions.md`). The papers were read in part; the
+"reach" is the reader's inference.*
+
+- None of LWW26, Lic26 or the OpenAI 007 and 011 manuscripts states any uniformity in the modulus. Internally they
+  use moduli up to (log x)^B (Siegel–Walfisz, characters for μ, major arcs).
+- The limiting step is the Type II estimate over the manufactured medium factor. Its major arcs need μ twisted by
+  characters of conductor q·k, and its savings are powers of log x. A Bombieri–Vinogradov average over q is blocked,
+  because μ(mn+2) does not split along the bilinear variables. The plausible reach is q ≤ (log x)^A.
+- The best saving is about (log x)^{−1/2}. MV and Theorem C need better than (log x)^{−2} per modulus on average.
+- **Consequence.** For twins, the 2026 wave fills a slot (global cancellation) that is neither sufficient (twin
+  shadow) nor reachable at the needed level. The distance to MV runs from a power of log to a power of x. MV's lower
+  bound (b) does not even use the global sum.
+- **Theorem C** is the abstract form of the Pan (1982) / Murty–Vatwani / Huang–Li mechanism: not new.
+- The "least-bad" target, per A31: one global correlation of μ(p+2) with a truncated divisor sum of p + 2 at level
+  x^ϑ. Given EH it is as hard as the twin asymptotic, and no bilinear estimate for it is known. Not pursued.
+
 ## 3. The routes
 
 Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.

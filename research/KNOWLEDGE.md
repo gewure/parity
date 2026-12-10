@@ -653,6 +653,12 @@ the parity barrier (F1; T2 and `selbergGen_eq`).
 > "known theorem ⇒ statement", first ask whether the statement follows with the hypothesis deleted. A statement check
 > must ask "is the hypothesis used?" as well as "does it match?". `[transferable]`
 
+> **F24.** (11 Dec) While adding Pan 1982 to the map bibliography, the session typed a title and a proceedings volume
+> ("A new mean value theorem and its applications", Academic Press 1981) from memory. A31 had recorded only the
+> journal reference, "title only". It was caught before the commit and replaced by what A31 recorded. **RULE:**
+> bibliographic data come from a verified source (Crossref, the paper, a reading report), never from memory. If only
+> a citation in another paper is available, say "as cited in". `[transferable]`
+
 Rules: never delete an entry, never soften one. Errors found by outside readers are marked as such. See
 also `RULES-INHERITED.md` (R1–R40), which apply here verbatim, and leancoop's F1–F5: tolerances from a
 budget before the run; no verdict where no budget exists; never `pkill -f` a pattern in the issuing
