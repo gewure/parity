@@ -157,7 +157,7 @@ statistic that is not linear in the weight, yet is estimable. None was found.
 
 ## Appendix: script (run 9 Dec 2026 in the session scratchpad, 0.9 s)
 
-`/tmp/claude-1000/s/969581083879/scratchpad/edge_tests.py`, reproduced verbatim so the numbers above can be regenerated:
+`<session scratchpad>/edge_tests.py`, reproduced verbatim so the numbers above can be regenerated:
 
 ```python
 # Cheap scouting tests for creative-edge-sign.md (seconds). Not evidence for anything asymptotic.

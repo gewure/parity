@@ -52,7 +52,7 @@ reading prompt.
 - Add a column with the error budget, set before the run.
 - Note in the paper that M₂ uses a tail-completed 𝔖.
 
-My scratch script is `/tmp/claude-1000/s/969581083879/scratchpad/tail.py`.
+My scratch script is `<session scratchpad>/tail.py`.
 
 **S2. [DDNS] carries a wrong title.**
 

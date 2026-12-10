@@ -6,7 +6,7 @@ Literature round 2026-12-07. Status tags:
 - **abstract only**: only the arXiv abstract page was read.
 - **memory — unverified**: not opened this round.
 
-Scratch copies of the PDFs that were read are in `/tmp/claude-1000/s/969581083879/scratchpad/src/`. These are temporary and may be deleted.
+Scratch copies of the PDFs that were read are in `<session scratchpad>/src/`. These are temporary and may be deleted.
 
 ---
 

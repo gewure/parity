@@ -3,7 +3,7 @@
 Input: `reviews/inputs/2026-12-07-review-extract-P1-S2.md` (the only repository file read).
 Date: 2026-12-07. Reviewer: Claude (subagent). Repository unversioned.
 
-Scratch computations (not in the repository): `/tmp/claude-1000/s/969581083879/scratchpad/scripts/{sym.py,s2.py,t3.py}`.
+Scratch computations (not in the repository): `<session scratchpad>/scripts/{sym.py,s2.py,t3.py}`.
 
 ## Summary ranking
 

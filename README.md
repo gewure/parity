@@ -1,94 +1,91 @@
-# parity — a programme to break the parity barrier
+# parity: a research programme on the parity barrier
 
-**The problem.** Sieve methods cannot tell numbers with an even number of prime factors from numbers
-with an odd number (the *parity barrier*), and that is what stands between them and the twin prime
-conjecture: infinitely many p with p + 2 prime. Open.
+**The problem.** Sieve methods cannot tell integers with an even number of prime factors from integers with an odd
+number. This is the *parity barrier* (Selberg), and it is what stands between sieves and the twin prime conjecture:
+infinitely many primes p with p + 2 prime. The conjecture is open.
 
-**The goal** (Reichardt, 7 Dec 2026): to break the parity barrier, i.e. to find an input that a sieve
-does not have and that suffices to separate even from odd Ω where it matters, with twin primes as the
-test case.
+**The goal** (set by the author, Jasper Reichardt): to break the parity barrier, with twin primes as the test case.
+**Status:** not reached. Nothing here proves the twin prime conjecture or breaks the barrier at the shift 2. What the
+repository does contain is verified mathematics produced along the way, together with a full record of how it was
+checked, including every error that was made.
 
-**Status, in one line:** not reached. Nothing here yet breaks the parity barrier or proves anything
-about twin primes.
-The repository holds a method, a formal statement of the goal, a reformulation of the barrier as
-geometry in the complex plane, its exact half in Lean, a scouting suite, and a rated map of routes.
+## What is here
 
-**Where it starts.** Reichardt's question: can we leave the binary ±1 of the Liouville function behind?
-An AI assistant's reflection on it ("Astra", archived in `research/inputs/`) proposed the phase family
-e^{iθΩ(n)} and the joint generating function Σ z^{Ω(n)} w^{Ω(n+2)}. The first session's answer
-(`research/ROADMAP.md` §0), in short:
+| result | where | status |
+|---|---|---|
+| **Ford's 2005 question, case k = 1.** A non-negative sequence with sieve data at every level below 1 and strong global Möbius cancellation can contain no primes. A two-scale version also passes Hooley's condition up to x^{1/(7 log log x)}. At a fixed level x^α, the condition forces primes (Bombieri regime). | `research/paper-joint-barrier/` | published on Zenodo (see `CITATION.cff`); proofs on paper; the exact identities in Lean |
+| **A map of the parity barrier.** The mechanism; what is known; where each kind of information stops; what would suffice, including the unrefereed 2026 claims, which are labelled as such; what we tested; open questions. | `research/paper-map/` (paper), `research/map/` (Markdown map and web page) | draft, revised after several referee readings; versioned |
+| **Averages over the shift of a two-parameter singular series.** | `research/paper-S2/` | draft note |
+| **An abstract twin analogue.** Global cancellation of μ(p+2), even with sieve data at every level, does not give twins by sieve reasoning. | `research/explore/twin-shadow/` | proved on paper; read by one AI referee |
 
-- Changing the representation adds no information (the phases *are* the counts).
-- In one variable the generating function does break parity: that is the Selberg–Delange method, and
-  the reason is the Euler product.
-- Selberg's parity example becomes the reflection z ↦ −z. It is invisible on the right half-plane,
-  dominant on the left, and exactly as large as the signal on the imaginary axis. Any contour that
-  extracts a prime count must cross into the left half-plane. The content is classical (Selberg,
-  Bombieri); the picture is a reformulation.
-- For twin primes the Euler product is missing, and every known non-sieve input (bilinear sums, averages
-  over shifts, logarithmic averages) is far from what extraction needs.
+## How to check it
 
-## Where to start
+**Lean** (Lean 4 + Mathlib, pinned in `research/lean/Parity/lean-toolchain` and `lake-manifest.json`):
 
-1. `AGENTS.md`: the standing rules.
-2. `research/KNOWLEDGE.md` §0b: where things stand, the next steps, the do-not-claim list.
-3. `research/ROADMAP.md`: the mathematics and the routes.
-4. `research/lean/STATUS.md`: what is formally verified, and every hypothesis by name.
-5. `research/LITERATURE.md`: the sources, each with who read it.
+```
+cd research/lean/Parity && lake build
+```
 
-First session of someone new: paste `prompts/00-onboarding.md`. Every later session:
-`prompts/01-session-start.md`.
+The build prints `#print axioms` for every main theorem (`Parity/Axioms.lean`); each should show only `propext`,
+`Classical.choice` and `Quot.sound`. Any unproved input is a named hypothesis `hyp_*` passed as an argument, never
+an `axiom`. `research/lean/STATUS.md` lists every main theorem with its informal statement and its status, and says
+who checked that the Lean statement says what the text says.
 
-## The method
+**Numerics and figures** (Python 3; numpy/scipy for some scripts):
 
-ulamnd's research method (`METHOD.md`, rules R1–R40 in `research/RULES-INHERITED.md`), in the form lnd4
-gave it, so that **Lean is the ledger and numerics are the scout**:
+```
+python3 research/experiments/run.py                 # claim suite (seconds); writes REPORT.md
+python3 research/paper-map/scripts/make_figures.py  # data files and numbers for the map paper
+python3 -m unittest discover -s research/tests      # unit tests
+python3 scripts/audit.py                            # bookkeeping: sorry/axiom, hypotheses listed, source pins
+```
 
-- a claim is stated in Lean before it is worked on, as a theorem or as a named hypothesis `hyp_*`;
-- no `axiom`, no `sorry`; every hypothesis has a status, a position relative to the goal, and is attacked;
-- the claim suite refutes cheaply, attacks hypotheses, produces constants by two routes, and reports
-  what it cannot judge as DATA;
-- every error is written down with its rule; the generator is never the checker;
-- here in addition: every route to primes names its estimate on the left half-plane, and every analogy
-  goes through `prompts/11-analogy-check.md`.
+The papers build with `tectonic main.tex` in their directories.
+
+## How to read the repository
+
+The labels and the error record are deliberate. They are the method.
+
+- **Status labels.** Every statement carries exactly one label: *proved in Lean*; *published* (cited); *preprint*
+  (unrefereed claim, never used as a theorem); *argued here* (our own proof on paper, with its readers named);
+  *numerical* (finite evidence, never support for an asymptotic claim); *heuristic*.
+- **Errors are recorded, never deleted.**
+  - `research/ERRATA.md`: every mistake found, dated, with how it was found and how it was fixed.
+  - `research/KNOWLEDGE.md` §3: the fallacies, with a rule for each.
+- **Every outside reading is archived** with the revision it read, in `research/reviews/`. Most are adversarial
+  readings by fresh AI instances with no context; some are reviews by other AI systems; reviews by specialists will be
+  added as they arrive.
+- **Literature.** `research/LITERATURE.md` and `research/literature-rounds/` list what was read, at what depth, and
+  by whom.
+- **State.** `research/KNOWLEDGE.md` §0b gives where things stand and the do-not-claim list. `research/ROADMAP.md`
+  holds the mathematics and the routes.
+
+## How it was made
+
+The work was done with extensive use of AI systems, chiefly Anthropic's Claude. The AI did derivations, code,
+numerics, Lean proofs, literature searches, drafting and adversarial readings, with outside reviews from other AI
+systems. The author directed the work and is responsible for it. Inputs from AI assistants are archived verbatim in
+`research/inputs/`. The method (`METHOD.md`, `research/RULES-INHERITED.md`, `prompts/`, `AGENTS.md`) comes from the
+author's earlier projects (see `research/sources/SOURCES.md`). Its core is: **Lean is the ledger, numerics are the
+scout, the generator is not the checker.**
 
 ## Layout
 
 | path | what |
 |---|---|
-| `PROJECT-BRIEF.md` | the brief; drafted from the request, awaiting the author |
-| `research/KNOWLEDGE.md` | state, timeline, status board, fallacies, checklist |
-| `research/ROADMAP.md` | the mathematics and the routes |
-| `research/map/MAP.md` | the map: where the parity barrier sits, what each kind of information reaches, ideas tested |
-| `research/RESEARCH-USES.md` | the routes as a rated table |
-| `research/LITERATURE.md`, `research/literature-rounds/` | sources with verification status; raw round reports |
-| `research/inputs/` | the opening request and Astra's reflection, verbatim |
-| `research/lean/` | the Lean project `Parity`, its rules and status |
-| `research/experiments/` | the claim suite (`claims.py`, `run.py`, generated `REPORT*.md`, `CONCLUSIONS.md`) |
-| `research/lib/`, `research/tests/` | Ω, spectra, Γ, local factors, the spectral singular series; unit tests |
-| `research/sources/` | pinned sources (ulamnd, lnd4, leancoop) |
+| `AGENTS.md`, `METHOD.md`, `prompts/` | the standing rules and the reusable prompts |
+| `research/KNOWLEDGE.md`, `research/ROADMAP.md` | state, timeline, fallacies; the mathematics and the routes |
+| `research/ERRATA.md` | every error, dated |
+| `research/paper-*/` | the papers (each with `STATUS.md`, `scripts/`, `data/`, `main.tex`) |
+| `research/map/` | the map in Markdown, and the web page |
+| `research/lean/` | the Lean project `Parity` and its status ledger |
+| `research/experiments/`, `research/lib/`, `research/tests/` | the claim suite, its library, unit tests |
+| `research/literature-rounds/`, `research/LITERATURE.md` | literature reports and the source table |
 | `research/reviews/` | every outside reading, with the revision read |
-| `research/explore/` | scratch work in progress |
-| `prompts/` | the reusable prompts, 00–11 |
-| `scripts/audit.py` | mechanical checks: bookkeeping, `sorry`/`axiom`, hypotheses listed, source pins |
+| `research/explore/` | explorations in progress |
+| `research/inputs/` | archived inputs, verbatim |
 
-## Commands
+## Licence and citation
 
-```
-cd research/lean/Parity && ~/.elan/bin/lake build   # the ledger; prints the axioms of each main theorem
-python3 research/experiments/run.py                 # claim suite, fast (about 2 s); writes REPORT.md
-python3 research/experiments/run.py --full          # larger ranges (about 10 s)
-python3 -m unittest discover -s research/tests      # unit tests
-python3 scripts/audit.py                            # bookkeeping
-```
-
-## Honest limits
-
-- The honest prior is low: the barrier has resisted the field for seventy years. It is stated so that
-  partial results stay true, not to lower the goal. Every known way round it needs an input of a kind (bilinear, analytic, averaged) that no
-  representation supplies by itself.
-- Model review is strong on algebra and bookkeeping and weak on borrowed theorems used outside their
-  hypotheses, and on novelty. Lean closes the first gap, not the others.
-- No computation bears on "infinitely many".
-- The work is produced with AI systems (Anthropic Claude; the opening reflection by another assistant);
-  every document says so.
+Code and Lean are under the MIT licence; text, figures and data under CC BY 4.0 (see `LICENSE`). To cite the
+repository or the paper, see `CITATION.cff`.

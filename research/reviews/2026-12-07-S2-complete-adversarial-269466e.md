@@ -1,7 +1,7 @@
 # Adversarial referee report: §2.7 "complete formula" for Σ_{h≤H}(1 − h/H)^r 𝔖(z, w; h)
 
 Input: `reviews/inputs/2026-12-07-review-extract-S2-complete.md` (state of commit 269466e). I read only that file, plus
-the published sources listed under item 6. Scripts are in `/tmp/claude-1000/s/969581083879/scratchpad/referee/`
+the published sources listed under item 6. Scripts are in `<session scratchpad>/referee/`
 (standard-library Python). I derived everything on paper before running any script.
 
 ## Verdict in one paragraph

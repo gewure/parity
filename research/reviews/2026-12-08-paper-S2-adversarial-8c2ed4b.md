@@ -2,7 +2,7 @@
 
 *Referee: Claude (claude-opus-5-5), sub-agent, 8 Dec 2026. Source read: only `research/paper-S2/main.md`. Earlier reviews,
 ERRATA, experiments and the Lean file were **not** read, so references to them (B12, B13, G1, G2, G6, T7, T13,
-`localRatio_eq`) are taken at face value. Scripts: `/tmp/claude-1000/s/969581083879/scratchpad/referee3/`
+`localRatio_eq`) are taken at face value. Scripts: `<session scratchpad>/referee3/`
 (`sym.py` symbolic checks, `num.py` + `run1.py` + `run2.py` brute force against the predicted expansion,
 `taylor.py` Cauchy-integral Taylor coefficients of Φ_r). That directory is scratch and may be cleared. The numbers
 below are reproduced in this report.*

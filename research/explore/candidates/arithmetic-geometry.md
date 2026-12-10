@@ -260,7 +260,7 @@ Connes–Consani's arithmetic site paper (that the additive structure of ℤ is 
 
 ## Appendix: scripts (run 8 Dec 2026 in the session scratchpad; to be moved under `research/explore/candidates/scripts/`)
 
-`/tmp/claude-1000/s/969581083879/scratchpad/ag/chowla_q.py`: C_n(q) and S_n(q) over F_q, q prime, h = 1, by Pellet with
+`<session scratchpad>/ag/chowla_q.py`: C_n(q) and S_n(q) over F_q, q prime, h = 1, by Pellet with
 resultants, pure Python. Usage: `python3 chowla_q.py n q1,q2,...`. Runtimes: n = 3, q ≤ 79 in about a minute; n = 4, q = 41
 in a few minutes.
 
@@ -315,7 +315,7 @@ Output (columns n, q, C_n(q), S_n(q), a_q(E)):
 4 23 -529 256013 | 4 29 -841 659315 | 4 41 17179 2689395
 ```
 
-`/tmp/claude-1000/s/969581083879/scratchpad/ag/jacobi_deriv.py`: checks identities (i) and (ii) of idea 2 for odd
+`<session scratchpad>/ag/jacobi_deriv.py`: checks identities (i) and (ii) of idea 2 for odd
 squarefree n ≤ 2·10⁵, with D(p) the least quadratic non-residue mod p. Output:
 `odd squarefree n <= 200000 : 81053  failures (i): 0  failures (ii): 0`. The full source is in the scratchpad file; its
 algorithm is a smallest-prime-factor sieve, the Leibniz sums Σ (n/p)·D(p), and a binary Jacobi symbol.

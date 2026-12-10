@@ -304,7 +304,7 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > (b) stated the singularities in Re s > −1/2, which would need RH-strength input; it is now restricted to the region
 > right of the contour. **Found by:** adversarial reading 2026-12-09 (F1, G1). **Applied:** yes.
 
-> **B36.** (10 Dec 2026; paper-map, after the assessment `reviews/2026-12-10-paper-map-assessment.md` and the literature
+> **B36.** (10 Dec 2026; paper-map, after the assessment `reviews/2026-12-10-paper-map-assessment-81a66f2.md` and the literature
 > round A29) Statements in the map paper that were wrong or overstated:
 > 1. **Fig. "routes".** It drew an arrow from balanced Selmer parity over E_{p+1} to twin primes. That statement is
 >    cancellation of Σλ(p+2) and gives only K1, hence K0 and K0′.

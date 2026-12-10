@@ -1,7 +1,7 @@
 # Adversarial referee report: paper-S2, §4A "Proof (written out, 8 Dec 2026)"
 
 Reader: Claude (claude-opus-5-5), subagent, 8 Dec 2026. Source read: `research/paper-S2/main.md` only (§2, §3, §4, §4A in full; §5–§7 skimmed for context).
-Scripts: `/tmp/claude-1000/s/969581083879/scratchpad/referee4/chk.py` (scratch, not durable).
+Scripts: `<session scratchpad>/referee4/chk.py` (scratch, not durable).
 
 **Verdict: proof has gaps (F1–F3 must be repaired; F4–F9 are citation/exposition).** I found no fatal error: every gap below has a standard repair, and the repaired argument gives exactly the statement of §2. As written, though, step (e) contains a false estimate (F1), and the choice of δ in (b) misses a case for which there is a concrete counterexample (F2).
 

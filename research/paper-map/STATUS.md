@@ -118,7 +118,7 @@ composites; a semantic guard, unused in the proof); duplicate appendix paragraph
 
 Inputs:
 - Astra's ticket (`inputs/2026-12-10-astra-map-ticket.md`; suggestions only, per Reichardt);
-- a fresh critical assessment (`reviews/2026-12-10-paper-map-assessment.md`);
+- a fresh critical assessment (`reviews/2026-12-10-paper-map-assessment-81a66f2.md`);
 - the literature round A29 (`literature-rounds/2026-12-10/A29-map-literature-currency.md`).
 
 Step 1 (correctness, B36) is done:

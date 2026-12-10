@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  If you use this repository, please cite it as below. The paper answering Ford's question is cited
+  separately (see "references"). The DOIs are filled in from the Zenodo records.
+title: "parity: a research programme on the parity barrier of sieve theory"
+type: software
+authors:
+  - family-names: Reichardt
+    given-names: Jasper
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: 2026-12-10
+# doi: 10.5281/zenodo.XXXXXXX   # TODO: concept DOI of the repository on Zenodo
+keywords:
+  - parity barrier
+  - sieve theory
+  - twin prime conjecture
+  - Bombieri asymptotic sieve
+  - Lean 4
+references:
+  - type: article
+    title: >-
+      Möbius cancellation in Bombieri's asymptotic sieve: global cancellation does not force primes,
+      cancellation at level x^α does
+    authors:
+      - family-names: Reichardt
+        given-names: Jasper
+    year: 2026
+    publisher:
+      name: Zenodo
+    # doi: 10.5281/zenodo.XXXXXXX   # TODO: DOI of the published paper
