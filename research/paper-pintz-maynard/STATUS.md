@@ -11,3 +11,15 @@
 | novelty | not claimed. Checked: Pintz's 12 citing works (OpenAlex), Merikoski's thesis (A33). A34 running (Polymath 8b, BFM, GKKL, Pintz after 2013) |
 
 ## 2026-12-11 — created
+
+## 2026-12-11 — novelty checks
+
+- A33: Merikoski's thesis does not contain it.
+- A34: not found in Polymath 8b, Maynard (1311.4600, 1405.2593), BFM (1404.5094), GKKL (1410.8198), GGPY and its
+  sequel, eight Pintz arXiv papers after 2013, Li–Pan, B. Chen, or the citing works (Murty–Vatwani,
+  Tao–Teräväinen, Lichtman–Teräväinen, Huang–Li, Cantarini).
+- Caveats, stated in the paper:
+  - LWW26 (unrefereed) would supersede A and A″, not obviously B;
+  - folklore risk.
+- Not checked: Google Scholar, MathSciNet/zbMATH, Pintz's survey chapters, Polymath blog threads. Asking an expert
+  (Pintz, Teräväinen) is Reichardt's decision.
