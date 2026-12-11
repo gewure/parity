@@ -15,6 +15,7 @@ import Parity.Cracks
 import Parity.Multiples
 import Parity.TwoScale
 import Parity.Derivations
+import Parity.TwinShadow
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -96,3 +97,4 @@ import Parity.Derivations
 #print axioms Parity.buium_two_shift
 #print axioms Parity.moebius_sq_mul_div
 #print axioms Parity.hyperbola_pointwise
+#print axioms Parity.twin_density_ratio
