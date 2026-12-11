@@ -461,7 +461,12 @@ polynomial $((a+b)^p-a^p-b^p)/p$, and for $p=2$ the shift by $2$ changes $\delta
 \item Digit polynomials (below) are additive without carries but break multiplication.
 \end{itemize}
 So over $\mathbb Z$ a ``derivative'' can respect multiplication or addition exactly, not both; the function-field step
-needs both \here. Nor is any continuous $\pm1$-valued character of $\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)$ equal to $-1$
+needs both \here. Nor can the factorisation be transported to a setting where it can: a function on the odd integers with
+values in an integral domain that is multiplicative on coprime arguments and turns the shift $n\mapsto n+2$ into adding
+a constant is $0$, $1$, or $n\mapsto n$ \Lean. In Sawin and Shusterman's proof the twin count is a Murty--Vatwani-type
+deduction: primes in progressions to level about $0.507$ and $\Lambda(f)\mu(f+a)$ in progressions to level about
+$0.493$ (in degree), summing to $1$, both for individual moduli with power savings; the derivative supplies the second
+\cite{SS22} \lit. Nor is any continuous $\pm1$-valued character of $\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)$ equal to $-1$
 on all unramified primes (Chebotarev) \here.
 
 \begin{figure}[!htbp]
@@ -1058,9 +1063,10 @@ argument that converts it into twins, or a proof that none exists in a precise m
 suffices and at level $x^{1/(7\log\log x)}$ does not \cite{RJB}. Where between these does the threshold lie
 (\S\ref{sec:twisted})?
 \item \textbf{A derivative over $\mathbb Z$.} Over $\mathbb F_q[T]$ the parity-breaking step is a shift-invariant
-derivative (\S\ref{sec:ff}). Over $\mathbb Z$ no nonzero additive map obeys the Leibniz rule. Is there a
-substitute of another kind (not a map $\mathbb Z\to\mathbb Z$; e.g.\ from $\Lambda$-rings) that gives a fixed-shift
-identity for $\mu$?
+derivative (\S\ref{sec:ff}). Over $\mathbb Z$ no nonzero additive map obeys the Leibniz rule. The shape Sawin and Shusterman would need is a
+multiplicative map from $\mathbb Z$ to $\mathbb F_q[T]$, sending primes to irreducibles, with
+$(\varphi(n+2)-\varphi(n))'=0$; by the no-go above it would have to be far from additive. Does any such object exist,
+or a substitute of another kind (e.g.\ from $\Lambda$-rings), that gives a fixed-shift identity for $\mu$?
 \item \textbf{The complementary-level converse.} For fixed $\nu<1$ and $\alpha<1-\nu$, is there a sequence
 $0\le a_n\le2$ with sieve data to level $x^\nu$, M\"obius cancellation in progressions up to $x^\alpha$ (including the
 global sum), and no primes? (The case $\nu+\alpha>1$ forces primes, \S\ref{sec:twisted}.) And does the hyperbola

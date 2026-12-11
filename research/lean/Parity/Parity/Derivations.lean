@@ -56,4 +56,46 @@ theorem buium_two_shift (n : ℚ) : buium 2 (n + 2) - buium 2 n = -2 * n - 1 := 
   push_cast
   ring
 
+/-- **No shift-compatible multiplicative encoding** (A32, no-go (B)). Let `φ` be defined on odd naturals (as a function
+on `ℕ`, used only at odd arguments) with values in an integral domain, with `φ (n + 2) = φ n + c` for odd `n` and
+`φ (m * n) = φ m * φ n` for coprime odd `m, n`. Then `φ 1 = 0` (so `φ` vanishes on all odd numbers), or `c = 0`
+(so `φ ≡ φ 1 = 1`), or `c = 2` (so `φ n = n`). -/
+theorem no_shift_multiplicative {R : Type*} [CommRing R] [IsDomain R] (φ : ℕ → R) (c : R)
+    (hshift : ∀ n, n % 2 = 1 → φ (n + 2) = φ n + c)
+    (hmul : ∀ m n, m % 2 = 1 → n % 2 = 1 → Nat.Coprime m n → φ (m * n) = φ m * φ n) :
+    (∀ n, n % 2 = 1 → φ n = 0) ∨ c = 0 ∨ c = 2 := by
+  -- φ(2k+1) = φ 1 + k c
+  have hlin : ∀ k : ℕ, φ (2 * k + 1) = φ 1 + k * c := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have := hshift (2 * k + 1) (by omega)
+      rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 2 by ring, this, ih]; push_cast; ring
+  -- φ 1 = φ 1 * φ 1
+  have h1 : φ 1 = φ 1 * φ 1 := by simpa using hmul 1 1 (by norm_num) (by norm_num) (by norm_num)
+  by_cases h0 : φ 1 = 0
+  · left
+    intro n hn
+    have := hmul 1 n (by norm_num) hn (Nat.coprime_one_left n)
+    rw [one_mul, h0, zero_mul] at this; exact this
+  · right
+    have hφ1 : φ 1 = 1 := by
+      have : φ 1 * (φ 1 - 1) = 0 := by linear_combination -h1
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd h h0
+      · linear_combination h
+    -- 15 = 3·5 and 21 = 3·7 give 2c(c−2) = 0 and 3c(c−2) = 0; subtract (works in every characteristic)
+    have h3 := hlin 1; have h5 := hlin 2; have h7 := hlin 3; have h15 := hlin 7; have h21 := hlin 10
+    norm_num at h3 h5 h7 h15 h21
+    have hm := hmul 3 5 (by norm_num) (by norm_num) (by norm_num)
+    have hm' := hmul 3 7 (by norm_num) (by norm_num) (by norm_num)
+    norm_num at hm hm'
+    rw [h15, h3, h5, hφ1] at hm
+    rw [h21, h3, h7, hφ1] at hm'
+    have : c * (c - 2) = 0 := by linear_combination hm - hm'
+    rcases mul_eq_zero.mp this with h | h
+    · left; exact h
+    · right; linear_combination h
+
 end Parity

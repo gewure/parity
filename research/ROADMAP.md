@@ -1896,6 +1896,24 @@ at d = 1. It does not, as printed (A27/A28). Repairing that remark is the first 
 - The "least-bad" target, per A31: one global correlation of μ(p+2) with a truncated divisor sum of p + 2 at level
   x^ϑ. Given EH it is as hard as the twin asymptotic, and no bilinear estimate for it is known. Not pursued.
 
+### 2.41 What replaces Pellet over ℤ (11 Dec)
+
+*A32 (`literature-rounds/2026-12-11/A32-pellet-over-Z.md`): Sawin–Shusterman read in full text (main sections).*
+
+- **Sawin–Shusterman's twin count is the Murty–Vatwani deduction.** Primes in progressions to level ≈ 0.507
+  (Cor. 5.3) and Λ(f)μ(f+a) to level ≈ 0.493 (Cor. 6.1); the levels sum to 1, both hold for individual moduli with
+  power savings, with no Bombieri averaging and no sieve. The twisted half comes from Theorem 4.5 (k-point Möbius
+  correlations in progressions to level 1 − η), and that comes from Pellet (Lemma 3.2: μ(a+gM) = S·χ(w+g) on fibres
+  with g′ fixed) plus Weil II short character sums (Thm 2.1).
+- **No-gos over ℤ:**
+  - (B) [Lean `no_shift_multiplicative`]: no multiplicative map turns +2 into +const, except the trivial ones;
+  - additive + Leibniz = 0 [Lean];
+  - (A) [paper, unread]: no exact progression identity μ(r+sd) = Sχ(w+s) beyond polylogarithmic length.
+- **Open shape:** a multiplicative φ: ℤ → 𝔽_q[T] sending primes to irreducibles with (φ(n+2) − φ(n))′ = 0. Neither a
+  construction nor an impossibility proof is known. It must be far from additive.
+- To read: Fouvry–Shparlinski–Xi arXiv:2610.28822 (Stickelberger with Burgess over F_p). Its analytic side is the most
+  integer-like.
+
 ## 3. The routes
 
 Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.
