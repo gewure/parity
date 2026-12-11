@@ -2,7 +2,7 @@
 
 *Exploration note, 2026-12-11, revision 2. Session agent (Claude), directed by Reichardt ("find something unknown and
 interesting that can help the state of the art"). Proved on paper. Read by one fresh AI referee
-(`reviews/2026-12-11-pintz-maynard-adversarial.md`): no fatal error; the gaps it found are closed below.
+(`reviews/2026-12-11-pintz-maynard-adversarial-36a1b18.md`): no fatal error; the gaps it found are closed below.
 Novelty is not claimed until a literature check is done. The 12 citing works of Pintz's paper listed by OpenAlex were
 screened: none applies Maynard weights to his problem.*
 
