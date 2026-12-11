@@ -77,7 +77,7 @@ Both routes are now in the proof of Theorem B. Next: a second full reading of th
 
 ## 2026-12-11 — final referee; ready to post
 
-Final reading: `reviews/2026-12-11-paper-pintz-maynard-final.md`. Nothing fatal, no new gap. Applied:
+Final reading: `reviews/2026-12-11-paper-pintz-maynard-final-40d8065.md`. Nothing fatal, no new gap. Applied:
 - the four must-fix edits:
   - a status sentence ("not yet peer-reviewed"; reading-status details stay in the repository, per Reichardt);
   - the Lemma 1 attribution (Pintz refers to Vaughan's Theorem 4; our matching to Vau75 is stated as such);
