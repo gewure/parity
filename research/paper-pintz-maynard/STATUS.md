@@ -89,3 +89,8 @@ Final reading: `reviews/2026-12-11-paper-pintz-maynard-final-40d8065.md`. Nothin
 Caveat that stands: the Bombieri–Vinogradov input for μ is taken from a source not read here (Vaughan 1975).
 
 **Status: ready to post as a preprint.** Proofs on paper, read by AI referees; the combinatorial part in Lean.
+
+## 2026-12-11 — published on Zenodo (external action, confirmed by Reichardt)
+
+DOI 10.5281/zenodo.25103829 (from Reichardt). The paper is now frozen: maintenance only, as for the Ford paper.
+Entered in CITATION.cff, the README and the map paper's bibliography (the ladder section cites it).

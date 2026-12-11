@@ -31,3 +31,12 @@ references:
       name: Zenodo
     doi: 10.5281/zenodo.25068921
     url: "https://zenodo.org/records/25068922"
+  - type: article
+    title: "Pintz's parity theorem via Maynard's sieve: lambda(p+d) = -1 for some even 0 < |d| <= 12"
+    authors:
+      - family-names: Reichardt
+        given-names: Jasper
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25103829
