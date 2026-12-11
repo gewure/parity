@@ -22,8 +22,9 @@ where $\lambda$ is Liouville's function, using the sieve of Goldston, Pintz and 
 multidimensional sieve weights into Pintz's criterion lowers $16$ to $12$. The positive version lowers $18$ to $14$,
 and the dichotomy ``$\lambda(p+d)=-1$ for some $|d|\in\{2,4,8\}$, or prime gaps $\le16$ infinitely often'' sharpens
 to ``some $d\in\{\pm2,\pm4,-8\}$, or prime gaps $\le12$''. The same idea applied at a position inside the tuple gives
-an almost prime $p+d$ with an odd number of prime factors, all large, for some $0<|d|\le26$ (Pintz: $30$). The proofs
-need $M_5>2$ and $M_8>16/7$ for Maynard's variational quantities; we give certified rational lower bounds. The
+an almost prime $p+d$ with an odd number of prime factors, all large, for some $0<|d|\le16$ (Pintz: $30$), using
+weights that treat that position differently. Both proofs need only Maynard's bound $M_5>2$; we also give independent
+certified rational lower bounds. The
 combinatorial deductions are formally verified in Lean.
 \end{abstract}
 
@@ -56,11 +57,13 @@ $\lambda(p+d)=-1$ for infinitely many primes $p$.
 \end{theorem}
 
 \begin{theorem}\label{thm:B}
-There are constants $C,c>0$, an odd $b\le C$ and an even $d$ with $0<|d|\le26$ such that $P^-(p+d)>p^c$ and
-$\Omega(p+d)=b$ for infinitely many primes $p$. Either this holds with $|d|\le14$, or $\liminf(p_{n+1}-p_n)\le26$.
+There are constants $C,c>0$, an odd $b\le C$ and an even $d$ with $0<|d|\le16$ such that $P^-(p+d)>p^c$ and
+$\Omega(p+d)=b$ for infinitely many primes $p$. Either this holds with $|d|\le10$, or $\liminf(p_{n+1}-p_n)\le16$.
 \end{theorem}
 
-Pintz's corresponding bounds for Theorem~\ref{thm:B} are $30$, and $18$ or $30$ \cite[Theorems~2, 2$'$]{Pin15}.
+Pintz's corresponding bounds for Theorem~\ref{thm:B} are $30$, and $18$ or $30$ \cite[Theorems~2, 2$'$]{Pin15}. His
+conditional Theorems~8, 8$'$ give $16$, and $10$ or $16$, under level $\vartheta>0.584$. Theorem~\ref{thm:B} is their
+unconditional version.
 Pintz's conditional theorems \cite[Theorems~5, 7]{Pin15} already give $|d|\le12$ under a level of distribution
 $\vartheta>0.515$ for the primes and for $\lambda$. Theorem~\ref{thm:A} is the unconditional version of that case.
 
@@ -145,13 +148,28 @@ $J_\nu$). That is $1.965<2$ at $k=5$, so the multidimensional weights are what l
 \section{Proofs of the theorems}
 
 \begin{lemma}\label{lem:Mk}
-$M_5\ge 1417255/708216>2.0011$ \cite[(8.17)]{May15}, and $M_8\ge2.3086>16/7$.
+$M_5\ge 1417255/708216>2.0011$ \cite[(8.17)]{May15}.
 \end{lemma}
 
 \begin{proof}
-The first bound is Maynard's. Our script also certifies $M_5\ge2.00402$, and $M_8\ge2.30862$. It computes
-$I_k$ and $J_k$ exactly in rational arithmetic for $F=\sum a_{bc}(1-P_1)^bP_2^c$, with $P_j=\sum t_i^j$, and
-evaluates the Rayleigh quotient at a rational vector, so every printed value is a lower bound.
+This is Maynard's bound. Two independent scripts reproduce it and certify $M_5\ge2.00402$. Each computes $I_k$ and
+$J_k$ exactly in rational arithmetic for $F=\sum a_{bc}(1-P_1)^bP_2^c$, with $P_j=\sum t_i^j$, one by symbolic
+expansion and one by closed moment formulas, and evaluates the Rayleigh quotient at a rational vector. Every printed
+value is therefore a lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:slice}
+Let $F$ be square-integrable on the simplex $\mathcal R_k$ and fix a coordinate $j$. Then
+$\sum_{i\ne j}J_k^{(i)}(F)\le M_{k-1}\,I_k(F)$. Conversely, for every $\varepsilon>0$ some $F$ (smooth, supported in
+$\{t_j\le\eta\}$) has $\sum_{i\ne j}J_k^{(i)}(F)\ge(M_{k-1}-\varepsilon)I_k(F)$.
+\end{lemma}
+
+\begin{proof}
+For fixed $t_j=s$, the slice of $\mathcal R_k$ is a copy of $\mathcal R_{k-1}$ scaled by $1-s$. Scaling a simplex by a
+factor $\rho$ multiplies each $J^{(i)}$ by $\rho$ relative to $I$, since the inner integral runs over an interval of
+length proportional to $\rho$. So on each slice $\sum_{i\ne j}J^{(i)}\le(1-s)M_{k-1}I\le M_{k-1}I$; integrate over
+$s$. For the converse take $F(\mathbf t)=G(\mathbf t_{-j})\phi(t_j)$, with $G$ near-optimal for $M_{k-1}$ and $\phi$ a
+smooth bump on $[0,\eta]$, and let $\eta\to0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A}]
@@ -168,16 +186,31 @@ infinitely many $p$. If (i) occurs only finitely often, every large instance is 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:B}]
-Fix $j$ and restrict Maynard's weights to $n$ for which every $n+h_i$ has no prime factor below $n^c$. The cost in the
-ratio of Step~2 tends to $0$ as $c\to0$ (cf.\ \cite[Proposition~4.2]{May15}), and then $\Omega(n+h_i)\le1/c$.
-Apply Steps~1--4 with $f(n)=\sum_{i\ne j}1_P(n+h_i)-\tfrac12(1+\lambda(n+h_j))$. The $\lambda$-term is again
-negligible: $[d_j,e_j]\mid n+h_j$, and complete multiplicativity reduces it to a $\lambda$-sum over a progression.
-For symmetric $F$ the condition becomes $M_k(k-1)/k>2$, which holds for $k=8$ by Lemma~\ref{lem:Mk}.
+Fix an admissible $k$-tuple $H$ and a position $j$, and put
+$f(n)=\sum_{i\ne j}1_P(n+h_i)-\tfrac12(1+\lambda(n+h_j))$.
+\begin{itemize}
+\item If $f(n)>0$, then either two of the $n+h_i$, $i\ne j$, are prime, or one is prime and $\lambda(n+h_j)=-1$.
+\item The $\lambda$-term is negligible as in Step~3. Now $[d_j,e_j]\mid n+h_j$, and complete multiplicativity leaves
+$\lambda([d_j,e_j])$ times a $\lambda$-sum over a progression of length $N/[d_j,e_j]$, to which the
+Bombieri--Vinogradov estimate for $\lambda$ applies (in the form with all residues, \cite[(2.2)]{Pin15}).
+\item The prime sums $S_2^{(i)}$, $i\ne j$, are given individually by \cite[Lemma~6.3]{May15}. So the criterion is
+$(\theta/2)\sum_{i\ne j}J^{(i)}/I>\frac12$, i.e.\ $\sum_{i\ne j}J^{(i)}>2I$ as $\theta\to\frac12$.
+\item By Lemma~\ref{lem:slice} this can be achieved if and only if $M_{k-1}>2$. So $k=6$ suffices by
+Lemma~\ref{lem:Mk}. (Since $M_4\le1.85$, see \cite{Pol14}, $k=5$ does not.)
+\end{itemize}
+To make every $n+h_i$ free of prime factors below $n^{c}$, evaluate the sums first and then subtract the contribution
+of $n$ for which some $n+h_i$ has such a factor. By \cite[Proposition~4.2]{Pol14} (cf.\ \cite[Lemma~4]{Pin15} for the
+one-dimensional weights) that contribution is $O_F(c)$ times the main term. Since $F$ is fixed before $c$ is chosen,
+any positive margin survives; the constants $c$ and $C=\lceil 2/c\rceil$ are ineffective.
 
-Take $H=\{0,2,6,8,12,18,20,26\}$, the admissible $8$-tuple of smallest diameter. In each good $n$, either two primes
-lie in $n+H$, so a prime $p'=p+d$ with $|d|\le26$ has $\Omega=1$ and no small factors, or a prime $n+h_i$ has
-$\Omega(n+h_j)$ odd and $\le1/c$, with $|h_j-h_i|\le26$. Pigeonhole over the finitely many $(d,b)$ gives the first
-statement. With $h_j=12$ the shifts in the second case are $\{12,10,6,4,-6,-8,-14\}$, which gives the dichotomy.
+Take $H=\{0,4,6,10,12,16\}$, an admissible $6$-tuple of smallest diameter. At each good $n$ (with $c$ halved, to
+pass from $n$ to $p$) one of two things happens:
+\begin{itemize}
+\item two primes $p<p'$ lie in $n+H$, so $p'=p+d$ with $0<d\le16$ has $\Omega=1$ and no small factors; or
+\item a prime $p=n+h_i$ has $p+(h_j-h_i)$ free of small factors and with $\Omega$ odd and at most $C$.
+\end{itemize}
+Pigeonhole over the finitely many pairs $(d,b)$ gives the first statement. With $h_j=6$ the shifts in the second case
+are $\{6,2,-4,-6,-10\}$, which gives the dichotomy.
 \end{proof}
 
 \section{Formal verification}
@@ -200,6 +233,7 @@ The computations, the formal proofs and the drafting were done with AI assistanc
 \bibitem{May15} J. Maynard, Small gaps between primes, Ann.\ of Math.\ 181 (2015), 383--413, arXiv:1311.4600.
 \bibitem{Pin15} J. Pintz, An approximation to the twin prime conjecture and the parity phenomenon, Indag.\ Math.\ (N.S.) 26 (2015), 883--896, doi:10.1016/j.indag.2015.09.008, arXiv:1004.1065.
 \bibitem{LWW26} G. L\"u, Z. Wang, J. Wu, On the Hardy--Littlewood--Chowla conjecture, arXiv:2610.20242v2 (2026), unrefereed preprint.
+\bibitem{Pol14} D.\ H.\ J.\ Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, Res.\ Math.\ Sci.\ 1 (2014), Art.\ 12, doi:10.1186/s40687-014-0012-7, arXiv:1407.4897.
 \bibitem{Vau75} R. C. Vaughan, Mean value theorems in prime number theory, J.\ London Math.\ Soc.\ (2) 10 (1975), 153--162, doi:10.1112/jlms/s2-10.2.153.
 \end{thebibliography}
 \end{document}

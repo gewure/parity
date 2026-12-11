@@ -23,3 +23,19 @@
   - folklore risk.
 - Not checked: Google Scholar, MathSciNet/zbMATH, Pintz's survey chapters, Polymath blog threads. Asking an expert
   (Pintz, Teräväinen) is Reichardt's decision.
+
+## 2026-12-11 — Theorem B referee; B improved to |d| ≤ 16
+
+Reading: `reviews/2026-12-11-pintz-maynard-theoremB-adversarial.md`. No fatal error.
+- The roughness citation was wrong: it is now Polymath 8b Prop. 4.2, with Pintz's Lemma 4 for GPY weights.
+- The λ term is written out (length N/D, BV in its all-residue form).
+- Lemma 6.3 of Maynard is cited for the individual S₂^{(m)}.
+
+**V1 (the referee's derivation, checked by the session):** Σ_{i≠j} J^{(i)} ≤ M_{k−1} I (slicing), attained in the
+limit F = G·φ(t_j) with φ supported in [0, η]. So the criterion is M_{k−1} > 2, and k = 6 suffices.
+
+Theorem B is now |d| ≤ 16, with B′ "|d| ≤ 10 or gaps ≤ 16", the unconditional versions of Pintz's Theorems 8, 8′ at
+ϑ > 0.584. The old |d| ≤ 26 is superseded.
+
+Scripts: `mk_independent.py` (the referee's closed-moment route) and `admissible_search.py`, copied from its
+scratchpad. A fresh reading of the whole paper is next.
