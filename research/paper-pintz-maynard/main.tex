@@ -12,7 +12,7 @@
 
 \title[Pintz's parity theorem via Maynard's sieve]{Pintz's parity theorem via Maynard's sieve:\\ $\lambda(p+d)=-1$ for some even $0<|d|\le 12$}
 \author{Jasper Reichardt}
-\date{Draft, 11 December 2026}
+\date{11 December 2026}
 
 \begin{document}
 
@@ -92,9 +92,32 @@ many $n$:
 \end{enumerate}
 \end{proposition}
 
-By the Bombieri--Vinogradov theorem, and its analogue for $\lambda$ with the maximum over all residue classes
-\cite[Lemma~3]{Pin15}, every $\theta<\frac12$ is admissible. The analogue for $\lambda$ is standard; Pintz states that
-its proof is the same as Vaughan's for $\mu$ \cite{Vau75}.
+By the Bombieri--Vinogradov theorem, and its analogue for $\lambda$ (Lemma~\ref{lem:BVlambda}), every
+$\theta<\frac12$ is admissible.
+
+\begin{lemma}\label{lem:BVlambda}
+Let $A>0$ and $Q=x^{1/2}(\log x)^{-B}$ with $B=B(A)$ large. Then
+\[
+\sum_{q\le Q}\ \max_{(a,q)=1}\ \max_{y\le x}\Bigl|\sum_{\substack{n\le y\\ n\equiv a\,(q)}}\lambda(n)\Bigr|\ll_A\frac{x}{(\log x)^A}.
+\]
+\end{lemma}
+
+\begin{proof}
+The same estimate for $\mu$ is the Bombieri--Vinogradov theorem for the M\"obius function, proved by Vaughan's method
+(\cite[Theorem~4]{Vau75}, as cited in \cite[Lemma~3]{Pin15}). Since $\lambda=\mu*\mathbf 1_{\square}$, we have
+$\lambda(n)=\sum_{d^2m=n}\mu(m)$. Fix $a$ coprime to $q$. Then $(d,q)=1$, and $d^2m\equiv a\pmod q$ is a single residue
+class $m\equiv a\bar d^{\,2}$ coprime to $q$. Put $D=(\log x)^{A+1}$.
+\begin{itemize}
+\item The terms with $d\le D$ contribute at most $D$ times the bound for $\mu$ at length $x/d^2\ge x/D^2$; there
+$Q\le(x/D^2)^{1/2}(\log x)^{-B+A+1}$, which is admissible for $\mu$ once $B$ is large.
+\item The terms with $d>D$ contribute at most $\sum_{q\le Q}\sum_{d>D}(x/(d^2q)+1)\ll x\log x/D+Q\sqrt x$.
+\end{itemize}
+Taking the bound for $\mu$ with exponent $2A+1$ gives the claim.
+\end{proof}
+
+In Step~3 below, and in the proof of Theorem~\ref{thm:B}, the $\lambda$-sums that occur run over residue classes
+coprime to the modulus, after a fixed factor $g$ (resp.\ $D$) has been removed, so Lemma~\ref{lem:BVlambda}
+applies.
 
 \begin{proof}
 \emph{Step 1: a pointwise inequality.} Put $f(n)=\sum_i1_P(n+h_i)-\tfrac12(1+\lambda(n+r))$. Suppose neither (i)
@@ -241,17 +264,22 @@ are $\{6,2,-4,-6,-10\}$, which gives the dichotomy.
 
 \section{Formal verification}
 
-The deductions from the two criteria (Proposition~\ref{prop:crit} and its in-tuple form) to Theorems~\ref{thm:A}
-and \ref{thm:B} are verified in Lean~4 with Mathlib. They use
-only the standard axioms, and the criterion is a named hypothesis. The verified statements are:
+The combinatorial part of the argument is verified in Lean~4 with Mathlib, using only the standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The analytic part enters as a single named
+hypothesis for each theorem: for all large $N$ there is a non-negative weight $w$ with
+$\sum_{N<n\le2N}w(n)f(n)>0$, where $f$ is the test function of Step~1 (for Theorem~\ref{thm:B}, with $w$ supported
+on $n$ for which every $n+h_i$ has the required roughness). This hypothesis is exactly what Steps~2--4, via Maynard's
+asymptotics, the Bombieri--Vinogradov estimates, $M_5>2$, Lemma~\ref{lem:slice} and Lemma~\ref{lem:rough}, deliver.
+From it the following are proved in Lean:
 \begin{itemize}
-\item the admissibility of $\{0,2,6,8,12\}$ (by computation);
-\item the general step ``criterion for $(H,r)$ $\Rightarrow$ some shift in $(H-H)^+\cup(r-H)$ occurs infinitely
-often'';
-\item (A), (A$'$) and (A$''$); the admissibility of $\{0,4,6,10,12,16\}$; and Theorem~\ref{thm:B} with an abstract
-predicate for ``free of small prime factors, bounded $\Omega$''.
+\item the pointwise inequality of Step~1, in both forms;
+\item that weighted positivity implies the criterion (i)/(ii) for infinitely many $n$;
+\item the admissibility of $\{0,2,6,8,12\}$ and $\{0,4,6,10,12,16\}$ (by computation);
+\item Theorem~\ref{thm:A} (A), (A$'$), (A$''$), and Theorem~\ref{thm:B}, the latter with an abstract predicate for ``no
+small prime factors and bounded $\Omega$''.
 \end{itemize}
-The analytic inputs, Maynard's Proposition~4.1 and the Bombieri--Vinogradov estimates, are not formalised.
+The analytic inputs themselves are not formalised. The development is file \texttt{Parity/PintzMaynard.lean} of the
+accompanying repository.
 
 \appendix
 \section{Roughness for Maynard's weights}
