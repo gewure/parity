@@ -206,11 +206,29 @@ $(\theta/2)\sum_{i\ne j}J^{(i)}/I>\frac12$, i.e.\ $\sum_{i\ne j}J^{(i)}>2I$ as $
 \item By Lemma~\ref{lem:slice} this can be achieved if and only if $M_{k-1}>2$. So $k=6$ suffices by
 Lemma~\ref{lem:Mk}. (Since $M_4\le1.85$ \cite[Corollary~6.4]{Pol14}, $k=5$ does not suffice for this criterion.)
 \end{itemize}
-To make every $n+h_i$ free of prime factors below $n^{c}$, evaluate the sums first and then subtract the contribution
-of $n$ for which some $n+h_i$ has such a factor. By \cite[Proposition~4.2]{Pol14} (cf.\ \cite[Lemma~5]{Pin15} for the
-one-dimensional weights) that contribution is $O_F(c)$ times the main term. Since $F$ is fixed before $c$ is chosen,
-any positive margin survives (with $c\ll_F\eta$). The threshold beyond which the conclusions hold is ineffective,
-through the Siegel--Walfisz theorem.
+To make every $n+h_i$ free of prime factors below $N^{c}$, evaluate the sums first and then subtract the
+contribution of the $n$ for which some $n+h_i$ has such a factor. Since $n\equiv\nu_0\pmod W$, every $n+h_i$ is
+coprime to $W$, so only primes $D_0<p<N^c$ matter. For Maynard's weights Pintz \cite[Lemma~2]{Pin17} shows
+\[
+\sum_{\substack{N\le n<2N,\ n\equiv\nu_0\,(W)\\ p\mid n+h_i}}w(n)\ \ll_{F,k,H}\ \frac{\log p}{p\log R}\sum_{\substack{N\le n<2N\\ n\equiv\nu_0\,(W)}}w(n)
+\qquad(D_0<p<N^{c},\ 1\le i\le k),
+\]
+and, summing over $p$ and $i$ \cite[Lemma~1]{Pin17}, that the $n$ with $P^-\bigl(\prod_i(n+h_i)\bigr)<N^{c}$ carry
+at most a proportion $O_F\bigl(c/(\tfrac\theta2-\delta)\bigr)$ of the total weight. Pintz states this for
+Maynard's function $F=F_k$; his proof uses of $F$ only that it is fixed, supported in $\mathcal R_k$, and satisfies
+$|F(\mathbf t+s\mathbf e_i)-F(\mathbf t)|\le s\,\|\partial_iF\|_\infty$, so it applies to the non-symmetric $F$ of
+Lemma~\ref{lem:slice}, at every position $i$ including $i=j$. (Cf.\ \cite[Proposition~6.1(4)]{May16} for Maynard's
+own variant, and \cite[Lemma~5]{Pin15} for the one-dimensional weights.) Since $|f|\le k-1$, restricting to the
+remaining $n$ changes $\sum_nw(n)f(n)$ by $O_F(c)\sum_nw(n)$. The implied constant depends on $F$, and through $F$
+on $\eta$: it grows as $\eta\to0$, because $\|\partial_jF\|_\infty\asymp\eta^{-1}$. This is harmless, because
+$\theta$, $\delta$, $G$ and $\eta$, hence $F$ and the positive margin
+$(\frac\theta2-\delta)\sum_{i\ne j}J^{(i)}(F)/I_k(F)-\frac12$, are fixed before $c$ is chosen. The constants $c$ and
+$C=\lceil 2/c\rceil$ are not computed here.
+
+Alternatively, the whole argument can be run with the weights
+$\nu=(\sum_lc_l\prod_i\lambda_{f_{i,l}}(n+h_i))^2$ of \cite[(18), \S5.1]{Pol14}. There the roughness
+restriction is \cite[Proposition~4.2, (49), and Remark~4.3]{Pol14}, applied after the pointwise bound
+$\nu(n)\le J\sum_lc_l^2\prod_i\lambda_{f_{i,l}}(n+h_i)^2$.
 
 Take $H=\{0,4,6,10,12,16\}$, an admissible $6$-tuple of smallest diameter. At each good $n$ (with $c$ halved, to
 pass from $n$ to $p$) one of two things happens:
@@ -244,6 +262,11 @@ The computations, the formal proofs and the drafting were done with AI assistanc
 \bibitem{May15} J. Maynard, Small gaps between primes, Ann.\ of Math.\ 181 (2015), 383--413, arXiv:1311.4600.
 \bibitem{Pin15} J. Pintz, An approximation to the twin prime conjecture and the parity phenomenon, Indag.\ Math.\ (N.S.) 26 (2015), 883--896, doi:10.1016/j.indag.2015.09.008, arXiv:1004.1065.
 \bibitem{LWW26} G. L\"u, Z. Wang, J. Wu, On the Hardy--Littlewood--Chowla conjecture, arXiv:2610.20242v2 (2026), unrefereed preprint.
+\bibitem{Pin17} J. Pintz, Patterns of primes in arithmetic progressions, in: Number Theory -- Diophantine
+Problems, Uniform Distribution and Applications, Springer, Cham, 2017, 369--379,
+doi:10.1007/978-3-319-55357-3\_19, arXiv:1509.01564.
+\bibitem{May16} J. Maynard, Dense clusters of primes in subsets, Compos.\ Math.\ 152 (2016), 1517--1554,
+doi:10.1112/S0010437X16007296, arXiv:1405.2593.
 \bibitem{Pol14} D.\ H.\ J.\ Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, Res.\ Math.\ Sci.\ 1 (2014), Art.\ 12, doi:10.1186/s40687-014-0012-7, arXiv:1407.4897.
 \bibitem{Vau75} R. C. Vaughan, Mean value theorems in prime number theory, J.\ London Math.\ Soc.\ (2) 10 (1975), 153--162, doi:10.1112/jlms/s2-10.2.153.
 \end{thebibliography}

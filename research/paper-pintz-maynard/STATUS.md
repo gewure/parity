@@ -39,3 +39,22 @@ Theorem B is now |d| ≤ 16, with B′ "|d| ≤ 10 or gaps ≤ 16", the uncondit
 
 Scripts: `mk_independent.py` (the referee's closed-moment route) and `admissible_search.py`, copied from its
 scratchpad. A fresh reading of the whole paper is next.
+
+## 2026-12-11 — paper referee (de38314) and roughness gap G1 closed (A35)
+
+Paper referee: `reviews/2026-12-11-paper-pintz-maynard-adversarial-de38314.md`. Nothing fatal. Gaps:
+- G1: roughness for Theorem B used a wrong citation;
+- G2: support of G in the converse of the slicing lemma;
+- G3: BV for λ;
+- G4: the definition of M_k.
+G2–G4 and the expository items are applied (ced7f00).
+
+G1 is closed by A35:
+- [Pin17, Lemmas 1–2] (Pintz, *Patterns of primes in arithmetic progressions*, 2017) gives the roughness bound for
+  Maynard's own weights. A35's reading is that the proof uses F only through a Lipschitz bound, so it covers the
+  non-symmetric F; this needs the next reader. An unverified step (3.10) of Pintz was rederived by A35: the error is
+  O_F(S₁/D₀).
+- Fully proved alternative: Polymath's weights, with Prop. 4.2 (49) and Remark 4.3, after a pointwise Cauchy–Schwarz
+  bound.
+
+Both routes are now in the proof of Theorem B. Next: a second full reading of the paper, focused on Theorem B.
