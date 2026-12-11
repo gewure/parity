@@ -139,4 +139,59 @@ theorem theoremA'_of_hyp (h : hyp_pintzMaynard Hpm 4) :
     exact le_trans hnp (hM (Set.mem_biUnion hd hp))
   exact h ((hA.union hB).subset hsplit)
 
+/-! ## Theorem B (odd Ω at a rough shift): the deduction
+
+`G` stands for "free of prime factors below `n^c` and `Ω ≤ C`". The analytic criterion gives infinitely many `n` with
+`G (n + h)` for all `h ∈ H`, and either two primes among `n + h` (`h ≠ hj`) or one prime there with
+`λ(n + hj) = −1`. Odd `Ω` is `λ = −1`. -/
+
+/-- The 6-tuple of Theorem B. -/
+def H6 : Finset ℕ := {0, 4, 6, 10, 12, 16}
+
+theorem H6_admissible : admissibleUpTo H6 6 := by decide
+
+/-- The criterion of Theorem B for `(H, hj, G)` (hypothesis; proved on paper via the slicing lemma, Maynard's
+Lemma 6.3, BV for primes and for `λ`, and Polymath's roughness bound). -/
+def hyp_pintzMaynardB (H : Finset ℕ) (hj : ℕ) (G : ℕ → Prop) : Prop :=
+  Set.Infinite {n : ℕ | (∀ h ∈ H, G (n + h)) ∧
+    ((∃ h₁ ∈ H, ∃ h₂ ∈ H, h₁ ≠ hj ∧ h₂ ≠ hj ∧ h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+     (∃ h ∈ H, h ≠ hj ∧ (n + h).Prime ∧ liouville (n + hj) = -1))}
+
+/-- Primes `p` with `G (p + d)` and `λ(p + d) = −1`. -/
+def goodPrimesB (G : ℕ → Prop) (d : ℤ) : Set ℕ :=
+  {p : ℕ | p.Prime ∧ 1 ≤ (p : ℤ) + d ∧ G ((p : ℤ) + d).toNat ∧ liouville ((p : ℤ) + d).toNat = -1}
+
+/-- **Theorem B** (from the criterion with `H = {0,4,6,10,12,16}`, `hj = 6`): some `d` with `0 < |d| ≤ 16` has
+infinitely many primes `p` with `G (p + d)` and `λ(p + d) = −1`. -/
+theorem theoremB_of_hyp (G : ℕ → Prop) (h : hyp_pintzMaynardB H6 6 G) :
+    ∃ d : ℤ, d ≠ 0 ∧ |d| ≤ 16 ∧ Set.Infinite (goodPrimesB G d) := by
+  let D : Finset ℤ := (Finset.Icc (-16 : ℤ) 16).erase 0
+  have hunion : Set.Infinite (⋃ d ∈ (D : Set ℤ), goodPrimesB G d) := by
+    refine Set.infinite_of_forall_exists_gt (fun N => ?_)
+    obtain ⟨n, ⟨hG, hn⟩, hnN⟩ := h.exists_gt N
+    rcases hn with ⟨h₁, hh₁, h₂, hh₂, -, -, hlt, hp₁, hp₂⟩ | ⟨h₀, hh₀, hne, hp, hl⟩
+    · have hb₁ : h₁ ≤ 16 := by simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hh₁; omega
+      have hb₂ : h₂ ≤ 16 := by simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hh₂; omega
+      refine ⟨n + h₁, Set.mem_biUnion (x := (h₂ : ℤ) - h₁) ?_ ⟨hp₁, by omega, ?_, ?_⟩, by omega⟩
+      · simp only [D, Finset.coe_erase, Set.mem_diff, Finset.mem_coe, Finset.mem_Icc, Set.mem_singleton_iff]
+        omega
+      · have : ((↑(n + h₁) : ℤ) + (↑h₂ - ↑h₁)).toNat = n + h₂ := by omega
+        rw [this]; exact hG h₂ hh₂
+      · have : ((↑(n + h₁) : ℤ) + (↑h₂ - ↑h₁)).toNat = n + h₂ := by omega
+        rw [this, liouville_apply hp₂.ne_zero, cardFactors_apply_prime hp₂]; norm_num
+    · have hb₀ : h₀ ≤ 16 := by simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hh₀; omega
+      refine ⟨n + h₀, Set.mem_biUnion (x := (6 : ℤ) - h₀) ?_ ⟨hp, by omega, ?_, ?_⟩, by omega⟩
+      · simp only [D, Finset.coe_erase, Set.mem_diff, Finset.mem_coe, Finset.mem_Icc, Set.mem_singleton_iff]
+        omega
+      · have : ((↑(n + h₀) : ℤ) + (6 - ↑h₀)).toNat = n + 6 := by omega
+        rw [this]; exact hG 6 (by simp [H6])
+      · have : ((↑(n + h₀) : ℤ) + (6 - ↑h₀)).toNat = n + 6 := by omega
+        rw [this]; exact hl
+  by_contra hne
+  push Not at hne
+  apply hunion
+  refine Set.Finite.biUnion (Finset.finite_toSet D) (fun d hd => ?_)
+  simp only [D, Finset.coe_erase, Set.mem_diff, Finset.mem_coe, Finset.mem_Icc, Set.mem_singleton_iff] at hd
+  exact hne d hd.2 (abs_le.mpr ⟨hd.1.1, hd.1.2⟩)
+
 end Parity

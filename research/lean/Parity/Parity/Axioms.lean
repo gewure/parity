@@ -106,3 +106,5 @@ import Parity.PintzMaynard
 #print axioms Parity.exists_shift_of_hyp
 #print axioms Parity.theoremA''_of_hyp
 #print axioms Parity.theoremA'_of_hyp
+#print axioms Parity.H6_admissible
+#print axioms Parity.theoremB_of_hyp
