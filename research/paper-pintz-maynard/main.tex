@@ -70,14 +70,16 @@ $\vartheta>0.515$ for the primes and for $\lambda$. Theorem~\ref{thm:A} is the u
 We have not found Theorems~\ref{thm:A} or \ref{thm:B} in the literature we checked. That covers the works citing
 \cite{Pin15}, Polymath~8b, Maynard's papers, and Pintz's later papers; the argument is a direct substitution of
 Maynard's weights into Pintz's criterion, and it may be known to experts. An unrefereed 2026 preprint
-\cite{LWW26} claims $\sum_{p\le x}\mu(p+2)=o(\pi(x))$. If correct, it gives $\lambda(p+2)=-1$ infinitely often, which
+\cite{LWW26} claims $\sum_{p\le x}\mu(p+2)=o(\pi(x))$. If correct, it gives $\lambda(p+2)=-1$ infinitely often, since $p+2$ is
+squarefree for a positive proportion of $p$ (Mirsky) and $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$; which
 supersedes Theorem~\ref{thm:A} (but not, as far as we can see, Theorem~\ref{thm:B}, which also requires $p+d$ to have
 no small prime factors).
 
 \section{The criterion}
 
 Write $1_P$ for the indicator of the primes. Let $H=\{h_1,\dots,h_k\}$ be admissible and let $M_k$ be Maynard's
-quantity \cite[(1.4)]{May15}.
+quantity \cite[Proposition~4.2]{May15}. As usual we may take the supremum over all square-integrable $F$ supported on
+the simplex; only the remark that $k=5$ does not suffice in Theorem~\ref{thm:B} depends on this.
 
 \begin{proposition}\label{prop:crit}
 Let $0<\theta<\tfrac12$ be such that the primes, and the Liouville function, satisfy a Bombieri--Vinogradov estimate at
@@ -89,8 +91,9 @@ many $n$:
 \end{enumerate}
 \end{proposition}
 
-By the Bombieri--Vinogradov theorem, and its analogue for $\lambda$ \cite[Lemma~3]{Pin15} (proved as Vaughan's
-theorem for $\mu$ \cite{Vau75}), every $\theta<\frac12$ is admissible.
+By the Bombieri--Vinogradov theorem, and its analogue for $\lambda$ with the maximum over all residue classes
+\cite[Lemma~3]{Pin15}, every $\theta<\frac12$ is admissible. The analogue for $\lambda$ is standard; Pintz states that
+its proof is the same as Vaughan's for $\mu$ \cite{Vau75}.
 
 \begin{proof}
 \emph{Step 1: a pointwise inequality.} Put $f(n)=\sum_i1_P(n+h_i)-\tfrac12(1+\lambda(n+r))$. Suppose neither (i)
@@ -152,7 +155,8 @@ $M_5\ge 1417255/708216>2.0011$ \cite[(8.17)]{May15}.
 \end{lemma}
 
 \begin{proof}
-This is Maynard's bound. Two independent scripts reproduce it and certify $M_5\ge2.00402$. Each computes $I_k$ and
+This is Maynard's bound. Two scripts, which differ in how they evaluate the integrals, reproduce it from his
+polynomial; with a degree-$5$ ansatz they certify $M_5\ge2.00402$. Each computes $I_k$ and
 $J_k$ exactly in rational arithmetic for $F=\sum a_{bc}(1-P_1)^bP_2^c$, with $P_j=\sum t_i^j$, one by symbolic
 expansion and one by closed moment formulas, and evaluates the Rayleigh quotient at a rational vector. Every printed
 value is therefore a lower bound.
@@ -160,16 +164,18 @@ value is therefore a lower bound.
 
 \begin{lemma}\label{lem:slice}
 Let $F$ be square-integrable on the simplex $\mathcal R_k$ and fix a coordinate $j$. Then
-$\sum_{i\ne j}J_k^{(i)}(F)\le M_{k-1}\,I_k(F)$. Conversely, for every $\varepsilon>0$ some $F$ (smooth, supported in
-$\{t_j\le\eta\}$) has $\sum_{i\ne j}J_k^{(i)}(F)\ge(M_{k-1}-\varepsilon)I_k(F)$.
+$\sum_{i\ne j}J_k^{(i)}(F)\le M_{k-1}\,I_k(F)$. Conversely, for every $\varepsilon>0$ some smooth $F$ supported in
+$\mathcal R_k\cap\{t_j\le\eta\}$ has $\sum_{i\ne j}J_k^{(i)}(F)\ge(M_{k-1}-\varepsilon)I_k(F)$.
 \end{lemma}
 
 \begin{proof}
 For fixed $t_j=s$, the slice of $\mathcal R_k$ is a copy of $\mathcal R_{k-1}$ scaled by $1-s$. Scaling a simplex by a
 factor $\rho$ multiplies each $J^{(i)}$ by $\rho$ relative to $I$, since the inner integral runs over an interval of
 length proportional to $\rho$. So on each slice $\sum_{i\ne j}J^{(i)}\le(1-s)M_{k-1}I\le M_{k-1}I$; integrate over
-$s$. For the converse take $F(\mathbf t)=G(\mathbf t_{-j})\phi(t_j)$, with $G$ near-optimal for $M_{k-1}$ and $\phi$ a
-smooth bump on $[0,\eta]$, and let $\eta\to0$.
+$s$. For the converse take $F(\mathbf t)=G(\mathbf t_{-j})\phi(t_j)$, with $\phi$ a smooth bump on $[0,\eta]$ and $G$
+smooth, near-optimal for $M_{k-1}$, and supported in $(1-\eta)\mathcal R_{k-1}$, so that $F$ is supported in
+$\mathcal R_k$. Rescaling costs a factor $1-\eta$: $\sum_{i\ne j}J^{(i)}(F)\ge(1-\eta)(M_{k-1}-\varepsilon)I(F)$. Let
+$\eta\to0$. (A polynomial maximiser is first smoothed, as in the proof of \cite[Proposition~4.2]{May15}.)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A}]
@@ -181,7 +187,9 @@ many $n$ one of the following holds.
 \item (ii): $p=n+h_i$ is prime and $\lambda(p+(4-h_i))=-1$, with $4-h_i\in\{4,2,-2,-4,-8\}$.
 \end{itemize}
 The possible shifts form a finite set of even integers with $0<|d|\le12$, so by pigeonhole one of them occurs for
-infinitely many $p$. If (i) occurs only finitely often, every large instance is of type (ii), which gives (A$'$). For
+infinitely many $p$. If (i) occurs only finitely often, every large instance is of type (ii), which gives (A$'$). With $r=5$ instead,
+the same argument gives: either $\lambda(p+d)=-1$ infinitely often for some odd $d\in\{5,3,-1,-3,-7\}$, or
+$\liminf(p_{n+1}-p_n)\le12$. For
 (A$''$) take $r=14$ (resp.\ $r=13$): all shifts $r-h_i$ are positive and at most $14$ (resp.\ $13$).
 \end{proof}
 
@@ -196,12 +204,13 @@ Bombieri--Vinogradov estimate for $\lambda$ applies (in the form with all residu
 \item The prime sums $S_2^{(i)}$, $i\ne j$, are given individually by \cite[Lemma~6.3]{May15}. So the criterion is
 $(\theta/2)\sum_{i\ne j}J^{(i)}/I>\frac12$, i.e.\ $\sum_{i\ne j}J^{(i)}>2I$ as $\theta\to\frac12$.
 \item By Lemma~\ref{lem:slice} this can be achieved if and only if $M_{k-1}>2$. So $k=6$ suffices by
-Lemma~\ref{lem:Mk}. (Since $M_4\le1.85$, see \cite{Pol14}, $k=5$ does not.)
+Lemma~\ref{lem:Mk}. (Since $M_4\le1.85$ \cite[Corollary~6.4]{Pol14}, $k=5$ does not suffice for this criterion.)
 \end{itemize}
 To make every $n+h_i$ free of prime factors below $n^{c}$, evaluate the sums first and then subtract the contribution
-of $n$ for which some $n+h_i$ has such a factor. By \cite[Proposition~4.2]{Pol14} (cf.\ \cite[Lemma~4]{Pin15} for the
+of $n$ for which some $n+h_i$ has such a factor. By \cite[Proposition~4.2]{Pol14} (cf.\ \cite[Lemma~5]{Pin15} for the
 one-dimensional weights) that contribution is $O_F(c)$ times the main term. Since $F$ is fixed before $c$ is chosen,
-any positive margin survives; the constants $c$ and $C=\lceil 2/c\rceil$ are ineffective.
+any positive margin survives (with $c\ll_F\eta$). The threshold beyond which the conclusions hold is ineffective,
+through the Siegel--Walfisz theorem.
 
 Take $H=\{0,4,6,10,12,16\}$, an admissible $6$-tuple of smallest diameter. At each good $n$ (with $c$ halved, to
 pass from $n$ to $p$) one of two things happens:
@@ -215,13 +224,15 @@ are $\{6,2,-4,-6,-10\}$, which gives the dichotomy.
 
 \section{Formal verification}
 
-The deductions from Proposition~\ref{prop:crit} to Theorem~\ref{thm:A} are verified in Lean~4 with Mathlib. They use
+The deductions from the two criteria (Proposition~\ref{prop:crit} and its in-tuple form) to Theorems~\ref{thm:A}
+and \ref{thm:B} are verified in Lean~4 with Mathlib. They use
 only the standard axioms, and the criterion is a named hypothesis. The verified statements are:
 \begin{itemize}
 \item the admissibility of $\{0,2,6,8,12\}$ (by computation);
 \item the general step ``criterion for $(H,r)$ $\Rightarrow$ some shift in $(H-H)^+\cup(r-H)$ occurs infinitely
 often'';
-\item (A), (A$'$) and (A$''$).
+\item (A), (A$'$) and (A$''$); the admissibility of $\{0,4,6,10,12,16\}$; and Theorem~\ref{thm:B} with an abstract
+predicate for ``free of small prime factors, bounded $\Omega$''.
 \end{itemize}
 The analytic inputs, Maynard's Proposition~4.1 and the Bombieri--Vinogradov estimates, are not formalised.
 
