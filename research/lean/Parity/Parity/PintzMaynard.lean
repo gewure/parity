@@ -194,4 +194,149 @@ theorem theoremB_of_hyp (G : ℕ → Prop) (h : hyp_pintzMaynardB H6 6 G) :
   simp only [D, Finset.coe_erase, Set.mem_diff, Finset.mem_coe, Finset.mem_Icc, Set.mem_singleton_iff] at hd
   exact hne d hd.2 (abs_le.mpr ⟨hd.1.1, hd.1.2⟩)
 
+/-! ## Step 1 of the proof, formalised: positivity of a weighted sum forces the criterion
+
+`f n = Σ_{h ∈ H} 1_P(n + h) − (1 + λ(n + r))/2`. If neither (i) nor (ii) holds at `n`, then `f n ≤ 0`.
+Hence if for all large `N` some non-negative weight `w` has `Σ_{N < n ≤ 2N} w n · f n > 0`, the criterion
+`hyp_pintzMaynard H r` holds. The positivity itself is the output of Maynard's sieve (Proposition 1 of the paper,
+via Maynard's Proposition 4.1, BV for primes and for `λ`, and `M₅ > 2`); it is the named hypothesis
+`hyp_weightedPositive`. -/
+
+/-- The test function of Step 1. -/
+noncomputable def pmF (H : Finset ℕ) (r n : ℕ) : ℝ :=
+  (∑ h ∈ H, if (n + h).Prime then (1 : ℝ) else 0) - (1 + (liouville (n + r) : ℝ)) / 2
+
+lemma liouville_cases (m : ℕ) (hm : m ≠ 0) : liouville m = 1 ∨ liouville m = -1 := by
+  rw [liouville_apply hm]; exact neg_one_pow_eq_or ℤ _
+
+/-- Step 1: outside the criterion set, `f n ≤ 0`. -/
+lemma pmF_nonpos {H : Finset ℕ} {r n : ℕ} (hr : 1 ≤ r)
+    (hno : ¬ ((∃ h₁ ∈ H, ∃ h₂ ∈ H, h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+              (∃ h ∈ H, (n + h).Prime ∧ liouville (n + r) = -1))) :
+    pmF H r n ≤ 0 := by
+  push Not at hno
+  obtain ⟨h1, h2⟩ := hno
+  unfold pmF
+  have hcase := liouville_cases (n + r) (by omega)
+  -- the number of primes in n + H is at most 1
+  have hle : (∑ h ∈ H, if (n + h).Prime then (1 : ℝ) else 0) ≤ 1 := by
+    rw [Finset.sum_boole]
+    have : ((H.filter (fun h => (n + h).Prime)).card : ℝ) ≤ 1 := by
+      have hc : (H.filter (fun h => (n + h).Prime)).card ≤ 1 := by
+        rw [Finset.card_le_one]
+        intro a ha b hb
+        simp only [Finset.mem_filter] at ha hb
+        by_contra hab
+        rcases lt_or_gt_of_ne hab with hlt | hlt
+        · exact h1 a ha.1 b hb.1 hlt ha.2 hb.2
+        · exact h1 b hb.1 a ha.1 hlt hb.2 ha.2
+      exact_mod_cast hc
+    simpa using this
+  by_cases hp : ∃ h ∈ H, (n + h).Prime
+  · obtain ⟨h, hh, hph⟩ := hp
+    have hl : liouville (n + r) = 1 := by
+      rcases hcase with h' | h'
+      · exact h'
+      · exact absurd h' (h2 h hh hph)
+    rw [hl]; push_cast; linarith
+  · push Not at hp
+    have h0 : (∑ h ∈ H, if (n + h).Prime then (1 : ℝ) else 0) = 0 :=
+      Finset.sum_eq_zero (fun h hh => by simp [hp h hh])
+    rw [h0]
+    rcases hcase with h' | h' <;> rw [h'] <;> norm_num
+
+/-- The analytic output of Maynard's sieve, as a named hypothesis: for all large `N` there is a non-negative
+weight with positive weighted sum of `f` over `(N, 2N]`. -/
+def hyp_weightedPositive (H : Finset ℕ) (r : ℕ) : Prop :=
+  ∀ N₀ : ℕ, ∃ N ≥ N₀, ∃ w : ℕ → ℝ, (∀ n, 0 ≤ w n) ∧
+    0 < ∑ n ∈ Finset.Ioc N (2 * N), w n * pmF H r n
+
+/-- **Step 1 + infinitude**: weighted positivity implies the criterion. -/
+theorem hyp_of_weightedPositive {H : Finset ℕ} {r : ℕ} (hr : 1 ≤ r) (h : hyp_weightedPositive H r) :
+    hyp_pintzMaynard H r := by
+  refine Set.infinite_of_forall_exists_gt (fun M => ?_)
+  obtain ⟨N, hN, w, hw, hpos⟩ := h (M + 1)
+  by_contra hnone
+  push Not at hnone
+  apply absurd hpos
+  push Not
+  refine Finset.sum_nonpos (fun n hn => ?_)
+  simp only [Finset.mem_Ioc] at hn
+  have hnot : n ∉ {n : ℕ | (∃ h₁ ∈ H, ∃ h₂ ∈ H, h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+                        (∃ h ∈ H, (n + h).Prime ∧ liouville (n + r) = -1)} := by
+    intro hmem; have := hnone n hmem; omega
+  exact mul_nonpos_of_nonneg_of_nonpos (hw n) (pmF_nonpos hr hnot)
+
+/-- **Theorem A from weighted positivity.** -/
+theorem theoremA_of_weightedPositive (h : hyp_weightedPositive Hpm 4) :
+    ∃ d : ℤ, d ≠ 0 ∧ |d| ≤ 12 ∧ Even d ∧ Set.Infinite (goodPrimes d) :=
+  theoremA_of_hyp (hyp_of_weightedPositive (by norm_num) h)
+
+/-- Step 1 for Theorem B: the in-tuple test function. -/
+noncomputable def pmFB (H : Finset ℕ) (hj n : ℕ) : ℝ :=
+  (∑ h ∈ H.erase hj, if (n + h).Prime then (1 : ℝ) else 0) - (1 + (liouville (n + hj) : ℝ)) / 2
+
+lemma pmFB_nonpos {H : Finset ℕ} {hj n : ℕ} (hn0 : n + hj ≠ 0)
+    (hno : ¬ ((∃ h₁ ∈ H, ∃ h₂ ∈ H, h₁ ≠ hj ∧ h₂ ≠ hj ∧ h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+              (∃ h ∈ H, h ≠ hj ∧ (n + h).Prime ∧ liouville (n + hj) = -1))) :
+    pmFB H hj n ≤ 0 := by
+  push Not at hno
+  obtain ⟨h1, h2⟩ := hno
+  unfold pmFB
+  have hcase : liouville (n + hj) = 1 ∨ liouville (n + hj) = -1 := liouville_cases _ hn0
+  have hle : (∑ h ∈ H.erase hj, if (n + h).Prime then (1 : ℝ) else 0) ≤ 1 := by
+    rw [Finset.sum_boole]
+    have hc : ((H.erase hj).filter (fun h => (n + h).Prime)).card ≤ 1 := by
+      rw [Finset.card_le_one]
+      intro a ha b hb
+      simp only [Finset.mem_filter, Finset.mem_erase] at ha hb
+      by_contra hab
+      rcases lt_or_gt_of_ne hab with hlt | hlt
+      · exact h1 a ha.1.2 b hb.1.2 ha.1.1 hb.1.1 hlt ha.2 hb.2
+      · exact h1 b hb.1.2 a ha.1.2 hb.1.1 ha.1.1 hlt hb.2 ha.2
+    exact_mod_cast hc
+  by_cases hp : ∃ h ∈ H.erase hj, (n + h).Prime
+  · obtain ⟨h, hh, hph⟩ := hp
+    rw [Finset.mem_erase] at hh
+    have hl : liouville (n + hj) = 1 := by
+      rcases hcase with h' | h'
+      · exact h'
+      · exact absurd h' (h2 h hh.2 hh.1 hph)
+    rw [hl]; push_cast; linarith
+  · push Not at hp
+    have h0 : (∑ h ∈ H.erase hj, if (n + h).Prime then (1 : ℝ) else 0) = 0 :=
+      Finset.sum_eq_zero (fun h hh => by simp [hp h hh])
+    rw [h0]
+    rcases hcase with h' | h' <;> rw [h'] <;> norm_num
+
+/-- Weighted positivity for Theorem B: non-negative weights supported on `n` with every `n + h` satisfying `G`. -/
+def hyp_weightedPositiveB (H : Finset ℕ) (hj : ℕ) (G : ℕ → Prop) : Prop :=
+  ∀ N₀ : ℕ, ∃ N ≥ N₀, ∃ w : ℕ → ℝ, (∀ n, 0 ≤ w n) ∧ (∀ n, w n ≠ 0 → ∀ h ∈ H, G (n + h)) ∧
+    0 < ∑ n ∈ Finset.Ioc N (2 * N), w n * pmFB H hj n
+
+theorem hypB_of_weightedPositive {H : Finset ℕ} {hj : ℕ} {G : ℕ → Prop}
+    (h : hyp_weightedPositiveB H hj G) : hyp_pintzMaynardB H hj G := by
+  refine Set.infinite_of_forall_exists_gt (fun M => ?_)
+  obtain ⟨N, hN, w, hw, hsupp, hpos⟩ := h (M + 1)
+  by_contra hnone
+  push Not at hnone
+  apply absurd hpos
+  push Not
+  refine Finset.sum_nonpos (fun n hn => ?_)
+  simp only [Finset.mem_Ioc] at hn
+  by_cases hw0 : w n = 0
+  · simp [hw0]
+  · have hG := hsupp n hw0
+    have hnot : ¬ ((∃ h₁ ∈ H, ∃ h₂ ∈ H, h₁ ≠ hj ∧ h₂ ≠ hj ∧ h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+                   (∃ h ∈ H, h ≠ hj ∧ (n + h).Prime ∧ liouville (n + hj) = -1)) := by
+      intro hc
+      have := hnone n ⟨hG, hc⟩
+      omega
+    exact mul_nonpos_of_nonneg_of_nonpos (hw n) (pmFB_nonpos (by omega) hnot)
+
+/-- **Theorem B from weighted positivity.** -/
+theorem theoremB_of_weightedPositive (G : ℕ → Prop) (h : hyp_weightedPositiveB H6 6 G) :
+    ∃ d : ℤ, d ≠ 0 ∧ |d| ≤ 16 ∧ Set.Infinite (goodPrimesB G d) :=
+  theoremB_of_hyp G (hypB_of_weightedPositive h)
+
 end Parity

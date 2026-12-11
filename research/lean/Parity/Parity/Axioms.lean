@@ -108,3 +108,9 @@ import Parity.PintzMaynard
 #print axioms Parity.theoremA'_of_hyp
 #print axioms Parity.H6_admissible
 #print axioms Parity.theoremB_of_hyp
+#print axioms Parity.pmF_nonpos
+#print axioms Parity.hyp_of_weightedPositive
+#print axioms Parity.theoremA_of_weightedPositive
+#print axioms Parity.pmFB_nonpos
+#print axioms Parity.hypB_of_weightedPositive
+#print axioms Parity.theoremB_of_weightedPositive
