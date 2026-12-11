@@ -95,3 +95,4 @@ import Parity.Derivations
 #print axioms Parity.buium_add
 #print axioms Parity.buium_two_shift
 #print axioms Parity.moebius_sq_mul_div
+#print axioms Parity.hyperbola_pointwise

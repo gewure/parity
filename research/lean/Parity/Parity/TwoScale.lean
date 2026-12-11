@@ -238,4 +238,35 @@ theorem moebius_sq_mul_div {m n : ℕ} (hmn : m ∣ n) (hn : n ≠ 0) :
     linear_combination ((μ m : ℤ) ^ 2 * (μ k : ℤ)) * hk1
   · rw [moebius_eq_zero_of_not_squarefree hsq]; ring
 
+/-- Theorem C, step 2 (the hyperbola split), pointwise: for `n ≠ 0` and any cut `U`,
+`μ(n)² Λ(n) = −Σ_{d ∣ n, d ≤ U} μ(n)² μ(d) log d − Σ_{m ∣ n, n/m > U} μ(m) μ(n) log(n/m)`. -/
+theorem hyperbola_pointwise (n U : ℕ) (hn : n ≠ 0) :
+    (μ n : ℝ) ^ 2 * Λ n =
+      -(∑ d ∈ n.divisors.filter (· ≤ U), (μ n : ℝ) ^ 2 * μ d * Real.log d)
+      - ∑ m ∈ n.divisors.filter (fun m => U < n / m), (μ m : ℝ) * μ n * Real.log (n / m : ℕ) := by
+  have hΛ : (Λ n : ℝ) = -(∑ d ∈ n.divisors, (μ d : ℝ) * Real.log d) := by
+    have h := ArithmeticFunction.sum_moebius_mul_log_eq (n := n)
+    simp only [ArithmeticFunction.log_apply] at h
+    linarith
+  have hsplit : (∑ d ∈ n.divisors, (μ n : ℝ) ^ 2 * ((μ d : ℝ) * Real.log d)) =
+      (∑ d ∈ n.divisors.filter (· ≤ U), (μ n : ℝ) ^ 2 * μ d * Real.log d) +
+      ∑ d ∈ n.divisors.filter (fun d => ¬ d ≤ U), (μ n : ℝ) ^ 2 * μ d * Real.log d := by
+    rw [← Finset.sum_filter_add_sum_filter_not n.divisors (· ≤ U)]
+    congr 1 <;> refine Finset.sum_congr rfl (fun _ _ => by ring)
+  -- reindex the large-divisor part by d = n / m
+  have hre : (∑ d ∈ n.divisors.filter (fun d => ¬ d ≤ U), (μ n : ℝ) ^ 2 * μ d * Real.log d) =
+      ∑ m ∈ n.divisors.filter (fun m => U < n / m), (μ m : ℝ) * μ n * Real.log (n / m : ℕ) := by
+    rw [Finset.sum_filter, Finset.sum_filter]
+    rw [← Nat.sum_div_divisors n (fun d => if ¬ d ≤ U then (μ n : ℝ) ^ 2 * μ d * Real.log d else 0)]
+    refine Finset.sum_congr rfl (fun m hm => ?_)
+    have hmn : m ∣ n := Nat.dvd_of_mem_divisors hm
+    have key : (μ n : ℝ) ^ 2 * μ (n / m) = μ m * μ n := by
+      exact_mod_cast moebius_sq_mul_div hmn hn
+    by_cases hU : U < n / m
+    · have : ¬ (n / m ≤ U) := by omega
+      rw [if_pos this, if_pos hU, key]
+    · have : ¬ ¬ (n / m ≤ U) := by omega
+      rw [if_neg this, if_neg hU]
+  rw [hΛ, mul_neg, Finset.mul_sum, hsplit, hre]; ring
+
 end Parity
