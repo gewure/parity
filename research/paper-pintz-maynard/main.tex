@@ -174,8 +174,8 @@ $\sum_{i\ne j}J_k^{(i)}(F)\ge(1-\eta)(M_{k-1}-\varepsilon)I_k(F)$.
 For fixed $t_j=s$, the slice of $\mathcal R_k$ is a copy of $\mathcal R_{k-1}$ scaled by $1-s$. Scaling a simplex by a
 factor $\rho$ multiplies each $J^{(i)}$ by $\rho$ relative to $I$, since the inner integral runs over an interval of
 length proportional to $\rho$. So on each slice $\sum_{i\ne j}J^{(i)}\le(1-s)M_{k-1}I\le M_{k-1}I$; integrate over
-$s$. For the converse choose first a smooth symmetric $G_0$ on $\mathcal R_{k-1}$, near-optimal for $M_{k-1}$, then
-$\eta$; put $G(\mathbf u)=G_0(\mathbf u/(1-\eta))$, supported in $(1-\eta)\mathcal R_{k-1}$, and
+$s$. For the converse choose first a smooth symmetric $G_0$ with compact support inside $\mathcal R_{k-1}$ (by $L^2$
+density), near-optimal for $M_{k-1}$, then $\eta$; put $G(\mathbf u)=G_0(\mathbf u/(1-\eta))$, supported in $(1-\eta)\mathcal R_{k-1}$, and
 $F(\mathbf t)=G(\mathbf t_{-j})\phi(t_j)$ with $\phi\ge0$ a smooth bump on $[0,\eta]$. Then $F$ is supported in
 $\mathcal R_k$, and every $J^{(m)}(F)\neq0$. Rescaling costs a factor $1-\eta$: $\sum_{i\ne j}J^{(i)}(F)\ge(1-\eta)(M_{k-1}-\varepsilon)I(F)$. Let
 $\eta\to0$. (A polynomial maximiser is first smoothed, as in the proof of \cite[Proposition~4.2]{May15}.)
@@ -214,13 +214,13 @@ To make every $n+h_i$ free of prime factors below $N^{c}$, evaluate the sums fir
 contribution of the $n$ for which some $n+h_i$ has such a factor. Since $n\equiv\nu_0\pmod W$, every $n+h_i$ is
 coprime to $W$, so only primes $D_0<p<N^c$ matter. Lemma~\ref{lem:rough} in the appendix (Pintz's argument \cite[Lemmas~1, 2]{Pin17}, corrected and extended to all
 positions and to the non-symmetric $F$ of Lemma~\ref{lem:slice}) shows that the $n$ for which some $n+h_i$ has a prime
-factor $p\in(D_0,N^c)$ carry at most a proportion $O_F(c^2/\eta^2+1/D_0)$ of the total weight. Here $D_0$ is the
+factor $p\in(D_0,N^c)$ carry at most a proportion $O_{G_0,\phi_0}(c^2/\eta^2)+o_F(1)$ of the total weight. Here $D_0$ is the
 bound in the definition of $W=\prod_{p\le D_0}p$, $D_0=\log\log\log N$; primes $p\le D_0$ cannot divide any
 $n+h_i$, because $n\equiv\nu_0\pmod W$. (Cf.\ \cite[Proposition~6.1(4)]{May16} for Maynard's
 own variant, and \cite[Lemma~5]{Pin15} for the one-dimensional weights.) Since $|f|\le k-1$, restricting to the
 remaining $n$ changes $\sum_nw(n)f(n)$ by $O_F(c)\sum_nw(n)$. The implied constant depends on $F$, and through $F$
 on $\eta$: it grows as $\eta\to0$, because $\|\partial_jF\|_\infty\asymp\eta^{-1}$. This is harmless, because
-$\theta$, $\delta$, $G$ and $\eta$, hence $F$ and the positive margin
+$\theta$, $\delta$, $G_0$, then $\eta$, hence $F$ and the positive margin
 $(\frac\theta2-\delta)\sum_{i\ne j}J^{(i)}(F)/I_k(F)-\frac12$, are fixed before $c$ is chosen. The constants $c$ and
 $C=\lceil 2/c\rceil$ are not computed here.
 
@@ -257,21 +257,32 @@ The analytic inputs, Maynard's Proposition~4.1 and the Bombieri--Vinogradov esti
 \section{Roughness for Maynard's weights}
 
 \begin{lemma}\label{lem:rough}
-Let $F$ be smooth on $[0,\infty)^k$ with compact support in $\mathcal R_k$, with $I_k(F)\ne0$ and every
-$J_k^{(m)}(F)\ne0$. Let $w(n)$ be Maynard's weights built from $F$, with $R=N^{\theta/2-\delta}$. For $D_0<p<N^c$ and
-$1\le i\le k$,
+Let $F:[0,\infty)^k\to\mathbb R$ be smooth with support in $\mathcal R_k$ and $I_k(F)>0$. Let $w(n)$ be Maynard's
+weights built from $F$, so that $y_{\mathbf r}=F(\log r_1/\log R,\dots,\log r_k/\log R)$ exactly for squarefree
+$r_1\cdots r_k$ coprime to $W$ \cite[(6.3)]{May15}, with $R=N^{\theta/2-\delta}$. Write
+$S_1=\sum_{N<n\le2N,\,n\equiv\nu_0(W)}w(n)$ and $S_{1,p,i}=\sum_{N<n\le2N,\,n\equiv\nu_0(W),\,p\mid n+h_i}w(n)$.
+\begin{enumerate}
+\item[(a)] There are $C_F$ and $N_0(F)$ such that for $N\ge N_0(F)$, every prime $p>D_0$ and every $i$,
 \[
-\sum_{\substack{N<n\le2N,\ n\equiv\nu_0(W)\\ p\mid n+h_i}}w(n)\ \ll_F\ \Bigl(\frac{1}{p}\Bigl(\frac{\log p}{\log R}\Bigr)^2
-\|\partial_iF\|_\infty^2\,\frac{\mathrm{vol}(\operatorname{supp}F)}{I_k(F)}+\frac1{p^2}\Bigr)\sum_{\substack{N<n\le2N\\ n\equiv\nu_0(W)}}w(n),
+S_{1,p,i}\le C_F\Bigl(\frac1p\Bigl(\frac{\log p}{\log R}\Bigr)^2+\frac1{p^3}\Bigr)S_1+C_FR^2(\log N)^{4k}.
 \]
-up to an additional $O_F(1/(pD_0))$ times the same factor, coming from the off-diagonal terms.
+\item[(b)] If $\operatorname{supp}F\subset\prod_l[0,\beta_l]$, then for $N\ge N_0(F)$ the coefficient of
+$\frac1p(\log p/\log R)^2$ in (a) may be taken to be $C_k\|\partial_iF\|_\infty^2(\prod_l\beta_l)/I_k(F)+C_F/D_0$, with
+$C_k$ depending only on $k$.
+\end{enumerate}
+Consequently, for $0<c<\frac14$,
+\[
+\sum_i\sum_{D_0<p<N^c}S_{1,p,i}\le\Bigl(C_k\Bigl(\frac{c}{\theta/2-\delta}\Bigr)^2\max_i\|\partial_iF\|_\infty^2\,
+\frac{\prod_l\beta_l}{I_k(F)}+o_F(1)\Bigr)S_1\qquad(N\to\infty).
+\]
+For $F=G\phi$ as in Lemma~\ref{lem:slice} take $\beta_j=\eta$ and $\beta_l=1$ otherwise.
 \end{lemma}
 
 \begin{proof}[Proof (sketch)]
 We follow Pintz \cite[Lemma~2]{Pin17}, with two corrections.
 
 \emph{Expansion.} Expanding the square and counting $n$ in residue classes, the left-hand side is
-$\frac{N}{W}\sum_{\mathbf d,\mathbf e}\lambda_{\mathbf d}\lambda_{\mathbf e}/\prod_l h_l([d_l,e_l])$. Here $h_l(q)=q$
+$\frac{N}{pW}\sum_{\mathbf d,\mathbf e}\lambda_{\mathbf d}\lambda_{\mathbf e}/\prod_l h_l([d_l,e_l])$. Here $h_l(q)=q$
 for $l\ne i$, while $h_i$ agrees with the identity except that $h_i(p)=1$. Pairs with $p\mid[d_l,e_l]$ for some
 $l\ne i$ contribute nothing, because $p>D_0$ cannot divide two of the $n+h_l$; we remove them by inclusion--exclusion.
 
@@ -285,15 +296,15 @@ equals
 \[
 \frac{\mu(\mathbf u)\bigl(y_{\mathbf u}-y_{\mathbf u\cdot p@i}\bigr)}{\prod\varphi(u_l)}+O\Bigl(\frac{y_{\max}}{p\prod\varphi(u_l)}\Bigr),
 \]
-where $\mathbf u\cdot p@i$ inserts $p$ at coordinate $i$. For $l=i$ and $u=1$ this is the one-dimensional identity
+where $\mathbf u\cdot p@i$ inserts $p$ at coordinate $i$. In the case $k=1$ this is the one-dimensional identity
 $\sum_{d,e}\lambda_d\lambda_e/([d,e,p]/p)=\sum_{p\nmid u}\mu^2(u)(y_u-y_{up})^2/\varphi(u)$. The error term comes from
 removing the pairs with $p\mid d_l$, $l\ne i$.
 
-\emph{The difference factor.} $y_{\mathbf u}=F(\log u_1/\log R,\dots)$ up to a factor $1+o(1)$, and $F$, extended by
-$0$, is Lipschitz in each coordinate. So
+\emph{The difference factor.} $y_{\mathbf u}=F(\log u_1/\log R,\dots)$ exactly \cite[(6.3)]{May15}, and $F$, extended
+by $0$, is Lipschitz in each coordinate. So
 $|y_{\mathbf u}-y_{\mathbf u\cdot p@i}|\le(\log p/\log R)\|\partial_iF\|_\infty$ pointwise. Summing as in
-\cite[Lemma~5.2]{May15} and comparing with $S_1\asymp(N/W)(\varphi(W)/W)^k(\log R)^kI_k(F)$ \cite[Proposition~4.1]{May15}
-gives the main term of the bound. The $O(y_{\max}/p)$ corrections give the term $1/p^2$.
+\cite[Lemmas~6.1, 6.2]{May15} and comparing with $S_1\asymp(N/W)(\varphi(W)/W)^k(\log R)^kI_k(F)$ \cite[Proposition~4.1]{May15}
+gives the main term of the bound. The $O(y_{\max}/p)$ corrections enter squared and give the term $1/p^3$.
 
 \emph{Off-diagonal terms.} Maynard's off-diagonal terms (the $s_{ij}$ terms of \cite[Lemma~5.1]{May15}) have relative size
 $O(1/D_0)$. They too factor through the same differences, so they contribute at most $O_F(1/D_0)$ times the bound
@@ -301,7 +312,7 @@ above. A bound $y_{\max}^2/D_0$ per prime would not do: summed over $p<N^c$ it d
 \end{proof}
 
 Summing Lemma~\ref{lem:rough} over $D_0<p<N^c$ and over $i$: the proportion of weight on $n$ with a small prime factor
-in some $n+h_i$ is $\ll_F c^2/(\theta/2-\delta)^2\cdot\max_i\|\partial_iF\|_\infty^2+1/(D_0\log D_0)$. For $F=G\phi$ as
+in some $n+h_i$ is $\ll_F c^2/(\theta/2-\delta)^2\cdot\max_i\|\partial_iF\|_\infty^2+o_F(1)$. For $F=G\phi$ as
 in Lemma~\ref{lem:slice}, $\|\partial_jF\|_\infty\asymp_G\eta^{-1}$, so the admissible $c$ is proportional to $\eta$.
 
 \section*{Disclosure of AI use}

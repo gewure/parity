@@ -58,3 +58,19 @@ G1 is closed by A35:
   bound.
 
 Both routes are now in the proof of Theorem B. Next: a second full reading of the paper, focused on Theorem B.
+
+## 2026-12-11 — rounds 2 and 3; status of Theorem B
+
+- Round 2 (`reviews/…-round2-b3673ba.md`): nothing fatal. G1′: Pintz's Lemma 2 is stated for i = 1 and
+  Maynard's F only; his (3.10) and (3.11) are defective; the corrected computation belongs in the paper. G5: the
+  Polymath route is only a sentence. Expository items.
+  → Appendix Lemma A.1 written (a7404cb); the Polymath route is now labelled "not written out".
+- Round 3 (`reviews/…-round3-appendix-a7404cb.md`): nothing fatal. The lemma statement needed restating (applied
+  verbatim). The prefactor is N/(pW). y = F exactly by May15 (6.3). The citation is Lemmas 6.1–6.2. G₀ has compact
+  support inside ℛ_{k−1}. Applied; the edits were checked by grep.
+
+**Status labels now:**
+- Theorem A, A′, A″: proved on paper, read by AI instances (three referee readings); deductions in Lean.
+- Theorem B, B′: proved on paper, read by AI instances (three readings, the last on the appendix); deduction in Lean.
+- Common caveat: Bombieri–Vinogradov for λ is a cited input (Pintz's Lemma 3, a reference to Vaughan's method).
+- Not read by a human specialist. No novelty claim beyond "not found in the literature checked" (A33, A34).
