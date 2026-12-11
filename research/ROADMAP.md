@@ -1909,8 +1909,11 @@ at d = 1. It does not, as printed (A27/A28). Repairing that remark is the first 
   - (B) [Lean `no_shift_multiplicative`]: no multiplicative map turns +2 into +const, except the trivial ones;
   - additive + Leibniz = 0 [Lean];
   - (A) [paper, unread]: no exact progression identity μ(r+sd) = Sχ(w+s) beyond polylogarithmic length.
-- **Open shape:** a multiplicative φ: ℤ → 𝔽_q[T] sending primes to irreducibles with (φ(n+2) − φ(n))′ = 0. Neither a
-  construction nor an impossibility proof is known. It must be far from additive.
+- **Open shape — closed the same day** [Lean `no_pellet_encoding`]. A map φ: ℕ → K[X] (K perfect) with φ(1)′ = 0 and
+  shift-invariant derivative on odd n has (φ(2k+1))′ = 0 for all k, so no odd value is irreducible. Multiplicativity
+  is not needed. On paper, the eventual version (shift-invariance only for n ≥ N₀) also fails, using multiplicativity:
+  the common derivative c₀ must vanish, or all large primes have the same image. So no polynomial encoding of ℤ
+  carries Sawin–Shusterman's mechanism. What remains is a non-polynomial substitute, with no candidate.
 - To read: Fouvry–Shparlinski–Xi arXiv:2610.28822 (Stickelberger with Burgess over F_p). Its analytic side is the most
   integer-like.
 

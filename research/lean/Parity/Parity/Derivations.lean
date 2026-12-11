@@ -98,4 +98,24 @@ theorem no_shift_multiplicative {R : Type*} [CommRing R] [IsDomain R] (φ : ℕ 
     · left; exact h
     · right; linear_combination h
 
+/-- **No Pellet-type encoding over ℤ** (closes the "open shape" of A32). Let `K` be a perfect field (e.g. a finite
+field) and `φ : ℕ → K[X]` any map with `φ 1` constant and shift-invariant derivative on odd arguments,
+`(φ (n+2))′ = (φ n)′`. Then no odd `n` has `φ n` irreducible. Sawin–Shusterman's mechanism would need an encoding
+`ℤ → 𝔽_q[T]` sending primes to irreducibles with exactly this shift-invariance. -/
+theorem no_pellet_encoding {K : Type*} [Field K] [PerfectField K] (φ : ℕ → Polynomial K)
+    (h1 : Polynomial.derivative (φ 1) = 0)
+    (hshift : ∀ n, n % 2 = 1 → Polynomial.derivative (φ (n + 2)) = Polynomial.derivative (φ n)) :
+    ∀ n, n % 2 = 1 → ¬ Irreducible (φ n) := by
+  have hzero : ∀ k : ℕ, Polynomial.derivative (φ (2 * k + 1)) = 0 := by
+    intro k
+    induction k with
+    | zero => simpa using h1
+    | succ k ih =>
+      rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 2 by ring, hshift _ (by omega), ih]
+  intro n hn hirr
+  obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k + 1 := ⟨n / 2, by omega⟩
+  have hsep := PerfectField.separable_of_irreducible hirr
+  rw [Polynomial.Separable, hzero k] at hsep
+  exact hirr.not_isUnit (isCoprime_zero_right.mp hsep)
+
 end Parity

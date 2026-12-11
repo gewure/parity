@@ -99,3 +99,4 @@ import Parity.TwinShadow
 #print axioms Parity.hyperbola_pointwise
 #print axioms Parity.twin_density_ratio
 #print axioms Parity.no_shift_multiplicative
+#print axioms Parity.no_pellet_encoding
