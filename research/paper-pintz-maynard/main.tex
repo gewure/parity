@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title[Pintz's parity theorem via Maynard's sieve]{Pintz's parity theorem via Maynard's sieve:\\ $\lambda(p+d)=-1$ for some even $0<|d|\le 12$}
+\author{Jasper Reichardt}
+\date{Draft, 11 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Pintz showed that there is an even $d$ with $0<|d|\le16$ such that $\lambda(p+d)=-1$ for infinitely many primes $p$,
+where $\lambda$ is Liouville's function, using the sieve of Goldston, Pintz and Y{\i}ld{\i}r{\i}m. Feeding Maynard's
+multidimensional sieve weights into Pintz's criterion lowers $16$ to $12$. The positive version lowers $18$ to $14$,
+and the dichotomy ``$\lambda(p+d)=-1$ for some $|d|\in\{2,4,8\}$, or prime gaps $\le16$ infinitely often'' sharpens
+to ``some $d\in\{\pm2,\pm4,-8\}$, or prime gaps $\le12$''. The same idea applied at a position inside the tuple gives
+an almost prime $p+d$ with an odd number of prime factors, all large, for some $0<|d|\le26$ (Pintz: $30$). The proofs
+need $M_5>2$ and $M_8>16/7$ for Maynard's variational quantities; we give certified rational lower bounds. The
+combinatorial deductions are formally verified in Lean.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\lambda(n)=(-1)^{\Omega(n)}$. It is not known whether $\lambda(p+2)=-1$ for infinitely many primes $p$, that is,
+whether $p+2$ has an odd number of prime factors infinitely often. Twin primes would give it, and the parity
+phenomenon of sieve theory blocks it \cite{Pin15}. Chen's theorem gives $\Omega(p+2)\le2$ infinitely often, which
+leaves the parity of $\Omega(p+2)$ open. Pintz \cite{Pin15} proved the following approximation.
+
+\medskip\noindent\textbf{Theorem (Pintz).} \emph{There is an even $d$ with $0<|d|\le16$ such that $\lambda(p+d)=-1$
+for infinitely many primes $p$. Either $\lambda(p+d)=-1$ infinitely often for some $|d|\in\{2,4,8\}$, or
+$\liminf(p_{n+1}-p_n)\le16$. There is also a positive even $d\le18$ with the same property.}
+\medskip
+
+His proof rests on a criterion (Proposition~\ref{prop:crit} below) proved with the one-dimensional weights of
+Goldston, Pintz and Y{\i}ld{\i}r{\i}m, for admissible $6$-tuples. Replacing them by Maynard's multidimensional weights
+\cite{May15} brings the tuple size down to $5$.
+
+\begin{theorem}\label{thm:A}
+There is an even $d$ with $0<|d|\le12$ such that $\lambda(p+d)=-1$ for infinitely many primes $p$. More precisely:
+\begin{enumerate}
+\item[(A$'$)] either $\lambda(p+d)=-1$ for infinitely many $p$ for some $d\in\{2,4,-2,-4,-8\}$, or
+$\liminf_{n}(p_{n+1}-p_n)\le12$;
+\item[(A$''$)] there is an even $d$ with $0<d\le14$ (and an integer $d$ with $0<d\le13$) such that
+$\lambda(p+d)=-1$ for infinitely many primes $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+There are constants $C,c>0$, an odd $b\le C$ and an even $d$ with $0<|d|\le26$ such that $P^-(p+d)>p^c$ and
+$\Omega(p+d)=b$ for infinitely many primes $p$. Either this holds with $|d|\le14$, or $\liminf(p_{n+1}-p_n)\le26$.
+\end{theorem}
+
+Pintz's corresponding bounds for Theorem~\ref{thm:B} are $30$, and $18$ or $30$ \cite[Theorems~2, 2$'$]{Pin15}.
+Pintz's conditional theorems \cite[Theorems~5, 7]{Pin15} already give $|d|\le12$ under a level of distribution
+$\vartheta>0.515$ for the primes and for $\lambda$. Theorem~\ref{thm:A} is the unconditional version of that case.
+
+\section{The criterion}
+
+Write $1_P$ for the indicator of the primes. Let $H=\{h_1,\dots,h_k\}$ be admissible and let $M_k$ be Maynard's
+quantity \cite[(1.4)]{May15}.
+
+\begin{proposition}\label{prop:crit}
+Let $0<\theta<\tfrac12$ be such that the primes, and the Liouville function, satisfy a Bombieri--Vinogradov estimate at
+level $x^\theta$. Let $H$ be an admissible $k$-tuple with $M_k>1/\theta$, and let $r\notin H$. Then for infinitely
+many $n$:
+\begin{enumerate}
+\item[(i)] $n+H$ contains at least two primes, or
+\item[(ii)] $n+h_i$ is prime for some $i$, and $\lambda(n+r)=-1$.
+\end{enumerate}
+\end{proposition}
+
+By the Bombieri--Vinogradov theorem, and its analogue for $\lambda$ \cite[Lemma~3]{Pin15} (proved as Vaughan's
+theorem for $\mu$ \cite{Vau75}), every $\theta<\frac12$ is admissible.
+
+\begin{proof}
+\emph{Step 1: a pointwise inequality.} Put $f(n)=\sum_i1_P(n+h_i)-\tfrac12(1+\lambda(n+r))$. Suppose neither (i)
+nor (ii) holds at $n$.
+\begin{itemize}
+\item If $n+H$ contains no prime, then $f(n)=-\tfrac12(1+\lambda(n+r))\le0$.
+\item If it contains exactly one prime, then $\lambda(n+r)=1$, since otherwise (ii) holds; so $f(n)=0$.
+\end{itemize}
+So it suffices to find weights $w(n)\ge0$ with $\sum_{N<n\le2N}w(n)f(n)>0$ for all large $N$.
+
+\emph{Step 2: weights.} Take Maynard's weights \cite[\S2]{May15}:
+\begin{itemize}
+\item $w(n)=\bigl(\sum_{d_i\mid n+h_i}\lambda_{d_1,\dots,d_k}\bigr)^2$ for $n\equiv\nu_0\pmod W$, where
+$W=\prod_{p\le\log\log\log N}p$;
+\item $\lambda_{\mathbf d}$ is supported on $\prod d_i<R=N^{\theta/2-\delta}$, with $(d_i,W)=1$ and the $d_i$
+pairwise coprime;
+\item $\lambda_{\mathbf d}$ is built from a smooth symmetric $F$.
+\end{itemize}
+By \cite[Proposition~4.1]{May15},
+\[
+\frac{\sum_n w(n)\sum_i1_P(n+h_i)}{\sum_nw(n)}\longrightarrow\Bigl(\frac\theta2-\delta\Bigr)\frac{kJ_k(F)}{I_k(F)}.
+\]
+A polynomial $F$ approaching $M_k$ can be replaced by smooth functions with ratios arbitrarily close to it, by the
+approximation argument in the proof of \cite[Proposition~4.2]{May15}.
+
+\emph{Step 3: the $\lambda$-term is negligible.} Expanding the square,
+\[
+\sum_nw(n)\lambda(n+r)=\sum_{\mathbf d,\mathbf e}\lambda_{\mathbf d}\lambda_{\mathbf e}
+\sum_{\substack{n\equiv\nu_0\,(W)\\ [d_i,e_i]\mid n+h_i}}\lambda(n+r).
+\]
+\begin{itemize}
+\item Terms whose moduli are not pairwise coprime vanish.
+\item Otherwise $n$ runs over one residue class modulo $q=W\prod[d_i,e_i]<N^{\theta-\delta}$.
+\item Let $g=\gcd(\nu_0+r,W)$; it does not depend on $\mathbf d,\mathbf e$. The primes dividing $r-h_i$ divide $W$
+for large $N$, so $n+r=gm$ with $m$ in a residue class coprime to $q/g$, and $\lambda(n+r)=\lambda(g)\lambda(m)$.
+\item The expected main term is therefore $0$. Cauchy--Schwarz, the bound $\lambda_{\max}\ll(\log R)^k$, the divisor
+bound for the number of $(\mathbf d,\mathbf e)$ with given $q$, and the Bombieri--Vinogradov estimate for $\lambda$
+give $\sum w(n)\lambda(n+r)\ll N(\log N)^{-A}$, which is $o\bigl(\sum w(n)\bigr)$.
+\end{itemize}
+
+\emph{Step 4: conclusion.} Combining Steps 2 and 3,
+\[
+\sum_nw(n)f(n)=\Bigl((\tfrac\theta2-\delta)\tfrac{kJ_k}{I_k}-\tfrac12+o(1)\Bigr)\sum_nw(n),
+\]
+which is positive for large $N$ once $M_k>1/\theta$ and $F$, $\delta$ are chosen suitably.
+\end{proof}
+
+\begin{remark}
+The criterion is $S_2-\rho S_1>0$ with $\rho=\frac12$, compared with $\rho=m$ in Maynard's theorem on $m+1$
+primes. The $\lambda$-term costs nothing because $\lambda$ has mean zero in every residue class. Pintz's weights
+depend on $\sum t_i$ only, and the best such weight gives at most $4k(k-1)/j_{k-2}^2$ ($j_\nu$ the first zero of
+$J_\nu$). That is $1.965<2$ at $k=5$, so the multidimensional weights are what lowers $k$ from $6$ to $5$.
+\end{remark}
+
+\section{Proofs of the theorems}
+
+\begin{lemma}\label{lem:Mk}
+$M_5\ge 1417255/708216>2.0011$ \cite[(8.17)]{May15}, and $M_8\ge2.3086>16/7$.
+\end{lemma}
+
+\begin{proof}
+The first bound is Maynard's. Our script also certifies $M_5\ge2.00402$, and $M_8\ge2.30862$. It computes
+$I_k$ and $J_k$ exactly in rational arithmetic for $F=\sum a_{bc}(1-P_1)^bP_2^c$, with $P_j=\sum t_i^j$, and
+evaluates the Rayleigh quotient at a rational vector, so every printed value is a lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The tuple $H=\{0,2,6,8,12\}$ is admissible: modulo $2$, $3$ and $5$ it misses the classes $1$, $1$ and $4$. By
+Lemma~\ref{lem:Mk} and Proposition~\ref{prop:crit} with $k=5$, $\theta$ close to $\frac12$ and $r=4$, for infinitely
+many $n$ one of the following holds.
+\begin{itemize}
+\item (i): two primes $p<p'$ in $n+H$. Put $d=p'-p\in\{2,4,\dots,12\}$; then $\lambda(p+d)=\lambda(p')=-1$.
+\item (ii): $p=n+h_i$ is prime and $\lambda(p+(4-h_i))=-1$, with $4-h_i\in\{4,2,-2,-4,-8\}$.
+\end{itemize}
+The possible shifts form a finite set of even integers with $0<|d|\le12$, so by pigeonhole one of them occurs for
+infinitely many $p$. If (i) occurs only finitely often, every large instance is of type (ii), which gives (A$'$). For
+(A$''$) take $r=14$ (resp.\ $r=13$): all shifts $r-h_i$ are positive and at most $14$ (resp.\ $13$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Fix $j$ and restrict Maynard's weights to $n$ for which every $n+h_i$ has no prime factor below $n^c$. The cost in the
+ratio of Step~2 tends to $0$ as $c\to0$ (cf.\ \cite[Proposition~4.2]{May15}), and then $\Omega(n+h_i)\le1/c$.
+Apply Steps~1--4 with $f(n)=\sum_{i\ne j}1_P(n+h_i)-\tfrac12(1+\lambda(n+h_j))$. The $\lambda$-term is again
+negligible: $[d_j,e_j]\mid n+h_j$, and complete multiplicativity reduces it to a $\lambda$-sum over a progression.
+For symmetric $F$ the condition becomes $M_k(k-1)/k>2$, which holds for $k=8$ by Lemma~\ref{lem:Mk}.
+
+Take $H=\{0,2,6,8,12,18,20,26\}$, the admissible $8$-tuple of smallest diameter. In each good $n$, either two primes
+lie in $n+H$, so a prime $p'=p+d$ with $|d|\le26$ has $\Omega=1$ and no small factors, or a prime $n+h_i$ has
+$\Omega(n+h_j)$ odd and $\le1/c$, with $|h_j-h_i|\le26$. Pigeonhole over the finitely many $(d,b)$ gives the first
+statement. With $h_j=12$ the shifts in the second case are $\{12,10,6,4,-6,-8,-14\}$, which gives the dichotomy.
+\end{proof}
+
+\section{Formal verification}
+
+The deductions from Proposition~\ref{prop:crit} to Theorem~\ref{thm:A} are verified in Lean~4 with Mathlib. They use
+only the standard axioms, and the criterion is a named hypothesis. The verified statements are:
+\begin{itemize}
+\item the admissibility of $\{0,2,6,8,12\}$ (by computation);
+\item the general step ``criterion for $(H,r)$ $\Rightarrow$ some shift in $(H-H)^+\cup(r-H)$ occurs infinitely
+often'';
+\item (A), (A$'$) and (A$''$).
+\end{itemize}
+The analytic inputs, Maynard's Proposition~4.1 and the Bombieri--Vinogradov estimates, are not formalised.
+
+\section*{Disclosure of AI use}
+This work was carried out with extensive use of AI systems (chiefly Anthropic Claude), under the author's direction.
+The computations, the formal proofs and the drafting were done with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{May15} J. Maynard, Small gaps between primes, Ann.\ of Math.\ 181 (2015), 383--413, arXiv:1311.4600.
+\bibitem{Pin15} J. Pintz, An approximation to the twin prime conjecture and the parity phenomenon, Indag.\ Math.\ (N.S.) 26 (2015), 883--896, doi:10.1016/j.indag.2015.09.008, arXiv:1004.1065.
+\bibitem{Vau75} R. C. Vaughan, Mean value theorems in prime number theory, J.\ London Math.\ Soc.\ (2) 10 (1975), 153--162, doi:10.1112/jlms/s2-10.2.153.
+\end{thebibliography}
+\end{document}
