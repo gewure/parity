@@ -167,7 +167,7 @@ Pintz's Theorem 2: for some odd b ≤ C and some d with 0 < |d| ≤ 30, infinite
 
 ## Update (2026-12-11): Theorem B improved to |d| ≤ 16
 
-The Theorem B referee (`reviews/2026-12-11-pintz-maynard-theoremB-adversarial.md`) showed, by slicing at t_j = s,
+The Theorem B referee (`reviews/2026-12-11-pintz-maynard-theoremB-adversarial-60a6e67.md`) showed, by slicing at t_j = s,
 that Σ_{i≠j}J^{(i)} ≤ M_{k−1}·I, with equality approached by F = G(t_{−j})·φ(t_j), φ supported in [0, η]. So the
 in-tuple criterion is M_{k−1} > 2, and k = 6 works with H = {0,4,6,10,12,16}. The |d| ≤ 26 above is superseded by
 |d| ≤ 16, with the dichotomy |d| ≤ 10 or gaps ≤ 16; see paper-pintz-maynard/main.tex. Roughness: Polymath 8b

@@ -26,7 +26,7 @@
 
 ## 2026-12-11 — Theorem B referee; B improved to |d| ≤ 16
 
-Reading: `reviews/2026-12-11-pintz-maynard-theoremB-adversarial.md`. No fatal error.
+Reading: `reviews/2026-12-11-pintz-maynard-theoremB-adversarial-60a6e67.md`. No fatal error.
 - The roughness citation was wrong: it is now Polymath 8b Prop. 4.2, with Pintz's Lemma 4 for GPY weights.
 - The λ term is written out (length N/D, BV in its all-residue form).
 - Lemma 6.3 of Maynard is cited for the individual S₂^{(m)}.
