@@ -1931,8 +1931,17 @@ residues and weights. "MPZ for μ" (level ≤ 0.525) would not suffice either.
 
 Conditional on that estimate: |d| ≤ 8 (H = {0,2,6,8}), with the deduction in Lean (`theoremA8_of_hyp`).
 
-**Next targets for the programme.** BV for μ/λ beyond ½ at the shifted, coherent residues r − h_i: an EH-type
-statement for λ, standard but open.
+**Feasibility of the λ-term beyond ½ (A37): beyond current methods.** With m = n + r, the λ-term is a Zhang-type
+estimate for λ: the residues mod q = Π[d_i,e_i] are CRT-coherent roots of Π(m − (r − h_i)), at level 0.5525, with
+non-smooth Selberg moduli. There are two independent obstructions, and the second applies to the primes as well:
+- the spectral (Deshouillers–Iwaniec) methods that pass ≈ 0.53 need a single fixed residue (BFI 4/7, Maynard II 3/5,
+  Grimmelt–Teräväinen 3/5 for μ, Pascadi 5/8); the methods that allow coherent residues stop at ≈ 0.525 (Polymath 8a,
+  Stadlmann, Maynard III), and are stated only for primes;
+- Selberg-type weights are not well-factorable (Maynard II).
+
+Recorded as a named target, `hyp_lambda_coherent(θ_λ)`: λ equidistributed in CRT-coherent classes modulo product
+sieve moduli up to x^{θ_λ}, θ_λ ≈ 0.5525. Status: open, ours; implied by EH for λ with uniform residues. Not in Lean
+yet: the product sieve weights still have to be defined.
 
 ## 3. The routes
 

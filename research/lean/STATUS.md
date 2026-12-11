@@ -165,3 +165,12 @@ themselves; FI's side conditions in detail.
 `eulerH_bounds` (H(z) = exp Σ_p g_p(z), ‖g_p‖ ≤ (R + R²/(2−R))/p² via `Complex.norm_log_one_add_sub_self_le`,
 `HasSum.cexp`, `Nat.Primes.summable_rpow`); with `invGamma_bounds` this discharges the constant bounds:
 `selberg_ambiguity_negligible_compact`, `selberg_ambiguity_dominant_compact`. 39 theorems printed, standard axioms.
+
+
+## Named target not yet in Lean (2026-12-11)
+
+`hyp_lambda_coherent(θ_λ)` (A37): Bombieri–Vinogradov-type equidistribution of λ in the CRT-coherent residue classes
+determined by Π(m − (r − h_i)), modulo products of one-dimensional sieve moduli, up to x^{θ_λ} with θ_λ ≈ 0.5525.
+Together with Polymath's M_{4,0.168} > 2.0056 it would give the criterion for H = {0,2,6,8}, r = 4, hence |d| ≤ 8
+(`theoremA8_of_hyp`). Status: open, ours; implied by EH for λ with uniform residues. Missing definition: the product
+sieve weights. A statement in Lean needs them first (rule 2).
