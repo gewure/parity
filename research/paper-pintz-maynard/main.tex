@@ -34,7 +34,7 @@ combinatorial deductions are formally verified in Lean.
 
 Let $\lambda(n)=(-1)^{\Omega(n)}$. It is not known whether $\lambda(p+2)=-1$ for infinitely many primes $p$, that is,
 whether $p+2$ has an odd number of prime factors infinitely often. Twin primes would give it, and the parity
-phenomenon of sieve theory blocks it \cite{Pin15}. Chen's theorem gives $\Omega(p+2)\le2$ infinitely often, which
+phenomenon of sieve theory blocks it \cite{Pin15}. Chen's theorem \cite{Che73} gives $\Omega(p+2)\le2$ infinitely often, which
 leaves the parity of $\Omega(p+2)$ open. Pintz \cite{Pin15} proved the following approximation.
 
 \medskip\noindent\textbf{Theorem (Pintz).} \emph{There is an even $d$ with $0<|d|\le16$ such that $\lambda(p+d)=-1$
@@ -43,7 +43,7 @@ $\liminf(p_{n+1}-p_n)\le16$. There is also a positive even $d\le18$ with the sam
 \medskip
 
 His proof rests on a criterion (Proposition~\ref{prop:crit} below) proved with the one-dimensional weights of
-Goldston, Pintz and Y{\i}ld{\i}r{\i}m, for admissible $6$-tuples. Replacing them by Maynard's multidimensional weights
+Goldston, Pintz and Y{\i}ld{\i}r{\i}m \cite{GPY09}, for admissible $6$-tuples. Replacing them by Maynard's multidimensional weights
 \cite{May15} brings the tuple size down to $5$.
 
 \begin{theorem}\label{thm:A}
@@ -72,7 +72,7 @@ We have not found Theorems~\ref{thm:A} or \ref{thm:B} in the literature we check
 \cite{Pin15}, Polymath~8b, Maynard's papers, and Pintz's later papers; the argument is a direct substitution of
 Maynard's weights into Pintz's criterion, and it may be known to experts. An unrefereed 2026 preprint
 \cite{LWW26} claims $\sum_{p\le x}\mu(p+2)=o(\pi(x))$. If correct, it gives $\lambda(p+2)=-1$ infinitely often, since $p+2$ is
-squarefree for a positive proportion of $p$ (Mirsky) and $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$; which
+squarefree for a positive proportion of $p$ (Mirsky \cite{Mir48}) and $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$; which
 supersedes Theorem~\ref{thm:A} (but not, as far as we can see, Theorem~\ref{thm:B}, which also requires $p+d$ to have
 no small prime factors).
 
@@ -103,8 +103,8 @@ Let $A>0$ and $Q=x^{1/2}(\log x)^{-B}$ with $B=B(A)$ large. Then
 \end{lemma}
 
 \begin{proof}
-The same estimate for $\mu$ is the Bombieri--Vinogradov theorem for the M\"obius function, proved by Vaughan's method
-(\cite[Theorem~4]{Vau75}, as cited in \cite[Lemma~3]{Pin15}). Since $\lambda=\mu*\mathbf 1_{\square}$, we have
+The same estimate for $\mu$ is the Bombieri--Vinogradov theorem for the M\"obius function; Pintz
+\cite[Lemma~3]{Pin15} refers to Vaughan's Theorem~4 for it, which we take to be \cite[Theorem~4]{Vau75}. Since $\lambda=\mu*\mathbf 1_{\square}$, we have
 $\lambda(n)=\sum_{d^2m=n}\mu(m)$. Fix $a$ coprime to $q$. Then $(d,q)=1$, and $d^2m\equiv a\pmod q$ is a single residue
 class $m\equiv a\bar d^{\,2}$ coprime to $q$. Put $D=(\log x)^{A+1}$.
 \begin{itemize}
@@ -116,10 +116,10 @@ Taking the bound for $\mu$ with exponent $2A+1$ gives the claim.
 \end{proof}
 
 In Step~3 below, and in the proof of Theorem~\ref{thm:B}, the $\lambda$-sums that occur run over residue classes
-coprime to the modulus, after a fixed factor $g$ (resp.\ $D$) has been removed, so Lemma~\ref{lem:BVlambda}
+coprime to the modulus, after the factor $g$ (resp.\ $D$) has been removed, so Lemma~\ref{lem:BVlambda}
 applies.
 
-\begin{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:crit}]
 \emph{Step 1: a pointwise inequality.} Put $f(n)=\sum_i1_P(n+h_i)-\tfrac12(1+\lambda(n+r))$. Suppose neither (i)
 nor (ii) holds at $n$.
 \begin{itemize}
@@ -131,7 +131,7 @@ So it suffices to find weights $w(n)\ge0$ with $\sum_{N<n\le2N}w(n)f(n)>0$ for a
 \emph{Step 2: weights.} Take Maynard's weights \cite[\S2]{May15}:
 \begin{itemize}
 \item $w(n)=\bigl(\sum_{d_i\mid n+h_i}\lambda_{d_1,\dots,d_k}\bigr)^2$ for $n\equiv\nu_0\pmod W$, where
-$W=\prod_{p\le\log\log\log N}p$;
+$W=\prod_{p\le D_0}p$ with $D_0=\log\log\log N$;
 \item $\lambda_{\mathbf d}$ is supported on $\prod d_i<R=N^{\theta/2-\delta}$, with $(d_i,W)=1$ and the $d_i$
 pairwise coprime;
 \item $\lambda_{\mathbf d}$ is built from a smooth symmetric $F$.
@@ -168,7 +168,8 @@ which is positive for large $N$ once $M_k>1/\theta$ and $F$, $\delta$ are chosen
 \begin{remark}
 The criterion is $S_2-\rho S_1>0$ with $\rho=\frac12$, compared with $\rho=m$ in Maynard's theorem on $m+1$
 primes. The $\lambda$-term costs nothing because $\lambda$ has mean zero in every residue class. Pintz's weights
-depend on $\sum t_i$ only, and for such weights the ratio is at most $4k(k-1)/j_{k-2}^2$ ($j_\nu$ the first zero of
+depend on $\sum t_i$ only, and for such weights the ratio is at most $4k(k-1)/j_{k-2}^2$ (the optimal one-variable
+weight is a Bessel function; a short calculation) ($j_\nu$ the first zero of
 $J_\nu$). That is $1.965<2$ at $k=5$, so the multidimensional weights are what lowers $k$ from $6$ to $5$.
 \end{remark}
 
@@ -180,7 +181,8 @@ $M_5\ge 1417255/708216>2.0011$ \cite[(8.17)]{May15}.
 
 \begin{proof}
 This is Maynard's bound. Two scripts, which differ in how they evaluate the integrals, reproduce it from his
-polynomial; with a degree-$5$ ansatz they certify $M_5\ge2.00402$. Each computes $I_k$ and
+polynomial; with a degree-$5$ ansatz they certify $M_5\ge2.00402$ (scripts \texttt{maynard\_Mk.py} and
+\texttt{mk\_independent.py} in the repository). Each computes $I_k$ and
 $J_k$ exactly in rational arithmetic for $F=\sum a_{bc}(1-P_1)^bP_2^c$, with $P_j=\sum t_i^j$, one by symbolic
 expansion and one by closed moment formulas, and evaluates the Rayleigh quotient at a rational vector. Every printed
 value is therefore a lower bound.
@@ -275,11 +277,16 @@ From it the following are proved in Lean:
 \item the pointwise inequality of Step~1, in both forms;
 \item that weighted positivity implies the criterion (i)/(ii) for infinitely many $n$;
 \item the admissibility of $\{0,2,6,8,12\}$ and $\{0,4,6,10,12,16\}$ (by computation);
-\item Theorem~\ref{thm:A} (A), (A$'$), (A$''$), and Theorem~\ref{thm:B}, the latter with an abstract predicate for ``no
-small prime factors and bounded $\Omega$''.
+\item Theorem~\ref{thm:A} with (A), (A$'$), (A$''$) and the odd-shift dichotomy; Theorem~\ref{thm:B} as printed (an even
+$d$, a fixed odd $b\le C$) and its dichotomy, with an abstract predicate for ``no small prime factors and $\Omega\le
+C$''; the step from the sieve's condition at scale $N^c$ to this predicate is on paper.
 \end{itemize}
-The analytic inputs themselves are not formalised. The development is file \texttt{Parity/PintzMaynard.lean} of the
-accompanying repository.
+The analytic inputs themselves are not formalised. The development is the file \nolinkurl{research/lean/Parity/Parity/PintzMaynard.lean} of the repository
+\url{https://github.com/gewure/parity}, tag \texttt{pintz-maynard-v1} (Lean \texttt{v4.35.0-rc3}, Mathlib revision \texttt{c55e6e786f49}); the
+command \texttt{lake build} prints the axioms of every theorem. The weighted-positivity hypothesis is logically
+equivalent to the criterion (i)/(ii) of Proposition~\ref{prop:crit}; the formalisation thus certifies every step from
+the criterion to the printed theorems, including the pigeonhole over the odd value $b$ in Theorem~\ref{thm:B}, and
+the dichotomies.
 
 \appendix
 \section{Roughness for Maynard's weights}
@@ -340,12 +347,13 @@ above. A bound $y_{\max}^2/D_0$ per prime would not do: summed over $p<N^c$ it d
 \end{proof}
 
 Summing Lemma~\ref{lem:rough} over $D_0<p<N^c$ and over $i$: the proportion of weight on $n$ with a small prime factor
-in some $n+h_i$ is $\ll_F c^2/(\theta/2-\delta)^2\cdot\max_i\|\partial_iF\|_\infty^2+o_F(1)$. For $F=G\phi$ as
+in some $n+h_i$ is at most $C_k(c/(\theta/2-\delta))^2\max_i\|\partial_iF\|_\infty^2\prod_l\beta_l/I_k(F)+o_F(1)$. For $F=G\phi$ as
 in Lemma~\ref{lem:slice}, $\|\partial_jF\|_\infty\asymp_G\eta^{-1}$, so the admissible $c$ is proportional to $\eta$.
 
 \section*{Disclosure of AI use}
 This work was carried out with extensive use of AI systems (chiefly Anthropic Claude), under the author's direction.
-The computations, the formal proofs and the drafting were done with AI assistance.
+The computations, the formal proofs and the drafting were done with AI assistance. This preprint has not yet been
+peer-reviewed.
 
 \begin{thebibliography}{9}
 \bibitem{May15} J. Maynard, Small gaps between primes, Ann.\ of Math.\ 181 (2015), 383--413, arXiv:1311.4600.
@@ -357,6 +365,9 @@ doi:10.1007/978-3-319-55357-3\_19, arXiv:1509.01564.
 \bibitem{May16} J. Maynard, Dense clusters of primes in subsets, Compos.\ Math.\ 152 (2016), 1517--1554,
 doi:10.1112/S0010437X16007296, arXiv:1405.2593.
 \bibitem{Pol14} D.\ H.\ J.\ Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, Res.\ Math.\ Sci.\ 1 (2014), Art.\ 12, doi:10.1186/s40687-014-0012-7, arXiv:1407.4897.
+\bibitem{Che73} J. R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, Sci.\ Sinica 16 (1973), 157--176; reprinted in: The Goldbach Conjecture, World Scientific, 2002, 275--294, doi:10.1142/9789812776600\_0021.
+\bibitem{GPY09} D. A. Goldston, J. Pintz, C. Y. Y{\i}ld{\i}r{\i}m, Primes in tuples I, Ann.\ of Math.\ 170 (2009), 819--862, doi:10.4007/annals.2009.170.819.
+\bibitem{Mir48} L. Mirsky, Arithmetical pattern problems relating to divisibility by $r$th powers, Proc.\ London Math.\ Soc.\ (2) 50 (1948), 497--508, doi:10.1112/plms/s2-50.7.497.
 \bibitem{Vau75} R. C. Vaughan, Mean value theorems in prime number theory, J.\ London Math.\ Soc.\ (2) 10 (1975), 153--162, doi:10.1112/jlms/s2-10.2.153.
 \end{thebibliography}
 \end{document}

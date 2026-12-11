@@ -358,3 +358,12 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > Uncited bibliography entries were removed (FIw97) or cited again (Mer23). Mirsky, Davenport, Green–Tao and Buium
 > were added, verified via Crossref. **Found by:** `reviews/2026-12-11-paper-map-final-754e8b3.md`. **Applied:** yes;
 > map version 1.
+
+> **B39.** (11 Dec 2026; paper-pintz-maynard "Formal verification" at 40d8065, lean/STATUS) The section claimed Lean
+> verifies Theorem B. The Lean theorem then proved only an intermediate step: no "d even", Ω odd instead of a fixed
+> odd b, no dichotomy. It also presented the weighted-positivity hypothesis as a smaller input, when it is logically
+> equivalent to the criterion (w is arbitrary). Two smaller points: `hyp_pintzMaynard` lacked r ∉ H, and the r = 13
+> and odd-shift clauses of Theorem A were not formalised. **Found by:** Lean statement check
+> (`reviews/2026-12-11-lean-statement-check-PintzMaynard-f279c52.md`). **Applied:** `theoremB_printed_of_hyp`,
+> `theoremB'_of_hyp`, `shifts_ne_zero`, `theoremA''13_of_hyp` and `theoremA'odd_of_hyp` added; the paper section was
+> reworded to say exactly what Lean certifies.

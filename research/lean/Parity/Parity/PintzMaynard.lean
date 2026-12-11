@@ -16,6 +16,7 @@ Shifts are integers; `λ` is evaluated at `(p + d).toNat` and only `p + d ≥ 1`
 namespace Parity
 
 open ArithmeticFunction
+open scoped ArithmeticFunction.Omega
 
 /-- `H` is admissible: for every prime `p`, some residue class mod `p` misses `H`. It suffices to check `p ≤ #H`;
 here we check the primes up to `bound`, which for the tuples below covers all `p ≤ #H`. -/
@@ -338,5 +339,164 @@ theorem hypB_of_weightedPositive {H : Finset ℕ} {hj : ℕ} {G : ℕ → Prop}
 theorem theoremB_of_weightedPositive (G : ℕ → Prop) (h : hyp_weightedPositiveB H6 6 G) :
     ∃ d : ℤ, d ≠ 0 ∧ |d| ≤ 16 ∧ Set.Infinite (goodPrimesB G d) :=
   theoremB_of_hyp G (hypB_of_weightedPositive h)
+
+/-! ## Completing the statements (after the statement check f279c52) -/
+
+/-- With `r ∉ H`, no shift is `0`. -/
+lemma shifts_ne_zero {H : Finset ℕ} {r : ℕ} (hrH : r ∉ H) : ∀ d ∈ shifts H r, d ≠ 0 := by
+  intro d hd
+  simp only [shifts, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_product, Prod.exists] at hd
+  rcases hd with ⟨a, b, ⟨⟨-, -⟩, hab⟩, rfl⟩ | ⟨a, ha, rfl⟩
+  · omega
+  · intro h0
+    have : a = r := by omega
+    exact hrH (this ▸ ha)
+
+/-- **Theorem A″, second clause**: some `d` with `0 < d ≤ 13` (`r = 13`). -/
+theorem theoremA''13_of_hyp (h : hyp_pintzMaynard Hpm 13) :
+    ∃ d : ℤ, 0 < d ∧ d ≤ 13 ∧ Set.Infinite (goodPrimes d) := by
+  obtain ⟨d, hd, hinf⟩ := exists_shift_of_hyp (by norm_num) h
+  have hp : 0 < d ∧ d ≤ 13 := by
+    simp only [shifts, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_product, Prod.exists, Hpm,
+      Finset.mem_insert, Finset.mem_singleton] at hd
+    rcases hd with ⟨a, b, ⟨⟨ha, hb⟩, hab⟩, rfl⟩ | ⟨a, ha, rfl⟩
+    · rcases ha with rfl | rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl | rfl <;> omega
+    · rcases ha with rfl | rfl | rfl | rfl | rfl <;> omega
+  exact ⟨d, hp.1, hp.2, hinf⟩
+
+/-- **Odd-shift dichotomy** (`r = 5`): either some odd `d ∈ {5, 3, −1, −3, −7}` has `λ(p+d) = −1` for infinitely
+many primes, or infinitely many primes `p` have another prime in `(p, p + 12]`. -/
+theorem theoremA'odd_of_hyp (h : hyp_pintzMaynard Hpm 5) :
+    (∃ d ∈ ({5, 3, -1, -3, -7} : Finset ℤ), Set.Infinite (goodPrimes d)) ∨
+      Set.Infinite {p : ℕ | p.Prime ∧ ∃ q, q.Prime ∧ p < q ∧ q ≤ p + 12} := by
+  by_contra hne
+  push Not at hne
+  obtain ⟨hfin, hgap⟩ := hne
+  have hsplit : {n : ℕ | (∃ h₁ ∈ Hpm, ∃ h₂ ∈ Hpm, h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+                        (∃ h ∈ Hpm, (n + h).Prime ∧ liouville (n + 5) = -1)} ⊆
+      {n : ℕ | ∃ p ∈ {p : ℕ | p.Prime ∧ ∃ q, q.Prime ∧ p < q ∧ q ≤ p + 12}, n ≤ p ∧ p ≤ n + 12} ∪
+      {n : ℕ | ∃ d ∈ ({5, 3, -1, -3, -7} : Finset ℤ), ∃ p ∈ goodPrimes d, n ≤ p ∧ p ≤ n + 12} := by
+    intro n hn
+    rcases hn with ⟨h₁, hh₁, h₂, hh₂, hlt, hp₁, hp₂⟩ | ⟨hh, hhm, hp, hl⟩
+    · left
+      have hb : h₂ ≤ 12 := by
+        simp only [Hpm, Finset.mem_insert, Finset.mem_singleton] at hh₂; omega
+      exact ⟨n + h₁, ⟨hp₁, n + h₂, hp₂, by omega, by omega⟩, by omega, by omega⟩
+    · right
+      have hb : hh ≤ 12 := by
+        simp only [Hpm, Finset.mem_insert, Finset.mem_singleton] at hhm; omega
+      refine ⟨5 - (hh : ℤ), ?_, n + hh, ⟨hp, by omega, ?_⟩, by omega, by omega⟩
+      · simp only [Hpm, Finset.mem_insert, Finset.mem_singleton] at hhm
+        rcases hhm with rfl | rfl | rfl | rfl | rfl <;> decide
+      · have : ((↑(n + hh) : ℤ) + (5 - ↑hh)).toNat = n + 5 := by omega
+        rw [this]; exact hl
+  have hA : Set.Finite {n : ℕ | ∃ p ∈ {p : ℕ | p.Prime ∧ ∃ q, q.Prime ∧ p < q ∧ q ≤ p + 12}, n ≤ p ∧ p ≤ n + 12} := by
+    obtain ⟨M, hM⟩ := hgap.bddAbove
+    exact (Set.finite_Iic M).subset (fun n ⟨p, hp, hnp, _⟩ => le_trans hnp (hM hp))
+  have hB : Set.Finite {n : ℕ | ∃ d ∈ ({5, 3, -1, -3, -7} : Finset ℤ), ∃ p ∈ goodPrimes d, n ≤ p ∧ p ≤ n + 12} := by
+    have hU : Set.Finite (⋃ d ∈ (({5, 3, -1, -3, -7} : Finset ℤ) : Set ℤ), goodPrimes d) :=
+      Set.Finite.biUnion (Finset.finite_toSet _) (fun d hd => hfin d hd)
+    obtain ⟨M, hM⟩ := hU.bddAbove
+    exact (Set.finite_Iic M).subset (fun n ⟨d, hd, p, hp, hnp, _⟩ => le_trans hnp (hM (Set.mem_biUnion hd hp)))
+  exact h ((hA.union hB).subset hsplit)
+
+/-- **Theorem B as printed** (from the criterion): if `G` forces `Ω ≤ C`, then there are an even `d` with
+`0 < |d| ≤ 16` and an odd `b ≤ C` such that infinitely many primes `p` have `G (p + d)` and `Ω(p + d) = b`.
+(`G m` is to be read as `P⁻(m) > m^{c}` and `Ω(m) ≤ C`; the passage from the sieve's `N^c` to `m^{c/2}` is done on
+paper.) -/
+theorem theoremB_printed_of_hyp (G : ℕ → Prop) (C : ℕ) (hGC : ∀ m, G m → Ω m ≤ C)
+    (h : hyp_pintzMaynardB H6 6 G) :
+    ∃ d : ℤ, d ≠ 0 ∧ |d| ≤ 16 ∧ Even d ∧ ∃ b : ℕ, Odd b ∧ b ≤ C ∧
+      Set.Infinite {p : ℕ | p.Prime ∧ 1 ≤ (p : ℤ) + d ∧ G ((p : ℤ) + d).toNat ∧ Ω ((p : ℤ) + d).toNat = b} := by
+  -- shifts are even: differences within H6, and 6 − h
+  let D : Finset ℤ := ((Finset.Icc (-16 : ℤ) 16).erase 0).filter Even
+  have hunion : Set.Infinite (⋃ d ∈ (D : Set ℤ), goodPrimesB G d) := by
+    refine Set.infinite_of_forall_exists_gt (fun N => ?_)
+    obtain ⟨n, ⟨hG, hn⟩, hnN⟩ := h.exists_gt N
+    rcases hn with ⟨h₁, hh₁, h₂, hh₂, -, -, hlt, hp₁, hp₂⟩ | ⟨h₀, hh₀, hne, hp, hl⟩
+    · refine ⟨n + h₁, Set.mem_biUnion (x := (h₂ : ℤ) - h₁) ?_ ⟨hp₁, by omega, ?_, ?_⟩, by omega⟩
+      · simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hh₁ hh₂
+        simp only [D, Finset.coe_filter, Finset.mem_erase, Finset.mem_Icc, Set.mem_setOf_eq]
+        rcases hh₁ with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hh₂ with rfl | rfl | rfl | rfl | rfl | rfl <;>
+          first | omega | exact ⟨⟨by norm_num, by norm_num, by norm_num⟩, by decide⟩
+      · have : ((↑(n + h₁) : ℤ) + (↑h₂ - ↑h₁)).toNat = n + h₂ := by omega
+        rw [this]; exact hG h₂ hh₂
+      · have : ((↑(n + h₁) : ℤ) + (↑h₂ - ↑h₁)).toNat = n + h₂ := by omega
+        rw [this, liouville_apply hp₂.ne_zero, cardFactors_apply_prime hp₂]; norm_num
+    · refine ⟨n + h₀, Set.mem_biUnion (x := (6 : ℤ) - h₀) ?_ ⟨hp, by omega, ?_, ?_⟩, by omega⟩
+      · simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hh₀
+        simp only [D, Finset.coe_filter, Finset.mem_erase, Finset.mem_Icc, Set.mem_setOf_eq]
+        rcases hh₀ with rfl | rfl | rfl | rfl | rfl | rfl <;>
+          first | omega | exact ⟨⟨by norm_num, by norm_num, by norm_num⟩, by decide⟩
+      · have : ((↑(n + h₀) : ℤ) + (6 - ↑h₀)).toNat = n + 6 := by omega
+        rw [this]; exact hG 6 (by simp [H6])
+      · have : ((↑(n + h₀) : ℤ) + (6 - ↑h₀)).toNat = n + 6 := by omega
+        rw [this]; exact hl
+  -- some d ∈ D has infinitely many good primes
+  obtain ⟨d, hdD, hdinf⟩ : ∃ d ∈ D, Set.Infinite (goodPrimesB G d) := by
+    by_contra hne
+    push Not at hne
+    exact hunion (Set.Finite.biUnion (Finset.finite_toSet D) (fun d hd => hne d hd))
+  simp only [D, Finset.mem_filter, Finset.mem_erase, Finset.mem_Icc] at hdD
+  obtain ⟨⟨hd0, hlo, hhi⟩, hev⟩ := hdD
+  -- pigeonhole over b ∈ [0, C]
+  have hsub : goodPrimesB G d ⊆ ⋃ b ∈ ((Finset.range (C + 1)).filter Odd : Set ℕ),
+      {p : ℕ | p.Prime ∧ 1 ≤ (p : ℤ) + d ∧ G ((p : ℤ) + d).toNat ∧ Ω ((p : ℤ) + d).toNat = b} := by
+    intro p ⟨hp, h1, hG, hl⟩
+    have hz : ((p : ℤ) + d).toNat ≠ 0 := by omega
+    have hodd : Odd (Ω ((p : ℤ) + d).toNat) := by
+      rw [liouville_apply hz] at hl
+      rcases Nat.even_or_odd (Ω ((p : ℤ) + d).toNat) with he | ho
+      · rw [he.neg_one_pow] at hl; norm_num at hl
+      · exact ho
+    refine Set.mem_biUnion (x := Ω ((p : ℤ) + d).toNat) ?_ ⟨hp, h1, hG, rfl⟩
+    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq]
+    exact ⟨by have := hGC _ hG; omega, hodd⟩
+  obtain ⟨b, hb, hbinf⟩ : ∃ b ∈ ((Finset.range (C + 1)).filter Odd),
+      Set.Infinite {p : ℕ | p.Prime ∧ 1 ≤ (p : ℤ) + d ∧ G ((p : ℤ) + d).toNat ∧ Ω ((p : ℤ) + d).toNat = b} := by
+    by_contra hne
+    push Not at hne
+    exact hdinf ((Set.Finite.biUnion (Finset.finite_toSet _) (fun b hb => hne b hb)).subset hsub)
+  simp only [Finset.mem_filter, Finset.mem_range] at hb
+  exact ⟨d, hd0, abs_le.mpr ⟨hlo, hhi⟩, hev, b, hb.2, by omega, hbinf⟩
+
+/-- **Theorem B′** (dichotomy): either some `d ∈ {6, 2, −4, −6, −10}` has infinitely many primes `p` with `G (p+d)`
+and `λ(p+d) = −1`, or infinitely many primes `p` have another prime in `(p, p + 16]`. -/
+theorem theoremB'_of_hyp (G : ℕ → Prop) (h : hyp_pintzMaynardB H6 6 G) :
+    (∃ d ∈ ({6, 2, -4, -6, -10} : Finset ℤ), Set.Infinite (goodPrimesB G d)) ∨
+      Set.Infinite {p : ℕ | p.Prime ∧ ∃ q, q.Prime ∧ p < q ∧ q ≤ p + 16} := by
+  by_contra hne
+  push Not at hne
+  obtain ⟨hfin, hgap⟩ := hne
+  have hsplit : {n : ℕ | (∀ h ∈ H6, G (n + h)) ∧
+      ((∃ h₁ ∈ H6, ∃ h₂ ∈ H6, h₁ ≠ 6 ∧ h₂ ≠ 6 ∧ h₁ < h₂ ∧ (n + h₁).Prime ∧ (n + h₂).Prime) ∨
+       (∃ h ∈ H6, h ≠ 6 ∧ (n + h).Prime ∧ liouville (n + 6) = -1))} ⊆
+      {n : ℕ | ∃ p ∈ {p : ℕ | p.Prime ∧ ∃ q, q.Prime ∧ p < q ∧ q ≤ p + 16}, n ≤ p ∧ p ≤ n + 16} ∪
+      {n : ℕ | ∃ d ∈ ({6, 2, -4, -6, -10} : Finset ℤ), ∃ p ∈ goodPrimesB G d, n ≤ p ∧ p ≤ n + 16} := by
+    intro n ⟨hG, hn⟩
+    rcases hn with ⟨h₁, hh₁, h₂, hh₂, -, -, hlt, hp₁, hp₂⟩ | ⟨hh, hhm, hne6, hp, hl⟩
+    · left
+      have hb : h₂ ≤ 16 := by
+        simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hh₂; omega
+      exact ⟨n + h₁, ⟨hp₁, n + h₂, hp₂, by omega, by omega⟩, by omega, by omega⟩
+    · right
+      have hb : hh ≤ 16 := by
+        simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hhm; omega
+      refine ⟨6 - (hh : ℤ), ?_, n + hh, ⟨hp, by omega, ?_, ?_⟩, by omega, by omega⟩
+      · simp only [H6, Finset.mem_insert, Finset.mem_singleton] at hhm
+        rcases hhm with rfl | rfl | rfl | rfl | rfl | rfl <;> first | omega | decide
+      · have : ((↑(n + hh) : ℤ) + (6 - ↑hh)).toNat = n + 6 := by omega
+        rw [this]; exact hG 6 (by simp [H6])
+      · have : ((↑(n + hh) : ℤ) + (6 - ↑hh)).toNat = n + 6 := by omega
+        rw [this]; exact hl
+  have hA : Set.Finite {n : ℕ | ∃ p ∈ {p : ℕ | p.Prime ∧ ∃ q, q.Prime ∧ p < q ∧ q ≤ p + 16}, n ≤ p ∧ p ≤ n + 16} := by
+    obtain ⟨M, hM⟩ := hgap.bddAbove
+    exact (Set.finite_Iic M).subset (fun n ⟨p, hp, hnp, _⟩ => le_trans hnp (hM hp))
+  have hB : Set.Finite {n : ℕ | ∃ d ∈ ({6, 2, -4, -6, -10} : Finset ℤ), ∃ p ∈ goodPrimesB G d, n ≤ p ∧ p ≤ n + 16} := by
+    have hU : Set.Finite (⋃ d ∈ (({6, 2, -4, -6, -10} : Finset ℤ) : Set ℤ), goodPrimesB G d) :=
+      Set.Finite.biUnion (Finset.finite_toSet _) (fun d hd => hfin d hd)
+    obtain ⟨M, hM⟩ := hU.bddAbove
+    exact (Set.finite_Iic M).subset (fun n ⟨d, hd, p, hp, hnp, _⟩ => le_trans hnp (hM (Set.mem_biUnion hd hp)))
+  exact h ((hA.union hB).subset hsplit)
 
 end Parity

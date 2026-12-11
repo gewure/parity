@@ -114,3 +114,8 @@ import Parity.PintzMaynard
 #print axioms Parity.pmFB_nonpos
 #print axioms Parity.hypB_of_weightedPositive
 #print axioms Parity.theoremB_of_weightedPositive
+#print axioms Parity.shifts_ne_zero
+#print axioms Parity.theoremA''13_of_hyp
+#print axioms Parity.theoremA'odd_of_hyp
+#print axioms Parity.theoremB_printed_of_hyp
+#print axioms Parity.theoremB'_of_hyp

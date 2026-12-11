@@ -74,3 +74,18 @@ Both routes are now in the proof of Theorem B. Next: a second full reading of th
 - Theorem B, B′: proved on paper, read by AI instances (three readings, the last on the appendix); deduction in Lean.
 - Common caveat: Bombieri–Vinogradov for λ is a cited input (Pintz's Lemma 3, a reference to Vaughan's method).
 - Not read by a human specialist. No novelty claim beyond "not found in the literature checked" (A33, A34).
+
+## 2026-12-11 — final referee; ready to post
+
+Final reading: `reviews/2026-12-11-paper-pintz-maynard-final.md`. Nothing fatal, no new gap. Applied:
+- the four must-fix edits:
+  - a status sentence ("not yet peer-reviewed"; reading-status details stay in the repository, per Reichardt);
+  - the Lemma 1 attribution (Pintz refers to Vaughan's Theorem 4; our matching to Vau75 is stated as such);
+  - the Lean pointer (repository URL, tag pintz-maynard-v1, Lean v4.35.0-rc3, Mathlib c55e6e786f49);
+  - the heading "Proof of Proposition 1";
+- also: D₀ defined at first use; ≪_F made consistent; Chen, GPY and Mirsky added (Crossref / Pintz's bibliography);
+  scripts named; the Bessel remark labelled a calculation.
+
+Caveat that stands: the Bombieri–Vinogradov input for μ is taken from a source not read here (Vaughan 1975).
+
+**Status: ready to post as a preprint.** Proofs on paper, read by AI referees; the combinatorial part in Lean.
