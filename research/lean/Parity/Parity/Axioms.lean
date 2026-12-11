@@ -102,3 +102,7 @@ import Parity.PintzMaynard
 #print axioms Parity.no_shift_multiplicative
 #print axioms Parity.no_pellet_encoding
 #print axioms Parity.theoremA_of_hyp
+#print axioms Parity.Hpm_admissible
+#print axioms Parity.exists_shift_of_hyp
+#print axioms Parity.theoremA''_of_hyp
+#print axioms Parity.theoremA'_of_hyp

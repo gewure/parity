@@ -135,3 +135,32 @@ taken from it.
 - [M] J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), 383–413, arXiv:1311.4600.
 - [P] J. Pintz, An approximation to the twin prime conjecture and the parity phenomenon, Indag. Math. 26 (2015),
   883–896, arXiv:1004.1065 (preprint 2010).
+
+
+## Theorem B: odd Ω at a rough shift, |d| ≤ 26 (2026-12-11; sketch, not yet refereed)
+
+Pintz's Theorem 2: for some odd b ≤ C and some d with 0 < |d| ≤ 30, infinitely many p have P⁻(p+d) > p^c and
+Ω(p+d) = b. It came from a 9-tuple. The same idea works with the λ-position **inside** the tuple.
+
+- **Criterion.** Fix an admissible k-tuple H and a position j. Use Maynard's weights restricted to n for which every
+  n + h_i has no prime factor below n^c; Maynard's Proposition 4.2 bounds the loss as c → 0, and Ω(n+h_i) ≤ 1/c.
+  Put f(n) = Σ_{i≠j} 1_P(n+h_i) − (1 + λ(n+h_j))/2.
+  - If there is no prime among i ≠ j, or one prime with λ(n+h_j) = +1, then f(n) ≤ 0.
+  - The other cases give either two primes, or a prime n + h_i with Ω(n+h_j) odd, n + h_j rough and Ω ≤ 1/c.
+  - The sum Σ wλ(n+h_j) is o(S₁): [d_j, e_j] | n + h_j, so complete multiplicativity leaves a λ-sum over a
+    progression, controlled by BV for λ.
+  - So we need (θ/2)·Σ_{i≠j} J^{(i)}/I > ½. For symmetric F this is M_k > 2k/(k−1).
+- **Numerics** (certified, `maynard_Mk.py k 2`):
+  - M₆ ≥ 2.1156 < 2.4;
+  - M₇ ≥ 2.2200 < 2.333;
+  - **M₈ ≥ 2.30862 > 16/7 ≈ 2.2857.**
+- **Theorem B.** There are C, c > 0, an odd b ≤ C and an even d with 0 < |d| ≤ 26 such that P⁻(p+d) > p^c and
+  Ω(p+d) = b for infinitely many primes p. This uses H = {0,2,6,8,12,18,20,26}, the admissible 8-tuple of minimal
+  diameter 26; Pintz had 30.
+- **Theorem B′.** Either the conclusion of B holds with |d| ≤ 14, or lim inf (p_{n+1} − p_n) ≤ 26. Take j at h = 12,
+  so the shifts are {12, 10, 6, 4, −6, −8, −14}; Pintz had 18 or 30.
+- **To check.**
+  - The margin is 0.023, so the roughness loss must be shown to be smaller. Maynard's argument makes it o(1) as
+    c → 0.
+  - Non-symmetric F could do better.
+  - A fresh referee is needed.
