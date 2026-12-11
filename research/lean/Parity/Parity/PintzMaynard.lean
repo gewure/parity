@@ -499,4 +499,26 @@ theorem theoremB'_of_hyp (G : ℕ → Prop) (h : hyp_pintzMaynardB H6 6 G) :
     exact (Set.finite_Iic M).subset (fun n ⟨d, hd, p, hp, hnp, _⟩ => le_trans hnp (hM (Set.mem_biUnion hd hp)))
   exact h ((hA.union hB).subset hsplit)
 
+/-! ## Conditional: |d| ≤ 8 from the criterion for the 4-tuple {0,2,6,8} (A36)
+
+The criterion for `H = {0,2,6,8}`, `r = 4` follows on paper from Polymath's enlarged-simplex bound
+`M_{4,0.168} > 2.0056` together with a Bombieri–Vinogradov estimate for `λ` at level ≈ `x^{0.5525}`, which is
+unproved (a case of Elliott–Halberstam for `λ`). Here only the deduction is formalised. -/
+
+def H4 : Finset ℕ := {0, 2, 6, 8}
+
+theorem H4_admissible : admissibleUpTo H4 4 := by decide
+
+theorem theoremA8_of_hyp (h : hyp_pintzMaynard H4 4) :
+    ∃ d : ℤ, d ≠ 0 ∧ |d| ≤ 8 ∧ Even d ∧ Set.Infinite (goodPrimes d) := by
+  obtain ⟨d, hd, hinf⟩ := exists_shift_of_hyp (by norm_num) h
+  have hp : d ≠ 0 ∧ |d| ≤ 8 ∧ Even d := by
+    simp only [shifts, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_product, Prod.exists, H4,
+      Finset.mem_insert, Finset.mem_singleton] at hd
+    rcases hd with ⟨a, b, ⟨⟨ha, hb⟩, hab⟩, rfl⟩ | ⟨a, ha, rfl⟩
+    · rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;>
+        first | omega | exact ⟨by norm_num, by norm_num, by decide⟩
+    · rcases ha with rfl | rfl | rfl | rfl <;> exact ⟨by norm_num, by norm_num, by decide⟩
+  exact ⟨d, hp.1, hp.2.1, hp.2.2, hinf⟩
+
 end Parity

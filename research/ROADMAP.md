@@ -1917,6 +1917,23 @@ at d = 1. It does not, as printed (A27/A28). Repairing that remark is the first 
 - To read: Fouvry–Shparlinski–Xi arXiv:2610.28822 (Stickelberger with Burgess over F_p). Its analytic side is the most
   integer-like.
 
+### 2.42 Pintz's parity theorem via Maynard's sieve (11 Dec; published, doi:10.5281/zenodo.25103829)
+
+λ(p+d) = −1 infinitely often for some even 0 < |d| ≤ 12 (Pintz: 16). The almost-prime version gives 16 (Pintz: 30).
+The proofs are on paper, read by AI referees; the combinatorial part is in Lean (`PintzMaynard.lean`).
+
+**Limit of the method** (A36): 12 is optimal at the BV level. Every admissible 5-tuple has diameter ≥ 12, and k = 4
+needs more. The prime side would allow k = 4 via Polymath's ε-enlarged simplex (M_{4,0.168} > 2.0056 with plain BV).
+The λ-term does not: it needs **Bombieri–Vinogradov for λ (equivalently μ) beyond level ½ (≈ x^{0.5525}), for
+general moduli**. This is unproved, a case of EH for λ. The known beyond-½ results for μ (Grimmelt–Teräväinen,
+level 3/5, a fixed residue with triply well-factorable weights; Granville–Shao, 20/39) do not fit the λ-term's
+residues and weights. "MPZ for μ" (level ≤ 0.525) would not suffice either.
+
+Conditional on that estimate: |d| ≤ 8 (H = {0,2,6,8}), with the deduction in Lean (`theoremA8_of_hyp`).
+
+**Next targets for the programme.** BV for μ/λ beyond ½ at the shifted, coherent residues r − h_i: an EH-type
+statement for λ, standard but open.
+
 ## 3. The routes
 
 Rating: ★★★★★ do next … ★ no route from here; ☆ do not claim, listed to prevent the claim.

@@ -119,3 +119,5 @@ import Parity.PintzMaynard
 #print axioms Parity.theoremA'odd_of_hyp
 #print axioms Parity.theoremB_printed_of_hyp
 #print axioms Parity.theoremB'_of_hyp
+#print axioms Parity.H4_admissible
+#print axioms Parity.theoremA8_of_hyp
