@@ -17,3 +17,4 @@ import Parity.TwoScale
 import Parity.Axioms
 import Parity.Derivations
 import Parity.TwinShadow
+import Parity.PintzMaynard

@@ -16,6 +16,7 @@ import Parity.Multiples
 import Parity.TwoScale
 import Parity.Derivations
 import Parity.TwinShadow
+import Parity.PintzMaynard
 
 /-! Prints the axioms of every main theorem. Allowed: `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -100,3 +101,4 @@ import Parity.TwinShadow
 #print axioms Parity.twin_density_ratio
 #print axioms Parity.no_shift_multiplicative
 #print axioms Parity.no_pellet_encoding
+#print axioms Parity.theoremA_of_hyp
