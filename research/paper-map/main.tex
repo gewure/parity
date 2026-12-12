@@ -38,9 +38,9 @@
 \input{data/numbers.tex}
 
 \title{Where the parity barrier sits\\[4pt]\large A map of what each kind of information can see,\\ drawn around the twin prime conjecture}
-\author{Jasper Reichardt\thanks{Prepared with extensive use of AI systems (chiefly Anthropic Claude; outside reviews and one argument from Google Gemini) for derivations, code,
+\author{Jasper Reichardt\thanks{Prepared with extensive use of AI systems (chiefly Anthropic Claude; outside reviews from Google Gemini and OpenAI systems, and one argument from Gemini) for derivations, code,
 numerics, formal proofs and drafting; see \S\ref{sec:how}.}}
-\date{Version 1, 11 December 2026}
+\date{Version 2, 12 December 2026 (changes since Version 1 are listed in \S\ref{sec:how})}
 
 \begin{document}
 \maketitle
@@ -53,10 +53,10 @@ the twin prime conjecture. It proves nothing about twin primes. It explains the 
 (the $z$-plane of $\sum z^{\Omega(n)}$) in which the barrier is visible; surveys the results that get past the wall,
 sorted by where their bilinear structure comes from; records, for each kind of information, which of the three
 ingredients twin primes need it supplies; and collects what would suffice, including the 2026 claims (marked as
-unrefereed) and a ladder of intermediate statements at the shift $2$. Two observations of ours, proved on paper and not yet refereed, sharpen the routes:
-global cancellation of $\mu(p+2)$, even with sieve data at every level, cannot give twins by sieve reasoning; and
-in Bombieri's setting, M\"obius-twisted sieve information forces primes at a fixed level $x^{\alpha}$ but not at
-$x^{1/(7\log\log x)}$. Exact
+unrefereed) and a ladder of intermediate statements at the shift $2$. Two observations, proved on paper and not yet refereed, sharpen the routes:
+global cancellation of $\mu(p+2)$, even with sieve data at every level, cannot give twins by sieve reasoning (ours); and
+in Bombieri's setting, M\"obius-twisted sieve information forces primes at a fixed level $x^{\alpha}$ (by Murty and
+Vatwani's mechanism) but not at $x^{1/(7\log\log x)}$ (ours). Exact
 statements behind the pictures are proved in Lean, the experiments can be rerun, and the failed ideas are listed with
 the reason. The paper ends with the open questions.
 \end{abstract}
@@ -255,7 +255,7 @@ remains \cite{Fo05,FM24,Bom76}.
 \caption{\textbf{Level and parity are different axes.} The level of distribution (top) measures how far the sieve data
 reach. The parity barrier (bottom) holds at every level; below Elliott--Halberstam's level the set of sequences a sieve cannot distinguish from the primes
 is infinite-dimensional, and under EH (level $x^{1-\varepsilon}$) it shrinks to one unknown parameter
-\cite{Bom76,FM24,TaoB} \lit.
+\cite{Bom76,TaoB} \lit, \cite{FM24} \pre.
 More level is valuable, but it does not by itself break parity.}\label{fig:ruler}
 \end{figure}
 
@@ -449,25 +449,27 @@ method needs at least $X^{1/3}$ values of $h$ and gives nothing at a single $h$ 
 
 \subsection{Function fields, and the missing derivative}\label{sec:ff}
 Over $\mathbb F_q[T]$, for $q$ a power of an odd prime $p$ with $q>685090\,p^2$ ($q$ fixed, degree growing), the twin
-prime conjecture is a theorem, with the Hardy--Littlewood asymptotic (Sawin--Shusterman \cite{SS22}) \lit. The parity-breaking
-step is, in our reading, Pellet's formula \cite{Pel78,Sti97} \heur: the Möbius function of a polynomial $f$ is a character of its discriminant, which is built from
+prime conjecture is a theorem, with the Hardy--Littlewood asymptotic (Sawin--Shusterman \cite{SS22}) \lit. Their
+twin count is a hyperbola split of $\Lambda(f)\Lambda(f+a)$ \cite[Thm.~6.3]{SS22}: the small divisors use primes in
+progressions to level $1/(2-\omega)\approx0.507$ in degree \cite[Cor.~5.3]{SS22}, and the large ones use
+$\Lambda(a+gN)\mu(g)$ for each fixed modulus $N$ with a power saving \cite[Cor.~6.1, $n=1$]{SS22}, which is
+$\Lambda(f+a)\mu(f)$ in one progression to level $(1-\omega)/(2-\omega)\approx0.493$ \lit; here $\omega\approx0.0261$ is
+their (6.27), and the two levels add to exactly $1$ because the split point is shared (\texttt{scripts/ss\_levels.py}).
+In our reading this is a Murty--Vatwani-type deduction (\S\ref{sec:twisted}), and the twisted estimate is where the
+parity is broken, through Pellet's formula \cite{Pel78,Sti97} \heur: the M\"obius function of a polynomial $f$ is a character of its discriminant, which is built from
 the derivative $f'$. Since $(f+2)'=f'$, the derivative does not see the shift, and $\mu(f)$, $\mu(f+2)$ become characters
 to the \emph{same} modulus. Over the integers no such derivative exists: every additive map $\mathbb Z\to\mathbb Z$
 obeying the Leibniz rule is zero \Lean. The two halves of the derivative survive separately, but not together.
 \begin{itemize}
 \item Buium's $p$-derivation \cite{Bui97} $\delta_p(x)=(x-x^p)/p$ obeys the exact product rule
-$\delta_p(mn)=m^p\delta_p(n)+n^p\delta_p(m)+p\,\delta_p(m)\delta_p(n)$, but it is not additive: the defect is the carry
-polynomial $((a+b)^p-a^p-b^p)/p$, and for $p=2$ the shift by $2$ changes $\delta_2$ by $-2n-1$ \Lean.
+$\delta_p(mn)=m^p\delta_p(n)+n^p\delta_p(m)+p\,\delta_p(m)\delta_p(n)$, but it is not additive: the defect is minus the carry
+polynomial $((a+b)^p-a^p-b^p)/p$ \Lean, and for $p=2$ the shift by $2$ changes $\delta_2$ by $-2n-1$ \Lean.
 \item Digit polynomials (below) are additive without carries but break multiplication.
 \end{itemize}
 So over $\mathbb Z$ a ``derivative'' can respect multiplication or addition exactly, not both; the function-field step
-needs both \here. Nor can the factorisation be transported to a setting where it can: a function on the odd integers with
+needs both \here. Nor can the factorisation be transported to another setting that has such a derivative: a function on the odd integers with
 values in an integral domain that is multiplicative on coprime arguments and turns the shift $n\mapsto n+2$ into adding
-a constant is $0$, $1$, or $n\mapsto n$ \Lean. In Sawin and Shusterman's proof the twin count is a Murty--Vatwani-type
-deduction: primes in progressions to level about $0.507$ and $\Lambda(f)\mu(f+a)$ in progressions to level about
-$0.493$ (in degree), summing to $1$, both for individual moduli with power savings; the derivative supplies the second
-\cite{SS22} \lit. Nor is any continuous $\pm1$-valued character of $\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)$ equal to $-1$
-on all unramified primes (Chebotarev) \here.
+a constant is $0$, $1$, or $n\mapsto n$ \Lean.
 
 \begin{figure}[!htbp]
 \centering
@@ -688,22 +690,23 @@ parametrisation together with the fundamental lemma, following the mechanism of 
 \end{itemize}
 Beyond Bombieri's setting the same holds at every fixed level: if $0\le a_n\le C$ has sieve data to level $x^\nu$
 and M\"obius cancellation of $\mu(n)a_n$ in progressions up to $x^\alpha$ (both with a log-power saving, at every scale),
-and $\nu+\alpha>1$, then the sequence has the expected primes \here. The proof, written out in the accompanying
+and $\nu+\alpha>1$, then $\sum_{n\le x}a_n\Lambda(n)$ is asymptotic to the count predicted by the sieve data (Bombieri's prediction
+from the density function of the data) \here. The proof, written out in the accompanying
 repository, is the hyperbola method: restrict to squarefree $n$ (prime powers are negligible), split $\Lambda=\mu*\log$
 at a divisor of size $x^\theta$ with $1-\alpha<\theta<\nu$, let the sieve data handle the small divisors, and on
 squarefree $n$ write $\mu(n/m)=\mu(m)\mu(n)$ so that the twisted data handle the long M\"obius range. The argument
 was suggested by Gemini (Google) in a discussion with the author and checked here. It is the abstract form of a
-mechanism known for specific sequences --- Pan for Goldbach, Murty and Vatwani for twins, Huang and Li for Goldbach
-under Elliott--Halberstam-type hypotheses \cite{Pan82,MV17,HL20} --- and it would answer the prime case of the case
-$\alpha+\nu>1$ that Ford left open \cite{Fo05}. It also contains
+mechanism known for specific sequences --- Pan for Goldbach (as reported by Huang and Li; we have not read
+\cite{Pan82}), Murty and Vatwani for twins \cite{MV17} \lit, Huang and Li for Goldbach under Elliott--Halberstam-type
+hypotheses \cite{HL20} \pre{} --- and it answers, for the prime sum, the case $\alpha+\nu>1$ of Ford's question
+\cite{Fo05}. It also contains
 the third bullet above. A 2026 preprint claims a quantitative form near the line $\nu+\alpha=1$ and a partial converse
 \cite{Aq26} \pre. The converse --- a prime-free sequence with $\nu+\alpha<1$ at a fixed $\nu$ --- is open
-(\S\ref{sec:frontier}). For twin primes, with the primes known only to level about $\sqrt x$, the known argument (Murty
-and Vatwani's) needs the twisted level beyond about $\sqrt x$, which is of Type~II strength; whether less suffices is
-open. The 2026 methods that claim the global cancellation of $\mu(p+2)$ \pre{} work with moduli up to a power of
-$\log x$ at best, with savings of at most about $(\log x)^{-1/2}$ \heur; twisted information at such levels cannot
-force primes even in Bombieri's setting (third bullet above). The distance to Murty--Vatwani's level is from a power of
-$\log x$ to a power of $x$.
+(\S\ref{sec:frontier}). For twin primes this is Murty and Vatwani's route (\S\ref{sec:crack}): with the primes known
+only to level about $\sqrt x$, the twisted level must pass about $\sqrt x$, which is of Type~II strength; whether less
+suffices is open. The 2026 methods that claim the global cancellation of $\mu(p+2)$ \pre{} reach progressions only to
+moduli of size a power of $\log x$ \heur, and twisted information confined to such moduli cannot force primes even in
+Bombieri's setting (second bullet above).
 
 The levels in between are open. The lesson for the map is that a twisted estimate confined to moduli up to
 $x^{1/(7\log\log x)}$ can be fooled, exactly as global cancellation can, while one reaching a fixed power of $x$ cannot
@@ -711,8 +714,8 @@ $x^{1/(7\log\log x)}$ can be fooled, exactly as global cancellation can, while o
 
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[font=\scriptsize]
-\draw[thick,-{Stealth[length=5pt]}] (0,0) -- (12.4,0) node[right] {level $D$ of the twisted information};
+\begin{tikzpicture}[font=\scriptsize,xscale=0.88]
+\draw[thick,-{Stealth[length=5pt]}] (0,0) -- (12.4,0) node[right,align=left] {level $D$ of the\\twisted information};
 \fill[wall!25] (0,-0.18) rectangle (4.2,0.18);
 \fill[black!10] (4.2,-0.18) rectangle (7.4,0.18);
 \fill[ok!30] (7.4,-0.18) rectangle (12,0.18);
@@ -722,9 +725,9 @@ $x^{1/(7\log\log x)}$ can be fooled, exactly as global cancellation can, while o
 \node[align=center,above=6pt] at (9.7,0.2) {primes forced\\(Bombieri; Murty--Vatwani)};
 \end{tikzpicture}
 \caption{\textbf{How far M\"obius-twisted sieve information reaches}, in Bombieri's setting (plain sieve
-information at every level below $x$). Below $x^{1/(7\log\log x)}$ a fake sequence with no large primes passes every
-test. From a fixed power $x^{\alpha}$ on, it cannot. In between is open. For the shifted primes $p+2$ the right-hand
-side is Murty--Vatwani's route (Figure~\ref{fig:routes}), which needs the primes equidistributed to level
+information at every level below $x$). A fake sequence with no large primes has all of this
+information below $x^{1/(7\log\log x)}$. From a fixed power $x^{\alpha}$ on, no such fake exists. In between is open. For the shifted
+primes $p+2$ the right-hand side is the route of Murty and Vatwani (Figure~\ref{fig:routes}), which needs the primes equidistributed to level
 $x^{1-\alpha}$. All three statements are proved in \cite{RJB} \here.}\label{fig:twisted}
 \end{figure}
 
@@ -800,10 +803,16 @@ gives one of the two signs \Lean.) What is known goes further in two directions.
 infinitely many $p$: infinitely often $p+2$ is prime, or infinitely often it is a product of two primes, and which is
 open \cite{Chen73} \lit\ \LeanH{Chen's theorem}. For the shift, Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$ (improved to
 $|d|\le12$ with Maynard's sieve in \cite{RPM} \here)
-\cite{Pin10} \lit. Within that method $12$ is optimal: going to $|d|\le8$ would need the Liouville function equidistributed
-in progressions beyond level $\frac12$ (about $x^{0.55}$) in residue classes that vary with the factorisation of the
-modulus --- the same CRT-coherent structure that limits Zhang-type estimates for the primes --- and no current method
-reaches that \heur. His positivity argument knows how often a tuple member is prime and how often $\lambda=-1$ at an extra
+\cite{Pin10} \lit. With present inputs that method stops at $12$. Every admissible $5$-tuple has diameter at least
+$12$, so a smaller bound needs $4$-tuples; with Maynard's weights on the simplex $M_4\le\frac43\log4<1.85$
+\cite[Cor.~6.4]{P8b} \lit{} is below the $2$ the criterion needs at level $\frac12$, and the enlarged supports that push
+$M_{4,\varepsilon}$ past $2$ \cite{P8b} take the moduli of the $\lambda$-term beyond level $\frac12$, to about $x^{0.55}$
+(DATA, scripts \texttt{admissible\_search.py} and \texttt{m4eps.py} of \cite{RPM}) \here. That needs $\lambda$ in
+progressions beyond level $\frac12$ for general moduli, in residue classes fixed prime by prime by the tuple
+(``CRT-coherent''). The Zhang-type methods that handle such classes go only slightly beyond $\frac12$, and only for
+primes with smooth moduli; the spectral methods that pass $\frac12$ need a single fixed residue \heur. A level above
+$1/M_4$ for both the primes and $\lambda$ would give the positivity criterion for the tuple $\{0,2,6,8\}$ \heur, and the
+criterion gives $|d|\le8$ \Lean. His positivity argument knows how often a tuple member is prime and how often $\lambda=-1$ at an extra
 position, but only separately; it concludes that \emph{some} member works. Prescribing the member \emph{within this argument} would need a
 sieve level above $1$, beyond even Elliott--Halberstam \here.
 
@@ -844,7 +853,7 @@ rate for $\sum_{p\le x}\mu(p+2)$.
 \end{itemize}
 Both papers carry AI-assistance statements. Since $\mu(p+2)=-1$ forces $\lambda(p+2)=-1$, either claim would give K0
 and K0$'$ (Figure~\ref{fig:ladder}); for Lichtman's rate this also uses that $p+2$ is squarefree for a positive
-proportion of $p$ (Mirsky \cite{Mir49}). We treat them as claims. Their mechanism fits the map (\S\ref{sec:cell}): restrict to
+proportion of $p$ (Mirsky \cite{Mir48}). We treat them as claims. Their mechanism fits the map (\S\ref{sec:cell}): restrict to
 $p+2$ with a few prime factors in a medium window, and the forced factor $a$ acts as a \emph{second variable}, which
 makes a bilinear (Type~II) estimate possible.
 
@@ -860,7 +869,10 @@ branch; the twins branch begins exactly where the manufactured variable ends.
 \paragraph{Why global cancellation is not enough.} Even the full cancellation branch, granted, does not give twins by
 sieve reasoning. Take a model sequence $b_n$ with the local densities of $\Lambda(n-2)$ and put Selberg's weight
 $1+\lambda(n)$ on its integers without small prime factors and a small compensation $-\beta\lambda(n)$ on the others
-(the construction of \cite{RJB}, transferred to the twin densities; written out in the accompanying repository). The result has the Type~I data that
+(the construction of \cite{RJB}, transferred to the twin densities, written out in the accompanying repository).
+Here $b_n=\sum_{m\mid n}h(m)$ for odd $n$ and $b_n=0$ for even $n$, with $h$ multiplicative on odd squarefree $m$ and
+$h(p)=1/(p-2)$; the sums of $b_n\lambda(n)$ over the multiples of $d$ become $\sum_mh(m)$ times sums of $\lambda$ over the
+odd multiples of $[d,m]$, which the prime number theorem for $\lambda$ bounds uniformly for $d\le x^{1-\varepsilon}$. The result has the Type~I data that
 Elliott--Halberstam predicts for $p+2$, at every level below $x$; it has $\sum a_n\mu(n)\ll x(\log x)^{-B}$, stronger than
 any of the 2026 rates; and it vanishes on every large prime --- in the model, no twins \here. So a cancellation statement for
 $\mu(p+2)$ must come with equidistribution in progressions (Murty--Vatwani), or with a non-sieve argument, before it can
@@ -974,17 +986,17 @@ cost as much as the original problem \heur. The picture is exact; it is not yet 
 
 \subsection{Non-sieve observables}\label{sec:nonsieve}
 Some ideas do not reweight divisibility data but bring in a new observable. Table~\ref{tab:nonsieve} lists four, each
-with what it can detect and where it stops. The first two do not separate $\Omega(p+2)=1$ from $\Omega(p+2)=3,5,\dots$
-and reach at best a rung of the ladder (\S\ref{sec:crack}); the last two would reach twins only if their obstruction
-were overcome.
+with what it can detect and where it stops. The first sees only the sign $\lambda(p+2)$, so it cannot separate $\Omega(p+2)=1$
+from $\Omega(p+2)=3,5,\dots$ and reaches at best a rung of the ladder (\S\ref{sec:crack}); for the second no route to
+any rung is known; the last two would reach twins only if their obstruction were overcome.
 
 \begin{table}[!htbp]\small
-\caption{\textbf{Four non-sieve observables} (from an outside discussion; assessed here). ``Furthest rung'' assumes
+\caption{\textbf{Four non-sieve observables} (from an outside discussion with Google Gemini; assessed here). ``Furthest rung'' assumes
 the obstruction were overcome.}\label{tab:nonsieve}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.0cm}}\toprule
 observable & what it detects & obstruction & furthest rung\\\midrule
-central values $L(E_{p+1},\tfrac12)$, $M_E(t)=t^2-1$ & vanish when the root number is $-1$, i.e.\ a sign of $\lambda(p+2)$ up to local factors (Helfgott \pre; Dokchitser--Dokchitser \lit) & conductor $\gg p^2$ for a family of about $x/\log x$ members; no smooth variable \heur & K0 or K0$'$\\
-$p$-derivations, $\Lambda$-rings & exact product rule \Lean & not additive, so the shift $+2$ is not invisible \Lean; each $\delta_p$ sees one prime \heur & none known\\
+central values $L(E_{p+1},\tfrac12)$, $M_E(t)=t^2-1$ & vanish when the root number is $-1$, i.e.\ a sign of $\lambda(p+2)$ up to local factors (Helfgott \pre; Dokchitser--Dokchitser \lit) & conductor $\gg p^2$ for a family of about $x/\log x$ members; no smooth variable \heur & K1 (hence K0 and K0$'$)\\
+$p$-derivations, $\Lambda$-rings & exact product rule \Lean & not additive, so the shift $+2$ is not invisible ($p=2$ \Lean); each $\delta_p$ sees one prime \heur & none known\\
 higher-rank spectral methods into Harman / Ford--Maynard & bilinear sums with smooth or well-factorable variables \lit & the critical piece of (B) has no smooth variable (\S\ref{sec:typeII}) & twins (via Type~II)\\
 M\"obius-twisted level dial & primes once the ordinary and twisted levels exceed $1$ \here & the known route needs twisted level beyond about $\sqrt x$ unconditionally & twins (with Type~II strength)\\
 \bottomrule\end{tabular}
@@ -1068,9 +1080,11 @@ suffices and at level $x^{1/(7\log\log x)}$ does not \cite{RJB}. Where between t
 (\S\ref{sec:twisted})?
 \item \textbf{A derivative over $\mathbb Z$.} Over $\mathbb F_q[T]$ the parity-breaking step is a shift-invariant
 derivative (\S\ref{sec:ff}). Over $\mathbb Z$ no nonzero additive map obeys the Leibniz rule. The literal shape Sawin and Shusterman would need --- a map from
-$\mathbb Z$ to $\mathbb F_q[T]$ sending primes to irreducibles with $(\varphi(n+2))'=(\varphi(n))'$ --- does not exist:
+$\mathbb Z$ to $\mathbb F_q[T]$ sending odd primes to irreducibles with $(\varphi(n+2))'=(\varphi(n))'$ for odd $n$ and with
+$\varphi(1)$ constant (as for any multiplicative map, $\varphi(1)=1$) --- does not exist:
 the derivative would be constant along $1,3,5,\dots$, hence $0$, and over a finite field an irreducible polynomial has
-nonzero derivative \Lean. Is there a substitute of another kind (not a polynomial encoding; e.g.\ from $\Lambda$-rings)
+nonzero derivative (\texttt{no\_pellet\_encoding}) \Lean. Without the condition on $\varphi(1)$ the statement fails:
+$\varphi(n)=T+(n\bmod p)$ sends everything to irreducibles of derivative $1$. Is there a substitute of another kind (not a polynomial encoding; e.g.\ from $\Lambda$-rings)
 that gives a fixed-shift identity for $\mu$?
 \item \textbf{The complementary-level converse.} For fixed $\nu<1$ and $\alpha<1-\nu$, is there a sequence
 $0\le a_n\le2$ with sieve data to level $x^\nu$, M\"obius cancellation in progressions up to $x^\alpha$ (including the
@@ -1102,9 +1116,16 @@ the wall.
 This paper was prepared with extensive use of AI systems (chiefly Anthropic Claude) for derivations, code, numerics,
 formal proofs and drafting, under the author's direction. Outside reviews came from Google Gemini and OpenAI systems;
 the hyperbola argument of \S\ref{sec:twisted} was suggested by Gemini. Every number comes from a script, every formal statement is a Lean
-theorem on the standard axioms, and the code, data and Lean sources are in the accompanying repository. We did not need
+theorem on the standard axioms (names in Appendix~\ref{app:lean}), and the code, data and Lean sources are in the
+accompanying repository. We did not need
 RH or GRH anywhere; where they appear, the statement is the classical conditional one. The paper proves nothing about twin
 primes; its aim is to locate each wall precisely and to record what was tried.
+
+\paragraph{Changes since Version 1.} The function-field section now gives Sawin and Shusterman's levels with theorem
+numbers and the derivation no-gos over $\mathbb Z$; \S\ref{sec:twisted} adds the complementary-level (hyperbola)
+theorem; \S\ref{sec:crack} adds the improvement of Pintz's shift to $|d|\le12$ \cite{RPM} and where that method stops;
+\S\ref{sec:nonsieve} adds the non-sieve observables and the neutrality paragraph; the statement ``K0 or K0$'$'' is now
+recorded as trivial; the frontier list is revised. Version~1 is archived with the repository.
 
 \appendix
 \section{Glossary}\label{app:gloss}
@@ -1116,6 +1137,13 @@ Möbius function ($\lambda$ on squarefree $n$, $0$ otherwise); $\log p$ if $n$ i
 level (Fig.~\ref{fig:ruler}). Also called Type~I information.
 \item[Type II (bilinear) information.] Estimates for sums $\sum\alpha_m\beta_n a_{mn}$ with arbitrary coefficients; the kind
 of information that can break parity (\S\ref{sec:typeII}, row 7 of Fig.~\ref{fig:matrix}).
+\item[Bombieri's setting, twisted level.] Bombieri's asymptotic sieve: sieve information at every level below $x$, with
+bounded weights. The twisted level is the range of moduli $d$ for which $\mu(n)a_n$ is known to cancel on the multiples of
+$d$ (\S\ref{sec:twisted}).
+\item[Murty--Vatwani hypothesis.] Equidistribution of $\Lambda(n)\mu(n+2)$ in progressions to level $x^{1-\theta}$,
+together with the primes to level $x^{\theta}(\log x)^C$; together they give twin primes \cite{MV17}.
+\item[K0, K0$'$, K1.] $\lambda(p+2)=-1$ for infinitely many primes $p$; the same with $+1$; $\sum_{p\le x}\lambda(p+2)=o(\pi(x))$.
+K1 implies both, twin primes imply K0 (\S\ref{sec:crack}).
 \item[Bombieri--Vinogradov, Elliott--Halberstam (EH).] Primes are well distributed in progressions to level $x^{1/2}$
 (theorem), to almost $x$ (conjecture).
 \item[Selberg--Delange.] The prime number theorem for $\sum z^{\Omega(n)}$: from its Dirichlet series $\zeta(s)^z\times$
@@ -1145,7 +1173,8 @@ number (Dokchitser--Dokchitser).
 
 \section{Formal statements (Lean 4 / Mathlib)}\label{app:lean}
 Project \texttt{research/lean/Parity}. Each theorem builds without \texttt{sorry} on \texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound}; hypotheses are named \texttt{hyp\_*} and passed as arguments. Each statement has been checked against its informal reading.
+\texttt{Classical.choice}, \texttt{Quot.sound}; hypotheses are named \texttt{hyp\_*} and passed as arguments. The comparison of each Lean statement with its informal
+reading is recorded, theorem by theorem, in \texttt{research/lean/STATUS.md}; for the derivation no-gos it is still pending.
 {\small\sloppy
 \begin{itemize}
 \item \texttt{twinPrimeConjecture\_iff\_countUnbounded}: the conjecture iff the twin count is unbounded.
@@ -1181,6 +1210,13 @@ vanishes only at $-1$.
 (\texttt{hyp\_chen}, Chen's theorem): $\Omega(p+2)=1$ infinitely often or $\Omega(p+2)=2$ infinitely often.
 \item \texttt{digitPoly\_eval}, \texttt{digitPoly\_add\_two}, \texttt{derivative\_digitPoly\_add\_two},
 \texttt{digitPoly\_mul\_sub\_dvd}: digit polynomials, the no-carry shift, and the carry identity.
+\item \texttt{leibniz\_additive\_eq\_zero}: an additive map $\mathbb Z\to\mathbb Z$ obeying the Leibniz rule is $0$.
+\texttt{buium\_product}, \texttt{buium\_add}, \texttt{buium\_two\_shift}: Buium's product rule, its additivity defect
+(minus the carry polynomial), and $\delta_2(n+2)-\delta_2(n)=-2n-1$. \texttt{no\_shift\_multiplicative}: the transport
+no-go of \S\ref{sec:ff}. \texttt{no\_pellet\_encoding}: frontier item on a derivative over $\mathbb Z$ (with
+$\varphi(1)'=0$; over a perfect field an irreducible polynomial has nonzero derivative).
+\item \texttt{theoremA8\_of\_hyp} (\texttt{hyp\_pintzMaynard} for the $4$-tuple $\{0,2,6,8\}$): the conditional
+$|d|\le8$ of \S\ref{sec:crack}; the unconditional $|d|\le12$ and its Lean reduction are in \cite{RPM}.
 \end{itemize}}
 
 \section{References}\label{app:bib}

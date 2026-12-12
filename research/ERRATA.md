@@ -367,3 +367,26 @@ weights at H = 10⁵; it is DATA and is not quoted as agreement.
 > (`reviews/2026-12-11-lean-statement-check-PintzMaynard-f279c52.md`). **Applied:** `theoremB_printed_of_hyp`,
 > `theoremB'_of_hyp`, `shifts_ne_zero`, `theoremA''13_of_hyp` and `theoremA'odd_of_hyp` added; the paper section was
 > reworded to say exactly what Lean certifies.
+
+> **B40.** (12 Dec 2026; paper-map at bc645a0) Three false statements:
+> - (a) frontier item 5 said no map ℤ → F_q[T] sends primes to irreducibles with (φ(n+2))′ = (φ(n))′. That is false
+>   without the hypothesis φ(1)′ = 0 (counterexample φ(n) = T + (n mod p)). The Lean theorem `no_pellet_encoding`
+>   carries the hypothesis; the text dropped it.
+> - (b) §6.2 last paragraph cited "the third bullet above" for a statement that is the second bullet.
+> - (c) Table 1 row 1 gave the trivial "K0 or K0′" as furthest rung; it should be K1 (hence K0 and K0′).
+>
+> The gaps were also fixed:
+> - (G1/G2) "12 is optimal within that method" had no argument, and its CRT-coherent sentence was backwards. It now
+>   gives the reason: the 5-tuple diameter, M_4 ≤ (4/3) log 4 by P8b Cor 6.4, and the λ-term beyond ½ for the
+>   enlarged supports, with the scripts named. It also says what Zhang-type and spectral methods reach.
+> - (G3) Sawin–Shusterman's levels now carry theorem numbers (Thm 6.3, Cor 5.3, Cor 6.1) and a script
+>   (`scripts/ss_levels.py`), and the reading is labelled [heur].
+> - (G4) The twin-density model b_n and the Type I estimate are stated in the text.
+> - (G5) The abstract no longer calls the fixed-level half ours; the hyperbola theorem states its main term; the
+>   phrase "prime case of the case" is fixed.
+> - (G6) Pan is marked as not read; HL20 is marked as a preprint.
+> - (G7) Appendix B gains the Derivations names and states the statement-check status honestly.
+> - (G8) FM24 is labelled [preprint] throughout; the Chebotarev remark is cut; the [Lean] label for p-derivations is
+>   restricted to p = 2; the conflicting log-saving phrase is removed.
+>
+> **Found by:** `reviews/2026-12-11-paper-map-v2-referee-bc645a0.md`. **Applied:** yes; map version 2.

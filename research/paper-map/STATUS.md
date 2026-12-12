@@ -214,3 +214,14 @@ Not applied (expository; deferred to v2):
   confirmed (Corollary, p. 276).
 
 Tag `map-v1` follows.
+
+## 12 Dec 2026 — version 2
+
+The referee pass on bc645a0 (`reviews/2026-12-11-paper-map-v2-referee-bc645a0.md`) found F1–F3, G1–G8 and E1–E6. All
+are applied (ERRATA B40), with these exceptions and notes:
+- E2 (state Murty–Vatwani once) is only partly done: §6.2's closing paragraph was shortened and now points to §6.4.
+- E6, GGPY08: Crossref's record of doi:10.1093/imrn/rnq124 has no volume or issue (checked 12 Dec), so none is
+  given.
+- G6, DOIs: both DOIs were confirmed by the author when he published the papers: RPM 10.5281/zenodo.25103829, RJB
+  10.5281/zenodo.25068921.
+- Added `scripts/ss_levels.py` for the levels 0.507/0.493.
