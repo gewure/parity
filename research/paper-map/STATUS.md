@@ -225,3 +225,15 @@ are applied (ERRATA B40), with these exceptions and notes:
 - G6, DOIs: both DOIs were confirmed by the author when he published the papers: RPM 10.5281/zenodo.25103829, RJB
   10.5281/zenodo.25068921.
 - Added `scripts/ss_levels.py` for the levels 0.507/0.493.
+- Check of the fixes (`reviews/2026-12-12-paper-map-v2-check-f644107.md`): M1–M5 applied.
+  - M1: the hyperbola theorem is stated with g = 1/d and "on the multiples of d".
+  - M2: the changes paragraph is rewritten.
+  - M3: Appendix B now says honestly that statement checks are pending.
+  - M4: the scripts are attributed correctly, and the 1/M_4 bound is separated from the 0.55 DATA.
+  - M5: Ford's two questions are separated.
+  
+  Minor points applied: the SS "in our reading" caveat, the β/note path, r = 4, and the transport-conclusion caveat.
+  
+  Not applied: `refs-verification.md` still lacks the 13 references added since 8 Dec. Appendix C's sentence ("checked
+  against Crossref, zbMATH, arXiv") therefore holds only for the older references; this is to be done before map-v3.
+  The Derivations.lean docstring sign is a comment-only fix, deferred.

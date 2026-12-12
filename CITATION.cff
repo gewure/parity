@@ -3,13 +3,13 @@ message: >-
   If you use this repository, please cite it as below. The paper answering Ford's question is cited
   separately (see "references"). The DOIs are filled in from the Zenodo records.
 title: "parity: a research programme on the parity barrier of sieve theory (with the map paper \"Where the parity barrier sits\")"
-version: map-v1.1
+version: map-v2
 type: software
 authors:
   - family-names: Reichardt
     given-names: Jasper
 license: CC-BY-4.0
-date-released: 2026-12-11
+date-released: 2026-12-12
 repository-code: "https://github.com/gewure/parity"
 # doi: TODO, the concept DOI of the repository, minted by Zenodo at the first GitHub release
 keywords:

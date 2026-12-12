@@ -452,8 +452,8 @@ Over $\mathbb F_q[T]$, for $q$ a power of an odd prime $p$ with $q>685090\,p^2$ 
 prime conjecture is a theorem, with the Hardy--Littlewood asymptotic (Sawin--Shusterman \cite{SS22}) \lit. Their
 twin count is a hyperbola split of $\Lambda(f)\Lambda(f+a)$ \cite[Thm.~6.3]{SS22}: the small divisors use primes in
 progressions to level $1/(2-\omega)\approx0.507$ in degree \cite[Cor.~5.3]{SS22}, and the large ones use
-$\Lambda(a+gN)\mu(g)$ for each fixed modulus $N$ with a power saving \cite[Cor.~6.1, $n=1$]{SS22}, which is
-$\Lambda(f+a)\mu(f)$ in one progression to level $(1-\omega)/(2-\omega)\approx0.493$ \lit; here $\omega\approx0.0261$ is
+$\Lambda(a+gN)\mu(g)$ for each fixed modulus $N$ with a power saving \cite[Cor.~6.1, $n=1$]{SS22}, to level $(1-\omega)/(2-\omega)\approx0.493$ \lit{} (in our reading, $\Lambda(f+a)\mu(f)$ in one progression,
+up to the terms with $\gcd(g,N)>1$); here $\omega\approx0.0261$ is
 their (6.27), and the two levels add to exactly $1$ because the split point is shared (\texttt{scripts/ss\_levels.py}).
 In our reading this is a Murty--Vatwani-type deduction (\S\ref{sec:twisted}), and the twisted estimate is where the
 parity is broken, through Pellet's formula \cite{Pel78,Sti97} \heur: the M\"obius function of a polynomial $f$ is a character of its discriminant, which is built from
@@ -689,17 +689,17 @@ among integers whose least prime factor is just below $x^{1/\log\log x}$ \here.
 parametrisation together with the fundamental lemma, following the mechanism of Murty and Vatwani \cite{MV17} \here.
 \end{itemize}
 Beyond Bombieri's setting the same holds at every fixed level: if $0\le a_n\le C$ has sieve data to level $x^\nu$
-and M\"obius cancellation of $\mu(n)a_n$ in progressions up to $x^\alpha$ (both with a log-power saving, at every scale),
-and $\nu+\alpha>1$, then $\sum_{n\le x}a_n\Lambda(n)$ is asymptotic to the count predicted by the sieve data (Bombieri's prediction
-from the density function of the data) \here. The proof, written out in the accompanying
+with density $g(d)=1/d$ (Ford's normalisation) and M\"obius cancellation of $\mu(n)a_n$ on the multiples of $d\le x^\alpha$
+(both with a log-power saving, at every scale), and $\nu+\alpha>1$, then $\sum_{n\le x}a_n\Lambda(n)\sim x$ \here. The proof, written out in the accompanying
 repository, is the hyperbola method: restrict to squarefree $n$ (prime powers are negligible), split $\Lambda=\mu*\log$
 at a divisor of size $x^\theta$ with $1-\alpha<\theta<\nu$, let the sieve data handle the small divisors, and on
 squarefree $n$ write $\mu(n/m)=\mu(m)\mu(n)$ so that the twisted data handle the long M\"obius range. The argument
 was suggested by Gemini (Google) in a discussion with the author and checked here. It is the abstract form of a
 mechanism known for specific sequences --- Pan for Goldbach (as reported by Huang and Li; we have not read
 \cite{Pan82}), Murty and Vatwani for twins \cite{MV17} \lit, Huang and Li for Goldbach under Elliott--Halberstam-type
-hypotheses \cite{HL20} \pre{} --- and it answers, for the prime sum, the case $\alpha+\nu>1$ of Ford's question
-\cite{Fo05}. It also contains
+hypotheses \cite{HL20} \pre{} --- and it settles, for the prime sum and density $1/d$, the case $\alpha+\nu>1$ of Ford's Hooley-type
+variant, which he records as open \cite[pp.~3--4]{Fo05}. (The first bullet answers his main question, \cite[p.~3]{Fo05}, in
+the other direction: there the twisted information is global only.) It also contains
 the third bullet above. A 2026 preprint claims a quantitative form near the line $\nu+\alpha=1$ and a partial converse
 \cite{Aq26} \pre. The converse --- a prime-free sequence with $\nu+\alpha<1$ at a fixed $\nu$ --- is open
 (\S\ref{sec:frontier}). For twin primes this is Murty and Vatwani's route (\S\ref{sec:crack}): with the primes known
@@ -803,11 +803,12 @@ gives one of the two signs \Lean.) What is known goes further in two directions.
 infinitely many $p$: infinitely often $p+2$ is prime, or infinitely often it is a product of two primes, and which is
 open \cite{Chen73} \lit\ \LeanH{Chen's theorem}. For the shift, Pintz proved $\lambda(p+d)=-1$ infinitely often for some even $|d|\le16$ (improved to
 $|d|\le12$ with Maynard's sieve in \cite{RPM} \here)
-\cite{Pin10} \lit. With present inputs that method stops at $12$. Every admissible $5$-tuple has diameter at least
+\cite{Pin10} \lit. With present inputs that method stops at $12$ \here. Every admissible $5$-tuple has diameter at least
 $12$, so a smaller bound needs $4$-tuples; with Maynard's weights on the simplex $M_4\le\frac43\log4<1.85$
 \cite[Cor.~6.4]{P8b} \lit{} is below the $2$ the criterion needs at level $\frac12$, and the enlarged supports that push
-$M_{4,\varepsilon}$ past $2$ \cite{P8b} take the moduli of the $\lambda$-term beyond level $\frac12$, to about $x^{0.55}$
-(DATA, scripts \texttt{admissible\_search.py} and \texttt{m4eps.py} of \cite{RPM}) \here. That needs $\lambda$ in
+$M_{4,\varepsilon}$ past $2$ \cite{P8b} take the moduli of the $\lambda$-term beyond level $\frac12$: at least to $x^{1/M_4}$ when the $\lambda$-term sees the
+full support, and to about $x^{0.55}$ in the family we tested (DATA; scripts \texttt{admissible\_search.py},
+\texttt{m4eps.py}, \texttt{m4eps\_p2.py} in \texttt{research/paper-pintz-maynard/scripts}) \here. That needs $\lambda$ in
 progressions beyond level $\frac12$ for general moduli, in residue classes fixed prime by prime by the tuple
 (``CRT-coherent''). The Zhang-type methods that handle such classes go only slightly beyond $\frac12$, and only for
 primes with smooth moduli; the spectral methods that pass $\frac12$ need a single fixed residue \heur. A level above
@@ -872,7 +873,9 @@ $1+\lambda(n)$ on its integers without small prime factors and a small compensat
 (the construction of \cite{RJB}, transferred to the twin densities, written out in the accompanying repository).
 Here $b_n=\sum_{m\mid n}h(m)$ for odd $n$ and $b_n=0$ for even $n$, with $h$ multiplicative on odd squarefree $m$ and
 $h(p)=1/(p-2)$; the sums of $b_n\lambda(n)$ over the multiples of $d$ become $\sum_mh(m)$ times sums of $\lambda$ over the
-odd multiples of $[d,m]$, which the prime number theorem for $\lambda$ bounds uniformly for $d\le x^{1-\varepsilon}$. The result has the Type~I data that
+odd multiples of $[d,m]$, which the prime number theorem for $\lambda$ bounds uniformly for $d\le x^{1-\varepsilon}$, with a trivial bound for
+large $m$; the compensation $\beta$ is the ratio of densities that cancels the main terms
+(\texttt{research/explore/twin-shadow/note.md}). The result has the Type~I data that
 Elliott--Halberstam predicts for $p+2$, at every level below $x$; it has $\sum a_n\mu(n)\ll x(\log x)^{-B}$, stronger than
 any of the 2026 rates; and it vanishes on every large prime --- in the model, no twins \here. So a cancellation statement for
 $\mu(p+2)$ must come with equidistribution in progressions (Murty--Vatwani), or with a non-sieve argument, before it can
@@ -1121,11 +1124,11 @@ accompanying repository. We did not need
 RH or GRH anywhere; where they appear, the statement is the classical conditional one. The paper proves nothing about twin
 primes; its aim is to locate each wall precisely and to record what was tried.
 
-\paragraph{Changes since Version 1.} The function-field section now gives Sawin and Shusterman's levels with theorem
-numbers and the derivation no-gos over $\mathbb Z$; \S\ref{sec:twisted} adds the complementary-level (hyperbola)
-theorem; \S\ref{sec:crack} adds the improvement of Pintz's shift to $|d|\le12$ \cite{RPM} and where that method stops;
-\S\ref{sec:nonsieve} adds the non-sieve observables and the neutrality paragraph; the statement ``K0 or K0$'$'' is now
-recorded as trivial; the frontier list is revised. Version~1 is archived with the repository.
+\paragraph{Changes since Version 1.} \S\ref{sec:ff} gives Sawin and Shusterman's levels with theorem numbers and adds
+two no-gos (transport of the factorisation; a polynomial encoding over $\mathbb Z$, frontier item~5); \S\ref{sec:twisted}
+attributes the hyperbola mechanism (Pan, Murty--Vatwani, Huang--Li) and separates Ford's two questions;
+\S\ref{sec:crack} adds the improvement of Pintz's shift to $|d|\le12$ \cite{RPM} and where that method stops; Table~1,
+the glossary and Appendix~\ref{app:lean} are corrected and extended. Version~1 is archived with the repository.
 
 \appendix
 \section{Glossary}\label{app:gloss}
@@ -1174,7 +1177,7 @@ number (Dokchitser--Dokchitser).
 \section{Formal statements (Lean 4 / Mathlib)}\label{app:lean}
 Project \texttt{research/lean/Parity}. Each theorem builds without \texttt{sorry} on \texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}; hypotheses are named \texttt{hyp\_*} and passed as arguments. The comparison of each Lean statement with its informal
-reading is recorded, theorem by theorem, in \texttt{research/lean/STATUS.md}; for the derivation no-gos it is still pending.
+reading is recorded, theorem by theorem, in \texttt{research/lean/STATUS.md}; for several entries, including the derivation no-gos and the Pintz--Maynard deductions, it is still pending.
 {\small\sloppy
 \begin{itemize}
 \item \texttt{twinPrimeConjecture\_iff\_countUnbounded}: the conjecture iff the twin count is unbounded.
@@ -1213,9 +1216,10 @@ vanishes only at $-1$.
 \item \texttt{leibniz\_additive\_eq\_zero}: an additive map $\mathbb Z\to\mathbb Z$ obeying the Leibniz rule is $0$.
 \texttt{buium\_product}, \texttt{buium\_add}, \texttt{buium\_two\_shift}: Buium's product rule, its additivity defect
 (minus the carry polynomial), and $\delta_2(n+2)-\delta_2(n)=-2n-1$. \texttt{no\_shift\_multiplicative}: the transport
-no-go of \S\ref{sec:ff}. \texttt{no\_pellet\_encoding}: frontier item on a derivative over $\mathbb Z$ (with
+no-go of \S\ref{sec:ff} (its conclusion is $\varphi\equiv0$, $c=0$ or $c=2$; the step to $0$, $1$ or $n\mapsto n$ is one line
+more, not formalised). \texttt{no\_pellet\_encoding}: frontier item on a derivative over $\mathbb Z$ (with
 $\varphi(1)'=0$; over a perfect field an irreducible polynomial has nonzero derivative).
-\item \texttt{theoremA8\_of\_hyp} (\texttt{hyp\_pintzMaynard} for the $4$-tuple $\{0,2,6,8\}$): the conditional
+\item \texttt{theoremA8\_of\_hyp} (\texttt{hyp\_pintzMaynard} for the $4$-tuple $\{0,2,6,8\}$ with $r=4$): the conditional
 $|d|\le8$ of \S\ref{sec:crack}; the unconditional $|d|\le12$ and its Lean reduction are in \cite{RPM}.
 \end{itemize}}
 

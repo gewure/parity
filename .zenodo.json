@@ -1,7 +1,7 @@
 {
   "upload_type": "publication",
   "publication_type": "preprint",
-  "title": "Where the parity barrier sits: a map of the parity barrier for the twin prime conjecture (version 1.1)",
+  "title": "Where the parity barrier sits: a map of the parity barrier for the twin prime conjecture (version 2)",
   "creators": [
     {
       "name": "Reichardt, Jasper"
@@ -9,7 +9,7 @@
   ],
   "description": "<p>A map of the parity barrier of sieve theory, drawn for the twin prime conjecture: the mechanism (Selberg's fake, the z-plane of the generating function), what is known, where each kind of information stops, what would suffice (including the unrefereed 2026 claims, marked as such), what was tested and why it failed, and the open questions. The paper is research/paper-map/main.pdf in this archive. The archive also holds the full research record: the Lean 4 development (research/lean/), errata, reviews, literature rounds and the scripts that produce every number.</p><p>Prepared with extensive use of AI systems (chiefly Anthropic Claude); see the paper's disclosure section. Status labels in the paper distinguish proved, published, preprint, argued-here, numerical and heuristic statements.</p>",
   "license": "cc-by-4.0",
-  "version": "map-v1.1",
+  "version": "map-v2",
   "keywords": [
     "parity barrier",
     "sieve theory",
@@ -26,6 +26,11 @@
     },
     {
       "identifier": "10.5281/zenodo.25068921",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25103829",
       "relation": "references",
       "scheme": "doi"
     }
